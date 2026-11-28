@@ -57,7 +57,7 @@ Which channel an item of the perceived day came from: the **world** (something t
 _Avoid_: origin, channel
 
 **Decision**:
-An act the Character chose, as opposed to what the world did to it: the pre-episode picking of each Situation's Interaction (ADR-0019), or any act the host records as chosen. As an Event source (`decision`) it is evidence of the Character's own agency; not a Kind — kinds name what happened, source says where it entered from.
+An act the Character chose, as opposed to what the world did to it: the picking of a Situation's Interaction (ADR-0019), or any act the host records as chosen — whoever drives the choosing, the Mind's own scoring or the player at the fork (ADR-0023), is the Host's business, not the Mind's. As an Event source (`decision`) it is evidence of the Character's own agency; not a Kind — kinds name what happened, source says where it entered from.
 _Avoid_: choice, option pick, action resolution
 
 **Ambience**:
