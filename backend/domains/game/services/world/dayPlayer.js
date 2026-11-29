@@ -236,12 +236,20 @@ function newAmbienceEvents(state) {
 // The mind wire — every call guarded: the mind never blocks the game
 // ----------------------------------------------------------------------------
 
+// Returns whether the mind actually took the events. A failure must
+// never be silent about what landed: callers mark the log perceived
+// only on true, so what the mind missed is re-sent with the next
+// batch — the alternative (lived once: a day whose events 500ed away
+// marked 'perceived' anyway) narrates from an empty skeleton and the
+// chapter hallucinates the world whole.
 async function perceiveSafe(characterId, events, projected) {
-  if (!characterId || !events.length) return;
+  if (!characterId || !events.length) return true;
   try {
     await mindPerceive(characterId, { events, character: projected });
+    return true;
   } catch (err) {
-    console.warn('[mind] perceive failed (non-fatal):', err.message);
+    console.warn('[mind] perceive failed (will retry):', err.message);
+    return false;
   }
 }
 
@@ -424,11 +432,19 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
 
   const due = await resolveDuePools(state, scene, { rng });
 
+  // Everything due by this scene and not yet taken by the mind rides —
+  // including what an earlier failed batch missed, so a transient 500
+  // costs a scene, not the day. Ids make the re-send count once.
   const bucket = state.eventLog.filter((e) => e.sceneIndex === scene.index);
-  const fresh = bucket.filter((e) => !e.perceived).map((e) => e.event);
-  await perceiveSafe(state.characterId, fresh, state.projected);
-  for (const e of state.eventLog) {
-    if (e.sceneIndex === scene.index) e.perceived = true;
+  const fresh = state.eventLog
+    .filter((e) => e.sceneIndex <= scene.index && !e.perceived)
+    .map((e) => e.event);
+  const perceivedOk = await perceiveSafe(
+    state.characterId, fresh, state.projected);
+  if (perceivedOk) {
+    for (const e of state.eventLog) {
+      if (e.sceneIndex <= scene.index) e.perceived = true;
+    }
   }
 
   const opensWithId = scene.index > 0 && state.lastForkEncounterEventId
@@ -455,7 +471,15 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
       scenePrompt = narrated.prompt ?? null;
       state.continuation = narrated.narrative_so_far ?? state.continuation;
     } catch (err) {
-      console.warn('[mind] narrate-scene failed (non-fatal):', err.message);
+      // The scene either narrates or the day stops. Pushing an empty
+      // scene and walking on wrote chapters with silent holes in them —
+      // worse than no chapter, because nothing looked broken. The state
+      // is persisted as it stands: the events minted, the cursor unmoved,
+      // the error legible — a retry re-attempts this same scene.
+      state.status = 'error';
+      state.error = `narrate-scene failed: ${err.message}`;
+      console.error('[mind] day halted — narrate-scene failed:', err.message);
+      return state;
     }
   }
 
@@ -591,20 +615,35 @@ export async function chooseAtFork(state, interactionId, opts) {
 
   // The encounter event supersedes its unresolved self — same stable id,
   // the outcome in it now, so the next scene opens on the full contract.
+  // The log entry takes the rebuilt shape too: if this send fails, the
+  // next scene's batch re-sends the resolved contract, not the stale one.
   if (pool_.encounter) {
     const rebuilt = rebuildEncounterEvent(state, pool_.encounter);
     if (rebuilt) {
       state.lastForkEncounterEventId = rebuilt.id;
       state.lastForkSceneIndex = state.sceneCursor - 1;
-      await perceiveSafe(state.characterId, [rebuilt], state.projected);
+      const entry = state.eventLog.find((e) => e.id === rebuilt.id);
+      if (entry) {
+        entry.event = rebuilt;
+        // The unresolved self may already be sedimented — the supersede
+        // has to land too, so the entry goes back to owing until it does.
+        entry.perceived = false;
+      }
+      const rebuiltOk = await perceiveSafe(
+        state.characterId, [rebuilt], state.projected);
+      if (rebuiltOk && entry) entry.perceived = true;
     }
   }
   // The outcome events sediment now — the next scene's prose opens on
-  // what the choice cost.
+  // what the choice cost. What fails stays un-perceived and rides again
+  // with the next scene's batch.
   const fresh = resolved.events.filter((e) => e?.id);
-  await perceiveSafe(state.characterId, fresh, state.projected);
-  for (const e of state.eventLog) {
-    if (fresh.some((f) => f.id === e.id)) e.perceived = true;
+  const outcomesOk = await perceiveSafe(
+    state.characterId, fresh, state.projected);
+  if (outcomesOk) {
+    for (const e of state.eventLog) {
+      if (fresh.some((f) => f.id === e.id)) e.perceived = true;
+    }
   }
 
   await playForward(state, { language, rng, onBeforeFinalScene });

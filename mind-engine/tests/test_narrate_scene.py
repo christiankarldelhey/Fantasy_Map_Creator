@@ -270,3 +270,71 @@ def test_event_ids_resolve_to_indices_server_side(client, monkeypatch):
     })
     assert r.status_code == 200, r.text
     assert r.json()['scene_text'] == 'Scene by ids.'
+
+
+def test_scene_with_unresolvable_event_ids_refuses(client, monkeypatch):
+    """The host believes these events happened — if NONE of them resolve
+    to the episode, the mind never perceived them (a perceive batch that
+    500ed and rolled back). Narrating anyway writes the chapter from an
+    empty skeleton: the prose hallucinates the world whole. Better to
+    fail loud than to invent the day."""
+    _stub_llm(monkeypatch)
+    char, ref = _uid('ns'), _uid('day')
+    ep = _open(client, char, ref)
+    r = client.post(
+        f"/episodes/{ep['episode_id']}/narrate-scene",
+        json={'event_ids': ['d10:ev0', 'd10:ev1'], 'is_first': True},
+    )
+    assert r.status_code == 422
+    assert 'never perceived' in r.json()['detail']
+
+
+def test_scene_with_no_event_ids_is_a_legitimately_quiet_scene(
+        client, monkeypatch):
+    """A scene the host sends no ids for is quiet road, not a failure —
+    it narrates from whatever unanchored material the day has."""
+    _stub_llm(monkeypatch)
+    char, ref = _uid('ns'), _uid('day')
+    ep = _open(client, char, ref)
+    r = client.post(
+        f"/episodes/{ep['episode_id']}/narrate-scene",
+        json={'is_first': True},
+    )
+    assert r.status_code == 200, r.text
+
+
+def test_the_wake_opens_the_first_scene(client, monkeypatch):
+    """The comment says it — 'the wake and other unanchored opening
+    material belong to the first scene' — but the wake is an event of
+    the day, so its beat carries an event_index and the slice dropped
+    it: scenes opened mid-air, nowhere. The batch telling always opened
+    where last night ended; the scene telling must not lose the anchor."""
+    captured = {}
+    def capture_llm(*a, **k):
+        captured['prompt'] = (a[0] if a else k.get('prompt')) or {}
+        return {
+            'text': 'The scene prose.',
+            'ia_provider': 'test', 'temperature': 0.7,
+            'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 1.0,
+        }
+    monkeypatch.setattr(routes_module, 'generate_narrative', capture_llm)
+    monkeypatch.setattr(
+        routes_module, 'translate_text', lambda t, lang: t)
+    char, ref = _uid('ns'), _uid('day')
+    events = [
+        {'type': 'wake', 'when': {'phase': 'morning', 'hour': 5.0},
+         'reading': 'The day begins where last night ended — a cold camp',
+         'data': {}},
+        {'type': 'climate', 'id': 'ev-c1',
+         'when': {'phase': 'morning', 'hour': 8.0},
+         'data': {'reading': 'a grey light arriving hours after the cold'}},
+    ]
+    ep = _open(client, char, ref, events=events)
+    r = client.post(
+        f"/episodes/{ep['episode_id']}/narrate-scene",
+        json={'event_ids': ['ev-c1'], 'is_first': True},
+    )
+    assert r.status_code == 200, r.text
+    user = (captured['prompt'].get('user')
+            if isinstance(captured.get('prompt'), dict) else '') or ''
+    assert 'last night ended' in user

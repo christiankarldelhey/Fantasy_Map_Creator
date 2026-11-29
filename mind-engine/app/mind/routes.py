@@ -1018,6 +1018,23 @@ def narrate_scene(
                 i for i, e in enumerate(events)
                 if (e or {}).get('id') in want
             }
+        # The host believes these events happened — it minted and
+        # numbered them. When NONE resolve to the episode, the mind
+        # never perceived them (a batch that errored and rolled back):
+        # narrating anyway would write the chapter from an empty
+        # skeleton, prose inventing the world whole. Fail loud instead —
+        # a missing day is debuggable, a hallucinated one is silent
+        # corruption. Positions past the events doc miss the same way.
+        asked = bool(payload.event_ids) or bool(payload.event_indices)
+        resolved = {
+            i for i in indices
+            if i is not None and 0 <= i < len(events)
+        }
+        if asked and not resolved:
+            raise HTTPException(
+                status_code=422,
+                detail='scene events never perceived — the episode does '
+                       'not carry them; re-perceive before narrating')
         if payload.opens_with_event_index is None \
                 and payload.opens_with_event_id:
             for i, e in enumerate(events):
@@ -1028,7 +1045,13 @@ def narrate_scene(
         scene_beats = [
             b for b in all_beats
             if b.get('event_index') in indices
-            or (payload.is_first and b.get('event_index') is None)
+            or (payload.is_first and (
+                b.get('event_index') is None
+                # The wake IS an event of the day, so its beat carries
+                # an event_index and the unanchored clause alone never
+                # caught it — scenes opened mid-air, nowhere. The day's
+                # opening belongs to the first scene whoever minted it.
+                or b.get('event_type') == 'wake'))
         ]
 
         # The register reads the unstripped beats: the fork's intensity
@@ -1443,6 +1466,8 @@ def perceive_interim(
             needs = refresh_state_needs(
                 db, payload.game_id, mind,
                 character_state(payload.character),
+                idx=(open_ep.episode_idx
+                     if open_ep is not None else None),
             )
         db.commit()
         return PerceiveResponse(
