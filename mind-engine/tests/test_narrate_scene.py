@@ -254,3 +254,19 @@ def test_spanish_reader_gets_translation_of_scene_only(client, monkeypatch):
     episode = db.get(Episode, opened['episode_id'])
     assert episode.narrative == 'Inner scene text.'
     db.close()
+
+
+def test_event_ids_resolve_to_indices_server_side(client, monkeypatch):
+    """The host wires stable ids, never positions: the same scene cuts
+    however the episode's events doc has grown."""
+    _stub_llm(monkeypatch, text='Scene by ids.')
+    events = _events()
+    events[1]['id'] = 'd4:land:0'
+    events[0]['id'] = 'd4:enc:0'
+    opened = _open(client, _uid('ns'), _uid('day'), events=events)
+    r = client.post(f"/episodes/{opened['episode_id']}/narrate-scene", json={
+        'event_ids': ['d4:land:0', 'd4:enc:0'],
+        'is_first': True, 'ends_at_fork': True,
+    })
+    assert r.status_code == 200, r.text
+    assert r.json()['scene_text'] == 'Scene by ids.'

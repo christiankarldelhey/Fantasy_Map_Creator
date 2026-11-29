@@ -268,10 +268,14 @@ class NarrateSceneRequest(BaseModel):
     opener reads the fork event as it stands NOW: in the live flow the
     player has just chosen and the outcome is fresh."""
     event_indices: List[int] = []
+    # The host's stable event ids resolve to indices server-side — the
+    # wire never depends on positional bookkeeping across a lived day.
+    event_ids: List[str] = []
     is_first: bool = False
     is_last: bool = False
     ends_at_fork: bool = False
     opens_with_event_index: Optional[int] = None
+    opens_with_event_id: Optional[str] = None
     continuation: Optional[str] = None
     language: Optional[str] = None
 

@@ -944,8 +944,23 @@ def narrate_scene(
 
         # The scene's slice: beats anchored to this scene's events. The
         # wake and other unanchored opening material belong to the first
-        # scene; everything else waits for its event's scene.
+        # scene; everything else waits for its event's scene. Ids are
+        # the robust wire across a lived day — they resolve to positions
+        # in the episode's events doc here, once.
         indices = set(payload.event_indices or [])
+        if payload.event_ids:
+            want = set(payload.event_ids)
+            indices |= {
+                i for i, e in enumerate(events)
+                if (e or {}).get('id') in want
+            }
+        if payload.opens_with_event_index is None \
+                and payload.opens_with_event_id:
+            for i, e in enumerate(events):
+                if (e or {}).get('id') == payload.opens_with_event_id:
+                    payload = payload.model_copy(
+                        update={'opens_with_event_index': i})
+                    break
         scene_beats = [
             b for b in all_beats
             if b.get('event_index') in indices
