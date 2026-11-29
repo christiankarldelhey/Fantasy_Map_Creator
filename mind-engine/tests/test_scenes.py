@@ -73,7 +73,7 @@ def test_fork_ending_scene_closes_suspended():
         is_first=True, is_last=False, ends_at_fork=True)
     user = prompt['user']
     assert 'suspended' in user
-    assert 'moment of decision' in user
+    assert 'demands an answer' in user
     # A suspended scene must not close the day.
     assert 'before lying down' not in user or 'End well' not in user
 
@@ -137,3 +137,26 @@ def test_time_register_rides_the_prompt():
         beats=[_note()], character={'name': 'Celebrian'},
         is_first=True, is_last=True, closing='End well.')
     assert 'time compresses' in prompt['user']
+
+def test_register_thickens_on_situation_beat_intensity():
+    """The fork arising carries the intensity: a quiet road that ends at
+    a jackal's standoff thickens even without an encounter beat."""
+    from app.prompt.scenes import scene_register
+    beats = [
+        {'kind': 'note', 'text': 'the road north', 'intensity': None},
+        {'kind': 'note', 'text': 'They fan out across the ford.',
+         'intensity': 4, 'event_type': 'situation'},
+    ]
+    assert scene_register(beats) == 'thickens'
+
+
+def test_register_compresses_on_gentle_situation():
+    """A gentle shelter offer is no reason to thicken — the quiet road
+    stays quiet."""
+    from app.prompt.scenes import scene_register
+    beats = [
+        {'kind': 'note', 'text': 'the inn at dusk',
+         'intensity': 1, 'event_type': 'situation'},
+    ]
+    assert scene_register(beats) == 'compresses'
+

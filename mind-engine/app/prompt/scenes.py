@@ -60,9 +60,10 @@ OPENING_FIRST = (
 OPENING_MID = 'Narrate the next stretch of the day, in the order it happened.'
 
 CUT_SUSPENDED = (
-    'End this stretch at the moment of decision — the danger fully '
-    'present, the choice not yet made. Do not resolve what happens next; '
-    'the telling breaks there, suspended.'
+    'End this stretch where the situation demands an answer — the moment '
+    'fully present, nothing yet decided. Do not resolve what happens '
+    'next, and do not lay out the paths open or weigh them in the '
+    'telling — the prose simply breaks there, suspended.'
 )
 CUT_OPEN = (
     'End this stretch where the timeline ends — the day is not done; do '
@@ -77,8 +78,11 @@ OUTCOME_OPENER = (
 
 
 def _intensity(beat):
-    return (((beat.get('encounter') or {}).get('interaction') or {})
-            .get('intensity') or 0)
+    enc = (((beat.get('encounter') or {}).get('interaction') or {})
+           .get('intensity') or 0)
+    # The fork's own beat — the situation arising — carries the intensity
+    # that thickens the scene building to it.
+    return max(enc, beat.get('intensity') or 0)
 
 
 def scene_register(beats, opens_with_intensity=0, carries_stays=False):

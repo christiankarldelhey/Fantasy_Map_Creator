@@ -14,7 +14,10 @@ import {
   startDay, chooseAtFork, cedeDay, bucketEpilogue, closeDay,
 } from '../domains/game/services/world/dayPlayer.js';
 
-const characterId = process.argv[2] ?? 'demo-scenes-001';
+// A fresh character per run by default: the mind opens at most one
+// episode per character and day, and reusing a closed one sends the
+// interim perceive down the legacy path — the episode never accumulates.
+const characterId = process.argv[2] ?? `demo-scenes-${Date.now()}`;
 const DAY = 97;
 
 const CNT = 'cnt:0a1d0001-0000-4000-8000-0a1d00000001';

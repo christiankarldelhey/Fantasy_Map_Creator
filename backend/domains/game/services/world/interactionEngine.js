@@ -326,6 +326,65 @@ export function applyConditionDeltas(projected, effects) {
 // Envelope vocabulary rides flat (act/intensity/reading/tags); data
 // holds what the kind owns — the subject entity, the outcome, the
 // body after it landed, and the host ids as provenance.
+// The situation arising — the fork as an event of the day (ADR-0023).
+// What demands an answer is itself something lived: the standoff at the
+// ford, the innkeeper's offer at dusk. It is minted upfront, before any
+// choice — the world presents itself regardless of what the traveller
+// does about it — and it never carries the resolution: the outcome is
+// another event, and the choosing itself is never narrated. The pre-fork
+// scene ends on this beat; its intensity is what thickens that scene's
+// time.
+export function situationEvent(day, pool_) {
+  const when = {};
+  if (pool_.hour != null) when.hour = pool_.hour;
+  if (pool_.phase != null) when.phase = pool_.phase;
+  const light = solarKey(when.hour, day?.daylight)
+    ?? (when.phase === 'night' ? 'night' : null);
+  if (light) when.light = light;
+  const dc = pool_.encounter?.interaction?.dialogue_content;
+  // The framing text: contacts carry the authored tension of the
+  // standoff; ambient voices and the shelter window are thinner in the
+  // seeds — the structure (place, kind, subject) is what the narrator
+  // renders the arising from until the seeds grow their framing.
+  const entity = pool_.subject?.startsWith('entity:')
+    ? pool_.subject.slice(7) : null;
+  // The framing text: contacts carry the authored tension of the
+  // standoff; where the seeds are thin (ambient voices, the shelter
+  // window) a bare subject line stands in — the same pattern the
+  // encounter events use, the narrator expands it from structure.
+  const reading = dc?.tension
+    ?? dc?.npc_attitude
+    ?? pool_.encounter?.interaction?.prose_hint
+    ?? pool_.encounter?.entity?.name
+    ?? pool_.placeSlug
+    ?? null;
+  return {
+    id: `d${day.day_number}:sit:${pool_.situation_id}`,
+    type: 'situation',
+    when,
+    where: {
+      ...(day.regions?.[0]?.name ? { region: day.regions[0].name } : {}),
+      ...(pool_.placeSlug ? { place: pool_.placeSlug } : {}),
+    },
+    intensity: pool_.encounter?.interaction?.intensity ?? undefined,
+    reading: reading || undefined,
+    data: omitNil({
+      situation_id: pool_.situation_id,
+      kind: pool_.kind,
+      form: pool_.encounter?.interaction?.form ?? null,
+      entity,
+      entity_name: pool_.encounter?.entity?.name ?? null,
+      place: pool_.placeSlug ?? null,
+    }),
+  };
+}
+
+function omitNil(obj) {
+  return Object.fromEntries(
+    Object.entries(obj || {}).filter(([, v]) => v != null)
+  );
+}
+
 export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after = null) {
   const data = {
     outcome: outcomeKey,
@@ -363,7 +422,7 @@ export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after
   if (light) when.light = light;
   return {
     id: `d${day.day_number}:sit:${pool_.situation_id}:${interaction.id.split(':').pop()}`,
-    type: 'interaction',
+    type: 'outcome',
     when,
     // The wire omits what it does not say — null channels never ship.
     where: {
@@ -374,13 +433,11 @@ export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after
     // The choice's own force wins; a row that declares none inherits
     // how hard the meeting hit (#184).
     intensity: interaction.intensity ?? pool_.encounter?.interaction?.intensity ?? undefined,
-    // The event reads whole on its own: the situation's own lead-in
-    // ('he saw them before they saw him…') opens, the outcome resolves —
-    // a bare 'Takes the ford upstream.' is a memory with no subject.
-    reading: [
-      pool_.encounter?.interaction?.dialogue_content?.npc_attitude,
-      outcome?.text?.en,
-    ].filter(Boolean).join(' ') || undefined,
+    // The resolution only — the situation that demanded it is its own
+    // event now, narrated before the break. What happened carries the
+    // choice inside it ('she sleeps at the inn' — the choosing itself
+    // is never told).
+    reading: outcome?.text?.en ?? outcome?.text?.es ?? undefined,
     // Tone (#184): an authored felt on the interaction row wins; else
     // the contact record's own felt:* tag speaks for the meeting. The
     // act itself rides the envelope — no 'tag:<act>' duplicate.

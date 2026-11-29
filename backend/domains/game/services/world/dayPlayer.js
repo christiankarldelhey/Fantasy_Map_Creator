@@ -60,6 +60,7 @@ import {
   isFeasible,
   successProbability,
   outcomeEvent,
+  situationEvent,
   projectCondition,
   applyConditionDeltas,
   sharedEffects,
@@ -105,6 +106,11 @@ function upfrontEvents(day, { previousDay = null, recentDayClimates = [] } = {})
     ...placeEvents(day),
     ...regionEvents(day, previousDay),
     ...waterEvents(day),
+    // The forks themselves are facts of the day: the world presents its
+    // demands regardless of what the traveller answers. The situation
+    // event ends the scene that builds to it; the outcome is another
+    // event, after the break — the choosing itself is never narrated.
+    ...buildPools(day).map((p) => situationEvent(day, p)),
   ];
   let n = 0;
   return events.map((e) => {

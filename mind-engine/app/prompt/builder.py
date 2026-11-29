@@ -98,6 +98,11 @@ def _event_beats(events, is_terminal):
             # 1:1, so an inner line's anchor lands on this beat.
             event_index=idx,
             event_type=event.get('type'),
+            intensity=(
+                event.get('intensity')
+                if event.get('intensity') is not None
+                else data.get('intensity')
+            ),
             subtype=data.get('subtype'),
             # The event's display name — unanchored standing lines match
             # themselves to the beat about their subject.
