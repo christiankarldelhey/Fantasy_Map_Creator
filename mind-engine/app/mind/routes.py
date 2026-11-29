@@ -1250,32 +1250,91 @@ def perceive_interim(
             mind.body = project_body(
                 state, body_projection(db, payload.game_id))
 
-        perceived_n = skipped_n = 0
-        for event in (e.model_dump() for e in payload.events):
-            eid = event.get('id')
-            if eid and eid in felt:
-                skipped_n += 1
-                continue
-            tags = derive_tags(event)
-            data = flat_data(event)
-            meaning, _contact_w, body_hit = meaning_of(
-                tags, data, semantics
+        # ADR-0023: when the episode is open the events are lived NOW —
+        # they join the episode's events doc (a re-sent id supersedes its
+        # unresolved version, so the narrator reads the outcome) and
+        # annotate into perceived_day through the same pipeline the open
+        # runs, so the close consolidates the day whole. Without an open
+        # episode the light feed stands (pre-open Wave C choosing).
+        open_ep = (
+            db.query(Episode)
+            .filter_by(
+                game_id=payload.game_id,
+                character_id=character_id,
+                status='open',
             )
-            subjects = sorted(subject_tags(tags))
-            if subjects:
-                feed_event(
-                    db, mind, subjects, meaning,
-                    displays={
-                        s: (data.get('entity_name')
-                            or data.get('name') or s)
-                        for s in subjects
-                    },
+            .one_or_none()
+        )
+
+        perceived_n = skipped_n = 0
+        events_payload = [e.model_dump() for e in payload.events]
+        if open_ep is not None:
+            doc = list(open_ep.events or [])
+            annotated_ids = {
+                (item or {}).get('id')
+                for item in (open_ep.perceived_day or [])
+            }
+            appended = []
+            for event in events_payload:
+                eid = event.get('id')
+                if eid and eid in annotated_ids:
+                    # The resolved re-send: the events doc supersedes —
+                    # the narration opener reads the outcome — while the
+                    # perceived item stands: the sediment counted once.
+                    for i, existing in enumerate(doc):
+                        if (existing or {}).get('id') == eid:
+                            doc[i] = event
+                            break
+                    else:
+                        doc.append(event)
+                    skipped_n += 1
+                    continue
+                if eid and eid in felt:
+                    skipped_n += 1
+                    continue
+                doc.append(event)
+                appended.append(event)
+            if appended:
+                items = perceive_events(
+                    db, payload.game_id, mind, appended,
+                    character=payload.character,
+                    episode_idx=open_ep.episode_idx,
+                    felt_ids=felt,
+                    episode_date=open_ep.episode_date,
                 )
-            if body_hit:
-                acute_hit(mind.body, body_hit)
-            if eid:
-                felt.add(eid)
-            perceived_n += 1
+                open_ep.perceived_day = (
+                    open_ep.perceived_day or []) + items
+                for event in appended:
+                    if event.get('id'):
+                        felt.add(event['id'])
+                perceived_n += len(appended)
+            open_ep.events = doc
+        else:
+            for event in events_payload:
+                eid = event.get('id')
+                if eid and eid in felt:
+                    skipped_n += 1
+                    continue
+                tags = derive_tags(event)
+                data = flat_data(event)
+                meaning, _contact_w, body_hit = meaning_of(
+                    tags, data, semantics
+                )
+                subjects = sorted(subject_tags(tags))
+                if subjects:
+                    feed_event(
+                        db, mind, subjects, meaning,
+                        displays={
+                            s: (data.get('entity_name')
+                                or data.get('name') or s)
+                            for s in subjects
+                        },
+                    )
+                if body_hit:
+                    acute_hit(mind.body, body_hit)
+                if eid:
+                    felt.add(eid)
+                perceived_n += 1
 
         counters['felt_event_ids'] = sorted(felt)
         mind.counters = counters

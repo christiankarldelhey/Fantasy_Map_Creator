@@ -133,3 +133,117 @@ def test_missing_mind_is_noop(client):
     res = _post_perceive(client, 'no-such', [_ev('e:1')])
     assert res.status_code == 200
     assert res.json()['perceived'] == 0
+
+
+# ---------------------------------------------------------------------------
+# ADR-0023 — mid-episode perception: with the episode open, events are lived
+# now. They join the episode's events doc and annotate into perceived_day,
+# so the close consolidates the day whole.
+# ---------------------------------------------------------------------------
+
+def _open_episode(client, char, events):
+    r = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': char, 'name': 'Celebrian'},
+        'episode_ref': f'day-{uuid.uuid4().hex[:6]}',
+        'episode': {'index': 4, 'at': '1950-10-08'},
+        'events': events,
+    })
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _episode_row(ep_id):
+    s = SessionLocal()
+    from app.mind.tables import Episode
+    ep = s.get(Episode, ep_id)
+    out = (list(ep.events or []), list(ep.perceived_day or []), ep.status)
+    s.close()
+    return out
+
+
+def _encounter_event(eid, outcome=None):
+    data = {
+        'form': 'attacks', 'entity': 'jackals', 'entity_name': 'Jackals',
+        'entity_type': 'carnivores',
+        'substance': {'attitude': 'It comes low and fast.'},
+    }
+    if outcome:
+        data['outcome'] = outcome
+    return {
+        'id': eid, 'type': 'encounter',
+        'when': {'hour': 15.0, 'phase': 'afternoon'},
+        'data': data,
+    }
+
+
+def test_perceive_with_open_episode_appends_events_and_perceived_day(
+        client, mind):
+    opened = _open_episode(client, mind, [
+        {'type': 'land', 'when': {'phase': 'morning'},
+         'data': {'subtype': 'region', 'name': 'the heath'}},
+    ])
+    ep_id = opened['episode_id']
+    before_events, before_perceived, _ = _episode_row(ep_id)
+    res = _post_perceive(client, mind, [_encounter_event('d4:enc:jackals')])
+    assert res.status_code == 200, res.text
+    assert res.json()['perceived'] == 1
+    events, perceived, status = _episode_row(ep_id)
+    assert len(events) == len(before_events) + 1
+    assert events[-1]['data']['entity'] == 'jackals'
+    assert len(perceived) > len(before_perceived)
+    assert perceived[-1]['type'] == 'encounter'
+
+
+def test_mid_episode_perception_feeds_the_relation_once(client, mind):
+    opened = _open_episode(client, mind, [
+        {'type': 'land', 'when': {'phase': 'morning'},
+         'data': {'subtype': 'region', 'name': 'the heath'}},
+    ])
+    _post_perceive(client, mind, [_encounter_event('d4:enc:jackals')])
+    fear_once = _relation_fear(mind, 'entity:jackals')
+    assert fear_once > 0
+    # The resolved re-send supersedes the events doc but never re-feeds.
+    res = _post_perceive(
+        client, mind, [_encounter_event('d4:enc:jackals', outcome='wounded')])
+    assert res.json()['perceived'] == 0
+    assert _relation_fear(mind, 'entity:jackals') == fear_once
+
+
+def test_resolved_resend_supersedes_the_events_doc_without_duplicating(
+        client, mind):
+    opened = _open_episode(client, mind, [
+        {'type': 'land', 'when': {'phase': 'morning'},
+         'data': {'subtype': 'region', 'name': 'the heath'}},
+    ])
+    ep_id = opened['episode_id']
+    _post_perceive(client, mind, [_encounter_event('d4:enc:jackals')])
+    _post_perceive(
+        client, mind, [_encounter_event('d4:enc:jackals', outcome='wounded')])
+    events, perceived, _ = _episode_row(ep_id)
+    encounters = [e for e in events if e.get('type') == 'encounter']
+    assert len(encounters) == 1
+    assert encounters[0]['data']['outcome'] == 'wounded'
+    # The perceived day holds the one annotation — memory never doubles.
+    annotated = [i for i in perceived
+                 if (i or {}).get('id') == 'd4:enc:jackals']
+    assert len(annotated) == 1
+
+
+def test_mid_episode_events_consolidate_into_memory_at_close(client, mind):
+    opened = _open_episode(client, mind, [
+        {'type': 'land', 'when': {'phase': 'morning'},
+         'data': {'subtype': 'region', 'name': 'the heath'}},
+    ])
+    ep_id = opened['episode_id']
+    _post_perceive(client, mind, [_encounter_event('d4:enc:jackals')])
+    c = client.post(f'/episodes/{ep_id}/close', json={})
+    assert c.status_code == 200, c.text
+    s = SessionLocal()
+    from app.mind.tables import Memory
+    rows = s.query(Memory).filter_by(
+        game_id=GAME, character_id=mind).all()
+    s.close()
+    text = ' '.join((r.desc or '') + ' ' + ' '.join(r.tags or [])
+                    for r in rows).lower()
+    assert 'jackal' in text
