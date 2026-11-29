@@ -260,6 +260,31 @@ class NarrateEpisodeResponse(BaseModel):
     generation_meta: Dict[str, Any] = {}
 
 
+class NarrateSceneRequest(BaseModel):
+    """ADR-0023: one stretch of the day, driven by the host. The host owns
+    the cutting — it says which of the episode's events belong to this
+    scene (indices into episode.events), whether the scene ends suspended
+    at a fork and whether it opens on a fork's resolution. The outcome
+    opener reads the fork event as it stands NOW: in the live flow the
+    player has just chosen and the outcome is fresh."""
+    event_indices: List[int] = []
+    is_first: bool = False
+    is_last: bool = False
+    ends_at_fork: bool = False
+    opens_with_event_index: Optional[int] = None
+    continuation: Optional[str] = None
+    language: Optional[str] = None
+
+
+class NarrateSceneResponse(BaseModel):
+    episode_id: str
+    prompt: PromptResponse
+    generation: GenerationResponse
+    time_register: str = ''
+    scene_text: str = ''
+    narrative_so_far: str = ''
+
+
 class ChooseOption(BaseModel):
     """One feasible Interaction the host offers (ADR-0019). `act` is the
     Mind-owned vocabulary; `need_tags` the tags the Mind weighs; `p_success`

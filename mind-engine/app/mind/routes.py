@@ -63,6 +63,8 @@ from app.mind.models import (
     Mood,
     NarrateEpisodeRequest,
     NarrateEpisodeResponse,
+    NarrateSceneRequest,
+    NarrateSceneResponse,
     OpenEpisodeRequest,
     OpenEpisodeResponse,
     PackVersionOut,
@@ -75,8 +77,14 @@ from app.mind.models import (
     ReassignPresetRequest,
     ResetMindRequest,
 )
-from app.models import NarrateDayRequest
-from app.narrate_day import INNER_LANGUAGE, narrate_day
+from app.models import (
+    GenerationResponse, NarrateDayRequest, PromptResponse)
+import copy
+
+from app.ai import generate_narrative, translate_text
+from app.narrate_day import INNER_LANGUAGE, _reader_language, narrate_day
+from app.prompt.builder import build_day_beats
+from app.prompt.scenes import build_scene_prompt
 from app.mind.packs import (
     active_version,
     clone_pack,
@@ -887,6 +895,166 @@ def narrate_episode(
     except SQLAlchemyError as exc:
         db.rollback()
         log.warning('narrate_episode failed: %s', exc)
+        raise HTTPException(status_code=503, detail='mind persistence unavailable')
+
+
+@router.post('/episodes/{episode_id}/narrate-scene',
+             response_model=NarrateSceneResponse)
+def narrate_scene(
+    episode_id: str,
+    payload: NarrateSceneRequest,
+    db: Session = Depends(get_session),
+):
+    """ADR-0023: narrate one stretch of the day. The host owns the cutting
+    — it says which events belong to this scene and how it opens and
+    ends; the mind renders the scene prompt (time register, suspended or
+    resolving edges, the chapter-so-far) and generates. The scene's prose
+    appends to the episode's narrative, so the assembled chapter reads
+    whole at close — for memory, resonance and the reader alike."""
+    try:
+        episode = db.get(Episode, episode_id)
+        if episode is None:
+            raise HTTPException(status_code=404, detail='episode not found')
+        stored = episode.narrator_payload or {}
+        frame = stored.get('episode') or {}
+        if not frame.get('at'):
+            raise HTTPException(
+                status_code=422, detail='episode has no narratable day')
+        mind = (
+            db.query(Mind)
+            .filter_by(
+                game_id=episode.game_id, character_id=episode.character_id)
+            .one_or_none()
+        )
+        events = episode.events or []
+        day = {'date': frame['at']}
+        if frame.get('index') is not None:
+            day['day_number'] = frame['index']
+        day['encounters'] = [
+            _encounter_prompt_shape(e)
+            for e in events if e.get('type') == 'encounter'
+        ]
+        skeleton = build_day_beats(
+            day, events=events, is_terminal=False,
+            previous_rest=_previous_rest(db, episode),
+            memory_beats=_merged_beats(db, episode, mind),
+            world_notes={},
+        )
+        all_beats = skeleton['beats']
+
+        # The scene's slice: beats anchored to this scene's events. The
+        # wake and other unanchored opening material belong to the first
+        # scene; everything else waits for its event's scene.
+        indices = set(payload.event_indices or [])
+        scene_beats = [
+            b for b in all_beats
+            if b.get('event_index') in indices
+            or (payload.is_first and b.get('event_index') is None)
+        ]
+
+        # The register reads the unstripped beats: the fork's intensity
+        # is what thickens the approach even when its resolution stays
+        # hidden — stripping is for the outcome, not for the weight.
+        pristine_beats = scene_beats
+
+        # A scene that ends suspended at a fork renders the danger in
+        # full but never its resolution — even if the outcome already
+        # stands in the data (a regenerated day, a test fixture).
+        if payload.ends_at_fork:
+            stripped = []
+            for b in scene_beats:
+                if b.get('kind') == 'encounter':
+                    b = copy.deepcopy(b)
+                    interaction = (
+                        b['encounter'].get('interaction') or {})
+                    interaction.pop('outcome', None)
+                    interaction.pop('intensity', None)
+                    dialogue = interaction.get('dialogue_content') or {}
+                    dialogue.pop('traveller_stance', None)
+                    b['encounter'].pop('echo', None)
+                stripped.append(b)
+            scene_beats = stripped
+
+        opens_with = None
+        if payload.opens_with_event_index is not None:
+            fork_event = next(
+                (e for i, e in enumerate(events)
+                 if i == payload.opens_with_event_index), None)
+            if fork_event is not None:
+                opens_with = _encounter_prompt_shape(fork_event)
+
+        from app.prompt.scenes import scene_register
+        register = scene_register(
+            pristine_beats,
+            opens_with_intensity=(
+                ((opens_with or {}).get('interaction') or {})
+                .get('intensity') or 0),
+        )
+
+        req = stored
+        trip = req.get('trip') or {}
+        character = req.get('character') or {}
+        language = payload.language or req.get('language') or 'english'
+
+        from app.prompt.sections.anti_repetition import closing_instruction
+        closing = closing_instruction(
+            day.get('day_number') or 0,
+            has_stays=skeleton['has_stays']) if payload.is_last else None
+
+        prompt = build_scene_prompt(
+            beats=scene_beats,
+            character=character,
+            trip=trip,
+            mind_block=episode.lens_block or '',
+            daylight=day.get('daylight'),
+            is_first=payload.is_first,
+            is_last=payload.is_last,
+            ends_at_fork=payload.ends_at_fork,
+            opens_with=opens_with,
+            continuation=payload.continuation,
+            closing=closing,
+            language=language,
+        )
+        generation = generate_narrative(prompt, day.get('day_number'))
+        inner_text = generation.get('text') or ''
+
+        # The chapter assembles in order: each scene's prose appends, so
+        # the close reads the day whole — memory, resonance, the reader.
+        prior = (episode.narrative or '').strip()
+        assembled = (prior + '\n\n' + inner_text).strip() if prior \
+            else inner_text
+        episode.narrative = assembled
+        episode.narrative_language = INNER_LANGUAGE
+        db.commit()
+
+        # The reader's language is a translation of the inner text,
+        # never a second way of narrating (ADR 0003).
+        reader_language = _reader_language(language)
+        scene_text = inner_text
+        if inner_text and reader_language != INNER_LANGUAGE:
+            translated = translate_text(inner_text, reader_language)
+            if translated:
+                scene_text = translated
+
+        generation_out = {
+            **generation, 'inner_text': inner_text,
+            'language': INNER_LANGUAGE, 'text': scene_text,
+        }
+        return NarrateSceneResponse(
+            episode_id=episode.id,
+            prompt=PromptResponse(**prompt)
+            if isinstance(prompt, dict) else prompt,
+            generation=GenerationResponse(**{
+                k: v for k, v in generation_out.items()
+                if k in GenerationResponse.model_fields
+            }),
+            time_register=register,
+            scene_text=scene_text,
+            narrative_so_far=assembled,
+        )
+    except SQLAlchemyError as exc:
+        db.rollback()
+        log.warning('narrate_scene failed: %s', exc)
         raise HTTPException(status_code=503, detail='mind persistence unavailable')
 
 

@@ -463,6 +463,20 @@ def build_day_beats(
     return {'beats': beats, 'has_stays': has_stays}
 
 
+def standing_system(character, language='english'):
+    """Voice and rules that hold for every telling of this character —
+    shared verbatim by the batch chapter and each scene of a scene-cut
+    day (ADR-0023), so the narrator's contract never shifts mid-day."""
+    return (
+        f"{SYSTEM_PROMPT}\n\n"
+        f"{character_header_section(character)}"
+        f"{narrator_lens_section(character)}"
+        f"{LAND_NOTES_RULES}\n\n"
+        f"{ENCOUNTER_RULES}\n\n"
+        f"{SPANISH_INSTRUCTION if language == 'spanish' else ''}"
+    )
+
+
 def build_day_prompt(
     day,
     trip=None,
@@ -515,14 +529,7 @@ def build_day_prompt(
     # Standing material rides the system prompt: voice and style, who the
     # character IS (header + authored lens), and the rules that hold for
     # every chapter — the user prompt is left to the day alone.
-    system = (
-        f"{SYSTEM_PROMPT}\n\n"
-        f"{character_header_section(character)}"
-        f"{narrator_lens_section(character)}"
-        f"{LAND_NOTES_RULES}\n\n"
-        f"{ENCOUNTER_RULES}\n\n"
-        f"{SPANISH_INSTRUCTION if language == 'spanish' else ''}"
-    )
+    system = standing_system(character, language)
     user = (
         f"{mind_today_section(mind_block, character)}"
         f"{condition}"
