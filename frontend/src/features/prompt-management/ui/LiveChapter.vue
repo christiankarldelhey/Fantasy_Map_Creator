@@ -41,6 +41,18 @@ function pick(interactionId: string) {
   if (props.choosing) return
   emit('choose', interactionId)
 }
+
+// The seeds carry labels either as plain text or as a localized object
+// ({en, es}); the id suffix itself is the last readable fallback.
+function optionLabel(option: { label?: unknown; interactionId: string }): string {
+  const l = option.label as unknown
+  if (l && typeof l === 'object') {
+    const rec = l as Record<string, string>
+    const lang = (localStorage.getItem('narrative_language') || 'en').slice(0, 2)
+    return rec[lang] ?? rec.en ?? Object.values(rec)[0] ?? option.interactionId
+  }
+  return (l as string) ?? option.interactionId
+}
 </script>
 
 <template>
@@ -65,7 +77,7 @@ function pick(interactionId: string) {
         @click="pick(option.interactionId)"
       >
         <span class="fork-number">{{ i + 1 }}.</span>
-        <span class="fork-label">{{ option.label ?? option.interactionId }}</span>
+        <span class="fork-label">{{ optionLabel(option) }}</span>
         <span v-if="option.skill" class="fork-skill">{{ option.skill }}</span>
       </button>
 
