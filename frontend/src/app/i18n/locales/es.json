@@ -307,7 +307,8 @@
       "body": "El camino continúa, pero no para ellos. Su viaje ha llegado a su fin. El registro de sus viajes permanecerá aquí.",
       "saving": "Guardando…",
       "savePdf": "Guardar aventura como PDF"
-    }
+    },
+    "letTheDayRun": "dejar correr el día"
   },
   "climate": {
     "snow": "Nieve",

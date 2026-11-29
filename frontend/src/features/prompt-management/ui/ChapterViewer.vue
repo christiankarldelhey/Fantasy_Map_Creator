@@ -16,6 +16,7 @@ import { JsonViewer } from 'vue3-json-viewer'
 import 'vue3-json-viewer/dist/vue3-json-viewer.css'
 import './json-viewer-custom.css'
 import ChapterNarrative from './ChapterNarrative.vue'
+import LiveChapter from './LiveChapter.vue'
 import { formatDistanceKm } from '../model/formatDistanceKm'
 import { seasonForMonth } from '@/shared/lib/season'
 import { panelAfterChapterToggle, panelAfterToolsToggle } from '../model/chapterPanels'
@@ -36,7 +37,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ (e: 'close'): void; (e: 'day-generated', day: TripDay): void }>()
 
-const { trip, days, loading, generating, error, quotaReached, getTrip, getDays, generateDay, redoNarration, getSystemPrompt } = useTrips()
+const { trip, days, loading, generating, error, quotaReached, liveDay, getTrip, getDays, generateDay, chooseOption, cedeDay, getDayState, redoNarration, getSystemPrompt } = useTrips()
 const { activeCharacter, fetchActiveCharacter } = useCharacter()
 
 function getCharacterImage(name: string): string {
@@ -91,6 +92,43 @@ const labels = computed(() => {
     closeBtn: t('chapter.close')
   }
 })
+
+const IN_PROGRESS = ['playing', 'awaiting_choice', 'ceded', 'narrated']
+
+function isLiveDay(day: TripDay): boolean {
+  return !!day.status && IN_PROGRESS.includes(day.status)
+}
+
+function liveStateFor(day: TripDay) {
+  if (liveDay.value && liveDay.value.dayNumber === day.day_number) return liveDay.value
+  const ls = day.live_state as any
+  if (!ls) return null
+  return {
+    status: ls.status,
+    scenes: ls.scenes ?? [],
+    chapter: (ls.scenes ?? []).map((s: any) => s.prose).filter(Boolean).join('\n\n'),
+    pendingFork: ls.pendingFork ?? null,
+    ceded: ls.ceded ?? false,
+    dayNumber: day.day_number,
+    isLastDay: day.is_last_day ?? false,
+  }
+}
+
+async function handleChoose(day: TripDay, interactionId: string) {
+  try {
+    await chooseOption(props.tripId, day.day_number, interactionId, { language: language.value })
+  } catch {
+    /* error surfaced via `error` ref */
+  }
+}
+
+async function handleCede(day: TripDay) {
+  try {
+    await cedeDay(props.tripId, day.day_number, { language: language.value })
+  } catch {
+    /* error surfaced via `error` ref */
+  }
+}
 
 function toggleChapter(day: TripDay) {
   expanded.value = { ...expanded.value, [day.id]: panelAfterChapterToggle(expanded.value[day.id]) }
@@ -385,9 +423,13 @@ async function loadTripData() {
   // The backend activates the trip's character; refresh local state
   await fetchActiveCharacter()
   syncTripDateToClimate()
-  // Expand the latest day's narrative by default
+  // Expand the latest day's narrative by default — and pick up the
+  // thread where it broke off if the day is still being played.
   const last = days.value[days.value.length - 1]
-  if (last) expanded.value = { [last.id]: 'narrative' }
+  if (last) {
+    expanded.value = { [last.id]: 'narrative' }
+    if (isLiveDay(last)) await getDayState(props.tripId, last.day_number)
+  }
   systemPrompt.value = await getSystemPrompt()
 }
 
@@ -541,7 +583,14 @@ watch(() => props.tripId, (newTripId, oldTripId) => {
         </div>
 
         <div v-if="expanded[day.id] === 'narrative'" class="pt-5 pb-8">
-          <ChapterNarrative v-if="day.narrative" :text="day.narrative" />
+          <LiveChapter
+            v-if="isLiveDay(day) && liveStateFor(day)"
+            :state="liveStateFor(day)!"
+            :choosing="generating"
+            @choose="(id) => handleChoose(day, id)"
+            @cede="handleCede(day)"
+          />
+          <ChapterNarrative v-else-if="day.narrative" :text="day.narrative" />
           <p v-else class="text-sm text-ink-faded italic font-book">{{ t('chapter.noNarrative') }}</p>
         </div>
 
@@ -656,7 +705,7 @@ watch(() => props.tripId, (newTripId, oldTripId) => {
           variant="primary"
           size="md"
           class="shadow-none"
-          :disabled="generating || quotaReached"
+          :disabled="generating || quotaReached || days.some(isLiveDay)"
           @click="handleGenerateNext"
         >
           <Loader v-if="generating" size="sm" variant="inline" class="mr-2" />
@@ -801,7 +850,14 @@ watch(() => props.tripId, (newTripId, oldTripId) => {
             </div>
 
             <div v-if="expanded[day.id] === 'narrative'" class="px-4 pt-5 pb-8">
-              <ChapterNarrative v-if="day.narrative" :text="day.narrative" compact />
+              <LiveChapter
+                v-if="isLiveDay(day) && liveStateFor(day)"
+                :state="liveStateFor(day)!"
+                :choosing="generating"
+                @choose="(id) => handleChoose(day, id)"
+                @cede="handleCede(day)"
+              />
+              <ChapterNarrative v-else-if="day.narrative" :text="day.narrative" compact />
               <p v-else class="text-sm text-ink-faded italic font-book">{{ t('chapter.noNarrative') }}</p>
             </div>
 
