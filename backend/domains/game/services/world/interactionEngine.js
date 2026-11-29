@@ -27,7 +27,7 @@ import { applyShelterChoice } from './tripDay.js';
 // Fetch + feasibility (host-owned per ADR-0019)
 // ---------------------------------------------------------------------------
 
-async function fetchInteractions({ placesNarrationId = null, entitiesNarrationId = null }) {
+export async function fetchInteractions({ placesNarrationId = null, entitiesNarrationId = null }) {
   const col = placesNarrationId ? 'places_narration_id' : 'entities_narration_id';
   const id = placesNarrationId ?? entitiesNarrationId;
   const { rows } = await pool.query(
@@ -179,7 +179,7 @@ function applyShelterOutcome(day, outcome) {
 // would fragment the mind's Relations and tag space.
 
 // The night's own Situation — what the place itself offers at sleep.
-function overnightPool(day) {
+export function overnightPool(day) {
   const id = day.overnight_interaction?.id;
   if (!id) return null;
   return {
@@ -200,7 +200,7 @@ function overnightPool(day) {
 // themselves contest only at the shelter window (every authored contact
 // fork is a "stay the night or walk on" offer — nothing to decide at
 // 10am on the road).
-function contactPools(day) {
+export function contactPools(day) {
   return (day.encounters || [])
     .filter((e) => e.interaction?.dialogue_content?.id
       && e.interaction?.dialogue_content?.situation_id)
@@ -242,7 +242,7 @@ const PHASE_HOUR = { morning: 9, afternoon: 15, night: 21 };
 // The land's voice: region ambient situations gated by the day's tag set.
 // Option tags are gates here (the option only speaks when the day carries
 // its tag) — the old favoured/untagged rule becomes the feasible set.
-function ambientPools(day) {
+export function ambientPools(day) {
   return (day.ambient_situations || [])
     .filter((s) => s.situation_id && s.record_id)
     .map((s) => ({
