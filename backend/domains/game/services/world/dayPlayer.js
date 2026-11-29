@@ -438,6 +438,7 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
 
   let sceneText = '';
   let timeRegister = '';
+  let scenePrompt = null;
   if (state.episodeId) {
     try {
       const narrated = await narrateScene(state.episodeId, {
@@ -451,6 +452,7 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
       });
       sceneText = narrated.scene_text ?? '';
       timeRegister = narrated.time_register ?? '';
+      scenePrompt = narrated.prompt ?? null;
       state.continuation = narrated.narrative_so_far ?? state.continuation;
     } catch (err) {
       console.warn('[mind] narrate-scene failed (non-fatal):', err.message);
@@ -463,6 +465,7 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
     timeRegister,
     eventIds: bucket.map((e) => e.id),
     endsAtFork: scene.endsAtFork != null && due.paused,
+    prompt: scenePrompt,
   });
 
   // The scene is narrated — suspended or whole, the cursor moves past it.
@@ -520,16 +523,22 @@ export async function startDay({
     recentDayClimates,
   });
   openBody.events = [];
+  let mindOpenWire = null;
   try {
-    const { response: opened } = await openEpisode(openBody);
-    episodeId = opened.episode_id;
+    const wire = await openEpisode(openBody);
+    episodeId = wire.response.episode_id;
+    mindOpenWire = wire;
   } catch (err) {
     console.warn('[mind] episode open failed (non-fatal):', err.message);
+    mindOpenWire = {
+      status: 'failed', reason: 'open_failed', detail: err.message,
+    };
   }
 
   const state = initialState({
     day, segmentation, episodeId, characterId, startState,
   });
+  state.mindOpenWire = mindOpenWire;
   bucketUpfrontEvents(state, upfrontEvents(day, { previousDay, recentDayClimates }));
 
   await playForward(state, { language, rng, onBeforeFinalScene });

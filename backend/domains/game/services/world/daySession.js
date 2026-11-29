@@ -134,8 +134,8 @@ async function insertDayRow(trip, day, state, startState) {
         distance_km, walking_hours, geometry, regions, terrain_phrases, biomes, altitude,
         road_types, locations, climate, encounters, is_last_day,
         overnight_location, elevation_profile, places_narration_id,
-        energy_start, shadow_start, status, live_state)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)
+        energy_start, shadow_start, status, live_state, mind_open)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
      RETURNING *`,
     [
       trip.id,
@@ -162,15 +162,31 @@ async function insertDayRow(trip, day, state, startState) {
       startState?.shadow ?? 0,
       state.status,
       JSON.stringify(state),
+      state.mindOpenWire ? JSON.stringify(state.mindOpenWire) : null,
     ]
   );
   return rows[0];
 }
 
+// The prompts the day was narrated with — one per scene in the new
+// model, assembled as a single document so the chapter inspector can
+// show exactly what the narrator was told, scene by scene.
+function buildPromptDoc(state) {
+  return state.scenes
+    .map((s, i) => {
+      if (!s.prompt) return null;
+      const head = `=== SCENE ${i + 1} — register: ${s.timeRegister || '—'}${s.endsAtFork ? ' — ends suspended at the fork' : ''} ===`;
+      const system = s.prompt.system ? `[system]\n${s.prompt.system}\n\n` : '';
+      return `${head}\n${system}${s.prompt.user || ''}`;
+    })
+    .filter(Boolean)
+    .join('\n\n\n') || null;
+}
+
 async function saveLiveState(rowId, state) {
   await pool.query(
-    'UPDATE trip_days SET status = $1, live_state = $2 WHERE id = $3',
-    [state.status, JSON.stringify(state), rowId]
+    'UPDATE trip_days SET status = $1, live_state = $2, prompt = $4 WHERE id = $3',
+    [state.status, JSON.stringify(state), rowId, buildPromptDoc(state)]
   );
 }
 
@@ -197,13 +213,14 @@ async function completeDaySession(row, state, { trip, bag, openingEnergy, openin
     day_events: bag.dayEvents ?? [],
   });
 
+  const promptDoc = buildPromptDoc(state);
   await pool.query(
     `UPDATE trip_days SET
        narrative = $1, status = 'completed',
        energy_end = $2, shadow_end = $3, meals = $4,
        rest_quality = $5, shadow_effect = $6,
        encounters = $7, locations = $8, overnight_location = $9,
-       mind_close = $10, live_state = $11
+       mind_close = $10, live_state = $11, prompt = $13
      WHERE id = $12`,
     [
       narrative,
@@ -218,6 +235,7 @@ async function completeDaySession(row, state, { trip, bag, openingEnergy, openin
       mindClose ? JSON.stringify(mindClose) : null,
       JSON.stringify(state),
       row.id,
+      promptDoc,
     ]
   );
 
