@@ -32,8 +32,10 @@ function optionShape(row) {
   return {
     interactionId: row.id,
     act: row.act ?? null,
-    label: row.label ?? null,
-    skill: row.skill?.name ?? null,
+    // The seeds often carry the readable text in the id suffix itself —
+    // 'sit:dormir en la Posada' — when the label column is null.
+    label: row.label ?? row.id?.split(':').pop() ?? null,
+    skill: row.skill?.name ?? row.skill ?? null,
     intensity: row.intensity ?? null,
   };
 }

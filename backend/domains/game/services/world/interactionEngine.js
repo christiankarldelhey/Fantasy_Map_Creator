@@ -297,7 +297,7 @@ export function ambientPools(day) {
 // The Condition the next pool is read against: start state plus the deltas
 // the picks so far declared. resolveDayState computes the true end-of-day
 // numbers later; this is the honest mid-day projection.
-function projectCondition(startState) {
+export function projectCondition(startState) {
   const p = {};
   for (const [k, v] of Object.entries(startState || {})) {
     if (typeof v === 'number' || typeof v === 'string') p[k] = v;
@@ -305,7 +305,7 @@ function projectCondition(startState) {
   return p;
 }
 
-function applyConditionDeltas(projected, effects) {
+export function applyConditionDeltas(projected, effects) {
   for (const e of effects || []) {
     if (e.type === 'coins' && Number.isFinite(e.amount)) {
       projected.coins = Math.max(0, (projected.coins ?? 0) + e.amount);
@@ -410,7 +410,7 @@ function contactFelt(pool_) {
 // The shared part of an options situation — sit-level commands were
 // replicated into every option's effects at backfill; their intersection
 // is the gift the traveller receives no matter which way the scene plays.
-function sharedEffects(rows) {
+export function sharedEffects(rows) {
   const lists = rows.map((r) => r.outcomes?.success?.effects ?? []);
   if (!lists.length || lists.some((l) => !l.length)) return [];
   const key = (e) => JSON.stringify(e);

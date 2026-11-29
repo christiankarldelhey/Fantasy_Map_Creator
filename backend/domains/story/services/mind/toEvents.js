@@ -193,7 +193,7 @@ const WEATHER_INTENSITY = {
   'weather:freezing': 1,
 };
 
-function climateEvents(day) {
+export function climateEvents(day) {
   const samples = Array.isArray(day.climate) ? day.climate : [];
   const byPhase = { morning: [], afternoon: [], night: [] };
   for (const s of samples) {
@@ -268,7 +268,7 @@ function encounterCheck(entity, interaction) {
   return check;
 }
 
-function encounterEvents(day) {
+export function encounterEvents(day) {
   return (day.encounters || [])
     .filter((e) => e && e.entity)
     .map((e) => {
@@ -373,7 +373,7 @@ function encounterEvents(day) {
 // at camp) — map it onto the phase vocabulary so the two never blur.
 const SLOT_PHASE = { midday: 'afternoon', evening: 'night' };
 
-function mealEvents(day) {
+export function mealEvents(day) {
   const overnight = day.overnight_location?.name || null;
   return (day.meals || []).map((m) => {
     const food = m.food?.name || m.food || null;
@@ -426,7 +426,7 @@ const WATCH_FORMS = new Set([
   'mistaken_for_object', 'passed_by',
 ]);
 
-function placeEvents(day) {
+export function placeEvents(day) {
   return (day.locations || []).map((loc) => {
     // A second pass through a place already met this trip: the event
     // still happens — the mind evokes the memory it left — but the
@@ -500,7 +500,7 @@ function placeEvents(day) {
 // region names decide which of today's are crossings. The hour the leg
 // first read as the new land anchors the moment; a land present from the
 // leg's start was crossed at first light (walking never reaches night).
-function regionEvents(day, previousDay) {
+export function regionEvents(day, previousDay) {
   const prevNames = new Set(
     (previousDay?.regions || [])
       .map((r) => r?.name || r)
@@ -542,7 +542,7 @@ function regionEvents(day, previousDay) {
 
 // One terrain event per phase the road crossed — the narrator's terrain
 // prose for that phase is also the memory's reading.
-function terrainEvents(day) {
+export function terrainEvents(day) {
   const biomesByPhase = groupByPhase(day.biomes);
   const events = [];
   for (const phase of ['morning', 'afternoon', 'night']) {
@@ -584,7 +584,7 @@ function terrainEvents(day) {
   return events;
 }
 
-function waterEvents(day) {
+export function waterEvents(day) {
   return (day.water_crossings || []).map((w) => ({
     type: 'land',
     when: when({
@@ -651,7 +651,7 @@ function attachSolarClauses(events, day) {
 // `effects` were already applied host-side; they never cross the wire.
 // `record`/`situation` ride as provenance anchors: the same authored
 // voice speaking again connects as memory.
-function ambienceEvents(day) {
+export function ambienceEvents(day) {
   const text = (v) => (typeof v === 'string' ? v : v?.en ?? v?.es ?? null);
   return (day.ambient || [])
     .filter((a) => a?.text)
@@ -703,7 +703,7 @@ function restQualityTag(quality) {
   return null;
 }
 
-function restEvent(day) {
+export function restEvent(day) {
   const overnight = day.overnight_interaction || day.overnight_location;
   if (!overnight) return null;
   // How the night was secured is part of the night's meaning: a paid bed,
@@ -788,7 +788,7 @@ function restEvent(day) {
 // sequential choosing and already sedimented by the interim /perceive —
 // they ride the wire so the episode annotates them for narration and
 // memory, while open's dedup keeps them from re-feeding the Relations.
-function interactionEvents(day) {
+export function interactionEvents(day) {
   return Array.isArray(day.interaction_events) ? day.interaction_events : [];
 }
 
@@ -796,7 +796,7 @@ function interactionEvents(day) {
 // multi-day streak — snowbound, drenched — is a thing lived, so it
 // speaks at first light like the land's other voices. The streak is
 // host memory (recent days' climate), never a number the mind derives.
-function climateStateEvents(day, recentDayClimates) {
+export function climateStateEvents(day, recentDayClimates) {
   const { narrative } = resolveClimateState(recentDayClimates, rngOf(day));
   if (!narrative) return [];
   return [{
@@ -815,7 +815,7 @@ function climateStateEvents(day, recentDayClimates) {
 // (dawn crests speak in the morning, midday and dusk ones in the
 // afternoon). Regions themselves already ride 'region' events; this is
 // what their crossing used to summarise as context.
-function groundEvents(day) {
+export function groundEvents(day) {
   const rng = rngOf(day);
   const notes = collectRoadNotes(
     day.road_types, day.regions, day.terrain_phrases, rng
