@@ -4,6 +4,8 @@ flowchart TD
         Event["Event<br/><i>wire events[] → mind.episodes.events</i>"]
         Condition["Condition<br/><i>wire condition → mind.minds.body</i>"]
         Fate["Fate<br/><i>wire fate → mind.episodes.narrator_payload.fate</i>"]
+        Situation["Situation<br/><i>wire events[] (type: situation) — the fork arising, before any answer</i>"]
+        Outcome["Outcome<br/><i>wire events[] (type: outcome, source: decision) — the resolution, the choice inside it</i>"]
         Tag["Tag<br/><i>events[].tags (wire); families fixed by the registry</i>"]
     end
     subgraph stored["Stored"]
