@@ -1,7 +1,7 @@
 {
  "meta": {
   "generated": "mind_map.py --update",
-  "source_hash": "007a9dd750a2377f",
+  "source_hash": "af0173b757ff3a5a",
   "golden_day": {
    "trip_id": "2c3716fc-8194-436c-90e3-fb3b765690fe",
    "day_number": 1,
@@ -6566,11 +6566,11 @@
      },
      {
       "data": {
-       "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and soft rain",
        "tags": [
         "weather:wet",
         "weather:windy"
-       ]
+       ],
+       "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and soft rain"
       }
      },
      {
@@ -6925,11 +6925,11 @@
      },
      {
       "data": {
-       "reading": "a chill that does not lift, heavy cloud cover and a steady rain",
        "tags": [
         "weather:wet",
         "weather:overcast"
-       ]
+       ],
+       "reading": "a chill that does not lift, heavy cloud cover and a steady rain"
       }
      },
      {
@@ -7295,8 +7295,8 @@
         "Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.",
         "Heather-paths between the pools and the tors; in August the moor goes purple and the bees cloud the walking."
        ],
-       "reading": "Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.",
-       "act": "walk"
+       "act": "walk",
+       "reading": "Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring."
       }
      },
      {
@@ -7646,8 +7646,8 @@
      {
       "data": {
        "subtype": "terrain",
-       "reading": "open country, cross-country, Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.",
-       "act": "walk"
+       "act": "walk",
+       "reading": "open country, cross-country, Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring."
       }
      },
      {
@@ -8049,15 +8049,15 @@
        },
        "entity_name": "Herb-lands",
        "entity_type": "resources",
-       "intensity": 1.0,
-       "reading": "Herb-lands — The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road.",
        "check": {
         "skill": "tracking",
         "gate": null,
         "difficulty": 3.0,
         "mods": null
        },
-       "act": "talk"
+       "act": "talk",
+       "intensity": 1.0,
+       "reading": "Herb-lands — The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road."
       }
      },
      {
@@ -8516,15 +8516,15 @@
        },
        "entity_name": "Owls",
        "entity_type": "flying_animals",
-       "intensity": 0.0,
-       "reading": "Owls — They are going about their own business. Their business does not include the road. Notes the sky is calm. Continues.",
        "check": {
         "skill": "tracking",
         "gate": null,
         "difficulty": 7.0,
         "mods": null
        },
-       "act": "watch"
+       "act": "watch",
+       "intensity": 0.0,
+       "reading": "Owls — They are going about their own business. Their business does not include the road. Notes the sky is calm. Continues."
       }
      },
      {
@@ -9029,15 +9029,15 @@
        },
        "entity_name": "Deer",
        "entity_type": "herbivores",
-       "intensity": 1.0,
-       "reading": "Deer — It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far. Notes the calm.…",
        "check": {
         "skill": "tracking",
         "gate": null,
         "difficulty": 5.0,
         "mods": null
        },
-       "act": "watch"
+       "act": "watch",
+       "intensity": 1.0,
+       "reading": "Deer — It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far. Notes the calm.…"
       }
      },
      {
@@ -9487,8 +9487,8 @@
       "data": {
        "food": "a_ration_of_road_bread_and_dried_fruit",
        "drink": "waterskin",
-       "reading": "A pause at the height of the day: a ration of road-bread and dried fruit; water from the skin.",
-       "act": "eat"
+       "act": "eat",
+       "reading": "A pause at the height of the day: a ration of road-bread and dried fruit; water from the skin."
       }
      },
      {
@@ -9892,8 +9892,8 @@
       "data": {
        "food": "a_ration_of_road_bread_and_dried_fruit",
        "drink": "waterskin",
-       "reading": "Food at camp, once the packs are down: a ration of road-bread and dried fruit; water from the skin. The fire allows what is eaten to be warmed, if it is worth w…",
-       "act": "eat"
+       "act": "eat",
+       "reading": "Food at camp, once the packs are down: a ration of road-bread and dried fruit; water from the skin. The fire allows what is eaten to be warmed, if it is worth w…"
       }
      },
      {
@@ -10306,13 +10306,13 @@
        "kind": "crossroads",
        "name": "The ford of the voice",
        "subtype": "place",
-       "intensity": 1.0,
-       "reading": "The ford of the voice (crossroads): passes through, as the light failed — Calf-deep water over cobbles, rushes on both sides and a fern slope behind.\nHe crosses…",
        "act": "walk",
+       "intensity": 1.0,
        "tags": [
         "visited",
         "felt:uneasy"
-       ]
+       ],
+       "reading": "The ford of the voice (crossroads): passes through, as the light failed — Calf-deep water over cobbles, rushes on both sides and a fern slope behind.\nHe crosses…"
       }
      },
      {
@@ -10722,13 +10722,13 @@
        "kind": "city",
        "name": "Vinyathrad",
        "subtype": "place",
-       "intensity": 0.0,
-       "reading": "a city: sighted far off to the southwest, in the early afternoon — passed at some distance — a way over the water",
        "act": "watch",
+       "intensity": 0.0,
        "tags": [
         "settlement",
         "sighted"
-       ]
+       ],
+       "reading": "a city: sighted far off to the southwest, in the early afternoon — passed at some distance — a way over the water"
       }
      },
      {
@@ -11136,11 +11136,11 @@
        "name": "Sandariand",
        "subtype": "region",
        "description": "The most settled sub-region of Forlindon, mild and green thanks to the Gulf of Lhûn. Oak forests and clover meadows, the oldest and best-preserved Elvish settle…",
-       "reading": "crossed into Sandariand",
        "act": "walk",
        "tags": [
         "region_entered"
-       ]
+       ],
+       "reading": "crossed into Sandariand"
       }
      },
      {
@@ -11500,11 +11500,11 @@
        "name": "Mänoriand",
        "subtype": "region",
        "description": "Inner Forlindon along the Linduin, a land of constant drizzle and moss-green on every surface. Damp heather hills, pool-fed waterfalls in side valleys and Elvis…",
-       "reading": "crossed into Mänoriand",
        "act": "walk",
        "tags": [
         "region_entered"
-       ]
+       ],
+       "reading": "crossed into Mänoriand"
       }
      },
      {
@@ -11855,8 +11855,8 @@
        "kind": "river",
        "name": "River",
        "subtype": "water",
-       "reading": "- A river is crossed by a stone bridge as the light failed.",
-       "act": "walk"
+       "act": "walk",
+       "reading": "- A river is crossed by a stone bridge as the light failed."
       }
      },
      {
@@ -12260,8 +12260,8 @@
        "kind": "river",
        "name": "River",
        "subtype": "water",
-       "reading": "- A river is crossed by a stone bridge as the light failed.",
-       "act": "walk"
+       "act": "walk",
+       "reading": "- A river is crossed by a stone bridge as the light failed."
       }
      },
      {
@@ -12696,12 +12696,12 @@
         "interaction_id": "cnt:id-03:sit:sole"
        },
        "entity_name": "Owls",
-       "intensity": 1.0,
-       "reading": "Notes the sky is calm. Continues.",
        "act": "avoid",
+       "intensity": 1.0,
        "tags": [
         "felt:watchful"
-       ]
+       ],
+       "reading": "Notes the sky is calm. Continues."
       }
      },
      {
@@ -13095,12 +13095,12 @@
         "interaction_id": "cnt:id-04:sit:sole"
        },
        "entity_name": "Deer",
-       "intensity": 1.0,
-       "reading": "Notes the calm. Continues.",
        "act": "avoid",
+       "intensity": 1.0,
        "tags": [
         "felt:calm"
-       ]
+       ],
+       "reading": "Notes the calm. Continues."
       }
      },
      {
@@ -13488,12 +13488,12 @@
         "interaction_id": "ovn:41_night:rest"
        },
        "shadow_delta": -1,
-       "intensity": 0.0,
-       "reading": "A night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is…",
        "act": "rest",
+       "intensity": 0.0,
        "tags": [
         "mind:fatigue"
-       ]
+       ],
+       "reading": "A night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is…"
       }
      },
      {
@@ -13849,11 +13849,11 @@
      {
       "data": {
        "shadow_delta": -1,
-       "reading": "A night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is…",
        "act": "rest",
        "tags": [
         "rest:open_sky"
-       ]
+       ],
+       "reading": "A night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is…"
       }
      },
      {
@@ -15459,7 +15459,7 @@
      "carried": [],
      "day": [
       {
-       "id": "musing:mu_342baa9f90764b67a69890fbc9addc5f",
+       "id": "musing:mu_fa28acdc6a6742f49b3983478d4e5525",
        "kind": "musing",
        "part": "day",
        "phase": "morning",
@@ -15469,7 +15469,7 @@
        "why": "called up by: Owls — They are going about their own business. Their busine"
       },
       {
-       "id": "musing:mu_53e8db09dbef47c9bdc1719f36b48f48",
+       "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
        "kind": "musing",
        "part": "day",
        "phase": "morning",
@@ -15479,7 +15479,7 @@
        "why": "called up by: Owls — They are going about their own business. Their busine"
       },
       {
-       "id": "musing:mu_44cc4c2b6796455cac838ab6adf0ef43",
+       "id": "musing:mu_9c4776f1b0ce4f3480556beebded1dc2",
        "kind": "musing",
        "part": "day",
        "phase": "morning",
@@ -15639,7 +15639,7 @@
        "carried": [],
        "day": [
         {
-         "id": "musing:mu_342baa9f90764b67a69890fbc9addc5f",
+         "id": "musing:mu_fa28acdc6a6742f49b3983478d4e5525",
          "kind": "musing",
          "part": "day",
          "phase": "morning",
@@ -15650,7 +15650,7 @@
          "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost."
         },
         {
-         "id": "musing:mu_53e8db09dbef47c9bdc1719f36b48f48",
+         "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
          "kind": "musing",
          "part": "day",
          "phase": "morning",
@@ -15661,7 +15661,7 @@
          "render": "(a thought of theirs) A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith."
         },
         {
-         "id": "musing:mu_44cc4c2b6796455cac838ab6adf0ef43",
+         "id": "musing:mu_9c4776f1b0ce4f3480556beebded1dc2",
          "kind": "musing",
          "part": "day",
          "phase": "morning",
@@ -15693,7 +15693,12 @@
         },
         "… 139 more"
        ],
-       "chosen_by": "rules"
+       "chosen_by": "rules",
+       "entering_mood": {
+        "valence": 0.0,
+        "arousal": 0.0,
+        "dominant": "neutral"
+       }
       }
      },
      {
@@ -15708,6 +15713,353 @@
      }
     ],
     "out": "Aranath today.",
+    "test": null,
+    "depth": 0
+   },
+   {
+    "term": "Belief",
+    "fn": "app.mind.attitudes.active_convictions",
+    "in": [
+     {
+      "character_id": "142"
+     }
+    ],
+    "out": [
+     {
+      "id": "mem-15",
+      "game_id": "middle_earth",
+      "character_id": "142",
+      "episode_ids": "…",
+      "kind": "conviction",
+      "tags": "…",
+      "entity_id": null,
+      "region": null,
+      "desc": "…",
+      "valence": -0.2
+     },
+     {
+      "id": "mem-16",
+      "game_id": "middle_earth",
+      "character_id": "142",
+      "episode_ids": "…",
+      "kind": "conviction",
+      "tags": "…",
+      "entity_id": null,
+      "region": null,
+      "desc": "…",
+      "valence": 0.15
+     },
+     {
+      "id": "mem-17",
+      "game_id": "middle_earth",
+      "character_id": "142",
+      "episode_ids": "…",
+      "kind": "conviction",
+      "tags": "…",
+      "entity_id": null,
+      "region": null,
+      "desc": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+      "valence": -0.8
+     },
+     "… 26 more"
+    ],
+    "test": null,
+    "depth": 0
+   },
+   {
+    "term": "Lens",
+    "fn": "app.mind.focus.build_brief",
+    "in": [
+     {
+      "perceived_day": [
+       {
+        "id": null,
+        "act": null,
+        "data": {},
+        "tags": [
+         "type:climate",
+         "region:Sandariand"
+        ],
+        "type": "climate",
+        "when": {
+         "hour": null,
+         "light": null,
+         "phase": "morning"
+        },
+        "check": null,
+        "where": {
+         "place": null,
+         "region": "Sandariand"
+        },
+        "evoked": [],
+        "source": "ambient",
+        "imprint": {
+         "familiarity": 0.002
+        },
+        "reading": "a cool air, sun and moving cloud and a passing shower"
+       },
+       {
+        "id": null,
+        "act": null,
+        "data": {},
+        "tags": [
+         "type:climate",
+         "tag:weather:wet",
+         "tag:weather:windy",
+         "… 1 more"
+        ],
+        "type": "climate",
+        "when": {
+         "hour": null,
+         "light": null,
+         "phase": "afternoon"
+        },
+        "check": null,
+        "where": {
+         "place": null,
+         "region": "Sandariand"
+        },
+        "evoked": [],
+        "source": "ambient",
+        "imprint": {
+         "affection": -0.018500000000000003,
+         "familiarity": 0.002
+        },
+        "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and soft rain"
+       },
+       {
+        "id": null,
+        "act": null,
+        "data": {},
+        "tags": [
+         "type:climate",
+         "tag:weather:wet",
+         "tag:weather:overcast",
+         "… 1 more"
+        ],
+        "type": "climate",
+        "when": {
+         "hour": null,
+         "light": "night",
+         "phase": "night"
+        },
+        "check": null,
+        "where": {
+         "place": null,
+         "region": "Sandariand"
+        },
+        "evoked": [],
+        "source": "ambient",
+        "imprint": {
+         "affection": -0.0155,
+         "familiarity": 0.002
+        },
+        "reading": "a chill that does not lift, heavy cloud cover and a steady rain"
+       },
+       "… 17 more"
+      ]
+     },
+     {
+      "evoked": [
+       {
+        "id": "mem-14",
+        "game_id": "middle_earth",
+        "character_id": "142",
+        "episode_ids": "…",
+        "kind": "episodic",
+        "tags": "…",
+        "entity_id": null,
+        "region": null,
+        "desc": "…",
+        "valence": -0.35
+       },
+       {
+        "id": "mem-13",
+        "game_id": "middle_earth",
+        "character_id": "142",
+        "episode_ids": "…",
+        "kind": "conviction",
+        "tags": "…",
+        "entity_id": null,
+        "region": null,
+        "desc": "…",
+        "valence": -0.1
+       }
+      ]
+     },
+     {
+      "beliefs": [
+       {
+        "id": "mem-15",
+        "game_id": "middle_earth",
+        "character_id": "142",
+        "episode_ids": "…",
+        "kind": "conviction",
+        "tags": "…",
+        "entity_id": null,
+        "region": null,
+        "desc": "…",
+        "valence": -0.2
+       },
+       {
+        "id": "mem-16",
+        "game_id": "middle_earth",
+        "character_id": "142",
+        "episode_ids": "…",
+        "kind": "conviction",
+        "tags": "…",
+        "entity_id": null,
+        "region": null,
+        "desc": "…",
+        "valence": 0.15
+       },
+       {
+        "id": "mem-17",
+        "game_id": "middle_earth",
+        "character_id": "142",
+        "episode_ids": "…",
+        "kind": "conviction",
+        "tags": "…",
+        "entity_id": null,
+        "region": null,
+        "desc": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+        "valence": -0.8
+       },
+       "… 26 more"
+      ]
+     },
+     {
+      "needs": []
+     },
+     {
+      "entering_mood": {
+       "arousal": 0.0,
+       "valence": 0.0,
+       "dominant": "neutral"
+      }
+     },
+     {
+      "wiring": {
+       "beta": 0.4,
+       "alpha": 0.4,
+       "decay": 0.85,
+       "gamma": 0.2,
+       "degraded": false,
+       "w_novelty": 0.25,
+       "belief_cap": 12,
+       "delta_felt": 0.2,
+       "w_severity": 0.35,
+       "w_attention": 0.15,
+       "w_emotional": 0.15,
+       "decay_sticky": 0.95
+      }
+     },
+     {
+      "anchors": {
+       "mem-13": 5,
+       "mem-14": 11
+      }
+     },
+     {
+      "need_origins": {}
+     }
+    ],
+    "out": {
+     "focus": {
+      "id": "event:12",
+      "kind": "event",
+      "part": "day",
+      "phase": "morning",
+      "text": "crossed into Sandariand",
+      "score": 0.55,
+      "why": "salience 0.55"
+     },
+     "carried": [],
+     "day": [
+      {
+       "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
+       "kind": "musing",
+       "part": "day",
+       "phase": "morning",
+       "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.",
+       "score": 0.35,
+       "connects_to": "event:6",
+       "why": "called up by: Owls — They are going about their own business. Their busine"
+      },
+      {
+       "id": "musing:mu_28977d17ae504aa5930e94a26a8e8f52",
+       "kind": "musing",
+       "part": "day",
+       "phase": "morning",
+       "text": "Listening to owls at night reminds me wisdom often hides in the dark.",
+       "score": 0.35,
+       "connects_to": "event:6",
+       "why": "called up by: Owls — They are going about their own business. Their busine"
+      },
+      {
+       "id": "musing:mu_34addc6e3c454d548b8a1b16c7ea592a",
+       "kind": "musing",
+       "part": "day",
+       "phase": "morning",
+       "text": "When orc sign crosses a farm track, someone has already lost; the only question left is whether the list grows.",
+       "score": 0.35,
+       "connects_to": "event:6",
+       "why": "called up by: Owls — They are going about their own business. Their busine"
+      }
+     ],
+     "silenced": [
+      {
+       "kind": "belief",
+       "text": "They never forgave us for kings we no longer are; I understand them better than they would like.",
+       "stage": "filter",
+       "reason": "nothing in the Episode puts it at stake"
+      },
+      {
+       "kind": "belief",
+       "text": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+       "stage": "filter",
+       "reason": "nothing in the Episode puts it at stake"
+      },
+      {
+       "kind": "belief",
+       "text": "The dead of the barrows earned their rest; whatever wears them now earns none of mine.",
+       "stage": "filter",
+       "reason": "nothing in the Episode puts it at stake"
+      },
+      "… 136 more"
+     ],
+     "chosen_by": "rules",
+     "candidates": [
+      {
+       "id": "event:5",
+       "kind": "event",
+       "part": "day",
+       "phase": "night",
+       "text": "Herb-lands — The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road.",
+       "score": 0.398,
+       "why": "salience 0.40"
+      },
+      {
+       "id": "event:6",
+       "kind": "event",
+       "part": "day",
+       "phase": "morning",
+       "text": "Owls — They are going about their own business. Their business does not include the road. Notes the sky is calm. Continues.",
+       "score": 0.35,
+       "why": "salience 0.35"
+      },
+      {
+       "id": "event:7",
+       "kind": "event",
+       "part": "day",
+       "phase": "afternoon",
+       "text": "Deer — It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far. Notes the calm.…",
+       "score": 0.35,
+       "why": "salience 0.35"
+      },
+      "… 51 more"
+     ]
+    },
     "test": null,
     "depth": 0
    }
@@ -15784,9 +16136,9 @@
        "energy_delta": -12,
        "shadow_delta": 0,
        "encountered_entity_ids": [
-        "id-15",
-        "id-16",
-        "id-17"
+        "id-18",
+        "id-19",
+        "id-20"
        ]
       }
      }
@@ -16669,50 +17021,6 @@
     "in": [
      {
       "vector": {
-       "affection": 0.931,
-       "trust": 0.49,
-       "fear": 0.0,
-       "familiarity": 0.294
-      }
-     },
-     {
-      "lexicon": [
-       {
-        "feeling": "dread",
-        "when": {
-         "fear": "…",
-         "dominance": "…"
-        }
-       },
-       {
-        "feeling": "deep friendship",
-        "when": {
-         "affection": "…",
-         "trust": "…",
-         "familiarity": "…"
-        }
-       },
-       {
-        "feeling": "feared and hated",
-        "when": {
-         "fear": "…",
-         "affection": "…"
-        }
-       },
-       "… 8 more"
-      ]
-     }
-    ],
-    "out": "fondness",
-    "test": null,
-    "depth": 1
-   },
-   {
-    "term": "Feeling",
-    "fn": "app.mind.engine.derive_feeling",
-    "in": [
-     {
-      "vector": {
        "affection": 0.294,
        "trust": 0.0,
        "fear": 0.0,
@@ -16977,50 +17285,6 @@
     "in": [
      {
       "vector": {
-       "affection": -1.0,
-       "trust": 0.0,
-       "fear": 0.34299999999999997,
-       "familiarity": 0.0
-      }
-     },
-     {
-      "lexicon": [
-       {
-        "feeling": "dread",
-        "when": {
-         "fear": "…",
-         "dominance": "…"
-        }
-       },
-       {
-        "feeling": "deep friendship",
-        "when": {
-         "affection": "…",
-         "trust": "…",
-         "familiarity": "…"
-        }
-       },
-       {
-        "feeling": "feared and hated",
-        "when": {
-         "fear": "…",
-         "affection": "…"
-        }
-       },
-       "… 8 more"
-      ]
-     }
-    ],
-    "out": "hatred",
-    "test": null,
-    "depth": 1
-   },
-   {
-    "term": "Feeling",
-    "fn": "app.mind.engine.derive_feeling",
-    "in": [
-     {
-      "vector": {
        "affection": -0.294,
        "trust": 0.0,
        "fear": 0.0,
@@ -17056,138 +17320,6 @@
      }
     ],
     "out": null,
-    "test": null,
-    "depth": 1
-   },
-   {
-    "term": "Feeling",
-    "fn": "app.mind.engine.derive_feeling",
-    "in": [
-     {
-      "vector": {
-       "affection": 1.0,
-       "trust": 0.34299999999999997,
-       "fear": 0.0,
-       "familiarity": 0.392
-      }
-     },
-     {
-      "lexicon": [
-       {
-        "feeling": "dread",
-        "when": {
-         "fear": "…",
-         "dominance": "…"
-        }
-       },
-       {
-        "feeling": "deep friendship",
-        "when": {
-         "affection": "…",
-         "trust": "…",
-         "familiarity": "…"
-        }
-       },
-       {
-        "feeling": "feared and hated",
-        "when": {
-         "fear": "…",
-         "affection": "…"
-        }
-       },
-       "… 8 more"
-      ]
-     }
-    ],
-    "out": "fondness",
-    "test": null,
-    "depth": 1
-   },
-   {
-    "term": "Feeling",
-    "fn": "app.mind.engine.derive_feeling",
-    "in": [
-     {
-      "vector": {
-       "affection": 0.882,
-       "trust": 0.0,
-       "fear": 0.0,
-       "familiarity": 0.392
-      }
-     },
-     {
-      "lexicon": [
-       {
-        "feeling": "dread",
-        "when": {
-         "fear": "…",
-         "dominance": "…"
-        }
-       },
-       {
-        "feeling": "deep friendship",
-        "when": {
-         "affection": "…",
-         "trust": "…",
-         "familiarity": "…"
-        }
-       },
-       {
-        "feeling": "feared and hated",
-        "when": {
-         "fear": "…",
-         "affection": "…"
-        }
-       },
-       "… 8 more"
-      ]
-     }
-    ],
-    "out": "fondness",
-    "test": null,
-    "depth": 1
-   },
-   {
-    "term": "Feeling",
-    "fn": "app.mind.engine.derive_feeling",
-    "in": [
-     {
-      "vector": {
-       "affection": -1.0,
-       "trust": 0.0,
-       "fear": 0.098,
-       "familiarity": 0.49
-      }
-     },
-     {
-      "lexicon": [
-       {
-        "feeling": "dread",
-        "when": {
-         "fear": "…",
-         "dominance": "…"
-        }
-       },
-       {
-        "feeling": "deep friendship",
-        "when": {
-         "affection": "…",
-         "trust": "…",
-         "familiarity": "…"
-        }
-       },
-       {
-        "feeling": "feared and hated",
-        "when": {
-         "fear": "…",
-         "affection": "…"
-        }
-       },
-       "… 8 more"
-      ]
-     }
-    ],
-    "out": "hatred",
     "test": null,
     "depth": 1
    },
@@ -19216,6 +19348,226 @@
     "depth": 1
    },
    {
+    "term": "Feeling",
+    "fn": "app.mind.engine.derive_feeling",
+    "in": [
+     {
+      "vector": {
+       "affection": 1.0,
+       "trust": 0.34299999999999997,
+       "fear": 0.0,
+       "familiarity": 0.392
+      }
+     },
+     {
+      "lexicon": [
+       {
+        "feeling": "dread",
+        "when": {
+         "fear": "…",
+         "dominance": "…"
+        }
+       },
+       {
+        "feeling": "deep friendship",
+        "when": {
+         "affection": "…",
+         "trust": "…",
+         "familiarity": "…"
+        }
+       },
+       {
+        "feeling": "feared and hated",
+        "when": {
+         "fear": "…",
+         "affection": "…"
+        }
+       },
+       "… 8 more"
+      ]
+     }
+    ],
+    "out": "fondness",
+    "test": null,
+    "depth": 1
+   },
+   {
+    "term": "Feeling",
+    "fn": "app.mind.engine.derive_feeling",
+    "in": [
+     {
+      "vector": {
+       "affection": -1.0,
+       "trust": 0.0,
+       "fear": 0.34299999999999997,
+       "familiarity": 0.0
+      }
+     },
+     {
+      "lexicon": [
+       {
+        "feeling": "dread",
+        "when": {
+         "fear": "…",
+         "dominance": "…"
+        }
+       },
+       {
+        "feeling": "deep friendship",
+        "when": {
+         "affection": "…",
+         "trust": "…",
+         "familiarity": "…"
+        }
+       },
+       {
+        "feeling": "feared and hated",
+        "when": {
+         "fear": "…",
+         "affection": "…"
+        }
+       },
+       "… 8 more"
+      ]
+     }
+    ],
+    "out": "hatred",
+    "test": null,
+    "depth": 1
+   },
+   {
+    "term": "Feeling",
+    "fn": "app.mind.engine.derive_feeling",
+    "in": [
+     {
+      "vector": {
+       "affection": 0.931,
+       "trust": 0.49,
+       "fear": 0.0,
+       "familiarity": 0.294
+      }
+     },
+     {
+      "lexicon": [
+       {
+        "feeling": "dread",
+        "when": {
+         "fear": "…",
+         "dominance": "…"
+        }
+       },
+       {
+        "feeling": "deep friendship",
+        "when": {
+         "affection": "…",
+         "trust": "…",
+         "familiarity": "…"
+        }
+       },
+       {
+        "feeling": "feared and hated",
+        "when": {
+         "fear": "…",
+         "affection": "…"
+        }
+       },
+       "… 8 more"
+      ]
+     }
+    ],
+    "out": "fondness",
+    "test": null,
+    "depth": 1
+   },
+   {
+    "term": "Feeling",
+    "fn": "app.mind.engine.derive_feeling",
+    "in": [
+     {
+      "vector": {
+       "affection": 0.882,
+       "trust": 0.0,
+       "fear": 0.0,
+       "familiarity": 0.392
+      }
+     },
+     {
+      "lexicon": [
+       {
+        "feeling": "dread",
+        "when": {
+         "fear": "…",
+         "dominance": "…"
+        }
+       },
+       {
+        "feeling": "deep friendship",
+        "when": {
+         "affection": "…",
+         "trust": "…",
+         "familiarity": "…"
+        }
+       },
+       {
+        "feeling": "feared and hated",
+        "when": {
+         "fear": "…",
+         "affection": "…"
+        }
+       },
+       "… 8 more"
+      ]
+     }
+    ],
+    "out": "fondness",
+    "test": null,
+    "depth": 1
+   },
+   {
+    "term": "Feeling",
+    "fn": "app.mind.engine.derive_feeling",
+    "in": [
+     {
+      "vector": {
+       "affection": -1.0,
+       "trust": 0.0,
+       "fear": 0.098,
+       "familiarity": 0.49
+      }
+     },
+     {
+      "lexicon": [
+       {
+        "feeling": "dread",
+        "when": {
+         "fear": "…",
+         "dominance": "…"
+        }
+       },
+       {
+        "feeling": "deep friendship",
+        "when": {
+         "affection": "…",
+         "trust": "…",
+         "familiarity": "…"
+        }
+       },
+       {
+        "feeling": "feared and hated",
+        "when": {
+         "fear": "…",
+         "affection": "…"
+        }
+       },
+       "… 8 more"
+      ]
+     }
+    ],
+    "out": "hatred",
+    "test": null,
+    "depth": 1
+   },
+   {
     "term": "Relation",
     "fn": "app.mind.relations.decay_all",
     "in": [
@@ -20762,7 +21114,7 @@
       "carried": [],
       "day": [
        {
-        "id": "musing:mu_342baa9f90764b67a69890fbc9addc5f",
+        "id": "musing:mu_fa28acdc6a6742f49b3983478d4e5525",
         "kind": "musing",
         "part": "day",
         "phase": "morning",
@@ -20772,7 +21124,7 @@
         "why": "called up by: Owls — They are going about their own business. Their busine"
        },
        {
-        "id": "musing:mu_53e8db09dbef47c9bdc1719f36b48f48",
+        "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
         "kind": "musing",
         "part": "day",
         "phase": "morning",
@@ -20782,7 +21134,7 @@
         "why": "called up by: Owls — They are going about their own business. Their busine"
        },
        {
-        "id": "musing:mu_44cc4c2b6796455cac838ab6adf0ef43",
+        "id": "musing:mu_9c4776f1b0ce4f3480556beebded1dc2",
         "kind": "musing",
         "part": "day",
         "phase": "morning",
@@ -20898,7 +21250,7 @@
         "carried": [],
         "day": [
          {
-          "id": "musing:mu_342baa9f90764b67a69890fbc9addc5f",
+          "id": "musing:mu_fa28acdc6a6742f49b3983478d4e5525",
           "kind": "musing",
           "part": "day",
           "phase": "morning",
@@ -20909,7 +21261,7 @@
           "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost."
          },
          {
-          "id": "musing:mu_53e8db09dbef47c9bdc1719f36b48f48",
+          "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
           "kind": "musing",
           "part": "day",
           "phase": "morning",
@@ -20920,7 +21272,7 @@
           "render": "(a thought of theirs) A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith."
          },
          {
-          "id": "musing:mu_44cc4c2b6796455cac838ab6adf0ef43",
+          "id": "musing:mu_9c4776f1b0ce4f3480556beebded1dc2",
           "kind": "musing",
           "part": "day",
           "phase": "morning",
@@ -20952,7 +21304,12 @@
          },
          "… 139 more"
         ],
-        "chosen_by": "rules"
+        "chosen_by": "rules",
+        "entering_mood": {
+         "valence": 0.0,
+         "arousal": 0.0,
+         "dominant": "neutral"
+        }
        }
       },
       {
@@ -20967,6 +21324,353 @@
       }
      ],
      "out": "Aranath today.",
+     "test": null,
+     "depth": 0
+    },
+    {
+     "term": "Belief",
+     "fn": "app.mind.attitudes.active_convictions",
+     "in": [
+      {
+       "character_id": "142"
+      }
+     ],
+     "out": [
+      {
+       "id": "mem-15",
+       "game_id": "middle_earth",
+       "character_id": "142",
+       "episode_ids": "…",
+       "kind": "conviction",
+       "tags": "…",
+       "entity_id": null,
+       "region": null,
+       "desc": "…",
+       "valence": -0.2
+      },
+      {
+       "id": "mem-16",
+       "game_id": "middle_earth",
+       "character_id": "142",
+       "episode_ids": "…",
+       "kind": "conviction",
+       "tags": "…",
+       "entity_id": null,
+       "region": null,
+       "desc": "…",
+       "valence": 0.15
+      },
+      {
+       "id": "mem-17",
+       "game_id": "middle_earth",
+       "character_id": "142",
+       "episode_ids": "…",
+       "kind": "conviction",
+       "tags": "…",
+       "entity_id": null,
+       "region": null,
+       "desc": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+       "valence": -0.8
+      },
+      "… 26 more"
+     ],
+     "test": null,
+     "depth": 0
+    },
+    {
+     "term": "Lens",
+     "fn": "app.mind.focus.build_brief",
+     "in": [
+      {
+       "perceived_day": [
+        {
+         "id": null,
+         "act": null,
+         "data": {},
+         "tags": [
+          "type:climate",
+          "region:Sandariand"
+         ],
+         "type": "climate",
+         "when": {
+          "hour": null,
+          "light": null,
+          "phase": "morning"
+         },
+         "check": null,
+         "where": {
+          "place": null,
+          "region": "Sandariand"
+         },
+         "evoked": [],
+         "source": "ambient",
+         "imprint": {
+          "familiarity": 0.002
+         },
+         "reading": "a cool air, sun and moving cloud and a passing shower"
+        },
+        {
+         "id": null,
+         "act": null,
+         "data": {},
+         "tags": [
+          "type:climate",
+          "tag:weather:wet",
+          "tag:weather:windy",
+          "… 1 more"
+         ],
+         "type": "climate",
+         "when": {
+          "hour": null,
+          "light": null,
+          "phase": "afternoon"
+         },
+         "check": null,
+         "where": {
+          "place": null,
+          "region": "Sandariand"
+         },
+         "evoked": [],
+         "source": "ambient",
+         "imprint": {
+          "affection": -0.018500000000000003,
+          "familiarity": 0.002
+         },
+         "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and soft rain"
+        },
+        {
+         "id": null,
+         "act": null,
+         "data": {},
+         "tags": [
+          "type:climate",
+          "tag:weather:wet",
+          "tag:weather:overcast",
+          "… 1 more"
+         ],
+         "type": "climate",
+         "when": {
+          "hour": null,
+          "light": "night",
+          "phase": "night"
+         },
+         "check": null,
+         "where": {
+          "place": null,
+          "region": "Sandariand"
+         },
+         "evoked": [],
+         "source": "ambient",
+         "imprint": {
+          "affection": -0.0155,
+          "familiarity": 0.002
+         },
+         "reading": "a chill that does not lift, heavy cloud cover and a steady rain"
+        },
+        "… 17 more"
+       ]
+      },
+      {
+       "evoked": [
+        {
+         "id": "mem-14",
+         "game_id": "middle_earth",
+         "character_id": "142",
+         "episode_ids": "…",
+         "kind": "episodic",
+         "tags": "…",
+         "entity_id": null,
+         "region": null,
+         "desc": "…",
+         "valence": -0.35
+        },
+        {
+         "id": "mem-13",
+         "game_id": "middle_earth",
+         "character_id": "142",
+         "episode_ids": "…",
+         "kind": "conviction",
+         "tags": "…",
+         "entity_id": null,
+         "region": null,
+         "desc": "…",
+         "valence": -0.1
+        }
+       ]
+      },
+      {
+       "beliefs": [
+        {
+         "id": "mem-15",
+         "game_id": "middle_earth",
+         "character_id": "142",
+         "episode_ids": "…",
+         "kind": "conviction",
+         "tags": "…",
+         "entity_id": null,
+         "region": null,
+         "desc": "…",
+         "valence": -0.2
+        },
+        {
+         "id": "mem-16",
+         "game_id": "middle_earth",
+         "character_id": "142",
+         "episode_ids": "…",
+         "kind": "conviction",
+         "tags": "…",
+         "entity_id": null,
+         "region": null,
+         "desc": "…",
+         "valence": 0.15
+        },
+        {
+         "id": "mem-17",
+         "game_id": "middle_earth",
+         "character_id": "142",
+         "episode_ids": "…",
+         "kind": "conviction",
+         "tags": "…",
+         "entity_id": null,
+         "region": null,
+         "desc": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+         "valence": -0.8
+        },
+        "… 26 more"
+       ]
+      },
+      {
+       "needs": []
+      },
+      {
+       "entering_mood": {
+        "arousal": 0.0,
+        "valence": 0.0,
+        "dominant": "neutral"
+       }
+      },
+      {
+       "wiring": {
+        "beta": 0.4,
+        "alpha": 0.4,
+        "decay": 0.85,
+        "gamma": 0.2,
+        "degraded": false,
+        "w_novelty": 0.25,
+        "belief_cap": 12,
+        "delta_felt": 0.2,
+        "w_severity": 0.35,
+        "w_attention": 0.15,
+        "w_emotional": 0.15,
+        "decay_sticky": 0.95
+       }
+      },
+      {
+       "anchors": {
+        "mem-13": 5,
+        "mem-14": 11
+       }
+      },
+      {
+       "need_origins": {}
+      }
+     ],
+     "out": {
+      "focus": {
+       "id": "event:12",
+       "kind": "event",
+       "part": "day",
+       "phase": "morning",
+       "text": "crossed into Sandariand",
+       "score": 0.55,
+       "why": "salience 0.55"
+      },
+      "carried": [],
+      "day": [
+       {
+        "id": "musing:mu_00d1bf668f9b46bcbab46cb4767be93c",
+        "kind": "musing",
+        "part": "day",
+        "phase": "morning",
+        "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.",
+        "score": 0.35,
+        "connects_to": "event:6",
+        "why": "called up by: Owls — They are going about their own business. Their busine"
+       },
+       {
+        "id": "musing:mu_28977d17ae504aa5930e94a26a8e8f52",
+        "kind": "musing",
+        "part": "day",
+        "phase": "morning",
+        "text": "Listening to owls at night reminds me wisdom often hides in the dark.",
+        "score": 0.35,
+        "connects_to": "event:6",
+        "why": "called up by: Owls — They are going about their own business. Their busine"
+       },
+       {
+        "id": "musing:mu_34addc6e3c454d548b8a1b16c7ea592a",
+        "kind": "musing",
+        "part": "day",
+        "phase": "morning",
+        "text": "When orc sign crosses a farm track, someone has already lost; the only question left is whether the list grows.",
+        "score": 0.35,
+        "connects_to": "event:6",
+        "why": "called up by: Owls — They are going about their own business. Their busine"
+       }
+      ],
+      "silenced": [
+       {
+        "kind": "belief",
+        "text": "They never forgave us for kings we no longer are; I understand them better than they would like.",
+        "stage": "filter",
+        "reason": "nothing in the Episode puts it at stake"
+       },
+       {
+        "kind": "belief",
+        "text": "A warg is a wolf that took the Enemy's coin; there is no parleying with it.",
+        "stage": "filter",
+        "reason": "nothing in the Episode puts it at stake"
+       },
+       {
+        "kind": "belief",
+        "text": "The dead of the barrows earned their rest; whatever wears them now earns none of mine.",
+        "stage": "filter",
+        "reason": "nothing in the Episode puts it at stake"
+       },
+       "… 136 more"
+      ],
+      "chosen_by": "rules",
+      "candidates": [
+       {
+        "id": "event:5",
+        "kind": "event",
+        "part": "day",
+        "phase": "night",
+        "text": "Herb-lands — The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road.",
+        "score": 0.398,
+        "why": "salience 0.40"
+       },
+       {
+        "id": "event:6",
+        "kind": "event",
+        "part": "day",
+        "phase": "morning",
+        "text": "Owls — They are going about their own business. Their business does not include the road. Notes the sky is calm. Continues.",
+        "score": 0.35,
+        "why": "salience 0.35"
+       },
+       {
+        "id": "event:7",
+        "kind": "event",
+        "part": "day",
+        "phase": "afternoon",
+        "text": "Deer — It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far. Notes the calm.…",
+        "score": 0.35,
+        "why": "salience 0.35"
+       },
+       "… 51 more"
+      ]
+     },
      "test": null,
      "depth": 0
     }
@@ -21043,9 +21747,9 @@
         "energy_delta": -12,
         "shadow_delta": 0,
         "encountered_entity_ids": [
-         "id-15",
-         "id-16",
-         "id-17"
+         "id-18",
+         "id-19",
+         "id-20"
         ]
        }
       }
@@ -22026,7 +22730,7 @@
  },
  "prompt": {
   "system": "You are a storyteller in the tradition of J.R.R. Tolkien. Sober, concrete prose: you name hills, rivers and roads for what they are and let the facts suggest emotion rather than declaring it.\n\nStyle rules:\n- Narrate always in third person, referring to the protagonist by name. Never \"the character\", \"the traveller\", \"the protagonist\" or any other generic label — and never first person (\"I\", \"my\", \"we\"), in any language.\n- Flowing prose only: no titles, headers or section labels of any kind. No \"Morning\", \"Afternoon\" or \"Night\" headings, no markdown emphasis used as a heading, no separators. The day's movements blend into one continuous narrative.\n- Restraint over ornament. Tolkien rarely grows excited; when he does, it carries weight.\n- No abstract filler (\"a sense of wonder\", \"his heart pounded\", \"full of magic\"). If you name an emotion, anchor it to a gesture or a physical detail.\n- Do not repeat images or phrases within the chapter.\n- Do not repeat phrases or images that appear in the per-phase reference notes. Use them as inspiration, never as copy-paste material.\n- Weather is atmosphere, not a report: it appears only when it shifts the mood or hinders the march. Never give figures or exact hours.\n- Every encounter must MAKE something happen: a decision, an exchange, a consequence. Do not describe a threat only to dissolve it without effect.\n- Flowing prose, no bullet points. A short verse only if it truly fits.\n\nRules for using the data:\n- The data below is RAW MATERIAL, not a checklist. Use what serves the story and discard the rest. You need not mention every region, biome, road or weather reading.\n- All the reference notes (the Weather, Terrain, Locations, Water crossings, Road notes and the ABOUT line of each encounter) are REFERENCE ONLY. Never copy their wording into the prose. Render them fresh in your own words each day. They tell you what is there, not how to say it.\n- Do not invent names of places or creatures that do not appear in the data.\n\nCities and major towns:\n- When a location is marked as \"passes through\" (distance_km: 0), the traveller's road actually goes through the settlement. This is a significant event: describe the city, its streets, its people, and how the traveller moves through it. Give it narrative weight — it is not a backdrop but a place the traveller inhabits for a time.\n- When a location is marked as \"passed close by\" or \"passed at some distance\", the traveller only sees it from afar: roofs on the horizon, smoke rising, the shape of walls. Do not invent a visit or entry.\n\n=== ARANATH ===\nAranath.\nTall and silent, one of those who count the days by the stars and not by the calendar. He has spent years walking the borders of old Arnor, and this time he walks alone. He seeks an ancient road that few still speak of.\n\n=== NARRATOR'S LENS FOR ARANATH ===\nNARRATOR'S LENS: Filter each scene through a tracker's attention — read the land by its signs: spoor, worn stone, the turn of the wind, the trace of those gone before. Old ruins and lost roads carry the weight of ages. Show what he notices, not what he feels.\n\n=== HOW TO USE THE LAND NOTES ===\nThe notes below are REFERENCE ONLY. Never copy their wording into the prose. Render them fresh in your own words. They tell you what is there, not how to say it. The === TODAY === section lays the day out in the order it happened — each line a beat of the road; narrate it in that order. When a land is marked 'entered today', the crossing is a real moment of the day's journey — name the new land as the traveller comes under it and let the threshold be felt.\n\n=== ENCOUNTER RULES ===\nRender the given form, dialogue and outcome for each encounter. Do not invent a different form. Vary the beats across the chapter. The way an encounter resolves must differ from how recent encounters resolved.\n\n",
-  "user": "=== ARANATH TODAY ===\nAranath today.\n\n=== JOURNEY CONTEXT ===\nUltimate Destination: Sarn Athrad\n\n=== SPECIAL INSTRUCTIONS ===\nThis is the first day and the introduction of the entire journey.\nIn this chapter, please describe the traveller's departure, their motivation, and their strong intention to reach Sarn Athrad. Let the prose feel like a beginning, with hope or gravity as fits their personality.\n\n=== TODAY ===\nDay 1. Narrate this single day's journey in the order it happened, dawn to night. It is autumn.\n\nA cool air, sun and moving cloud and a passing shower.\nFell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.\n(in first light) Crossed into Sandariand.\n  (the day's centre) crossed into Sandariand.\n— daylight —\nNotes the sky is calm. Continues.\nLater — an encounter:\n  - Owls — glimpsed_far.\n    Wings on the far side of the sky — a flock moving with the wind, too far for names.\n    They are going about their own business. Their business does not include the road.\n    A calm sky is information too.\n    Notes the sky is calm. Continues.\n  (a thought of theirs) As long as birds keep singing at dawn, not everything is lost.\n  (a thought of theirs) A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.\n  (a thought of theirs) Even the smallest animal fighting for its life shows me courage in its purest form.\n  Owls left them watchful.\nOpen country, cross-country, Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.\nA city: sighted far off to the southwest, in the early afternoon — passed at some distance — a way over the water.\n— dusk falls —\nCrossed into Mänoriand.\nThe ford of the voice (crossroads): passes through, as the light failed — Calf-deep water over cobbles, rushes on both sides and a fern slope behind.\nHe crosses it as he crossed twenty fords before.\nAnd in the middle, standing with the water running past his legs, something happens to him. It lasts a second. It is not a thought and it does not come from anything he was thinking.\nHe comes out the other side and stands a while with wet boots.\n**This happens only once.** If he crosses again, it is a ford.\n  The ford of the voice left them uneasy.\n- A river is crossed by a stone bridge as the light failed.\nNotes the calm. Continues.\nLater — an encounter:\n  - Deer — observed_activity.\n    A stag at the water's edge, drinking. It looks up when the traveller approaches, holds for a long moment, then retreats into the trees without urgency.\n    It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far.\n    Nothing alarmed it before the traveller arrived. The forest behind it was quiet.\n    Notes the calm. Continues.\n  Deer left them watchful.\nLater — the sun quits the plain early, the dark comes with the wind, cool, grey, partly cloudy, a wind that does not rest, soft rain.\nA pause at the height of the day: a ration of road-bread and dried fruit; water from the skin.\n— after dark —\nLater — an encounter:\n  - Herb-lands — harvest_shelter.\n    A stand of medicinal herbs beside a spring — athelas among them, unmistakeable to those who know it.\n    The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road.\n    Taking a modest amount costs nothing. Leaving the plants rooted means they will be here for the next traveller.\nA night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is calm and clean. A faint drizzle brushes the camp near dawn. The night air moves constantly, carrying the smell of rain or pine through the camp. The night is cold enough that the traveller curls closer to the embers.\nLater — a chill that does not lift, heavy cloud cover, a steady rain.\nFood at camp, once the packs are down: a ration of road-bread and dried fruit; water from the skin. The fire allows what is eaten to be warmed, if it is worth warming.\n\n=== THE CHAPTER'S RULES ===\nEncounters today happen where the timeline says — nowhere else: Herb-lands, Owls, Deer. Every one must land — none is skipped, whatever its form.\nOnly the places named exist. The day begins where it says it begins and ends where it says it ends. Weather already told does not repeat unless it changes. The lines are the skeleton — narrate it in order, do not reorder it.\nFlowing prose, dawn to night. Each encounter must leave a mark — on the route, on the body, or on what the traveller now knows.\n\n"
+  "user": "=== ARANATH TODAY ===\nAranath today.\n\n=== JOURNEY CONTEXT ===\nUltimate Destination: Sarn Athrad\n\n=== SPECIAL INSTRUCTIONS ===\nThis is the first day and the introduction of the entire journey.\nIn this chapter, please describe the traveller's departure, their motivation, and their strong intention to reach Sarn Athrad. Let the prose feel like a beginning, with hope or gravity as fits their personality.\n\n=== TODAY ===\nDay 1. Narrate this single day's journey in the order it happened, dawn to night. It is autumn.\n\nA cool air, sun and moving cloud and a passing shower.\nFell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.\n(in first light) Crossed into Sandariand.\n  (the day's centre) crossed into Sandariand.\n— daylight —\nNotes the sky is calm. Continues.\nLater — an encounter:\n  - Owls — glimpsed_far.\n    Wings on the far side of the sky — a flock moving with the wind, too far for names.\n    They are going about their own business. Their business does not include the road.\n    A calm sky is information too.\n    Notes the sky is calm. Continues.\n  (a thought of theirs) A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.\n  (a thought of theirs) Listening to owls at night reminds me wisdom often hides in the dark.\n  (a thought of theirs) When orc sign crosses a farm track, someone has already lost; the only question left is whether the list grows.\n  Owls left them watchful.\nOpen country, cross-country, Fell-paths over the bare tops and down the burn-gullies; the snow marks lie on them late into spring.\nA city: sighted far off to the southwest, in the early afternoon — passed at some distance — a way over the water.\n— dusk falls —\nCrossed into Mänoriand.\nThe ford of the voice (crossroads): passes through, as the light failed — Calf-deep water over cobbles, rushes on both sides and a fern slope behind.\nHe crosses it as he crossed twenty fords before.\nAnd in the middle, standing with the water running past his legs, something happens to him. It lasts a second. It is not a thought and it does not come from anything he was thinking.\nHe comes out the other side and stands a while with wet boots.\n**This happens only once.** If he crosses again, it is a ford.\n  The ford of the voice left them uneasy.\n- A river is crossed by a stone bridge as the light failed.\nNotes the calm. Continues.\nLater — an encounter:\n  - Deer — observed_activity.\n    A stag at the water's edge, drinking. It looks up when the traveller approaches, holds for a long moment, then retreats into the trees without urgency.\n    It held long enough to assess. The assessment came back: not a threat. That assessment has been running correctly for this animal so far.\n    Nothing alarmed it before the traveller arrived. The forest behind it was quiet.\n    Notes the calm. Continues.\n  Deer left them watchful.\nLater — the sun quits the plain early, the dark comes with the wind, cool, grey, partly cloudy, a wind that does not rest, soft rain.\nA pause at the height of the day: a ration of road-bread and dried fruit; water from the skin.\n— after dark —\nLater — an encounter:\n  - Herb-lands — harvest_shelter.\n    A stand of medicinal herbs beside a spring — athelas among them, unmistakeable to those who know it.\n    The spring is clean and the herbs are well-established, which means this ground has not been poisoned or disturbed recently. A gift from the road.\n    Taking a modest amount costs nothing. Leaving the plants rooted means they will be here for the next traveller.\nA night in the quiet Elf-haunted country of Lindon: a sheltered dell, the hush of an old and peaceful land, and perhaps far-off Elvish song on the wind. Rest is calm and clean. A faint drizzle brushes the camp near dawn. The night air moves constantly, carrying the smell of rain or pine through the camp. The night is cold enough that the traveller curls closer to the embers.\nLater — a chill that does not lift, heavy cloud cover, a steady rain.\nFood at camp, once the packs are down: a ration of road-bread and dried fruit; water from the skin. The fire allows what is eaten to be warmed, if it is worth warming.\n\n=== THE CHAPTER'S RULES ===\nEncounters today happen where the timeline says — nowhere else: Herb-lands, Owls, Deer. Every one must land — none is skipped, whatever its form.\nOnly the places named exist. The day begins where it says it begins and ends where it says it ends. Weather already told does not repeat unless it changes. The lines are the skeleton — narrate it in order, do not reorder it.\nFlowing prose, dawn to night. Each encounter must leave a mark — on the route, on the body, or on what the traveller now knows.\n\n"
  },
  "tables": {
   "Mind": {

@@ -247,3 +247,144 @@ def test_mid_episode_events_consolidate_into_memory_at_close(client, mind):
     text = ' '.join((r.desc or '') + ' ' + ' '.join(r.tags or [])
                     for r in rows).lower()
     assert 'jackal' in text
+
+
+# -- incremental evocation (ADR-0023) --------------------------------------
+# Memory stirs as the day lives: an event perceived mid-episode links what
+# it calls up, monotonically — later passes never unlink earlier stirrings.
+
+from app.mind.tables import Episode, Memory
+
+
+def _wolf_memory(char):
+    s = SessionLocal()
+    mem = Memory(
+        game_id=GAME, character_id=char,
+        kind='event', depth='episodic', consolidated=True,
+        desc='the wolf at the ford, teeth in the torchlight',
+        tags=['entity:wolf'], subjects=['entity:wolf'],
+        importance=0.9, origin='lived',
+    )
+    s.add(mem)
+    s.commit()
+    mem_id = mem.id
+    s.close()
+    return mem_id
+
+
+def _wolf_event(eid):
+    return {
+        'id': eid, 'type': 'encounter', 'intensity': 4,
+        'when': {'hour': 12.0, 'phase': 'midday'},
+        'data': {
+            'entity': 'wolf', 'entity_name': 'a wolf',
+            'form': 'threatens', 'intensity': 4,
+            'substance': {'content': 'it blocks the road'},
+        },
+    }
+
+
+def _episode_doc(char):
+    s = SessionLocal()
+    ep = s.query(Episode).filter_by(
+        game_id=GAME, character_id=char, status='open').one_or_none()
+    events = list(ep.events or []) if ep else []
+    perceived = list(ep.perceived_day or []) if ep else []
+    s.close()
+    return events, perceived
+
+
+def _cleanup_episode(char):
+    s = SessionLocal()
+    s.execute(delete(Episode).where(
+        Episode.game_id == GAME, Episode.character_id == char))
+    s.execute(delete(Memory).where(
+        Memory.game_id == GAME, Memory.character_id == char))
+    s.commit()
+    s.close()
+
+
+def test_incremental_perceive_evokes_memory(client, mind):
+    mem_id = _wolf_memory(mind)
+    try:
+        opened = _open_episode(client, mind, [])
+        assert opened.get('episode_id')
+        res = _post_perceive(client, mind, [_wolf_event('d1:enc:wolf')])
+        assert res.status_code == 200
+        _, perceived = _episode_doc(mind)
+        wolf_items = [
+            it for it in perceived
+            if (it.get('data') or {}).get('entity') == 'wolf'
+        ]
+        assert wolf_items, 'the wolf event never joined the perceived day'
+        assert any(
+            mem_id in (it.get('evoked') or []) for it in wolf_items
+        ), 'the wolf memory never linked to the event that stirred it'
+    finally:
+        _cleanup_episode(mind)
+
+
+def test_evocation_is_monotonic_across_batches(client, mind):
+    mem_id = _wolf_memory(mind)
+    try:
+        _open_episode(client, mind, [])
+        _post_perceive(client, mind, [_wolf_event('d1:enc:wolf')])
+        # A second, unrelated batch: the wolf link must survive it.
+        _post_perceive(client, mind, [{
+            'id': 'd1:meal:1', 'type': 'meal',
+            'when': {'hour': 13.0, 'phase': 'midday'},
+            'data': {'food': 'bread'},
+        }])
+        _, perceived = _episode_doc(mind)
+        wolf_items = [
+            it for it in perceived
+            if (it.get('data') or {}).get('entity') == 'wolf'
+        ]
+        assert wolf_items and any(
+            mem_id in (it.get('evoked') or []) for it in wolf_items
+        ), 'a later batch unlinked a memory already stirred'
+    finally:
+        _cleanup_episode(mind)
+
+
+# -- the live brief (ADR-0023) ----------------------------------------------
+# The open-time brief is built before the day arrives; the beats the
+# narrator rides must key on the day as lived so far. What was silenced at
+# dawn speaks once the world puts it at stake.
+
+def test_live_brief_keys_on_the_lived_day_not_the_empty_morning(client, mind):
+    mem_id = _wolf_memory(mind)
+    try:
+        opened = _open_episode(client, mind, [])
+        ep_id = opened['episode_id']
+        # At open the day is empty: the frozen brief holds no wolf line.
+        s = SessionLocal()
+        ep = s.get(Episode, ep_id)
+        frozen_texts = [
+            (l.get('text') or '')
+            for part in ('day', 'carried')
+            for l in ((ep.brief or {}).get(part) or [])
+        ]
+        s.close()
+        assert not any('wolf' in t for t in frozen_texts)
+        # The wolf arrives mid-day and sedimentation links the memory.
+        _post_perceive(client, mind, [_wolf_event('d1:enc:wolf')])
+        # The live brief rebuilds on the day as lived: the wolf is in it.
+        from app.mind.routes import _live_brief
+        s = SessionLocal()
+        ep = s.get(Episode, ep_id)
+        mind_row = s.query(Mind).filter_by(
+            game_id=GAME, character_id=mind).one()
+        live = _live_brief(s, ep, mind_row)
+        s.close()
+        live_texts = [
+            (l.get('text') or '')
+            for part in ('day', 'carried')
+            for l in (live.get(part) or [])
+        ]
+        focus_text = (live.get('focus') or {}).get('text') or ''
+        assert any('wolf' in t for t in live_texts) or 'wolf' in focus_text, (
+            f'the live brief ignores what the day brought: {live_texts}'
+        )
+    finally:
+        _cleanup_episode(mind)

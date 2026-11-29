@@ -493,6 +493,10 @@ def open_episode(payload: OpenEpisodeRequest, db: Session = Depends(get_session)
                 'evoked': [m.id for m in evoked] + [m.id for m in recalled],
                 'voiced': voiced_ids + [m.id for m in recalled],
             }
+            # The entering mood rides inside the brief doc: the live
+            # rebuild at narration time (ADR-0023) keys needs and lines
+            # on how the day found them, not on what the day then made.
+            brief['entering_mood'] = entering_mood
             episode.brief = brief
             episode.lens_block = render_lens(
                 payload.character.name or payload.character.id, brief,
@@ -759,12 +763,72 @@ def _mood_beats(db, episode):
     return beats
 
 
+def _live_brief(db, episode, mind):
+    """The brief rebuilt from the day as lived so far (ADR-0023). The
+    open-time brief was built before the day arrived — the episode opens
+    at dawn nearly empty and the events sediment as they are lived — so
+    what matters must key on the perceived day at THIS moment: the warg
+    signs at noon wake the warg thought for the scene that tells them,
+    never for a morning that could not know them. The lens block stays
+    fixed — it renders the entering mood alone — but the beats ride this
+    live brief."""
+    perceived = episode.perceived_day or []
+    evoked_ids = []
+    seen = set()
+    for item in perceived:
+        for mid in (item.get('evoked') or []):
+            if mid not in seen:
+                seen.add(mid)
+                evoked_ids.append(mid)
+    evoked = []
+    if evoked_ids:
+        evoked = list(
+            db.query(Memory).filter(Memory.id.in_(evoked_ids)).all())
+    beliefs = active_convictions(db, mind.character_id)
+    musings = list(
+        db.query(Musing)
+        .filter_by(
+            game_id=episode.game_id, character_id=mind.character_id)
+        .all()
+    )
+    entering = (episode.brief or {}).get('entering_mood') or {}
+    # Memory anchors: the strongest perceived item that stirred each
+    # memory, so the beat lands where the world calls it back — the same
+    # rule the open applies, recomputed over the day so far.
+    anchor_index, anchor_sal = {}, {}
+    for i, item in enumerate(perceived):
+        data = item.get('data') or {}
+        subj = (
+            data.get('entity_name') or data.get('name')
+            or data.get('entity')
+        )
+        if not subj or not _beat_phase(item):
+            continue
+        sal = item.get('salience') or 0.0
+        for mem_id in (item.get('evoked') or []):
+            if sal > anchor_sal.get(mem_id, -1.0):
+                anchor_sal[mem_id] = sal
+                anchor_index[mem_id] = i
+    return build_brief(
+        perceived, evoked, beliefs,
+        episode.needs_active, entering,
+        wiring=mind.wiring, anchors=anchor_index,
+        need_origins=need_origins(
+            db, episode.game_id, episode.needs_active, entering,
+            mind=mind,
+        ),
+        session=db, game_id=episode.game_id,
+        episode_idx=episode.episode_idx, musings=musings,
+    )
+
+
 def _merged_beats(db, episode, mind):
     """The phase beats the narrator gets: the brief's day lines, the
     day's felt arc (turn, shades), each event's own felt, and the
     standing self — each routed to where the world touches it, so
     nothing floats unattached for the narrator to skip."""
-    beats = brief_beats(episode.brief)
+    beats = brief_beats(_live_brief(db, episode, mind)) if mind \
+        else brief_beats(episode.brief)
     for phase, bs in _mood_beats(db, episode).items():
         beats.setdefault(phase, []).extend(bs)
     for phase, bs in _felt_beats(db, episode).items():
@@ -1319,6 +1383,26 @@ def perceive_interim(
                 )
                 open_ep.perceived_day = (
                     open_ep.perceived_day or []) + items
+                # Memory stirs as the day lives (ADR-0023): what the new
+                # events call up must surface now — the warg signs at
+                # noon cannot wait for a morning that never knew them.
+                # The link is monotonic: once a memory is stirred it
+                # stays linked, whatever later passes score.
+                evoked = list(retrieve(
+                    db, mind, open_ep, open_ep.perceived_day))
+                have = {m.id for m in evoked}
+                keep = set()
+                for it in open_ep.perceived_day:
+                    keep.update(it.get('evoked') or [])
+                missing = keep - have
+                if missing:
+                    evoked += list(
+                        db.query(Memory)
+                        .filter(Memory.id.in_(missing))
+                        .all()
+                    )
+                open_ep.perceived_day = link_evoked(
+                    open_ep.perceived_day, evoked)
                 for event in appended:
                     if event.get('id'):
                         felt.add(event['id'])
