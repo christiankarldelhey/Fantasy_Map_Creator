@@ -348,16 +348,18 @@ export function situationEvent(day, pool_) {
   // renders the arising from until the seeds grow their framing.
   const entity = pool_.subject?.startsWith('entity:')
     ? pool_.subject.slice(7) : null;
-  // The framing text: contacts carry the authored tension of the
-  // standoff; where the seeds are thin (ambient voices, the shelter
-  // window) a bare subject line stands in — the same pattern the
-  // encounter events use, the narrator expands it from structure.
-  const reading = dc?.tension
-    ?? dc?.npc_attitude
-    ?? pool_.encounter?.interaction?.prose_hint
-    ?? pool_.encounter?.entity?.name
-    ?? pool_.placeSlug
-    ?? null;
+  // The framing text: only what is genuinely the standoff's own — the
+  // authored tension or the npc's attitude. The prose_hint, the entity
+  // name and the place slug are the encounter's voice, not the
+  // situation's: they already render inside the encounter's own beat,
+  // and the slug is not prose at all — borrowing them told the same
+  // line twice in the chapter's prompt (or leaked a seed key into it).
+  // Where the seeds are thin the arising carries no reading; the
+  // narrator renders it from structure until the seeds grow framing.
+  const framed = dc?.tension ?? dc?.npc_attitude ?? null;
+  const reading = typeof framed === 'string'
+    ? framed
+    : framed?.en ?? framed?.es ?? null;
   return {
     id: `d${day.day_number}:sit:${pool_.situation_id}`,
     type: 'situation',

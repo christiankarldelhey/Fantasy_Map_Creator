@@ -813,3 +813,19 @@ def test_two_memories_evoked_by_one_event_both_ride_under_it():
             '  (a memory, 4 days ago) crossed into Talath Muil.\n'
             '  (a memory, yesterday) rain on the same stones.') in user
     assert 'stirs in them' not in user
+
+
+def test_a_seed_key_leaking_as_reading_never_reaches_the_prompt():
+    """'the_sound_from_below' is a slug, not prose: fallback chains that
+    bottom out at a seed key must not hand the narrator noise it may copy
+    into the chapter. Silence is honest where the seeds are thin."""
+    user = _prompt(events=[
+        {'type': 'situation', 'when': {'phase': 'morning', 'hour': 9.0},
+         'data': {'reading': 'the_sound_from_below',
+                  'situation_id': 'the_sound_from_below'}},
+        {'type': 'ambience', 'when': {'phase': 'morning', 'hour': 9.5},
+         'data': {'reading': 'a rhythmic knocking rises from the ground'}},
+    ])
+    assert 'the_sound_from_below' not in user
+    assert 'sound from below' not in user
+    assert 'rhythmic knocking' in user

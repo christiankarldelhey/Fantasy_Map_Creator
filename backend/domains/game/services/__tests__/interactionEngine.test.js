@@ -232,12 +232,31 @@ test('situationEvent: the fork arising carries tension and intensity', () => {
   assert.equal(e.data.entity, 'bandits');
 });
 
-test('situationEvent: thin seeds fall back to a bare subject line', () => {
+test('situationEvent: thin seeds carry no reading rather than a seed key', () => {
   const pool = {
     kind: 'ambient', situation_id: 'ad1_stay_offer', subject: null,
     hour: 15, phase: 'afternoon', placeSlug: 'the_prancing_pony',
   };
   const e = situationEvent(_day, pool);
-  assert.equal(e.reading, 'the_prancing_pony');
+  assert.equal(e.reading, undefined);
   assert.equal(e.intensity, undefined);
+});
+
+test('situationEvent: the encounter voice is not borrowed as framing', () => {
+  const pool = {
+    kind: 'contact', situation_id: 'cnt:y:sit', subject: 'entity:oak',
+    hour: 10, phase: 'morning', placeSlug: 'some_place',
+    encounter: {
+      entity: { name: 'Oak' },
+      interaction: {
+        form: 'scenery',
+        prose_hint: 'It has been watching this junction for a very long time.',
+        dialogue_content: {},
+      },
+    },
+  };
+  const e = situationEvent(_day, pool);
+  // The prose_hint and the entity name render inside the encounter's own
+  // beat; the situation parroting them told the same line twice.
+  assert.equal(e.reading, undefined);
 });

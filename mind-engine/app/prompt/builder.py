@@ -73,7 +73,11 @@ def _event_beats(events, is_terminal):
             continue
         data = flat_data(event)
         reading = (data.get('reading')) or ''
-        if not reading:
+        # A reading with underscores is not a reading — it is a seed key
+        # that leaked down a fallback chain ('the_sound_from_below').
+        # Silence is honest where the seeds are thin; a key masquerading
+        # as prose is noise the narrator may well copy into the chapter.
+        if not reading or '_' in reading:
             continue
         # Only encounters carry when.hour today; land, meal and climate
         # events recover their clock position from the time phrase the

@@ -172,12 +172,21 @@ async function insertDayRow(trip, day, state, startState) {
 // model, assembled as a single document so the chapter inspector can
 // show exactly what the narrator was told, scene by scene.
 function buildPromptDoc(state) {
+  // The standing system is verbatim-identical across a day's scenes —
+  // it has to ride every call, but printing it in full each time buries
+  // the document in repetition. First scene shows it whole; later
+  // scenes elide it when identical (and show it when it ever differs).
+  const firstSystem = state.scenes.find((s) => s.prompt?.system)?.prompt.system;
   return state.scenes
     .map((s, i) => {
       if (!s.prompt) return null;
       const head = `=== SCENE ${i + 1} — register: ${s.timeRegister || '—'}${s.endsAtFork ? ' — ends suspended at the fork' : ''} ===`;
-      const system = s.prompt.system ? `[system]\n${s.prompt.system}\n\n` : '';
-      return `${head}\n${system}${s.prompt.user || ''}`;
+      const system = !s.prompt.system ? ''
+        : s.prompt.system === firstSystem && i > 0
+          ? '[system — identical to scene 1, sent again verbatim with this call]\n\n'
+          : `[system]\n${s.prompt.system}\n\n`;
+      const user = s.prompt.user ? `[user]\n${s.prompt.user}` : '';
+      return `${head}\n${system}${user}`;
     })
     .filter(Boolean)
     .join('\n\n\n') || null;
