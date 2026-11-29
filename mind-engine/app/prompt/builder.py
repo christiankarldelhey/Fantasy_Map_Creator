@@ -408,33 +408,21 @@ def _stir_beats(memory_beats, note_beats, encounter_beats, is_terminal,
     return synthesized
 
 
-def build_day_prompt(
+def build_day_beats(
     day,
-    trip=None,
-    character=None,
-    language='english',
-    previous_day=None,
+    events=None,
+    is_terminal=False,
     previous_rest=None,
-    fate=None,
-    climate_state_block='',
-    mind_block='',
     memory_beats=None,
     world_notes=None,
-    events=None,
 ):
-    trip = trip or {}
-    character = character or {}
-    # World voice (#52): the world arrives already verbalized — either as
-    # events' readings (episode path) or as world_notes (stateless path).
-    # The engine lays out the host's prose and never phrases numbers.
-    wn = world_notes if world_notes is not None else (day.get('world_notes') or {})
-
-    char_name = character_name(character)
-    destination = destination_name(trip.get('name'))
-    # A non-living fate means the character dies today: no night, and the
-    # chapter must close on the death.
-    is_terminal = bool(fate and fate != 'living')
-
+    """The day's chronological skeleton — one beat per lived thing, in
+    order, with the stirred lines already riding inside the beats that
+    woke them. This is the seam a scene-cut telling slices: the batch
+    prompt renders them all into one timeline; the scene narrator renders
+    them a stretch at a time (ADR-0023)."""
+    wn = world_notes if world_notes is not None else (
+        day.get('world_notes') or {})
     encounter_beats = _encounter_beats(
         day.get('encounters'), events, is_terminal)
     note_beats = (
@@ -472,6 +460,43 @@ def build_day_prompt(
          .get('intensity') or 0) >= STAYS_MIN_INTENSITY
         for b in beats if b.get('kind') == 'encounter'
     )
+    return {'beats': beats, 'has_stays': has_stays}
+
+
+def build_day_prompt(
+    day,
+    trip=None,
+    character=None,
+    language='english',
+    previous_day=None,
+    previous_rest=None,
+    fate=None,
+    climate_state_block='',
+    mind_block='',
+    memory_beats=None,
+    world_notes=None,
+    events=None,
+):
+    trip = trip or {}
+    character = character or {}
+    # World voice (#52): the world arrives already verbalized — either as
+    # events' readings (episode path) or as world_notes (stateless path).
+    # The engine lays out the host's prose and never phrases numbers.
+    wn = world_notes if world_notes is not None else (day.get('world_notes') or {})
+
+    char_name = character_name(character)
+    destination = destination_name(trip.get('name'))
+    # A non-living fate means the character dies today: no night, and the
+    # chapter must close on the death.
+    is_terminal = bool(fate and fate != 'living')
+
+    skeleton = build_day_beats(
+        day, events=events, is_terminal=is_terminal,
+        previous_rest=previous_rest, memory_beats=memory_beats,
+        world_notes=wn,
+    )
+    beats = skeleton['beats']
+    has_stays = skeleton['has_stays']
 
     intro = (
         terminal_road_intro(day.get('day_number'), char_name)
