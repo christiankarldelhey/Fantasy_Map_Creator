@@ -21,6 +21,7 @@ from app.prompt.sections.character import (
     character_header_section, character_name, mind_today_section,
     narrator_lens_section)
 from app.prompt.sections.climate import climate_state_section
+from app.prompt.sections.encounters import STAYS_MIN_INTENSITY
 from app.prompt.sections.instructions import (
     ENCOUNTER_RULES,
     LAND_NOTES_RULES,
@@ -72,7 +73,11 @@ def _event_beats(events, is_terminal):
             continue
         data = flat_data(event)
         reading = (data.get('reading')) or ''
-        if not reading:
+        # A reading with underscores is not a reading — it is a seed key
+        # that leaked down a fallback chain ('the_sound_from_below').
+        # Silence is honest where the seeds are thin; a key masquerading
+        # as prose is noise the narrator may well copy into the chapter.
+        if not reading or '_' in reading:
             continue
         # Only encounters carry when.hour today; land, meal and climate
         # events recover their clock position from the time phrase the
@@ -93,10 +98,19 @@ def _event_beats(events, is_terminal):
         beats.append(_beat(
             phase, hour, kind, text=reading,
             light=when.get('light'),
+            # The traveller's act ('rest' = the night's sleep): it lets
+            # the timeline hold the overnight as the day's last beat
+            # whatever clock the event stamps.
+            act=data.get('act'),
             # Index into the events list — the perceived day mirrors it
             # 1:1, so an inner line's anchor lands on this beat.
             event_index=idx,
             event_type=event.get('type'),
+            intensity=(
+                event.get('intensity')
+                if event.get('intensity') is not None
+                else data.get('intensity')
+            ),
             subtype=data.get('subtype'),
             # The event's display name — unanchored standing lines match
             # themselves to the beat about their subject.
@@ -203,6 +217,7 @@ def _encounter_from_event(event):
             'form': data.get('form'),
             'prose_hint': data.get('prose_hint'),
             'outcome': data.get('outcome'),
+            'intensity': data.get('intensity'),
             'dialogue_content': dialogue or None,
         },
     }
@@ -406,33 +421,21 @@ def _stir_beats(memory_beats, note_beats, encounter_beats, is_terminal,
     return synthesized
 
 
-def build_day_prompt(
+def build_day_beats(
     day,
-    trip=None,
-    character=None,
-    language='english',
-    previous_day=None,
+    events=None,
+    is_terminal=False,
     previous_rest=None,
-    fate=None,
-    climate_state_block='',
-    mind_block='',
     memory_beats=None,
     world_notes=None,
-    events=None,
 ):
-    trip = trip or {}
-    character = character or {}
-    # World voice (#52): the world arrives already verbalized — either as
-    # events' readings (episode path) or as world_notes (stateless path).
-    # The engine lays out the host's prose and never phrases numbers.
-    wn = world_notes if world_notes is not None else (day.get('world_notes') or {})
-
-    char_name = character_name(character)
-    destination = destination_name(trip.get('name'))
-    # A non-living fate means the character dies today: no night, and the
-    # chapter must close on the death.
-    is_terminal = bool(fate and fate != 'living')
-
+    """The day's chronological skeleton — one beat per lived thing, in
+    order, with the stirred lines already riding inside the beats that
+    woke them. This is the seam a scene-cut telling slices: the batch
+    prompt renders them all into one timeline; the scene narrator renders
+    them a stretch at a time (ADR-0023)."""
+    wn = world_notes if world_notes is not None else (
+        day.get('world_notes') or {})
     encounter_beats = _encounter_beats(
         day.get('encounters'), events, is_terminal)
     note_beats = (
@@ -463,6 +466,65 @@ def build_day_prompt(
             wake_beat=wake_beat)
     )
 
+    # The wake: a meeting that hits hard enough (the authored intensity
+    # mark) outlives its scene — the chapter's rules and closing answer it.
+    has_stays = any(
+        (((b.get('encounter') or {}).get('interaction') or {})
+         .get('intensity') or 0) >= STAYS_MIN_INTENSITY
+        for b in beats if b.get('kind') == 'encounter'
+    )
+    return {'beats': beats, 'has_stays': has_stays}
+
+
+def standing_system(character, language='english'):
+    """Voice and rules that hold for every telling of this character —
+    shared verbatim by the batch chapter and each scene of a scene-cut
+    day (ADR-0023), so the narrator's contract never shifts mid-day."""
+    return (
+        f"{SYSTEM_PROMPT}\n\n"
+        f"{character_header_section(character)}"
+        f"{narrator_lens_section(character)}"
+        f"{LAND_NOTES_RULES}\n\n"
+        f"{ENCOUNTER_RULES}\n\n"
+        f"{SPANISH_INSTRUCTION if language == 'spanish' else ''}"
+    )
+
+
+def build_day_prompt(
+    day,
+    trip=None,
+    character=None,
+    language='english',
+    previous_day=None,
+    previous_rest=None,
+    fate=None,
+    climate_state_block='',
+    mind_block='',
+    memory_beats=None,
+    world_notes=None,
+    events=None,
+):
+    trip = trip or {}
+    character = character or {}
+    # World voice (#52): the world arrives already verbalized — either as
+    # events' readings (episode path) or as world_notes (stateless path).
+    # The engine lays out the host's prose and never phrases numbers.
+    wn = world_notes if world_notes is not None else (day.get('world_notes') or {})
+
+    char_name = character_name(character)
+    destination = destination_name(trip.get('name'))
+    # A non-living fate means the character dies today: no night, and the
+    # chapter must close on the death.
+    is_terminal = bool(fate and fate != 'living')
+
+    skeleton = build_day_beats(
+        day, events=events, is_terminal=is_terminal,
+        previous_rest=previous_rest, memory_beats=memory_beats,
+        world_notes=wn,
+    )
+    beats = skeleton['beats']
+    has_stays = skeleton['has_stays']
+
     intro = (
         terminal_road_intro(day.get('day_number'), char_name)
         if is_terminal else
@@ -480,14 +542,7 @@ def build_day_prompt(
     # Standing material rides the system prompt: voice and style, who the
     # character IS (header + authored lens), and the rules that hold for
     # every chapter — the user prompt is left to the day alone.
-    system = (
-        f"{SYSTEM_PROMPT}\n\n"
-        f"{character_header_section(character)}"
-        f"{narrator_lens_section(character)}"
-        f"{LAND_NOTES_RULES}\n\n"
-        f"{ENCOUNTER_RULES}\n\n"
-        f"{SPANISH_INSTRUCTION if language == 'spanish' else ''}"
-    )
+    system = standing_system(character, language)
     user = (
         f"{mind_today_section(mind_block, character)}"
         f"{condition}"
@@ -506,7 +561,7 @@ def build_day_prompt(
         f"{wn.get('lands') or ''}"
         f"{chr(10) * 2 if wn.get('lands') else ''}"
         f"{timeline}\n\n"
-        f"{chapter_rules_section([(b.get('encounter') or {}).get('entity', {}).get('name') for b in beats if b.get('kind') == 'encounter'], terminal_closing_instruction(char_name) if is_terminal else closing_instruction(day.get('day_number')), any('(a memory' in ev for b in beats for ev in b.get('evoked') or []))}"
+        f"{chapter_rules_section([(b.get('encounter') or {}).get('entity', {}).get('name') for b in beats if b.get('kind') == 'encounter'], terminal_closing_instruction(char_name) if is_terminal else closing_instruction(day.get('day_number'), has_stays=has_stays), any('(a memory' in ev for b in beats for ev in b.get('evoked') or []), has_stays=has_stays)}"
     )
 
     return {'system': system, 'user': user}

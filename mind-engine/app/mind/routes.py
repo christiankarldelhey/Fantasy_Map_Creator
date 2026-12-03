@@ -63,6 +63,8 @@ from app.mind.models import (
     Mood,
     NarrateEpisodeRequest,
     NarrateEpisodeResponse,
+    NarrateSceneRequest,
+    NarrateSceneResponse,
     OpenEpisodeRequest,
     OpenEpisodeResponse,
     PackVersionOut,
@@ -75,8 +77,14 @@ from app.mind.models import (
     ReassignPresetRequest,
     ResetMindRequest,
 )
-from app.models import NarrateDayRequest
-from app.narrate_day import INNER_LANGUAGE, narrate_day
+from app.models import (
+    GenerationResponse, NarrateDayRequest, PromptResponse)
+import copy
+
+from app.ai import generate_narrative, translate_text
+from app.narrate_day import INNER_LANGUAGE, _reader_language, narrate_day
+from app.prompt.builder import build_day_beats
+from app.prompt.scenes import build_scene_prompt
 from app.mind.packs import (
     active_version,
     clone_pack,
@@ -125,8 +133,9 @@ router = APIRouter(tags=['mind'])
 def _encounter_prompt_shape(event):
     """A narrator-payload encounter rebuilt from its event (ADR-0016):
     the section needs the legacy entity/interaction shape; the event
-    carries the same facts flat in data."""
-    data = event.get('data') or {}
+    carries the same facts flat in data — the envelope's universal keys
+    (intensity among them) folded in, as everywhere else they are read."""
+    data = flat_data(event)
     substance = data.get('substance') or {}
     dialogue = {
         k: v for k, v in {
@@ -157,6 +166,7 @@ def _encounter_prompt_shape(event):
             'form': data.get('form'),
             'prose_hint': data.get('prose_hint'),
             'outcome': data.get('outcome'),
+            'intensity': data.get('intensity'),
             'dialogue_content': dialogue or None,
         },
     }
@@ -483,6 +493,10 @@ def open_episode(payload: OpenEpisodeRequest, db: Session = Depends(get_session)
                 'evoked': [m.id for m in evoked] + [m.id for m in recalled],
                 'voiced': voiced_ids + [m.id for m in recalled],
             }
+            # The entering mood rides inside the brief doc: the live
+            # rebuild at narration time (ADR-0023) keys needs and lines
+            # on how the day found them, not on what the day then made.
+            brief['entering_mood'] = entering_mood
             episode.brief = brief
             episode.lens_block = render_lens(
                 payload.character.name or payload.character.id, brief,
@@ -749,12 +763,72 @@ def _mood_beats(db, episode):
     return beats
 
 
+def _live_brief(db, episode, mind):
+    """The brief rebuilt from the day as lived so far (ADR-0023). The
+    open-time brief was built before the day arrived — the episode opens
+    at dawn nearly empty and the events sediment as they are lived — so
+    what matters must key on the perceived day at THIS moment: the warg
+    signs at noon wake the warg thought for the scene that tells them,
+    never for a morning that could not know them. The lens block stays
+    fixed — it renders the entering mood alone — but the beats ride this
+    live brief."""
+    perceived = episode.perceived_day or []
+    evoked_ids = []
+    seen = set()
+    for item in perceived:
+        for mid in (item.get('evoked') or []):
+            if mid not in seen:
+                seen.add(mid)
+                evoked_ids.append(mid)
+    evoked = []
+    if evoked_ids:
+        evoked = list(
+            db.query(Memory).filter(Memory.id.in_(evoked_ids)).all())
+    beliefs = active_convictions(db, mind.character_id)
+    musings = list(
+        db.query(Musing)
+        .filter_by(
+            game_id=episode.game_id, character_id=mind.character_id)
+        .all()
+    )
+    entering = (episode.brief or {}).get('entering_mood') or {}
+    # Memory anchors: the strongest perceived item that stirred each
+    # memory, so the beat lands where the world calls it back — the same
+    # rule the open applies, recomputed over the day so far.
+    anchor_index, anchor_sal = {}, {}
+    for i, item in enumerate(perceived):
+        data = item.get('data') or {}
+        subj = (
+            data.get('entity_name') or data.get('name')
+            or data.get('entity')
+        )
+        if not subj or not _beat_phase(item):
+            continue
+        sal = item.get('salience') or 0.0
+        for mem_id in (item.get('evoked') or []):
+            if sal > anchor_sal.get(mem_id, -1.0):
+                anchor_sal[mem_id] = sal
+                anchor_index[mem_id] = i
+    return build_brief(
+        perceived, evoked, beliefs,
+        episode.needs_active, entering,
+        wiring=mind.wiring, anchors=anchor_index,
+        need_origins=need_origins(
+            db, episode.game_id, episode.needs_active, entering,
+            mind=mind,
+        ),
+        session=db, game_id=episode.game_id,
+        episode_idx=episode.episode_idx, musings=musings,
+    )
+
+
 def _merged_beats(db, episode, mind):
     """The phase beats the narrator gets: the brief's day lines, the
     day's felt arc (turn, shades), each event's own felt, and the
     standing self — each routed to where the world touches it, so
     nothing floats unattached for the narrator to skip."""
-    beats = brief_beats(episode.brief)
+    beats = brief_beats(_live_brief(db, episode, mind)) if mind \
+        else brief_beats(episode.brief)
     for phase, bs in _mood_beats(db, episode).items():
         beats.setdefault(phase, []).extend(bs)
     for phase, bs in _felt_beats(db, episode).items():
@@ -885,6 +959,214 @@ def narrate_episode(
     except SQLAlchemyError as exc:
         db.rollback()
         log.warning('narrate_episode failed: %s', exc)
+        raise HTTPException(status_code=503, detail='mind persistence unavailable')
+
+
+@router.post('/episodes/{episode_id}/narrate-scene',
+             response_model=NarrateSceneResponse)
+def narrate_scene(
+    episode_id: str,
+    payload: NarrateSceneRequest,
+    db: Session = Depends(get_session),
+):
+    """ADR-0023: narrate one stretch of the day. The host owns the cutting
+    — it says which events belong to this scene and how it opens and
+    ends; the mind renders the scene prompt (time register, suspended or
+    resolving edges, the chapter-so-far) and generates. The scene's prose
+    appends to the episode's narrative, so the assembled chapter reads
+    whole at close — for memory, resonance and the reader alike."""
+    try:
+        episode = db.get(Episode, episode_id)
+        if episode is None:
+            raise HTTPException(status_code=404, detail='episode not found')
+        stored = episode.narrator_payload or {}
+        frame = stored.get('episode') or {}
+        if not frame.get('at'):
+            raise HTTPException(
+                status_code=422, detail='episode has no narratable day')
+        mind = (
+            db.query(Mind)
+            .filter_by(
+                game_id=episode.game_id, character_id=episode.character_id)
+            .one_or_none()
+        )
+        events = episode.events or []
+        day = {'date': frame['at']}
+        if frame.get('index') is not None:
+            day['day_number'] = frame['index']
+        day['encounters'] = [
+            _encounter_prompt_shape(e)
+            for e in events if e.get('type') == 'encounter'
+        ]
+        skeleton = build_day_beats(
+            day, events=events, is_terminal=False,
+            previous_rest=_previous_rest(db, episode),
+            memory_beats=_merged_beats(db, episode, mind),
+            world_notes={},
+        )
+        all_beats = skeleton['beats']
+
+        # The scene's slice: beats anchored to this scene's events. The
+        # wake and other unanchored opening material belong to the first
+        # scene; everything else waits for its event's scene. Ids are
+        # the robust wire across a lived day — they resolve to positions
+        # in the episode's events doc here, once.
+        indices = set(payload.event_indices or [])
+        if payload.event_ids:
+            want = set(payload.event_ids)
+            indices |= {
+                i for i, e in enumerate(events)
+                if (e or {}).get('id') in want
+            }
+        # The host believes these events happened — it minted and
+        # numbered them. When NONE resolve to the episode, the mind
+        # never perceived them (a batch that errored and rolled back):
+        # narrating anyway would write the chapter from an empty
+        # skeleton, prose inventing the world whole. Fail loud instead —
+        # a missing day is debuggable, a hallucinated one is silent
+        # corruption. Positions past the events doc miss the same way.
+        asked = bool(payload.event_ids) or bool(payload.event_indices)
+        resolved = {
+            i for i in indices
+            if i is not None and 0 <= i < len(events)
+        }
+        if asked and not resolved:
+            raise HTTPException(
+                status_code=422,
+                detail='scene events never perceived — the episode does '
+                       'not carry them; re-perceive before narrating')
+        if payload.opens_with_event_index is None \
+                and payload.opens_with_event_id:
+            for i, e in enumerate(events):
+                if (e or {}).get('id') == payload.opens_with_event_id:
+                    payload = payload.model_copy(
+                        update={'opens_with_event_index': i})
+                    break
+        scene_beats = [
+            b for b in all_beats
+            if b.get('event_index') in indices
+            or (payload.is_first and (
+                b.get('event_index') is None
+                # The wake IS an event of the day, so its beat carries
+                # an event_index and the unanchored clause alone never
+                # caught it — scenes opened mid-air, nowhere. The day's
+                # opening belongs to the first scene whoever minted it.
+                or b.get('event_type') == 'wake'))
+        ]
+
+        # The register reads the unstripped beats: the fork's intensity
+        # is what thickens the approach even when its resolution stays
+        # hidden — stripping is for the outcome, not for the weight.
+        pristine_beats = scene_beats
+
+        # A scene that ends suspended at a fork renders the danger in
+        # full but never its resolution — even if the outcome already
+        # stands in the data (a regenerated day, a test fixture).
+        if payload.ends_at_fork:
+            stripped = []
+            for b in scene_beats:
+                if b.get('kind') == 'encounter':
+                    b = copy.deepcopy(b)
+                    interaction = (
+                        b['encounter'].get('interaction') or {})
+                    interaction.pop('outcome', None)
+                    interaction.pop('intensity', None)
+                    dialogue = interaction.get('dialogue_content') or {}
+                    dialogue.pop('traveller_stance', None)
+                    b['encounter'].pop('echo', None)
+                stripped.append(b)
+            scene_beats = stripped
+
+        opens_with = None
+        if payload.opens_with_event_index is not None:
+            fork_event = next(
+                (e for i, e in enumerate(events)
+                 if i == payload.opens_with_event_index), None)
+            if fork_event is not None:
+                opens_with = _encounter_prompt_shape(fork_event)
+
+        from app.prompt.scenes import scene_register
+        register = scene_register(
+            pristine_beats,
+            opens_with_intensity=(
+                ((opens_with or {}).get('interaction') or {})
+                .get('intensity') or 0),
+        )
+
+        req = stored
+        trip = req.get('trip') or {}
+        character = req.get('character') or {}
+        language = payload.language or req.get('language') or 'english'
+
+        from app.prompt.sections.anti_repetition import closing_instruction
+        closing = closing_instruction(
+            day.get('day_number') or 0,
+            has_stays=skeleton['has_stays']) if payload.is_last else None
+
+        prompt = build_scene_prompt(
+            beats=scene_beats,
+            character=character,
+            trip=trip,
+            mind_block=episode.lens_block or '',
+            daylight=day.get('daylight'),
+            day_number=day.get('day_number'),
+            is_first=payload.is_first,
+            is_last=payload.is_last,
+            ends_at_fork=payload.ends_at_fork,
+            opens_with=opens_with,
+            continuation=payload.continuation,
+            closing=closing,
+            language=language,
+        )
+        generation = generate_narrative(prompt, day.get('day_number'))
+        inner_text = generation.get('text') or ''
+
+        # The chapter assembles in order: each scene's prose appends, so
+        # the close reads the day whole — memory, resonance, the reader.
+        prior = (episode.narrative or '').strip()
+        assembled = (prior + '\n\n' + inner_text).strip() if prior \
+            else inner_text
+        episode.narrative = assembled
+        episode.narrative_language = INNER_LANGUAGE
+        # The last stretch closes the day's telling: flip the episode to
+        # 'narrated' as the batch narrate does. An episode left open is
+        # where the next day's interim /perceive pools its events — it
+        # binds the open episode by status alone — fusing two days into
+        # one skeleton (two camps, scrambled chronology).
+        if payload.is_last:
+            episode.narrated_at = datetime.now(timezone.utc)
+            if episode.status == 'open':
+                episode.status = 'narrated'
+        db.commit()
+
+        # The reader's language is a translation of the inner text,
+        # never a second way of narrating (ADR 0003).
+        reader_language = _reader_language(language)
+        scene_text = inner_text
+        if inner_text and reader_language != INNER_LANGUAGE:
+            translated = translate_text(inner_text, reader_language)
+            if translated:
+                scene_text = translated
+
+        generation_out = {
+            **generation, 'inner_text': inner_text,
+            'language': INNER_LANGUAGE, 'text': scene_text,
+        }
+        return NarrateSceneResponse(
+            episode_id=episode.id,
+            prompt=PromptResponse(**prompt)
+            if isinstance(prompt, dict) else prompt,
+            generation=GenerationResponse(**{
+                k: v for k, v in generation_out.items()
+                if k in GenerationResponse.model_fields
+            }),
+            time_register=register,
+            scene_text=scene_text,
+            narrative_so_far=assembled,
+        )
+    except SQLAlchemyError as exc:
+        db.rollback()
+        log.warning('narrate_scene failed: %s', exc)
         raise HTTPException(status_code=503, detail='mind persistence unavailable')
 
 
@@ -1080,32 +1362,111 @@ def perceive_interim(
             mind.body = project_body(
                 state, body_projection(db, payload.game_id))
 
-        perceived_n = skipped_n = 0
-        for event in (e.model_dump() for e in payload.events):
-            eid = event.get('id')
-            if eid and eid in felt:
-                skipped_n += 1
-                continue
-            tags = derive_tags(event)
-            data = flat_data(event)
-            meaning, _contact_w, body_hit = meaning_of(
-                tags, data, semantics
+        # ADR-0023: when the episode is open the events are lived NOW —
+        # they join the episode's events doc (a re-sent id supersedes its
+        # unresolved version, so the narrator reads the outcome) and
+        # annotate into perceived_day through the same pipeline the open
+        # runs, so the close consolidates the day whole. Without an open
+        # episode the light feed stands (pre-open Wave C choosing).
+        open_ep = (
+            db.query(Episode)
+            .filter_by(
+                game_id=payload.game_id,
+                character_id=character_id,
+                status='open',
             )
-            subjects = sorted(subject_tags(tags))
-            if subjects:
-                feed_event(
-                    db, mind, subjects, meaning,
-                    displays={
-                        s: (data.get('entity_name')
-                            or data.get('name') or s)
-                        for s in subjects
-                    },
+            .one_or_none()
+        )
+
+        perceived_n = skipped_n = 0
+        events_payload = [e.model_dump() for e in payload.events]
+        if open_ep is not None:
+            doc = list(open_ep.events or [])
+            annotated_ids = {
+                (item or {}).get('id')
+                for item in (open_ep.perceived_day or [])
+            }
+            appended = []
+            for event in events_payload:
+                eid = event.get('id')
+                if eid and eid in annotated_ids:
+                    # The resolved re-send: the events doc supersedes —
+                    # the narration opener reads the outcome — while the
+                    # perceived item stands: the sediment counted once.
+                    for i, existing in enumerate(doc):
+                        if (existing or {}).get('id') == eid:
+                            doc[i] = event
+                            break
+                    else:
+                        doc.append(event)
+                    skipped_n += 1
+                    continue
+                if eid and eid in felt:
+                    skipped_n += 1
+                    continue
+                doc.append(event)
+                appended.append(event)
+            if appended:
+                items = perceive_events(
+                    db, payload.game_id, mind, appended,
+                    character=payload.character,
+                    episode_idx=open_ep.episode_idx,
+                    felt_ids=felt,
+                    episode_date=open_ep.episode_date,
                 )
-            if body_hit:
-                acute_hit(mind.body, body_hit)
-            if eid:
-                felt.add(eid)
-            perceived_n += 1
+                open_ep.perceived_day = (
+                    open_ep.perceived_day or []) + items
+                # Memory stirs as the day lives (ADR-0023): what the new
+                # events call up must surface now — the warg signs at
+                # noon cannot wait for a morning that never knew them.
+                # The link is monotonic: once a memory is stirred it
+                # stays linked, whatever later passes score.
+                evoked = list(retrieve(
+                    db, mind, open_ep, open_ep.perceived_day))
+                have = {m.id for m in evoked}
+                keep = set()
+                for it in open_ep.perceived_day:
+                    keep.update(it.get('evoked') or [])
+                missing = keep - have
+                if missing:
+                    evoked += list(
+                        db.query(Memory)
+                        .filter(Memory.id.in_(missing))
+                        .all()
+                    )
+                open_ep.perceived_day = link_evoked(
+                    open_ep.perceived_day, evoked)
+                for event in appended:
+                    if event.get('id'):
+                        felt.add(event['id'])
+                perceived_n += len(appended)
+            open_ep.events = doc
+        else:
+            for event in events_payload:
+                eid = event.get('id')
+                if eid and eid in felt:
+                    skipped_n += 1
+                    continue
+                tags = derive_tags(event)
+                data = flat_data(event)
+                meaning, _contact_w, body_hit = meaning_of(
+                    tags, data, semantics
+                )
+                subjects = sorted(subject_tags(tags))
+                if subjects:
+                    feed_event(
+                        db, mind, subjects, meaning,
+                        displays={
+                            s: (data.get('entity_name')
+                                or data.get('name') or s)
+                            for s in subjects
+                        },
+                    )
+                if body_hit:
+                    acute_hit(mind.body, body_hit)
+                if eid:
+                    felt.add(eid)
+                perceived_n += 1
 
         counters['felt_event_ids'] = sorted(felt)
         mind.counters = counters
@@ -1115,6 +1476,8 @@ def perceive_interim(
             needs = refresh_state_needs(
                 db, payload.game_id, mind,
                 character_state(payload.character),
+                idx=(open_ep.episode_idx
+                     if open_ep is not None else None),
             )
         db.commit()
         return PerceiveResponse(

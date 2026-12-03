@@ -57,12 +57,20 @@ Which channel an item of the perceived day came from: the **world** (something t
 _Avoid_: origin, channel
 
 **Decision**:
-An act the Character chose, as opposed to what the world did to it: the pre-episode picking of each Situation's Interaction (ADR-0019), or any act the host records as chosen. As an Event source (`decision`) it is evidence of the Character's own agency; not a Kind — kinds name what happened, source says where it entered from.
+An act the Character chose, as opposed to what the world did to it: the picking of a Situation's Interaction (ADR-0019), or any act the host records as chosen — whoever drives the choosing, the Mind's own scoring or the player at the fork (ADR-0023), is the Host's business, not the Mind's. As an Event source (`decision`) it is evidence of the Character's own agency; not a Kind — kinds name what happened, source says where it entered from.
 _Avoid_: choice, option pick, action resolution
 
 **Ambience**:
 The world's own voice made into an Event — a resolved ambient situation the world fired for the Episode ("the wall that hums, night 1"), one Event per situation with its authored reading. A Moment-role Kind: it can take the Focus and it can call up a Musing, but it is world, not interiority — the inner voice is the Musing. Named 'moment' until #158.
 _Avoid_: moment (the old name; Moment is a Role, not this Kind), ambience as mood
+
+**Situation**:
+The world's demand for an answer, lived as an Event of its own — the standoff at the ford, the shelter offered at dusk. It arises regardless of what the Character answers, and it never carries the resolution: how it answered is an Outcome, and the choosing itself is never an Event — nobody lives a choice, they live what comes of it. A Moment-role Kind of world source.
+_Avoid_: fork (the Host's name for the pause it causes, not what the Mind lives), prompt, dilemma
+
+**Outcome**:
+How a Situation resolved, lived as an Event — the act with the Decision carried inside it ('she sleeps at the inn' implies the choosing without ever telling it). A Moment-role Kind whose Event source is `decision`: evidence of the Character's own agency. What the fused 'interaction' Kind held before the split (ADR-0023) — the situation's arising and its resolution were one Event then; they are narrated apart now, before and after the break.
+_Avoid_: interaction (the old fused Kind), result, consequence
 
 **Fate**:
 The Host's verdict on how an Episode ends, declared before the Episode is narrated, so the Mind knows the closing before it tells the stretch. Not the close's outcome, which records what was actually kept.

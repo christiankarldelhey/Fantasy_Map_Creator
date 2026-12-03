@@ -72,6 +72,8 @@ export interface TripDay {
   character_status?: 'alive' | 'dead'
   end_cause?: string | null
   created_at: string
+  status?: 'playing' | 'awaiting_choice' | 'ceded' | 'narrated' | 'completed' | null
+  live_state?: Record<string, unknown> | null
   places_interaction_id?: number | null
   rest_quality?: number | null
   shadow_effect?: number | null
@@ -86,6 +88,43 @@ export interface TripDay {
   top_p?: number | null
 }
 
+// ---------------------------------------------------------------------------
+// The live day (ADR-0023): the day is played in scenes, pausing at forks
+// ----------------------------------------------------------------------------
+export interface DayScene {
+  index: number
+  prose: string
+  timeRegister: string
+  eventIds: string[]
+  endsAtFork: boolean
+}
+
+export interface ForkOption {
+  interactionId: string
+  act: string | null
+  label: string | null
+  skill: string | null
+}
+
+export interface PendingFork {
+  forkIndex: number
+  situationId: string
+  encounterIndex: number | null
+  options: ForkOption[]
+}
+
+export type DayStatus = 'playing' | 'awaiting_choice' | 'ceded' | 'narrated' | 'completed'
+
+export interface DayPublicState {
+  status: DayStatus
+  scenes: DayScene[]
+  chapter: string
+  pendingFork: PendingFork | null
+  ceded: boolean
+  dayNumber: number
+  isLastDay: boolean
+}
+
 export function useTrips() {
   const trip = ref<Trip | null>(null)
   const days = ref<TripDay[]>([])
@@ -96,6 +135,9 @@ export function useTrips() {
   // daily quota. Stays true until the next reload — the quota only frees up
   // tomorrow, so there is nothing to re-check within the session.
   const quotaReached = ref(false)
+  // The day being played right now (ADR-0023) — null once it completes
+  // and joins the rows as a finished chapter.
+  const liveDay = ref<DayPublicState | null>(null)
   const { saveUserSettings } = useUserSettings()
 
   async function createTrip(params: {
@@ -128,10 +170,13 @@ export function useTrips() {
     generating.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<TripDay>(`/trips/${tripId}/days`, options)
-      days.value = [...days.value.filter((d) => d.day_number !== data.day_number), data]
-        .sort((a, b) => a.day_number - b.day_number)
-      return data
+      const { data } = await tripApi.post<DayPublicState>(`/trips/${tripId}/days`, options)
+      liveDay.value = data
+      // The row exists from the moment the day is born — reload so the
+      // geometry and the live state both reach the chapter view.
+      await getDays(tripId)
+      const row = days.value.find((d) => d.day_number === data.dayNumber)
+      return (row ?? {}) as TripDay
     } catch (err) {
       const data = axios.isAxiosError(err) ? err.response?.data : null
       if (data?.code === 'daily_quota_reached') {
@@ -161,6 +206,57 @@ export function useTrips() {
       throw err
     } finally {
       loading.value = false
+    }
+  }
+
+  async function chooseOption(tripId: string, dayNumber: number, interactionId: string, options: { language?: string } = {}): Promise<DayPublicState> {
+    generating.value = true
+    error.value = null
+    try {
+      const { data } = await tripApi.post<DayPublicState>(
+        `/trips/${tripId}/days/${dayNumber}/choose`,
+        { interaction_id: interactionId, ...options }
+      )
+      liveDay.value = data.status === 'completed' ? null : data
+      if (data.status === 'completed') await getDays(tripId)
+      return data
+    } catch (err) {
+      error.value = err instanceof Error ? err.message : i18n.global.t('errors.unknownError')
+      console.error('❌ Error choosing at fork:', err)
+      throw err
+    } finally {
+      generating.value = false
+    }
+  }
+
+  async function cedeDay(tripId: string, dayNumber: number, options: { language?: string } = {}): Promise<DayPublicState> {
+    generating.value = true
+    error.value = null
+    try {
+      const { data } = await tripApi.post<DayPublicState>(
+        `/trips/${tripId}/days/${dayNumber}/cede`,
+        options
+      )
+      liveDay.value = data.status === 'completed' ? null : data
+      if (data.status === 'completed') await getDays(tripId)
+      return data
+    } catch (err) {
+      error.value = err instanceof Error ? err.message : i18n.global.t('errors.unknownError')
+      console.error('❌ Error ceding the day:', err)
+      throw err
+    } finally {
+      generating.value = false
+    }
+  }
+
+  async function getDayState(tripId: string, dayNumber: number): Promise<DayPublicState | null> {
+    try {
+      const { data } = await tripApi.get<DayPublicState>(`/trips/${tripId}/days/${dayNumber}/state`)
+      liveDay.value = data.status === 'completed' ? null : data
+      return data
+    } catch (err) {
+      console.error('❌ Error loading day state:', err)
+      return null
     }
   }
 
@@ -217,8 +313,12 @@ export function useTrips() {
     generating,
     error,
     quotaReached,
+    liveDay,
     createTrip,
     generateDay,
+    chooseOption,
+    cedeDay,
+    getDayState,
     redoNarration,
     getDays,
     getTrip,

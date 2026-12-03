@@ -137,6 +137,27 @@ DEFAULT_KINDS = {
         'fields': ['place', 'name', 'subtype', 'description'],
         'subjects': ['place'],
     },
+    # 'situation' — the fork arising (ADR-0023): the world's demand for
+    # an answer, minted before any choice. The pre-fork scene ends on
+    # this beat; what the traveller answered is another event entirely.
+    'situation': {
+        'role': ROLE_MOMENT, 'source': SOURCE_WORLD,
+        'reading': 'declared',
+        'fields': ['situation_id', 'kind', 'form', 'entity',
+                   'entity_name', 'place'],
+        'subjects': ['entity', 'place'],
+    },
+    # 'outcome' — how a situation resolved: the traveller's own act,
+    # the choice carried inside what happened ('she sleeps at the inn')
+    # and never narrated itself. What was 'interaction' before the
+    # split (ADR-0023).
+    'outcome': {
+        'role': ROLE_MOMENT, 'source': SOURCE_DECISION,
+        'reading': 'declared',
+        'fields': ['outcome', 'provenance', 'entity', 'entity_name',
+                   'danger', 'after', 'shadow_delta'],
+        'subjects': ['entity', 'npc'],
+    },
     # 'ambience' — the world's own voice made into an Event: a resolved
     # ambient situation ("the wall that hums, night 1"). It was 'moment'
     # until #158 — the name competed with the inner voice it is not.

@@ -48,6 +48,17 @@ export function narrateEpisode(episodeId, language) {
 }
 
 /**
+ * Narrate one scene of an opened episode (ADR-0023). The host owns the
+ * cutting: event_ids of the scene's stretch, whether it ends suspended
+ * at a fork, whether it opens on a fork's resolution, and the chapter
+ * so far for continuity. Returns {scene_text, narrative_so_far,
+ * time_register, prompt, generation}.
+ */
+export function narrateScene(episodeId, body) {
+  return post(`/episodes/${episodeId}/narrate-scene`, body, NARRATE_TIMEOUT_MS);
+}
+
+/**
  * The pre-episode choosing (ADR-0019): hand the Mind each resolved
  * Situation's feasible Interactions, get one interaction_id per situation
  * back. Runs before open so outcomes land in the day itself — no

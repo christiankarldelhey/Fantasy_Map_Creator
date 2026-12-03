@@ -23,8 +23,13 @@ _NO_HOUR = float('inf')
 
 def _sort_key(beat):
     phase = _PHASE_ORDER.get(beat.get('phase'), 2)
+    # The night's rest closes the day: whatever clock it stamps (the
+    # overnight Situation resolves at midnight, the epilogue's rest
+    # carries none), it stands after every other beat of its phase.
+    if beat.get('act') == 'rest':
+        return (phase, _NO_HOUR, 1)
     hour = clock_hour(beat.get('hour'))
-    return (phase, hour if hour is not None else _NO_HOUR)
+    return (phase, hour if hour is not None else _NO_HOUR, 0)
 
 
 def _clauses(reading):
