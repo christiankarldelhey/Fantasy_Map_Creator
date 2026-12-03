@@ -20,7 +20,8 @@ from app.prompt.sections.encounters import (
     STAYS_MIN_INTENSITY, _describe_encounter)
 from app.prompt.sections.instructions import chapter_rules_section
 from app.prompt.sections.journey import (
-    destination_name, journey_context_section)
+    destination_name, journey_context_section,
+    special_instructions_section)
 from app.prompt.sections.timeline import timeline_section
 
 REGISTER_TEXT = {
@@ -104,6 +105,7 @@ def build_scene_prompt(
     trip=None,
     mind_block='',
     daylight=None,
+    day_number=None,
     is_first=True,
     is_last=True,
     ends_at_fork=False,
@@ -167,9 +169,19 @@ def build_scene_prompt(
         carries_stays=has_stays and opens_with is not None,
     )
 
+    # Day 1 opens the whole journey: the first stretch carries the same
+    # departure framing the batch chapter injects (SPECIAL INSTRUCTIONS)
+    # — an arrival/death closing is the host's to pass as `closing`.
+    special = (
+        special_instructions_section(
+            day_number, False, character_name(character), destination,
+            character.get('introduction_instructions'))
+        if is_first else '')
+
     user = (
         f"{mind_today_section(mind_block, character)}"
         f"{journey_context_section(destination)}"
+        f"{special}"
         f"{CONTINUATION.format(tail=continuation) if continuation else ''}"
         f"=== THE TIME OF THIS STRETCH ===\n"
         f"{REGISTER_TEXT[register]}\n\n"

@@ -1109,6 +1109,7 @@ def narrate_scene(
             trip=trip,
             mind_block=episode.lens_block or '',
             daylight=day.get('daylight'),
+            day_number=day.get('day_number'),
             is_first=payload.is_first,
             is_last=payload.is_last,
             ends_at_fork=payload.ends_at_fork,
@@ -1127,6 +1128,15 @@ def narrate_scene(
             else inner_text
         episode.narrative = assembled
         episode.narrative_language = INNER_LANGUAGE
+        # The last stretch closes the day's telling: flip the episode to
+        # 'narrated' as the batch narrate does. An episode left open is
+        # where the next day's interim /perceive pools its events — it
+        # binds the open episode by status alone — fusing two days into
+        # one skeleton (two camps, scrambled chronology).
+        if payload.is_last:
+            episode.narrated_at = datetime.now(timezone.utc)
+            if episode.status == 'open':
+                episode.status = 'narrated'
         db.commit()
 
         # The reader's language is a translation of the inner text,
