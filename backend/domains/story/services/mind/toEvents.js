@@ -222,8 +222,8 @@ export function climateEvents(day) {
       where: where(regionOf(day, phase)),
       // The chapter's weather prose IS the memory's reading (ADR-0016):
       // one verbalization, narrated and remembered alike.
-      reading: summariseWeather(records, rngOf(day))
-        ?? weatherReading(metrics),
+      reading: summariseWeather(records, rngOf(day), phase)
+        ?? weatherReading(metrics, rngOf(day), phase),
       ...(intensity ? { intensity } : {}),
       ...(tags.length ? { tags } : {}),
     });

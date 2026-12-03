@@ -98,6 +98,10 @@ def _event_beats(events, is_terminal):
         beats.append(_beat(
             phase, hour, kind, text=reading,
             light=when.get('light'),
+            # The traveller's act ('rest' = the night's sleep): it lets
+            # the timeline hold the overnight as the day's last beat
+            # whatever clock the event stamps.
+            act=data.get('act'),
             # Index into the events list — the perceived day mirrors it
             # 1:1, so an inner line's anchor lands on this beat.
             event_index=idx,

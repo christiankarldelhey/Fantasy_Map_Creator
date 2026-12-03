@@ -596,6 +596,22 @@ def test_the_night_is_named_by_what_it_is():
     assert 'NIGHT AT CAMP' not in user
 
 
+def test_the_nights_rest_closes_the_day():
+    """The overnight lands last whatever its stamped hour — the epilogue
+    mints the night's rest before the small-hours beats it must still
+    follow, so 'the day ends where it says it ends' holds: the traveller
+    sleeps after the watch, not before it."""
+    user = _prompt(events=[
+        {'type': 'outcome', 'act': 'rest',
+         'when': {'phase': 'night', 'hour': 24.0},
+         'data': {'reading': 'A night in the open lands: a careful fire'}},
+        {'type': 'ambience', 'when': {'phase': 'night', 'hour': 26.5},
+         'data': {'reading': 'a wake moved across the lake'}},
+    ])
+    assert user.index('A wake moved across the lake') \
+        < user.index('A night in the open lands')
+
+
 def test_light_turns_get_a_divider_between_beats():
     """The host's declared sky changes mark themselves (when.light): a
     17:42 in autumn is already night and the skeleton says so between
