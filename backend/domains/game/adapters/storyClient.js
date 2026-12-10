@@ -13,12 +13,35 @@ export {
   collectTravellerState,
   notableItemsOf,
 } from '../../story/services/narrator/travellerBlocks.js';
-export { loadRecentEncounterForms } from '../../story/services/narrator/tripHistory.js';
+export {
+  loadRecentEncounterForms,
+  loadPreviousDay,
+  loadRecentDayClimates,
+} from '../../story/services/narrator/tripHistory.js';
 export { narrateDay } from '../../story/services/narrator/narrateDay.js';
 export {
   closeEpisode,
   resetMind,
+  openEpisode,
+  narrateScene,
+  perceive,
+  choose,
 } from '../../story/services/mind/mindClient.js';
+export {
+  climateEvents,
+  climateStateEvents,
+  terrainEvents,
+  groundEvents,
+  encounterEvents,
+  placeEvents,
+  regionEvents,
+  waterEvents,
+  mealEvents,
+  restEvent,
+  ambienceEvents,
+} from '../../story/services/mind/toEvents.js';
+export { toOpenPayload } from '../../story/services/mind/toOpenPayload.js';
+export { slugify } from '../../story/services/naturalLanguage/text.js';
 export { loadTerrainPhrases } from '../../story/services/naturalLanguage/terrainPhrases.js';
 export {
   seasonOfDate,

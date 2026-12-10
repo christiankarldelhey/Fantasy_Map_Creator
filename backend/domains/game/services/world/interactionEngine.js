@@ -17,9 +17,9 @@ import pool from '../../../../db.js';
 import {
   choose as mindChoose,
   perceive as mindPerceive,
-} from '../../../story/services/mind/mindClient.js';
-import { solarKey } from '../../../story/services/naturalLanguage/daylight.js';
-import { slugify } from '../../../story/services/naturalLanguage/text.js';
+  solarKey,
+  slugify,
+} from '../../adapters/storyClient.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
 import { applyShelterChoice } from './tripDay.js';
 

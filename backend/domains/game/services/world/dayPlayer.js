@@ -36,8 +36,6 @@ import {
   perceive as mindPerceive,
   choose as mindChoose,
   closeEpisode as mindCloseEpisode,
-} from '../../../story/services/mind/mindClient.js';
-import {
   climateEvents,
   climateStateEvents,
   terrainEvents,
@@ -49,8 +47,8 @@ import {
   mealEvents,
   restEvent,
   ambienceEvents,
-} from '../../../story/services/mind/toEvents.js';
-import { toOpenPayload } from '../../../story/services/mind/toOpenPayload.js';
+  toOpenPayload,
+} from '../../adapters/storyClient.js';
 import { segmentDay } from './sceneSegments.js';
 import {
   ambientPools,

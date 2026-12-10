@@ -33,11 +33,11 @@ import {
   applyInventoryChanges,
   provisionForTrip,
 } from '../character/inventory.js';
-import { collectTravellerState } from '../../adapters/storyClient.js';
 import {
+  collectTravellerState,
   loadPreviousDay,
   loadRecentDayClimates,
-} from '../../../story/services/narrator/tripHistory.js';
+} from '../../adapters/storyClient.js';
 
 // ---------------------------------------------------------------------------
 // The heavy resolution — once, at nightfall, before the final scene
