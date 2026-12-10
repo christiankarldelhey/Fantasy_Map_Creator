@@ -11,12 +11,14 @@
 
 export {
   collectTravellerState,
-  closeEpisode,
-  loadRecentEncounterForms,
-  narrateDay,
   notableItemsOf,
+} from '../../story/services/narrator/travellerBlocks.js';
+export { loadRecentEncounterForms } from '../../story/services/narrator/tripHistory.js';
+export { narrateDay } from '../../story/services/narrator/narrateDay.js';
+export {
+  closeEpisode,
   resetMind,
-} from '../../story/services/narrator/index.js';
+} from '../../story/services/mind/mindClient.js';
 export { loadTerrainPhrases } from '../../story/services/naturalLanguage/terrainPhrases.js';
 export {
   seasonOfDate,

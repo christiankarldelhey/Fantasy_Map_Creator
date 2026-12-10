@@ -101,11 +101,6 @@ const ROADS_QUERY = `
 let roadNetworkCache = null;
 let roadNetworkLoading = null;
 
-export function resetRoadNetworkCache() {
-  roadNetworkCache = null;
-  roadNetworkLoading = null;
-}
-
 export async function getRoadNetwork() {
   if (roadNetworkCache) return roadNetworkCache;
   if (roadNetworkLoading) return roadNetworkLoading;

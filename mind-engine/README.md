@@ -80,4 +80,3 @@ any failure.
 ## Tools
 
 - `pytest` — the test suite (run the touched module's tests first).
-- `scripts/replay_days.py` — replay recorded trip days through the Mind, no UI.

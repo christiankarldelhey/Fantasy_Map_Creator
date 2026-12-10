@@ -143,51 +143,6 @@ router.get('/profile', async (req, res, next) => {
   }
 });
 
-// GET /api/dem/stats
-// Get DEM statistics
-router.get('/stats', async (req, res, next) => {
-  try {
-    const query = `
-      SELECT 
-        (ST_SummaryStats(rast)).*,
-        ST_Width(rast) as width,
-        ST_Height(rast) as height,
-        ST_ScaleX(rast) as pixel_width,
-        ST_ScaleY(rast) as pixel_height
-      FROM dem_elevation
-      LIMIT 1;
-    `;
-    
-    const result = await pool.query(query);
-    
-    if (result.rows.length === 0) {
-      return res.status(404).json({ 
-        error: 'DEM not found. Please generate the DEM first.' 
-      });
-    }
-    
-    const stats = result.rows[0];
-    
-    res.json({
-      count: stats.count,
-      sum: stats.sum,
-      mean: Math.round(stats.mean),
-      stddev: Math.round(stats.stddev),
-      min: Math.round(stats.min),
-      max: Math.round(stats.max),
-      dimensions: {
-        width: stats.width,
-        height: stats.height,
-        pixelWidth: stats.pixel_width,
-        pixelHeight: stats.pixel_height
-      },
-      unit: 'meters'
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
 // Helper functions
 
 function isValidCoordinate(coordinate) {

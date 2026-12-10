@@ -157,8 +157,6 @@ una opción; el host elige; el Mind devuelve los `commands` de esa opción como
 
 - **Tests**: `cd mind-engine && pytest` — 45 archivos, ~285 tests (percepción,
   memoria, needs, detectors, reflection, director, Lens, Studio API, etc.).
-- `scripts/replay_days.py`: reproduce días grabados (`trip_days.mind_open/close`)
-  por el pipeline del Mind sin UI.
 - `scripts/seed_nl_pack.py`: siembra el pack NL por defecto.
 - LLM: Groq con cadena de fallback de modelos y hasta 3 keys; rotación de
   temperatura por día (anti-repetición). Evals narrativas post-generación.

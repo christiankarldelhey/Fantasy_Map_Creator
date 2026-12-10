@@ -264,29 +264,6 @@ Response:
 }
 ```
 
-**Get DEM statistics**:
-```bash
-curl "http://localhost:5000/api/dem/stats"
-```
-
-Response:
-```json
-{
-  "count": 48000000,
-  "sum": 45678912345,
-  "mean": 952,
-  "stddev": 487,
-  "min": 0,
-  "max": 4387,
-  "dimensions": {
-    "width": 8000,
-    "height": 6000,
-    "pixelWidth": 0.00225,
-    "pixelHeight": -0.00225
-  },
-  "unit": "meters"
-}
-```
 
 ## Troubleshooting
 

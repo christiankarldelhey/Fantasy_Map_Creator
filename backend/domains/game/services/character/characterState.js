@@ -150,13 +150,13 @@ export const TUNING = {
 };
 
 // Encounter form classification (from the encounter_forms table)
-export const COMBAT_FORMS = ['attacks'];
-export const TENSION_FORMS = ['stalks', 'watches', 'drifts_closer'];
+const COMBAT_FORMS = ['attacks'];
+const TENSION_FORMS = ['stalks', 'watches', 'drifts_closer'];
 // Friendly dialogue forms: a warm exchange with a good being eases the spirit.
-export const FRIENDLY_TALK_FORMS = ['brief_exchange', 'aid_or_trade'];
+const FRIENDLY_TALK_FORMS = ['brief_exchange', 'aid_or_trade'];
 // Intelligent, potentially-good entity types eligible for friendly-talk relief.
 // Only counts when the entity's shadow_weight <= 0 (i.e. not an evil variant).
-export const GOOD_INTELLIGENT_TYPES = ['elves', 'dwarves', 'hobbits', 'humans', 'maiar'];
+const GOOD_INTELLIGENT_TYPES = ['elves', 'dwarves', 'hobbits', 'humans', 'maiar'];
 
 // Region cultural families that dampen the shadow→spawn loop (friendly land).
 // Values match regions.cultural_family in the database.
@@ -167,10 +167,10 @@ export const FRIENDLY_FAMILIES = [
 ];
 // Region cultural families considered hostile (raise shadow per day).
 // All enemy regions in the DB use the 'enemy' family.
-export const ENEMY_FAMILIES = ['enemy'];
+const ENEMY_FAMILIES = ['enemy'];
 // Region NAMES treated as enemy territory even when their cultural_family is
 // not 'enemy' (e.g. Moria is 'dwarven' but is a place of dread).
-export const ENEMY_REGION_NAMES = ['moria'];
+const ENEMY_REGION_NAMES = ['moria'];
 
 // Inhabited location types with a roof, a well and a market. Used for indoor
 // rest, for refilling the flask and for restocking provisions.
@@ -180,12 +180,12 @@ export const SETTLEMENT_TYPES = [
 ];
 // A settlement passed within this distance of the day's leg is close enough
 // to step into for water and provisions.
-export const SETTLEMENT_RESUPPLY_KM = 5;
+const SETTLEMENT_RESUPPLY_KM = 5;
 
 // Named locations (by id) that act as elven sanctuaries: a night here fully
 // restores energy (bypassing the soft cap) and strongly relieves shadow.
 // Imladris (Rivendell), Caras Galadhon + Cerin Amroth (Lórien), Mithlond.
-export const SANCTUARY_LOCATION_IDS = [472, 536, 493, 482];
+const SANCTUARY_LOCATION_IDS = [472, 536, 493, 482];
 
 // ---------------------------------------------------------------------------
 // Clamp helpers (energy: cannot exceed 100; shadow: floor at 0)
@@ -363,7 +363,7 @@ export function sumShadowWeight(encounters) {
 /** Diminishing shadow_weight: the day's worst horror counts in full, each
  * additional positive-weight encounter at ENCOUNTER_SHADOW_FALLOFF.
  * Negative weights (merciful beings) never diminish. */
-export function sumShadowWeightDiminished(encounters) {
+function sumShadowWeightDiminished(encounters) {
   const weights = (encounters || [])
     .map((e) => e?.entity?.shadow_weight)
     .filter((w) => Number.isFinite(w));
