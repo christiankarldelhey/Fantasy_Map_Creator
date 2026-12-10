@@ -40,6 +40,22 @@ Python service).
 phase (see plan's "Open questions" — flagged as duplication debt for when a
 physical split happens).
 
+## Routes validate and respond; SQL lives in services
+
+A route file's job is the HTTP seam: read params, validate, authenticate,
+call a service, shape the response. It does not write SQL. Queries live in
+`services/` modules — often a dedicated `*Reads.js` (see
+`game/services/world/tripHistoryReads.js` for the pattern) — with names that
+say what they fetch, so the same question is asked in exactly one place and
+can be tested without standing up Express.
+
+This is enforced with a ratchet, not a big-bang refactor:
+`backend/tests/route-sql-ratchet.test.js` counts direct
+`pool.query`/`client.query` calls inside `*/routes/*.js` and fails if the
+count goes **up**. Any PR that moves queries out of a route lowers the cap
+in the same commit. When you touch a route, move its queries — `trips.js`
+is the first customer, since the narration-flow work is already there.
+
 ## Known ownership debt (tracked, not blocking)
 
 - `game/services/world/{encounters.js,interactionResolver.js,
