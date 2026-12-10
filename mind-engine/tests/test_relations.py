@@ -716,8 +716,10 @@ def test_the_prompt_marks_what_it_voiced():
          'affection': 0.9},
     )
     episode = SimpleNamespace(
-        brief=None, perceived_day=[], episode_idx=10)
-    _merged_beats(session, episode, SimpleNamespace(character_id=char))
+        brief=None, perceived_day=[], episode_idx=10,
+        game_id='middle_earth', needs_active=[])
+    _merged_beats(session, episode,
+                  SimpleNamespace(character_id=char, wiring=None))
     rel = session.query(Relation).filter_by(
         character_id=char, subject='tag:drink:waterskin').one()
     assert rel.last_surfaced_episode == 10

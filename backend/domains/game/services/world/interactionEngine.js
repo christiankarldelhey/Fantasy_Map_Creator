@@ -27,7 +27,7 @@ import { applyShelterChoice } from './tripDay.js';
 // Fetch + feasibility (host-owned per ADR-0019)
 // ---------------------------------------------------------------------------
 
-async function fetchInteractions({ placesNarrationId = null, entitiesNarrationId = null }) {
+export async function fetchInteractions({ placesNarrationId = null, entitiesNarrationId = null }) {
   const col = placesNarrationId ? 'places_narration_id' : 'entities_narration_id';
   const id = placesNarrationId ?? entitiesNarrationId;
   const { rows } = await pool.query(
@@ -179,7 +179,7 @@ function applyShelterOutcome(day, outcome) {
 // would fragment the mind's Relations and tag space.
 
 // The night's own Situation — what the place itself offers at sleep.
-function overnightPool(day) {
+export function overnightPool(day) {
   const id = day.overnight_interaction?.id;
   if (!id) return null;
   return {
@@ -200,7 +200,7 @@ function overnightPool(day) {
 // themselves contest only at the shelter window (every authored contact
 // fork is a "stay the night or walk on" offer — nothing to decide at
 // 10am on the road).
-function contactPools(day) {
+export function contactPools(day) {
   return (day.encounters || [])
     .filter((e) => e.interaction?.dialogue_content?.id
       && e.interaction?.dialogue_content?.situation_id)
@@ -242,7 +242,7 @@ const PHASE_HOUR = { morning: 9, afternoon: 15, night: 21 };
 // The land's voice: region ambient situations gated by the day's tag set.
 // Option tags are gates here (the option only speaks when the day carries
 // its tag) — the old favoured/untagged rule becomes the feasible set.
-function ambientPools(day) {
+export function ambientPools(day) {
   return (day.ambient_situations || [])
     .filter((s) => s.situation_id && s.record_id)
     .map((s) => ({
@@ -297,7 +297,7 @@ function ambientPools(day) {
 // The Condition the next pool is read against: start state plus the deltas
 // the picks so far declared. resolveDayState computes the true end-of-day
 // numbers later; this is the honest mid-day projection.
-function projectCondition(startState) {
+export function projectCondition(startState) {
   const p = {};
   for (const [k, v] of Object.entries(startState || {})) {
     if (typeof v === 'number' || typeof v === 'string') p[k] = v;
@@ -305,7 +305,7 @@ function projectCondition(startState) {
   return p;
 }
 
-function applyConditionDeltas(projected, effects) {
+export function applyConditionDeltas(projected, effects) {
   for (const e of effects || []) {
     if (e.type === 'coins' && Number.isFinite(e.amount)) {
       projected.coins = Math.max(0, (projected.coins ?? 0) + e.amount);
@@ -326,6 +326,67 @@ function applyConditionDeltas(projected, effects) {
 // Envelope vocabulary rides flat (act/intensity/reading/tags); data
 // holds what the kind owns — the subject entity, the outcome, the
 // body after it landed, and the host ids as provenance.
+// The situation arising — the fork as an event of the day (ADR-0023).
+// What demands an answer is itself something lived: the standoff at the
+// ford, the innkeeper's offer at dusk. It is minted upfront, before any
+// choice — the world presents itself regardless of what the traveller
+// does about it — and it never carries the resolution: the outcome is
+// another event, and the choosing itself is never narrated. The pre-fork
+// scene ends on this beat; its intensity is what thickens that scene's
+// time.
+export function situationEvent(day, pool_) {
+  const when = {};
+  if (pool_.hour != null) when.hour = pool_.hour;
+  if (pool_.phase != null) when.phase = pool_.phase;
+  const light = solarKey(when.hour, day?.daylight)
+    ?? (when.phase === 'night' ? 'night' : null);
+  if (light) when.light = light;
+  const dc = pool_.encounter?.interaction?.dialogue_content;
+  // The framing text: contacts carry the authored tension of the
+  // standoff; ambient voices and the shelter window are thinner in the
+  // seeds — the structure (place, kind, subject) is what the narrator
+  // renders the arising from until the seeds grow their framing.
+  const entity = pool_.subject?.startsWith('entity:')
+    ? pool_.subject.slice(7) : null;
+  // The framing text: only what is genuinely the standoff's own — the
+  // authored tension or the npc's attitude. The prose_hint, the entity
+  // name and the place slug are the encounter's voice, not the
+  // situation's: they already render inside the encounter's own beat,
+  // and the slug is not prose at all — borrowing them told the same
+  // line twice in the chapter's prompt (or leaked a seed key into it).
+  // Where the seeds are thin the arising carries no reading; the
+  // narrator renders it from structure until the seeds grow framing.
+  const framed = dc?.tension ?? dc?.npc_attitude ?? null;
+  const reading = typeof framed === 'string'
+    ? framed
+    : framed?.en ?? framed?.es ?? null;
+  return {
+    id: `d${day.day_number}:sit:${pool_.situation_id}`,
+    type: 'situation',
+    when,
+    where: {
+      ...(day.regions?.[0]?.name ? { region: day.regions[0].name } : {}),
+      ...(pool_.placeSlug ? { place: pool_.placeSlug } : {}),
+    },
+    intensity: pool_.encounter?.interaction?.intensity ?? undefined,
+    reading: reading || undefined,
+    data: omitNil({
+      situation_id: pool_.situation_id,
+      kind: pool_.kind,
+      form: pool_.encounter?.interaction?.form ?? null,
+      entity,
+      entity_name: pool_.encounter?.entity?.name ?? null,
+      place: pool_.placeSlug ?? null,
+    }),
+  };
+}
+
+function omitNil(obj) {
+  return Object.fromEntries(
+    Object.entries(obj || {}).filter(([, v]) => v != null)
+  );
+}
+
 export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after = null) {
   const data = {
     outcome: outcomeKey,
@@ -363,7 +424,7 @@ export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after
   if (light) when.light = light;
   return {
     id: `d${day.day_number}:sit:${pool_.situation_id}:${interaction.id.split(':').pop()}`,
-    type: 'interaction',
+    type: 'outcome',
     when,
     // The wire omits what it does not say — null channels never ship.
     where: {
@@ -374,13 +435,11 @@ export function outcomeEvent(day, pool_, interaction, outcomeKey, outcome, after
     // The choice's own force wins; a row that declares none inherits
     // how hard the meeting hit (#184).
     intensity: interaction.intensity ?? pool_.encounter?.interaction?.intensity ?? undefined,
-    // The event reads whole on its own: the situation's own lead-in
-    // ('he saw them before they saw him…') opens, the outcome resolves —
-    // a bare 'Takes the ford upstream.' is a memory with no subject.
-    reading: [
-      pool_.encounter?.interaction?.dialogue_content?.npc_attitude,
-      outcome?.text?.en,
-    ].filter(Boolean).join(' ') || undefined,
+    // The resolution only — the situation that demanded it is its own
+    // event now, narrated before the break. What happened carries the
+    // choice inside it ('she sleeps at the inn' — the choosing itself
+    // is never told).
+    reading: outcome?.text?.en ?? outcome?.text?.es ?? undefined,
     // Tone (#184): an authored felt on the interaction row wins; else
     // the contact record's own felt:* tag speaks for the meeting. The
     // act itself rides the envelope — no 'tag:<act>' duplicate.
@@ -410,7 +469,7 @@ function contactFelt(pool_) {
 // The shared part of an options situation — sit-level commands were
 // replicated into every option's effects at backfill; their intersection
 // is the gift the traveller receives no matter which way the scene plays.
-function sharedEffects(rows) {
+export function sharedEffects(rows) {
   const lists = rows.map((r) => r.outcomes?.success?.effects ?? []);
   if (!lists.length || lists.some((l) => !l.length)) return [];
   const key = (e) => JSON.stringify(e);

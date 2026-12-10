@@ -434,6 +434,11 @@ test('simulateNightEncounters assigns mid_night timing to nocturnal beasts', () 
   assert.equal(result.encounters[0].night_timing, 'mid_night');
   assert.equal(result.encounters[0].entity.name, 'Wolves');
   assert.equal(result.encounters[0].hour, '02:30');
+  // The hour of record stays monotonic past midnight: 26.5 is the small
+  // hours at the END of the day. Wrapped to 2.5 it reads as before dawn —
+  // a fork there cuts the day before it begins and the whole march falls
+  // behind the fork (the day the bear ate).
+  assert.equal(result.encounters[0].hour_float, 26.5);
 });
 
 // ---------------------------------------------------------------------------

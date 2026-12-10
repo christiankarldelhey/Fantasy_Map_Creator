@@ -47,6 +47,12 @@ concepts:
   Decision:
     stage: contract
     lives_in: mind.episodes.decisions
+  Situation:
+    stage: contract
+    lives_in: 'wire events[] (type: situation) — the fork arising, before any answer'
+  Outcome:
+    stage: contract
+    lives_in: 'wire events[] (type: outcome, source: decision) — the resolution, the choice inside it'
   Perceived day:
     stage: perception
     lives_in: mind.episodes.perceived_day

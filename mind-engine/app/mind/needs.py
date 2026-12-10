@@ -49,7 +49,11 @@ def _phrase(key, subject=None, urgency=0.0, idx=0, wiring=None,
         options = phrases(NEED_PHRASE_PREFIX + 'thread', session, game_id)
     if not options:
         return key
-    return options[idx % len(options)].format(
+    # Mid-day the refresh runs inside the open episode — there is no
+    # closed-episode index to rotate by yet, and None must not explode:
+    # the first voice stands in until the episode has a number.
+    rot = idx if idx is not None else 0
+    return options[rot % len(options)].format(
         subject=subject or 'something unresolved'
     )
 

@@ -30,6 +30,8 @@ const TEMPERATURE_BANDS = [
   ] },
   { below: 29, phrase: 'warm', phrases: [
     'warm', 'a warm sun', 'warm and bright',
+  ], nightPhrases: [
+    'warm', 'a warm night', 'warm and still',
   ] },
   { below: Infinity, phrase: 'hot', phrases: [
     'hot', 'a parching heat', 'heat that does not relent',
@@ -42,6 +44,8 @@ const CLOUD_BANDS = [
   ] },
   { below: 60, phrase: 'partly cloudy', phrases: [
     'partly cloudy', 'a sky of drifting cloud', 'sun and moving cloud',
+  ], nightPhrases: [
+    'partly cloudy', 'a sky of drifting cloud', 'moving cloud',
   ] },
   { below: 90, phrase: 'mostly overcast', phrases: [
     'mostly overcast', 'a low grey sky', 'a sky of gathering grey',
@@ -91,28 +95,33 @@ const WINDY_PHRASES = [
   'a whistling wind',
 ];
 
-/** First band whose threshold the value falls under, or null for missing data. */
-function bandPhrase(bands, value, rng = Math.random) {
+// Phrases that name the sun belong to daylight: a night reading draws
+// from `nightPhrases` where the band declares them — the same aggregate
+// must never wake the sun after dark (a 'sun' beat landing after the
+// night's rest reads to the narrator as a new day starting).
+function bandPhrase(bands, value, rng = Math.random, night = false) {
   if (value == null) return null;
   for (const b of bands) {
     if (value < b.below) {
-      return Array.isArray(b.phrases) && b.phrases.length > 0
-        ? b.phrases[Math.floor(rng() * b.phrases.length)]
+      const pool = (night && b.nightPhrases) || b.phrases;
+      return Array.isArray(pool) && pool.length > 0
+        ? pool[Math.floor(rng() * pool.length)]
         : b.phrase;
     }
   }
   return null;
 }
 
-export function summariseWeather(records, rng = Math.random) {
+export function summariseWeather(records, rng = Math.random, phase = null) {
+  const night = phase === 'night';
   const meanTemp = meanOf(records.map((w) => w.temperature_2m));
   const meanCloud = meanOf(records.map((w) => w.cloud_cover));
   const meanWind = meanOf(records.map((w) => w.wind_speed_10m));
   const totalPrec = sumOf(records.map((w) => w.precipitation || 0));
 
   const parts = [
-    bandPhrase(TEMPERATURE_BANDS, meanTemp, rng),
-    bandPhrase(CLOUD_BANDS, meanCloud, rng),
+    bandPhrase(TEMPERATURE_BANDS, meanTemp, rng, night),
+    bandPhrase(CLOUD_BANDS, meanCloud, rng, night),
     meanWind != null && meanWind > WINDY_SPEED_MIN ? pick(WINDY_PHRASES, rng) : null,
   ].filter(Boolean);
 
@@ -149,7 +158,7 @@ export function collectClimateNotesByPhase(climateArray, moon = null, rng = Math
 
   for (const phase of NARRATIVE_PHASES) {
     if (!byPhase[phase].length) continue;
-    let summary = summariseWeather(byPhase[phase], rng);
+    let summary = summariseWeather(byPhase[phase], rng, phase);
     if (phase === 'night' && summary && moon) {
       const meanCloud = meanOf(byPhase.night.map((w) => w.cloud_cover));
       const moonPhrase = formatMoonNightPhrase(moon, meanCloud);
@@ -359,10 +368,11 @@ export function weatherTags(data = {}) {
  * One-line reading of an aggregated climate event — the deterministic
  * band composition the mind used to perform itself.
  */
-export function weatherReading(data = {}, rng = Math.random) {
+export function weatherReading(data = {}, rng = Math.random, phase = null) {
+  const night = phase === 'night';
   const parts = [
-    bandPhrase(TEMPERATURE_BANDS, data.temperature_2m, rng),
-    bandPhrase(CLOUD_BANDS, data.cloud_cover, rng),
+    bandPhrase(TEMPERATURE_BANDS, data.temperature_2m, rng, night),
+    bandPhrase(CLOUD_BANDS, data.cloud_cover, rng, night),
   ];
   const wind = data.wind_speed_10m;
   if (wind != null && wind > WINDY_SPEED_MIN) parts.push('windy');

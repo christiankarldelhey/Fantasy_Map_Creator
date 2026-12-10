@@ -37,6 +37,12 @@ import {
   provisionForTrip,
 } from '../services/character/inventory.js';
 import { checkDailyDayQuota } from '../services/dayQuota.js';
+import {
+  createDaySession,
+  chooseInSession,
+  cedeInSession,
+  publicState as publicStateOf,
+} from '../services/world/daySession.js';
 
 const router = express.Router();
 
@@ -376,262 +382,127 @@ router.post('/:id/days', authenticateToken, async (req, res, next) => {
       return res.status(409).json({ error: 'Trip is already complete; no more days to generate' });
     }
 
-    const END_CAUSE_MAP = {
-      slain: 'slain',
-      dead_exhaustion: 'exhaustion',
-      dead_shadow: 'shadow',
-    };
-
-    // --- Journey persistence: compute the day's energy/shadow deltas ---
-    // (recovery from the resolved night + today's costs; shadow from the
-    //  night's shadow_effect + each encounter's shadow_weight + region family)
-    let characterState = null;
-    let equipmentState = null;
-    let endFate = null;
-    let newEnergy = openingEnergy;
-    let newShadow = openingShadow;
-    let fate = { fate: 'living', status: 'active', halted: false };
-    let dayEvents = [];
-    let meals = [];
-    let resolution = null;
-    let effects = null;
-
-    // Interaction engine (ADR-0019): the day's resolved Situations choose
-    // their Interactions BEFORE the day resolves — ambient voices,
-    // contacts, dusk offers, the night itself. Mind-weighted when the
-    // traveller has one; the land draws at random when it doesn't.
-    await resolveDayChoices(day, {
-      characterId: trip.character_id ?? null,
-      startState: startState ?? {},
-      rng: day.rng,
-    });
-
-    if (trip.character_id) {
-      const inventoryRows = await loadInventory(trip.character_id);
-      effects = aggregateEffects(inventoryRows);
-
-      // Baseline resolution: the day as generated and chosen — the
-      // night's situation and any dusk shelter offer already landed
-      // via resolveDayChoices; resolveDayState turns it into Condition.
-      resolution = resolveDayState({
-        day,
-        startState,
-        effects,
-        inventoryRows,
-      });
-
-      const refreshResolution = () => {
-        newEnergy = resolution.newEnergy;
-        newShadow = resolution.newShadow;
-        fate = resolution.fate;
-        dayEvents = resolution.dayEvents;
-        meals = resolution.meals || [];
-        day.meals = meals;
-        // How the night was secured (paid bed, charity plea, turned away)
-        // rides on the day so toEvents' rest event can tell it.
-        day.lodging = resolution.lodging;
-        // A forced halt marks the night's rest: the day ended early
-        // because the body said so, not the clock.
-        day.halt = resolution.halted;
-      };
-      refreshResolution();
-
-      ({ characterState, equipmentState, fate: endFate } = await collectTravellerState({
-        characterId: trip.character_id,
-        tripId: trip.id,
-        energy: newEnergy,
-        shadow: newShadow,
-        wounded: resolution.conditions?.wounded,
-        sick: startState?.sick ?? false,
-        fate: fate.fate,
-        meanTemperature: resolution.meanTemperature,
-        coldShift: effects.coldShift,
-        rations: effects.rations,
-        daysWithoutFood: resolution.food.newDaysWithoutFood,
-        daysWithoutWater: resolution.water.newDaysWithoutWater,
-        waterHeld: resolution.water.waterAfter,
-        waterCapacity: effects.waterCapacity,
-        flaskFrozen: resolution.flaskFrozen,
-        coins: resolution.lodging.coinsAfter,
-        turnedAway: resolution.lodging.turnedAway,
-        notableItems: resolution.notableItems,
-      }));
-    }
-
-    // Generate AI narrative (optional, if API key is configured). Provider and
-    // sampling params rotate per day; capture what was actually used.
-    const { prompt, generation, mind_episode_id, mind_open, mind_off } = await narrateDay({
-      day,
+    // ADR-0023: the day is played in scenes. The machine walks from dawn —
+    // narrating, pausing at forks for the player, resolving what no one
+    // needs to choose — and the row is born living. When the road never
+    // asks anything, the day completes inside this same request.
+    const { publicState } = await createDaySession({
       trip,
+      day,
       character,
       language: language || 'english',
-      characterState,
-      equipmentState,
-      fate: endFate,
+      startState: startState ?? {},
+      rng,
+      userId: req.userId,
+      encounteredEntities,
+      usedRegionDescriptions,
+      usedTerrainPhrases,
     });
 
-    if (trip.character_id && resolution) {
-      // Persist state and inventory changes — after any dusk decision,
-      // so what lands is the night that actually happened.
-      await applyDayState({
-        characterId: trip.character_id,
-        tripId: trip.id,
-        dayNumber: day.day_number,
-        energy: newEnergy,
-        shadow: newShadow,
-        note: resolution.note,
-        fate: fate.fate === 'living' ? null : fate.fate,
-        restedWell: resolution.restedWell,
-        fatigue: resolution.conditions?.fatigue,
-        wounded: resolution.conditions?.wounded,
-      });
-      await applyInventoryChanges({
-        characterId: trip.character_id,
-        consumedRation: resolution.food.consumed,
-        foodItemIds: resolution.food.itemIds,
-        waterAfter: resolution.water.waterAfter,
-        containerRowId: effects.containerRowId,
-        coinsAfter: resolution.lodging.coinsAfter,
-        daysWithoutFood: resolution.food.newDaysWithoutFood,
-        daysWithoutWater: resolution.water.newDaysWithoutWater,
-        grants: resolution.grants,
-      });
+    res.status(201).json(publicState);
+  } catch (error) {
+    next(error);
+  }
+});
 
-      // Passing an inhabited settlement restocks the pack, so a long journey
-      // is survivable as long as it is routed through inhabited land. Runs
-      // after the day's meals are deducted so the top-up reflects what is left.
-      if (!fate.halted && passedSettlement(day)) {
-        await provisionForTrip(trip.character_id);
-      }
+// ---------------------------------------------------------------------------
+// POST /api/trips/:id/days/:dayNumber/choose — the player at the fork.
+// The choice is permanent the moment it lands: resolve, sediment, play on.
+// ---------------------------------------------------------------------------
+router.post('/:id/days/:dayNumber/choose', authenticateToken, async (req, res, next) => {
+  try {
+    const tripRes = await pool.query('SELECT * FROM trips WHERE id = $1', [req.params.id]);
+    if (!tripRes.rows.length) return res.status(404).json({ error: 'Trip not found' });
+    const trip = tripRes.rows[0];
+    const dayNumber = parseInt(req.params.dayNumber, 10);
 
-      if (fate.halted) {
-        const endCause = END_CAUSE_MAP[fate.fate] || null;
-        await pool.query(
-          "UPDATE trips SET status = 'dead', end_cause = $1, ended_at = NOW() WHERE id = $2",
-          [endCause, trip.id]
-        );
-      }
-    }
-    const narrative = generation.text;
-
-    // Persist only the user prompt text (system prompt lives in code)
-    const promptText = prompt.user;
-
-    const insertRes = await pool.query(
-      `INSERT INTO trip_days
-         (trip_id, day_number, date, start_lng, start_lat, end_lng, end_lat,
-          distance_km, walking_hours, geometry, regions, terrain_phrases, biomes, altitude,
-          road_types, locations, climate, encounters, prompt, narrative, is_last_day,
-          overnight_location, elevation_profile, places_narration_id, rest_quality, shadow_effect,
-          energy_start, energy_end, shadow_start, shadow_end,
-          ia_provider, temperature, frequency_penalty, presence_penalty, top_p, meals, mind_open)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37)
-       RETURNING *`,
-      [
-        trip.id,
-        day.day_number,
-        day.date,
-        day.start[0], day.start[1],
-        day.end[0], day.end[1],
-        day.distance_km,
-        day.walking_hours,
-        JSON.stringify(day.geometry),
-        JSON.stringify(day.regions),
-        day.terrain_phrases ? JSON.stringify(day.terrain_phrases) : null,
-        JSON.stringify(day.biomes),
-        JSON.stringify(day.altitude),
-        JSON.stringify(day.road_types),
-        JSON.stringify(day.locations),
-        day.climate ? JSON.stringify(day.climate) : null,
-        JSON.stringify(day.encounters),
-        promptText,
-        narrative,
-        day.is_last_day || false,
-        day.overnight_location ? JSON.stringify(day.overnight_location) : null,
-        day.elevation_profile ? JSON.stringify(day.elevation_profile) : null,
-        day.overnight_interaction?.id ?? null,
-        day.overnight_interaction?.rest_quality ?? null,
-        day.overnight_interaction?.shadow_effect ?? null,
-        openingEnergy,
-        newEnergy,
-        openingShadow,
-        newShadow,
-        generation.ia_provider,
-        generation.temperature,
-        generation.frequency_penalty,
-        generation.presence_penalty,
-        generation.top_p,
-        JSON.stringify(meals),
-        mind_open
-          ? JSON.stringify(mind_open)
-          : mind_off
-            ? JSON.stringify({ status: 'off', ...mind_off })
-            : null,
-      ]
+    const dayRes = await pool.query(
+      'SELECT * FROM trip_days WHERE trip_id = $1 AND day_number = $2',
+      [trip.id, dayNumber]
     );
-
-    // Advance the trip's current_day if we generated the next sequential day
-    if (dayNumber > trip.current_day) {
-      await pool.query('UPDATE trips SET current_day = $1 WHERE id = $2', [dayNumber, trip.id]);
+    if (!dayRes.rows.length) return res.status(404).json({ error: 'Day not found' });
+    const row = dayRes.rows[0];
+    if (row.status !== 'awaiting_choice') {
+      return res.status(409).json({ error: `Day is ${row.status}; no fork is waiting` });
+    }
+    const { interaction_id } = req.body || {};
+    if (!interaction_id) {
+      return res.status(400).json({ error: 'interaction_id is required' });
     }
 
-    // C30: the player's world clock moves to the day just lived — the
-    // next journey starts where the world was left. GREATEST keeps a
-    // replayed or out-of-order day from dragging the present backwards.
-    await pool.query(
-      `UPDATE users SET world_date = GREATEST(world_date, $1::date)
-       WHERE id = $2`,
-      [day.date, req.userId]
-    );
-
-    // Update encountered entities array with new entities from this day
-    const newEntityIds = day.encounters
-      .map(e => e.entity?.id)
-      .filter(id => id); // filter out null/undefined
-    const updatedEncounteredEntities = [...new Set([...encounteredEntities, ...newEntityIds])]; // deduplicate
-    
-    await pool.query(
-      'UPDATE trips SET encountered_entities = $1, used_region_descriptions = $2, used_terrain_phrases = $3 WHERE id = $4',
-      [updatedEncounteredEntities, usedRegionDescriptions, usedTerrainPhrases, trip.id]
-    );
-
-    // The day is persisted — tell the mind what actually happened so it can
-    // consolidate memory. A failed close never breaks the request (the mind
-    // is observational, not transactional), but we await it so the wire
-    // round-trip is stored for inspection.
-    let mind_close = null;
-    if (mind_episode_id) {
-      mind_close = await closeEpisode(mind_episode_id, {
-        trip_id: trip.id,
-        day_number: day.day_number,
-        energy_delta: newEnergy - openingEnergy,
-        shadow_delta: newShadow - openingShadow,
-        fate: fate.fate,
-        meals,
-        day_events: dayEvents,
-        encountered_entity_ids: newEntityIds,
-      }).catch((err) => {
-        console.warn('[mind] close failed (non-fatal):', err.message);
-        return { status: 'failed', detail: err.message };
-      });
-      if (mind_close) {
-        await pool.query(
-          'UPDATE trip_days SET mind_close = $1 WHERE id = $2',
-          [JSON.stringify(mind_close), insertRes.rows[0].id]
-        );
-      }
-    }
-
-    const endCause = END_CAUSE_MAP[fate.fate] || null;
-    const tripStatus = fate.status === 'dead' ? 'dead' : trip.status;
-    res.status(201).json({
-      ...insertRes.rows[0],
-      mind_close,
-      trip_status: tripStatus,
-      character_status: fate.status,
-      end_cause: endCause,
-      day_events: dayEvents,
+    const startState = trip.character_id ? await loadCharacterState(trip.character_id) : null;
+    const { publicState } = await chooseInSession(row, interaction_id, {
+      language: req.body?.language || 'english',
+      rng: Math.random,
+      trip,
+      userId: req.userId,
+      startState: startState ?? {},
     });
+    res.json(publicState);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// POST /api/trips/:id/days/:dayNumber/cede — let the day run. The mind
+// retakes the wheel through every fork still standing.
+// ---------------------------------------------------------------------------
+router.post('/:id/days/:dayNumber/cede', authenticateToken, async (req, res, next) => {
+  try {
+    const tripRes = await pool.query('SELECT * FROM trips WHERE id = $1', [req.params.id]);
+    if (!tripRes.rows.length) return res.status(404).json({ error: 'Trip not found' });
+    const trip = tripRes.rows[0];
+    const dayNumber = parseInt(req.params.dayNumber, 10);
+
+    const dayRes = await pool.query(
+      'SELECT * FROM trip_days WHERE trip_id = $1 AND day_number = $2',
+      [trip.id, dayNumber]
+    );
+    if (!dayRes.rows.length) return res.status(404).json({ error: 'Day not found' });
+    const row = dayRes.rows[0];
+    if (!['playing', 'awaiting_choice'].includes(row.status)) {
+      return res.status(409).json({ error: `Day is ${row.status}; nothing to cede` });
+    }
+
+    const startState = trip.character_id ? await loadCharacterState(trip.character_id) : null;
+    const { publicState } = await cedeInSession(row, {
+      language: req.body?.language || 'english',
+      rng: Math.random,
+      trip,
+      userId: req.userId,
+      startState: startState ?? {},
+    });
+    res.json(publicState);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// GET /api/trips/:id/days/:dayNumber/state — resume a living day: the
+// chapter so far, the fork if one is waiting, the machine's position.
+// ---------------------------------------------------------------------------
+router.get('/:id/days/:dayNumber/state', authenticateToken, async (req, res, next) => {
+  try {
+    const dayRes = await pool.query(
+      'SELECT * FROM trip_days WHERE trip_id = $1 AND day_number = $2',
+      [req.params.id, parseInt(req.params.dayNumber, 10)]
+    );
+    if (!dayRes.rows.length) return res.status(404).json({ error: 'Day not found' });
+    const row = dayRes.rows[0];
+    const state = row.live_state;
+    if (!state) {
+      // A historical batch day: completed by definition, its narrative whole.
+      return res.json({
+        status: 'completed',
+        chapter: row.narrative ?? '',
+        scenes: [],
+        pendingFork: null,
+        dayNumber: row.day_number,
+      });
+    }
+    res.json(publicStateOf(state, row));
   } catch (error) {
     next(error);
   }

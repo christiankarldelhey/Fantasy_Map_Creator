@@ -2,7 +2,7 @@
 import { computed, type Component } from 'vue'
 import {
   BedDouble, Brain, ChevronRight, Cloudy, Dot, Footprints, HeartPulse,
-  MapPin, Moon, Mountain, Soup, Sparkles, Sunrise, Swords, Users,
+  MapPin, Moon, Mountain, Signpost, Soup, Sparkles, Sunrise, Swords, Users,
 } from '@lucide/vue'
 import { t } from '../../lib/i18n'
 import { label, moodLabel, PHASES } from '../../lib/labels'
@@ -124,6 +124,8 @@ const KIND_ICON: Record<string, Component> = {
   travel: Footprints,
   place: MapPin,
   interaction: Swords,
+  situation: Signpost,
+  outcome: Swords,
   encounter: Users,
   rest: BedDouble,
   sleep: Moon,

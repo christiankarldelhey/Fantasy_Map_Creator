@@ -184,6 +184,50 @@ test('events declare readings and weather tiers (the tagger contract)', () => {
   assert.ok(!events.some((e) => e.type === 'body'));
 });
 
+test('a night climate reading never names the sun', () => {
+  // The partly-cloudy band holds day-only phrasings ('sun and moving
+  // cloud'): the same aggregate read after dark must not wake the sun —
+  // a 'sun' beat landing after the night's rest tells the narrator a
+  // new day has started.
+  const events = toEvents({
+    day: {
+      ...DAY,
+      // Every pick lands its last option — the sun phrase sits last.
+      rng: () => 0.999,
+      climate: [
+        { time: '1950-01-21 23:00:00', phase: 'night', climate: { temperature_2m: -1, cloud_cover: 40, wind_speed_10m: 5, precipitation: 0 } },
+        { time: '1950-01-22 02:00:00', phase: 'night', climate: { temperature_2m: -3, cloud_cover: 45, wind_speed_10m: 5, precipitation: 0 } },
+      ],
+    },
+    trip: { id: 't1' },
+    character: { name: 'Tester' },
+  });
+  const night = events.find(
+    (e) => e.type === 'climate' && e.when?.phase === 'night',
+  );
+  assert.ok(night);
+  assert.doesNotMatch(night.reading, /\bsun\b/i);
+  assert.match(night.reading, /cloud/i);
+});
+
+test('the same sky by day may still name the sun', () => {
+  const events = toEvents({
+    day: {
+      ...DAY,
+      rng: () => 0.999,
+      climate: [
+        { time: '1950-01-21 13:00:00', phase: 'afternoon', climate: { temperature_2m: 12, cloud_cover: 40, wind_speed_10m: 5, precipitation: 0 } },
+      ],
+    },
+    trip: { id: 't1' },
+    character: { name: 'Tester' },
+  });
+  const afternoon = events.find(
+    (e) => e.type === 'climate' && e.when?.phase === 'afternoon',
+  );
+  assert.match(afternoon.reading, /sun and moving cloud/);
+});
+
 test('a shelterless night declares the open-sky reading itself', () => {
   const events = toEvents({
     day: {

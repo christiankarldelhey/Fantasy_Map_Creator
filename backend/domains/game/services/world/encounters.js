@@ -412,7 +412,12 @@ export function simulateNightEncounters({ region, rng = Math.random, base = WEIG
   const hourFloat = chosenTiming === 'before_sleep' ? 20.5 : 26.5;
   result.encounters.push({
     hour: formatHour(hourFloat),
-    hour_float: ((hourFloat % 24) + 24) % 24,
+    // 26.5 on purpose, never wrapped: the day runs dawn to next dawn and
+    // the small hours belong to its END. The display string reads 02:30,
+    // but the hour of record is the ordering key — wrapped to 2.5 the
+    // attack sorts before dawn, the fork cuts the day before it begins,
+    // and the whole march falls behind it.
+    hour_float: hourFloat,
     phase: PHASE_NIGHT,
     night_timing: chosenTiming,
     region: region.name,

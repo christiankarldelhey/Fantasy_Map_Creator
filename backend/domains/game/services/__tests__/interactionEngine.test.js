@@ -6,7 +6,7 @@ import {
   effectsToShelter,
   effectsToCommands,
   applyOvernightOutcome,
-  outcomeEvent,
+  outcomeEvent, situationEvent,
   applyWound,
   forksNow,
 } from '../world/interactionEngine.js';
@@ -190,7 +190,10 @@ const _interaction = {
   outcomes: { success: { text: { en: 'Takes the ford upstream.' } } },
 };
 
-test('outcomeEvent: the situation lead-in opens the reading', () => {
+test('outcomeEvent: the reading is the resolution alone', () => {
+  // ADR-0023: situation and outcome are separate events now — the
+  // situation's lead-in is told before the break, the outcome after,
+  // and the choosing itself is never narrated.
   const pool = {
     situation_id: 'cnt:x:sit', subject: 'entity:bandits',
     encounter: {
@@ -204,14 +207,56 @@ test('outcomeEvent: the situation lead-in opens the reading', () => {
   };
   const e = outcomeEvent(_day, pool, _interaction, 'success',
     _interaction.outcomes.success);
-  assert.equal(
-    e.reading,
-    'He saw them before they saw him. Takes the ford upstream.');
+  assert.equal(e.type, 'outcome');
+  assert.equal(e.reading, 'Takes the ford upstream.');
 });
 
-test('outcomeEvent: no situation prose keeps the outcome alone', () => {
-  const pool = { situation_id: 'cnt:y:sit', subject: 'entity:deer' };
-  const e = outcomeEvent(_day, pool, _interaction, 'success',
-    _interaction.outcomes.success);
-  assert.equal(e.reading, 'Takes the ford upstream.');
+test('situationEvent: the fork arising carries tension and intensity', () => {
+  const pool = {
+    kind: 'contact', situation_id: 'cnt:x:sit', subject: 'entity:bandits',
+    hour: 18, phase: 'evening',
+    encounter: {
+      entity: { name: 'Brigands & Outlaws', danger: 3 },
+      interaction: {
+        form: 'attacks', intensity: 4,
+        dialogue_content: { tension: 'They fan out across the ford.' },
+      },
+    },
+  };
+  const e = situationEvent(_day, pool);
+  assert.equal(e.type, 'situation');
+  assert.equal(e.id, 'd1:sit:cnt:x:sit');
+  assert.equal(e.reading, 'They fan out across the ford.');
+  assert.equal(e.intensity, 4);
+  assert.equal(e.when.hour, 18);
+  assert.equal(e.data.entity, 'bandits');
+});
+
+test('situationEvent: thin seeds carry no reading rather than a seed key', () => {
+  const pool = {
+    kind: 'ambient', situation_id: 'ad1_stay_offer', subject: null,
+    hour: 15, phase: 'afternoon', placeSlug: 'the_prancing_pony',
+  };
+  const e = situationEvent(_day, pool);
+  assert.equal(e.reading, undefined);
+  assert.equal(e.intensity, undefined);
+});
+
+test('situationEvent: the encounter voice is not borrowed as framing', () => {
+  const pool = {
+    kind: 'contact', situation_id: 'cnt:y:sit', subject: 'entity:oak',
+    hour: 10, phase: 'morning', placeSlug: 'some_place',
+    encounter: {
+      entity: { name: 'Oak' },
+      interaction: {
+        form: 'scenery',
+        prose_hint: 'It has been watching this junction for a very long time.',
+        dialogue_content: {},
+      },
+    },
+  };
+  const e = situationEvent(_day, pool);
+  // The prose_hint and the entity name render inside the encounter's own
+  // beat; the situation parroting them told the same line twice.
+  assert.equal(e.reading, undefined);
 });
