@@ -1351,6 +1351,11 @@ async function ensureSchema() {
   await runMigrationFile('drop_dead_encounter_metrics.sql');
   await runMigrationFile('drop_temp_entities.sql');
 
+  // ADR-0023: the scene-played day needs status/live_state on trip_days.
+  // Without this, every deploy of the scene flow breaks the day machine
+  // in prod — the day player writes live_state on every scene.
+  await runMigrationFile('add_trip_days_scene_state.sql');
+
   console.log('✅ Schema ready\n');
 }
 
