@@ -85,10 +85,6 @@ const RACE_GATE = `AND NOT EXISTS (
 const formCache = new Map();
 const contactCache = new Map();
 
-export function clearInteractionCache() {
-  formCache.clear();
-}
-
 export function clearAllEncounterCaches() {
   formCache.clear();
   contactCache.clear();

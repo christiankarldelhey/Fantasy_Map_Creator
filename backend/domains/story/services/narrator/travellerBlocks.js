@@ -10,7 +10,6 @@
 
 import { recentNotes } from '../../adapters/gameClient.js';
 
-export const DEFAULT_TRAVELLER_NAME = 'The traveller';
 
 // How many recent log notes feed the causal phrasing of the condition block.
 const CONDITION_NOTES_COUNT = 3;

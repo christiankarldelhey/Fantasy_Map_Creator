@@ -7,62 +7,6 @@ import { resetMind } from '../adapters/storyClient.js';
 
 const router = express.Router();
 
-// GET /api/character - Get all characters (templates only, no owner)
-router.get('/', async (req, res, next) => {
-  try {
-    const result = await pool.query(`
-      SELECT 
-        c.id, 
-        c.name, 
-        c.current_lng, 
-        c.current_lat, 
-        c.type,
-        c.gender,
-        c.active,
-        c.description,
-        c.description_es,
-        c.resistance,
-        c.energy,
-        c.shadow,
-        c.permadeath,
-        c.status,
-        c.updated_at,
-        c.coins,
-        c.days_without_food,
-        c.skill_tracking,
-        c.skill_persuasion,
-        c.skill_ranged,
-        c.skill_melee,
-        c.skill_lore,
-        c.skill_stealth,
-        c.skill_endurance, c.skill_insight, c.skill_deception, c.skill_intimidation,
-        c.fatigue,
-        c.wounded,
-        c.sick,
-        (
-          SELECT name 
-          FROM locations 
-          WHERE ST_DWithin(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326), 0.01)
-          ORDER BY ST_Distance(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326)) ASC
-          LIMIT 1
-        ) as current_location,
-        (
-          SELECT name 
-          FROM regions 
-          WHERE ST_Contains(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326))
-          LIMIT 1
-        ) as current_region
-      FROM character_state c
-      WHERE c.owner_user_id IS NULL
-      ORDER BY c.id ASC
-    `);
-
-    res.json(result.rows);
-  } catch (error) {
-    next(error);
-  }
-});
-
 // GET /api/character/my - Get all clones belonging to the authenticated user
 router.get('/my', authenticateToken, async (req, res, next) => {
   try {
@@ -193,66 +137,6 @@ router.get('/:id/inventory', async (req, res, next) => {
       grouped[row.category].push(row);
     }
     res.json({ items: rows, grouped });
-  } catch (error) {
-    next(error);
-  }
-});
-
-// GET /api/character/:id - Get a specific character
-router.get('/:id', async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const result = await pool.query(`
-      SELECT 
-        c.id, 
-        c.name, 
-        c.current_lng, 
-        c.current_lat, 
-        c.type,
-        c.gender,
-        c.active,
-        c.description,
-        c.description_es,
-        c.resistance,
-        c.energy,
-        c.shadow,
-        c.permadeath,
-        c.status,
-        c.updated_at,
-        c.coins,
-        c.days_without_food,
-        c.skill_tracking,
-        c.skill_persuasion,
-        c.skill_ranged,
-        c.skill_melee,
-        c.skill_lore,
-        c.skill_stealth,
-        c.skill_endurance, c.skill_insight, c.skill_deception, c.skill_intimidation,
-        c.fatigue,
-        c.wounded,
-        c.sick,
-        (
-          SELECT name 
-          FROM locations 
-          WHERE ST_DWithin(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326), 0.01)
-          ORDER BY ST_Distance(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326)) ASC
-          LIMIT 1
-        ) as current_location,
-        (
-          SELECT name 
-          FROM regions 
-          WHERE ST_Contains(geom, ST_SetSRID(ST_Point(c.current_lng, c.current_lat), 4326))
-          LIMIT 1
-        ) as current_region
-      FROM character_state c
-      WHERE c.id = $1
-    `, [id]);
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({ error: 'Character not found' });
-    }
-
-    res.json(result.rows[0]);
   } catch (error) {
     next(error);
   }

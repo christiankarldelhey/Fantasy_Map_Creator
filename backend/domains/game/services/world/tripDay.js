@@ -99,23 +99,16 @@ export function applyShelterChoice(day, shelter) {
 // day + night encounters.
 // ============================================================================
 
-export const WALK_START_HOUR = 7;
+const WALK_START_HOUR = 7;
 export const WALK_END_HOUR = 19;
 export const WALKING_HOURS = WALK_END_HOUR - WALK_START_HOUR; // 12
-export const NIGHT_HOURS = 24 - WALKING_HOURS; // 12
 export const SECONDS_PER_HOUR = 3600;
 
 // Phase boundaries for the new encounter system
-export const MORNING_END_HOUR = 13; // 07:00 - 13:00 (6 hours)
-export const AFTERNOON_END_HOUR = 19; // 13:00 - 19:00 (6 hours)
-export const MORNING_HOURS = MORNING_END_HOUR - WALK_START_HOUR; // 6
-export const AFTERNOON_HOURS = AFTERNOON_END_HOUR - MORNING_END_HOUR; // 6
-
-export const TERRAIN_CATEGORIES = [
-  'forest', 'hills', 'marsh', 'plain', 'desert',
-  'mountains_low', 'mountains_med', 'mountains_high',
-  'road', 'trail',
-];
+const MORNING_END_HOUR = 13; // 07:00 - 13:00 (6 hours)
+const AFTERNOON_END_HOUR = 19; // 13:00 - 19:00 (6 hours)
+const MORNING_HOURS = MORNING_END_HOUR - WALK_START_HOUR; // 6
+const AFTERNOON_HOURS = AFTERNOON_END_HOUR - MORNING_END_HOUR; // 6
 
 // Closest-approach distance beyond which a place is only ever sighted
 // from afar — closer than this and the "passed close by" note stands alone.

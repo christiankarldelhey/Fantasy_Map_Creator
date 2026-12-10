@@ -13,7 +13,6 @@ import biomesRouter from './domains/map/routes/biomes.js';
 import altitudeRouter from './domains/map/routes/altitude.js';
 import roadsRouter from './domains/map/routes/roads.js';
 import waterRouter from './domains/map/routes/water.js';
-import peaksRouter from './domains/map/routes/peaks.js';
 import demRouter from './domains/map/routes/dem.js';
 import climateRouter from './domains/map/routes/climate.js';
 import searchRouter from './domains/map/routes/search.js';
@@ -96,7 +95,6 @@ app.use('/api/biomes', biomesRouter);
 app.use('/api/altitude', altitudeRouter);
 app.use('/api/roads', roadsRouter);
 app.use('/api/water', waterRouter);
-app.use('/api/peaks', peaksRouter);
 app.use('/api/dem', demRouter);
 app.use('/api/climate', climateRouter);
 app.use('/api/search', searchRouter);
@@ -157,7 +155,6 @@ app.get('/', (req, res) => {
       altitude: '/api/altitude',
       roads: '/api/roads',
       water: '/api/water',
-      peaks: '/api/peaks',
       dem: '/api/dem',
       climate: '/api/climate',
       search: '/api/search'
@@ -184,7 +181,6 @@ app.listen(PORT, () => {
   console.log(`⛰️  Altitude: http://localhost:${PORT}/api/altitude`);
   console.log(`🛣️  Roads: http://localhost:${PORT}/api/roads`);
   console.log(`💧 Water: http://localhost:${PORT}/api/water`);
-  console.log(`🔺 Peaks: http://localhost:${PORT}/api/peaks`);
   console.log(`🏔️  DEM: http://localhost:${PORT}/api/dem`);
   const mindEngine = ['on', 'true', '1'].includes((process.env.MIND_ENGINE || '').toLowerCase());
   console.log(`🧠 Mind engine: ${mindEngine ? 'on' : 'off'} (MIND_ENGINE=${process.env.MIND_ENGINE || 'unset'})`);

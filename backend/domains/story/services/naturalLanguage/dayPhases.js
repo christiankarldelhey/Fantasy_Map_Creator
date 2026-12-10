@@ -7,9 +7,9 @@
 
 export const NARRATIVE_PHASES = ['morning', 'afternoon', 'night'];
 
-export const MORNING_START_HOUR = 7;
-export const AFTERNOON_START_HOUR = 13;
-export const NIGHT_START_HOUR = 19;
+const MORNING_START_HOUR = 7;
+const AFTERNOON_START_HOUR = 13;
+const NIGHT_START_HOUR = 19;
 
 export const WALK_END_HOUR = 19;
 
@@ -19,7 +19,7 @@ export function emptyPhaseBuckets() {
 }
 
 /** Map a clock hour (float) to a narrative phase. */
-export function phaseForHour(hourFloat) {
+function phaseForHour(hourFloat) {
   if (hourFloat == null) return 'night';
   if (hourFloat >= MORNING_START_HOUR && hourFloat < AFTERNOON_START_HOUR) return 'morning';
   if (hourFloat >= AFTERNOON_START_HOUR && hourFloat < NIGHT_START_HOUR) return 'afternoon';
