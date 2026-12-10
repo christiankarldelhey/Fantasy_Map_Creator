@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add slug column to character_state
 -- Date: 2026-06-26
 -- Description: Gives characters a stable slug for the resolver.

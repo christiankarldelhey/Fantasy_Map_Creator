@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Replace character_state table with CSV using UPDATE/INSERT
 -- Date: 2026-06-25
 -- Description: Replaces character_state data from characters-25-jun.csv without affecting other tables

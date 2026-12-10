@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: add end-state columns for character death and trip termination
 -- Date: 2026-07-21
 

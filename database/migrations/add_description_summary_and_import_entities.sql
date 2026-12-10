@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add description_summary column to entities table and import from CSV
 -- Date: 2026-06-25
 -- Description: Adds 'description_summary' column and imports data from entities_con_summary_FINAL.csv

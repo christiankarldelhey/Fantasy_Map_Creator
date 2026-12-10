@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Fix regions encounter metrics
 -- Date: 2026-06-21
 -- Description: Fixes NULL values and inconsistent encounter metrics in regions table

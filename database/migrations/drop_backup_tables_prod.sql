@@ -1,3 +1,4 @@
+-- status: obsolete — one-off prod cleanup already executed.
 -- Drop backup and temporary tables (PRODUCTION environment)
 -- This keeps production database clean and lightweight
 

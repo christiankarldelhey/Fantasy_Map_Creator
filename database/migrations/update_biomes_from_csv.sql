@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Update biomes column from entities_2130 (3).csv
 -- Date: 2026-06-20
 -- Description: Updates the biomes column in entities table with data from the updated CSV

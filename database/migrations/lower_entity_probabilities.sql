@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Lower entity probabilities to reduce common encounters
 -- Probability 8 → 7, Probability 7 → 6 (keep 1-6 unchanged)
 

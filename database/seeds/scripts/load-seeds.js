@@ -1356,6 +1356,13 @@ async function ensureSchema() {
   // in prod — the day player writes live_state on every scene.
   await runMigrationFile('add_trip_days_scene_state.sql');
 
+  // #220 — three more live columns the code writes today that were never
+  // wired anywhere: the route playback trail, the per-day generation
+  // params the System tab reads, and the terrain anti-repetition map.
+  await runMigrationFile('add_route_completed_to_trips.sql');
+  await runMigrationFile('add_generation_params_to_trip_days.sql');
+  await runMigrationFile('add_terrain_phrases_to_trip_days.sql');
+
   console.log('✅ Schema ready\n');
 }
 

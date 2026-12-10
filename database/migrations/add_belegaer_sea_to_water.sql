@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Add Belegaer Sea to Water Table
 -- Date: 2026-06-24
 -- Description: Copies Belegaer polygon from regions table to water table as a sea type

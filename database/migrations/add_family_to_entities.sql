@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add family to entities
 -- Date: 2026-08-01
 -- Description: entity.type is too coarse for a mind to hold an opinion

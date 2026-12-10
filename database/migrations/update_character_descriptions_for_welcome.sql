@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Update character_state descriptions for the welcome modal selection screen
 
 UPDATE character_state

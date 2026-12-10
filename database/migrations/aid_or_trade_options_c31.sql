@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- C31: aid_or_trade — dusk offers become decisions; daylight gifts land.
 -- Generated from backend/scripts/c31_csv_patch.mjs (single source).
 

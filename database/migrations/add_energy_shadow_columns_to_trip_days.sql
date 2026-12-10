@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Persist opening/closing energy and shadow on trip_days for daily tracking
 -- Date: 2026-07-15
 -- Description: Adds energy/shadow start/end columns so each generated day

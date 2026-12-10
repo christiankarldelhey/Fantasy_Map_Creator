@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- The Dúnedain dusk contact's shelter gains a keeper: the household
 -- that keeps faith with a ruined kingdom is kept by someone. `host`
 -- rides the overnight_shelter command; applyShelterChoice forwards it

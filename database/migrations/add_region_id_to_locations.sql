@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add region_id to locations and backfill via point-in-polygon
 -- Date: 2026-07-14
 -- Description: Resolves which region polygon each location point falls inside.

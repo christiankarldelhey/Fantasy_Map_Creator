@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add encounter metrics to regions table
 -- Date: 2026-06-20
 -- Description: Adds distance_for_encounter, chance_of_encounter, and hours_to_encounter columns

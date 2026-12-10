@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Convert regions.description_summary to TEXT[] and add trip rotation state
 -- Date: 2026-07-21
 -- Description: description_summary now holds an array of rotating region descriptions.

@@ -1,3 +1,4 @@
+-- status: data-only — import for the dropped character-thoughts feature.
 -- Migration: Import character thoughts from CSV
 -- Date: 2026-06-25
 -- Description: Restores character thoughts from CSV backup

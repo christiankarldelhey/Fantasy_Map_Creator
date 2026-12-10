@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- ADR-0022 threats batch 3: legacy attack rows become real forks.
 -- trolls, undead, drakes, water creatures, demons, and the orc/spider
 -- fallbacks all gain authored options; uruk-hai and warg-riders get

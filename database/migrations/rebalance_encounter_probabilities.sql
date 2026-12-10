@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Rebalance encounter probabilities to reduce dominance of common animals
 -- and increase variety of interesting encounters.
 --

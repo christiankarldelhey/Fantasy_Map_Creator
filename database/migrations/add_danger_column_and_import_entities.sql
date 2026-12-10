@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add danger column to entities table and import from CSV
 -- Date: 2026-06-20
 -- Description: Adds 'danger' column to track entity danger levels (0-5) and imports data from entities_2130 (4).csv

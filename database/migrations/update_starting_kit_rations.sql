@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- ============================================================================
 -- Starting kit: 24 trail rations (was 7)
 -- ----------------------------------------------------------------------------

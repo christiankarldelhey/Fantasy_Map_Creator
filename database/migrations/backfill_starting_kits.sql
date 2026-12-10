@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- ---------------------------------------------------------------------------
 -- Backfill: grant starting kits to existing clones that have no inventory,
 -- and reset days_without_food for all clones.

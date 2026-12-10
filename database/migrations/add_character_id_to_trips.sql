@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add character_id to trips table
 -- Date: 2026-07-09
 -- Description: Add character_id column to trips table to link trips to characters

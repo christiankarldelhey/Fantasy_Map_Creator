@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Round distance_for_encounter to integer
 -- Date: 2026-06-20
 -- Description: Changes distance_for_encounter from DECIMAL to INTEGER, rounding to nearest whole number

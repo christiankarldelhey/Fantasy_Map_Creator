@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Normalize difficulty levels from text to numeric (1-8)
 -- Date: 2026-06-20
 -- Description: Converts text difficulty levels to numeric values (1=least probable, 8=most probable)

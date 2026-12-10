@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Migration: Seed character_state from entities (humans, elves, dwarves, hobbits)
 -- Date: 2026-06-25
 -- Description: Creates character records from entities for the character selector

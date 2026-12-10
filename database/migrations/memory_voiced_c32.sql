@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C32 · Voiced vs evoked: the lens' bleed rate, measured
 -- ----------------------------------------------------------------------------

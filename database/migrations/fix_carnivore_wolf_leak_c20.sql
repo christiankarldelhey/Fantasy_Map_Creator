@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- C20: wolf-specific prose lived in carnivores-generic rows (entity_id NULL),
 -- so a Foxes encounter could resolve "Wolf-prints crossing the path".
 -- The generic rows become species-neutral; the wolf text is preserved as

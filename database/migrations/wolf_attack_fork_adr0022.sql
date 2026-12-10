@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- ADR-0022 wolf pilot: the pack attack forks on the road.
 -- Mirrors the authored rows in seeds/data/json/entities_narration.json
 -- and interactions.json (single source of truth). Additive only:

@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Update Aranath with generic Tolkien-style prompts
 UPDATE character_state
 SET 

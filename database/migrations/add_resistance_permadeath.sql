@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add resistance + permadeath to character_state, status to trips
 -- Date: 2026-06-26
 

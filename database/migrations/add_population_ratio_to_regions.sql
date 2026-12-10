@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add population_ratio to regions
 -- Date: 2026-06-28
 -- Description: Ratio 0–1 indicating how densely populated / frequented by
