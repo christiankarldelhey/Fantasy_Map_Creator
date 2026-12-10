@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C29 · The mind keeps its own clock: episodes.episode_idx
 -- ----------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C33 · The Mind keeps its history: Forgotten traces + the last narration
 -- ----------------------------------------------------------------------------

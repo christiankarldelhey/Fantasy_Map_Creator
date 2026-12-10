@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Clean up character_state prompts and fix escaping issues
 -- - Aranath: replace duplicate style rules with simple narrator lens (tracker's perspective)
 -- - Celebrían: remove redundant prefix, keep only the lens

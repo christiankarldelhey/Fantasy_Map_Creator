@@ -1,3 +1,4 @@
+-- status: obsolete — the indexes live in schema.sql; the altitude_layers fresh-bootstrap gap is a known follow-up.
 -- ============================================================================
 -- Directions performance indexes
 -- Purpose: ensure the spatial joins used by route calculation can use GIST

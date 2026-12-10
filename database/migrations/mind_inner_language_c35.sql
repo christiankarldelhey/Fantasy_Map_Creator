@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C35 · English inner language, translation last (CONTEXT.md · Inner language;
 -- ADR 0003)

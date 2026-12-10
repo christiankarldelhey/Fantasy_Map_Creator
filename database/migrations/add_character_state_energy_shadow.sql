@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: character_state energy + shadow, entities.shadow_weight, character_state_log
 -- Date: 2026-07-15
 -- Description:

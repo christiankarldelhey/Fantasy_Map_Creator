@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add active, type, and gender columns to character_state table
 -- Date: 2026-06-23
 -- Description: Adds columns to support multiple characters with active/inactive states

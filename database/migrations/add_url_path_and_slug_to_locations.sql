@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add url_path and slug to locations table
 -- Purpose: Enable dynamic image resolution with fallback logic
 

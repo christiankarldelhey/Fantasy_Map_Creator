@@ -1,3 +1,4 @@
+-- status: obsolete — one-off archival already executed locally.
 -- Move backup and temporary tables to archive schema (LOCAL environment)
 -- This keeps data accessible but hides it from main schema view
 

@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Add system_prompt and introduction_instructions columns to character_state
 -- This allows each character to have custom narrative voice and introduction instructions
 

@@ -1,3 +1,4 @@
+-- status: obsolete — one-off prod bootstrap (detected_peaks pipeline, replaced by manual elevation points); kept as historical record.
 -- ============================================================================
 -- Railway Critical Database Objects Migration
 -- Purpose: Create essential functions, tables, and indexes missing in Railway

@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Update missing location descriptions from CSV
 -- Only fills NULL descriptions; does NOT overwrite existing ones
 

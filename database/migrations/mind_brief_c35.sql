@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C35 · The Lens is an Episode brief with a Focus (CONTEXT.md · Lens, Focus)
 -- ----------------------------------------------------------------------------

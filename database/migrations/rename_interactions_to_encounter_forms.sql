@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 DO $$
 BEGIN
   IF to_regclass('public.interactions') IS NOT NULL

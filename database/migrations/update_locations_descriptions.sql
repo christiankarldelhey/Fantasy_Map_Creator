@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Update location descriptions from CSV
 -- Run from project root so the relative CSV path resolves correctly
 

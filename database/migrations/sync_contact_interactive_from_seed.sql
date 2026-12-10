@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Sync entities_narration.interactive for kind='contact' rows from the
 -- authored seed (entities_narration.json). The local rows were loaded
 -- before stance/commands/options were authored on the unified model:

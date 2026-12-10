@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add per-trip terrain-phrase rotation state
 -- Date: 2026-11-17
 -- Description: tripDay resolves each region×category phrase cell to a single

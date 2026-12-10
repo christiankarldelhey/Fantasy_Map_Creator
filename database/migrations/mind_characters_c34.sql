@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C34 · The Mind owns the Character card (ADR 0001)
 -- ----------------------------------------------------------------------------

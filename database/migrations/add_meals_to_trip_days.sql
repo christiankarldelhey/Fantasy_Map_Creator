@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- ============================================================================
 -- Two meals a day
 -- ----------------------------------------------------------------------------

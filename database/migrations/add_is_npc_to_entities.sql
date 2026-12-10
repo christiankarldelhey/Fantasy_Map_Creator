@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add is_npc column to entities table
 -- Description: Boolean flag to distinguish NPCs (can talk / interact socially)
 --   from creatures and environmental entities.

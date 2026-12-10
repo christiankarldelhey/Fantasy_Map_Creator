@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- ADR-0022: carnivores fallback — the safety net for the 33 small
 -- carnivores without a family whitelist (lynxes, jackals, foxes, otters).
 -- entity_type row, no whitelist: it only fires where nothing specific

@@ -1,3 +1,4 @@
+-- status: data-only — manipulates rows, not permanent shape; its content lives in seeds now.
 -- Backfill entities_narration columns for tables that predate them.
 --
 -- The Living-map rail (moverCrossings.js loadActiveLegs) selects

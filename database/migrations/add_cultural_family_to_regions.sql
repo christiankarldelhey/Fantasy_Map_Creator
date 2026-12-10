@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add cultural_family to regions
 -- Date: 2026-07-14
 -- Description: Reads the new regions.geojson seed file and populates the column.

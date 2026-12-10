@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: Add active column to entities table and import from CSV
 -- Date: 2026-06-19
 -- Description: Adds 'active' column to track entity activity patterns and imports data from entities_2130 (1).csv

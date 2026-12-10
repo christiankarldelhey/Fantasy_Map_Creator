@@ -1,3 +1,4 @@
+-- status: obsolete — mind schema, covered by mind-engine Alembic migrations.
 -- ============================================================================
 -- C30 · The world has a clock: users.world_date + mind dates
 -- ----------------------------------------------------------------------------

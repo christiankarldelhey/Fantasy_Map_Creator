@@ -1,3 +1,4 @@
+-- status: obsolete — its DDL is already incorporated into the ensureSchema chain.
 -- Migration: add bio (description) and entity link to character_state
 -- Date: 2026-06-22
 -- Description: Adds a narrative description and a link to the entities table
