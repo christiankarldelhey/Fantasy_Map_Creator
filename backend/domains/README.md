@@ -1,8 +1,7 @@
 # Domains
 
 Internal boundaries for the eventual Map / Game / Mind Engine split (see
-`/Users/christiankarldelhey/Documents/Middle Earth Map/.windsurf/plans/three-api-split-eecbbd.md`
-and `docs/mind-engine-prd.md`). Still one deploy, one process, one database —
+`docs/mind-engine-prd.md`). Still one deploy, one process, one database —
 only the code is partitioned.
 
 ## Domains

@@ -43,9 +43,9 @@ annotations / `docs/mind-map/concepts.yml` and running `--update`.
 ## Domain docs
 
 - `CONTEXT.md` — glossary of the **Mind Engine** domain only. Read it before
-  naming or modifying mind concepts (Episode, Lens, Focus, Belief…). Other
-  domains have no written glossary yet; if a term feels ambiguous, that is a
-  signal to resolve it (see `docs/agents/workflow.md`), not to improvise.
+  naming or modifying mind concepts (Episode, Lens, Focus, Belief…).
+- `backend/CONTEXT.md` — glossary of the **game world** domain (Entity, Place,
+  Movers, the calendar). Read it before naming or modifying host-side concepts.
 
 ## Process
 

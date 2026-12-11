@@ -7,6 +7,7 @@ import path from 'path';
 import http from 'http';
 import { fileURLToPath } from 'url';
 import pool from './db.js';
+import { MIND_ENGINE_URL } from './mindEngineUrl.js';
 import locationsRouter from './domains/map/routes/locations.js';
 import regionsRouter from './domains/map/routes/regions.js';
 import biomesRouter from './domains/map/routes/biomes.js';
@@ -49,7 +50,7 @@ app.use(cors({
 // backend forwards it. The upstream API enforces Basic Auth (ADMIN_USER /
 // ADMIN_PASSWORD; unset = closed), so this adds no unauthenticated surface.
 // Mounted before express.json() so request bodies stream through untouched.
-const studioTarget = new URL(process.env.MIND_ENGINE_URL || 'http://localhost:8001');
+const studioTarget = new URL(MIND_ENGINE_URL);
 app.use('/studio', (req, res) => {
   const proxyReq = http.request({
     hostname: studioTarget.hostname,
@@ -114,7 +115,7 @@ app.get('/api/health', async (req, res) => {
   // whether the mind router mounted, and whether its Postgres is reachable.
   let engineHealth = { status: 'unreachable' };
   try {
-    const target = new URL(process.env.MIND_ENGINE_URL || 'http://localhost:8001');
+    const target = new URL(MIND_ENGINE_URL);
     const r = await fetch(`${target.origin}/health`, { signal: AbortSignal.timeout(2000) });
     engineHealth = await r.json();
   } catch { /* keep 'unreachable' */ }
