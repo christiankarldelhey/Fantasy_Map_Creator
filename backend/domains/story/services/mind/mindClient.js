@@ -6,7 +6,8 @@
 // falls back to /narrate-day. The mind never blocks the game.
 // ============================================================================
 
-const MIND_ENGINE_URL = process.env.MIND_ENGINE_URL || 'http://localhost:8001';
+import { MIND_ENGINE_URL } from '../../../../mindEngineUrl.js';
+
 const GAME_ID = process.env.GAME_ID || 'middle_earth';
 
 // Open includes the Lens director's LLM pick (capped at 6s server-side).

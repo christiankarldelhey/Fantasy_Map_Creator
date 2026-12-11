@@ -14,8 +14,8 @@
 import { loadPreviousDay, loadRecentDayClimates } from './tripHistory.js';
 import { openEpisode, narrateEpisode } from '../mind/mindClient.js';
 import { toOpenPayload, toNarrateDayBody } from '../mind/toOpenPayload.js';
+import { MIND_ENGINE_URL } from '../../../../mindEngineUrl.js';
 
-const MIND_ENGINE_URL = process.env.MIND_ENGINE_URL || 'http://localhost:8001';
 const GAME_ID = process.env.GAME_ID || 'middle_earth';
 // Feature flag: 'on'/'true'/'1' routes narration through the Mind Engine
 // (open -> narrate); anything else keeps the stateless /narrate-day call.

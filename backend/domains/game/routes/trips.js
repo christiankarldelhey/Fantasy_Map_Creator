@@ -1,5 +1,6 @@
 import express from 'express';
 import pool from '../../../db.js';
+import { MIND_ENGINE_URL } from '../../../mindEngineUrl.js';
 import { generateDay } from '../services/world/tripDay.js';
 import { resolveDayChoices } from '../services/world/interactionEngine.js';
 import { createSeededRng } from '../services/world/encounters.js';
@@ -52,7 +53,7 @@ const router = express.Router();
 // ---------------------------------------------------------------------------
 router.get('/meta/system-prompt', async (req, res) => {
   try {
-    const response = await fetch(`${process.env.MIND_ENGINE_URL || 'http://localhost:8001'}/system-prompt`);
+    const response = await fetch(`${MIND_ENGINE_URL}/system-prompt`);
     if (!response.ok) throw new Error(`mind-engine ${response.status}`);
     res.json(await response.json());
   } catch (error) {

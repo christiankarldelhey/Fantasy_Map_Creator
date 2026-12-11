@@ -21,7 +21,8 @@
 //   snow, rain, wind, extreme heat/cold, season, mild cold/heat, base
 // So a clear winter day reads as 'winter', a snowy winter day as 'snow',
 // and an autumn cold snap as 'cold' rather than swallowing the season.
-// Thresholds mirror mind-engine/app/natural_language/climate_notes.py.
+// Thresholds are owned here — the mind-engine copy they once mirrored
+// (app/natural_language/climate_notes.py) no longer exists.
 // ============================================================================
 
 import pool from '../../../../db.js';
