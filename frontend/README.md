@@ -26,9 +26,7 @@ src/
 ├── widgets/      # Complex UI widgets
 ├── features/     # Business features
 ├── entities/     # Domain entities
-├── shared/       # Shared code
-├── components/   # LEGACY — being migrated into layers, do not add files here
-└── composables/  # LEGACY — being migrated into layers, do not add files here
+└── shared/       # Shared code (shared/ui holds the shadcn components)
 ```
 
 See [docs/architecture.md](./docs/architecture.md) for detailed architecture documentation.
@@ -51,10 +49,9 @@ See [docs/architecture.md](./docs/architecture.md) for detailed architecture doc
 
 ### The migration rule
 
-`components/` and `composables/` are legacy pre-FSD locations. **Any PR that
-touches a file in either directory moves it to its FSD layer in the same PR.**
-New code never goes there. The remaining bulk migration is tracked in issue
-#232.
+The migration is complete: `components/` and `composables/` no longer exist.
+The rule stands for anything that resurfaces: **new code goes to its FSD
+layer, and a PR that touches a misplaced file moves it in the same PR.**
 
 ## Getting Started
 

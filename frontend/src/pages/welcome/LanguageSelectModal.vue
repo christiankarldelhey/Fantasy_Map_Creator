@@ -43,8 +43,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLanguage } from '@/composables/useLanguage'
-import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/app/i18n/useLanguage'
+import { Button } from '@/shared/ui/button'
 
 type Lang = 'english' | 'spanish'
 

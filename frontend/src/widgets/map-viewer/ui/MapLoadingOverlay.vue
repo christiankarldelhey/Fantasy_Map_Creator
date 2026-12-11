@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { Loader } from '@/components/ui/loader'
+import { Loader } from '@/shared/ui/loader'
 
 const { t } = useI18n()
 

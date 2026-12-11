@@ -1,6 +1,6 @@
 import { ref, computed, watch } from 'vue'
 import type { Ref } from 'vue'
-import { generateImageUrls } from '@/composables/useImageResolution'
+import { generateImageUrls } from '@/shared/lib/useImageResolution'
 import type { LocationDetails } from './types'
 
 export function useLocationImage(location: Ref<LocationDetails | null>) {

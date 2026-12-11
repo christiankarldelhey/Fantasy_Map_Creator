@@ -42,8 +42,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useGlobalClimateTime } from '@/composables/useGlobalClimateTime'
-import { Button } from '@/components/ui/button'
+import { useGlobalClimateTime } from '@/entities/climate/model/useGlobalClimateTime'
+import { Button } from '@/shared/ui/button'
 import { Leaf, Sprout, Sun, Snowflake } from '@lucide/vue'
 
 const { t } = useI18n()

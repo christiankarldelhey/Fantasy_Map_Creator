@@ -81,7 +81,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Calendar, Clock, ChevronDown, RotateCcw } from '@lucide/vue'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover'
 import { useCalendarState } from '../model/useCalendarState'
 
 const { t, locale } = useI18n()

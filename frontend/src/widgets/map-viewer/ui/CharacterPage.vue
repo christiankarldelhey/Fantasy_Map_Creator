@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { X } from '@lucide/vue'
 import type { CharacterState } from '@/entities/character/model/useCharacter'
 import { useCharacter } from '@/entities/character/model/useCharacter'
-import { useBreakpoint } from '@/composables/useBreakpoint'
+import { useBreakpoint } from '@/shared/lib/useBreakpoint'
 import { useInventory } from '@/entities/character/model/useInventory'
 
 const { t } = useI18n()
