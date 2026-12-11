@@ -361,8 +361,8 @@ export function rollResistance(entity, character, rng) {
 
   if (margin >= 6) return 'unscathed';
   if (margin >= 0) return 'wounded';
-  if (margin >= -5) return 'badly wounded';
-  return 'slain';
+  // The worst an attack leaves is badly wounded — no roll kills (#223).
+  return 'badly wounded';
 }
 
 // ---------------------------------------------------------------------------

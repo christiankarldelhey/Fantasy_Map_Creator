@@ -73,13 +73,6 @@ const PHRASES = {
   'equipage.tail':
     'Never list objects or quantities; the equipage appears only when '
     + 'it hinders, is lacking, or brings comfort.',
-  'endstate.slain':
-    '=== THE END ===\nThis is the FINAL CHAPTER. {name} dies here. '
-    + 'Narrate the moment of death explicitly in the final movement. Do '
-    + 'not end the chapter with {name} still alive. The journey ends '
-    + 'here.\n\n=== MANDATORY ENDING ===\nYou must describe {name}\'s '
-    + 'actual death. Do not transition to a night at camp; the story '
-    + 'stops at the moment {name} falls.',
   'endstate.dead_exhaustion':
     '=== THE END ===\nThis is the FINAL CHAPTER. Exhaustion finally '
     + 'claims {name}, who dies here. Narrate the collapse and final '

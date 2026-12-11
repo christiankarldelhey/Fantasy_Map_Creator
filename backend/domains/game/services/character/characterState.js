@@ -201,7 +201,6 @@ export const WOUND_COSTS = {
   unscathed: { energy: 0, shadow: 0 },
   wounded: { energy: -10, shadow: 0 },
   'badly wounded': { energy: -25, shadow: 0 },
-  slain: { energy: 0, shadow: 0 },
 };
 
 /**
@@ -210,13 +209,10 @@ export const WOUND_COSTS = {
  * Shadow at its ceiling does not kill: a broken traveller keeps walking —
  * what the break means is the Mind's chapter, not the body's end.
  */
-export function resolveFate({ energy, shadow, encounterOutcomes = [] }) {
-  const outcomes = encounterOutcomes || [];
-  const slain = outcomes.includes('slain');
-
-  if (slain || energy <= 0) {
+export function resolveFate({ energy, shadow }) {
+  if (energy <= 0) {
     return {
-      fate: slain ? 'slain' : 'dead_exhaustion',
+      fate: 'dead_exhaustion',
       status: 'dead',
       halted: true,
     };

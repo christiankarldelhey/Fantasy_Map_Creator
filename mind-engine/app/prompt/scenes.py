@@ -22,6 +22,9 @@ from app.prompt.sections.instructions import chapter_rules_section
 from app.prompt.sections.journey import (
     destination_name, journey_context_section,
     special_instructions_section)
+from app.prompt.sections.terminal_day import (
+    end_state_section, terminal_closing_instruction,
+    terminal_notice_section)
 from app.prompt.sections.timeline import timeline_section
 
 REGISTER_TEXT = {
@@ -113,6 +116,8 @@ def build_scene_prompt(
     continuation=None,
     closing=None,
     language='english',
+    fate=None,
+    closes_arc=False,
 ):
     """One scene's narrator prompt. The system is the same standing
     material as the batch chapter; the user carries only this stretch —
@@ -135,8 +140,14 @@ def build_scene_prompt(
         timeline = (
             head + '\n' + intro_line + '\n\n' + opener + '\n' + body)
 
+    terminal = bool(is_last and fate and fate != 'living')
+    char_name = character_name(character)
     if is_last:
-        scene_closing = closing or ''
+        # A terminal close is the fate's own last word — the rotating
+        # instruction would ask for a night the story never reaches.
+        scene_closing = (
+            terminal_closing_instruction(char_name) if terminal
+            else closing or '')
     elif ends_at_fork:
         scene_closing = CUT_SUSPENDED
     else:
@@ -170,18 +181,27 @@ def build_scene_prompt(
     )
 
     # Day 1 opens the whole journey: the first stretch carries the same
-    # departure framing the batch chapter injects (SPECIAL INSTRUCTIONS)
-    # — an arrival/death closing is the host's to pass as `closing`.
-    special = (
-        special_instructions_section(
-            day_number, False, character_name(character), destination,
+    # departure framing the batch chapter injects (SPECIAL INSTRUCTIONS).
+    # The arrival is the mirror: it happens in the day's last stretch,
+    # so that scene — not the dawn — carries the closing-of-the-journey
+    # framing when the episode's frame says the arc closes here.
+    special = ''
+    if is_first:
+        special = special_instructions_section(
+            day_number, bool(closes_arc and is_last), char_name,
+            destination, character.get('introduction_instructions'))
+    elif is_last and closes_arc:
+        special = special_instructions_section(
+            day_number, True, char_name, destination,
             character.get('introduction_instructions'))
-        if is_first else '')
 
     user = (
         f"{mind_today_section(mind_block, character)}"
+        # The end is the fate's own last word ('' for the living).
+        f"{end_state_section(fate if terminal else None, char_name)}"
         f"{journey_context_section(destination)}"
         f"{special}"
+        f"{terminal_notice_section(char_name) if terminal else ''}"
         f"{CONTINUATION.format(tail=continuation) if continuation else ''}"
         f"=== THE TIME OF THIS STRETCH ===\n"
         f"{REGISTER_TEXT[register]}\n\n"

@@ -164,6 +164,10 @@ export function toOpenPayload({
     episode: {
       index: day.day_number ?? null,
       at: day.date ?? null,
+      // The arc's completion is the frame's own fact, known from dawn
+      // (#223): the final scene reads it for the arrival instructions.
+      // It rides only when true — an ordinary day's frame stays clean.
+      ...(day.is_last_day ? { closes_arc: true } : {}),
     },
     arc: trip.name ?? null,
     condition: conditionOf({ characterState, equipmentState, day }),

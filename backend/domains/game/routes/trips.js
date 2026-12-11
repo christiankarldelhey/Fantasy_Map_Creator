@@ -549,12 +549,7 @@ router.post('/:id/days/:dayNumber/redo-narration', authenticateToken, async (req
       const effects = aggregateEffects(inventoryRows);
       const { meanTemperature } = climateStats(existingDay.climate);
 
-      const encounterOutcomes = [];
-      for (const e of (existingDay.encounters || [])) {
-        const outcome = e.interaction?.outcome;
-        if (outcome && WOUND_COSTS[outcome]) encounterOutcomes.push(outcome);
-      }
-      const fate = resolveFate({ energy: energyEnd, shadow: shadowEnd, encounterOutcomes });
+      const fate = resolveFate({ energy: energyEnd, shadow: shadowEnd });
 
       ({ characterState, equipmentState, fate: endFate } = await collectTravellerState({
         characterId: trip.character_id,

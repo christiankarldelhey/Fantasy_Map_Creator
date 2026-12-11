@@ -437,3 +437,115 @@ def test_day_one_nonfirst_scene_has_no_intro_section(client, monkeypatch):
                     json={'event_indices': [2, 3], 'is_first': False})
     assert r.status_code == 200, r.text
     assert 'SPECIAL INSTRUCTIONS' not in _captured_user(captured)
+
+
+def _events_with_night_reading():
+    """The fixture day plus a night event that carries prose — the only
+    kind of night material that can prove its own suppression (#223)."""
+    return _events() + [
+        {'type': 'rest',
+         'when': {'phase': 'night'},
+         'data': {'name': 'a cold camp',
+                  'reading': 'They made camp as the light failed.'}},
+    ]
+
+
+def test_terminal_scene_renders_the_end_and_never_the_night(
+        client, monkeypatch):
+    """#223: a final scene with a non-living fate narrates the death —
+    THE END and the FINAL DAY STRUCTURE warning ride the prompt, the
+    closing is the terminal one, and the night's beats (the rest event
+    is in this fixture) stay out of the timeline: the story stops at
+    the death."""
+    captured = _capture_prompt(monkeypatch)
+    opened = _open(client, _uid('ns'), _uid('day'),
+                   events=_events_with_night_reading())
+    r = client.post(f"/episodes/{opened['episode_id']}/narrate-scene",
+                    json={'event_indices': [1, 0, 2, 3, 4], 'is_last': True,
+                          'fate': 'dead_exhaustion'})
+    assert r.status_code == 200, r.text
+    user = _captured_user(captured)
+    assert '=== THE END ===' in user
+    assert 'FINAL DAY STRUCTURE' in user
+    assert 'exhaustion' in user.lower()
+    assert 'final chapter' in user.lower()
+    # The night's rest beat is suppressed: the timeline ends at the death.
+    assert 'They made camp' not in user
+
+
+def test_living_final_scene_has_no_terminal_sections(client, monkeypatch):
+    """The same final scene with fate 'living' (or none) renders an
+    ordinary close: no THE END, no terminal notice, and the night's
+    rest beat narrates as always."""
+    captured = _capture_prompt(monkeypatch)
+    opened = _open(client, _uid('ns'), _uid('day'),
+                   events=_events_with_night_reading())
+    r = client.post(f"/episodes/{opened['episode_id']}/narrate-scene",
+                    json={'event_indices': [1, 0, 2, 3, 4], 'is_last': True,
+                          'fate': 'living'})
+    assert r.status_code == 200, r.text
+    user = _captured_user(captured)
+    assert '=== THE END ===' not in user
+    assert 'FINAL DAY STRUCTURE' not in user
+    assert 'They made camp' in user
+
+
+def test_terminal_fate_only_applies_to_the_final_scene(client, monkeypatch):
+    """A mid-day scene never renders terminal, even if a fate rides the
+    request — the death belongs to the day's close."""
+    captured = _capture_prompt(monkeypatch)
+    opened = _open(client, _uid('ns'), _uid('day'))
+    r = client.post(f"/episodes/{opened['episode_id']}/narrate-scene",
+                    json={'event_indices': [1, 0], 'is_first': True,
+                          'is_last': False, 'fate': 'dead_exhaustion'})
+    assert r.status_code == 200, r.text
+    user = _captured_user(captured)
+    assert '=== THE END ===' not in user
+    assert 'FINAL DAY STRUCTURE' not in user
+
+
+def test_arrival_day_final_scene_carries_the_arrival_instructions(
+        client, monkeypatch):
+    """#223: when the episode's frame says the arc closes here, the final
+    scene carries SPECIAL INSTRUCTIONS — the arrival at the destination
+    and the reflection on the journey — as the batch telling did."""
+    captured = _capture_prompt(monkeypatch)
+    char, ref = _uid('ns'), _uid('day')
+    r = client.post('/episodes', json={
+        'game_id': 'middle_earth',
+        'character': {'id': char, 'name': 'Celebrian'},
+        'episode_ref': ref,
+        'episode': {'index': 4, 'at': '1950-10-08', 'closes_arc': True},
+        'arc': 'the road to Rivendell',
+        'events': _events(),
+    })
+    assert r.status_code == 200, r.text
+    ep = r.json()
+    r = client.post(f"/episodes/{ep['episode_id']}/narrate-scene",
+                    json={'event_indices': [1, 0, 2, 3], 'is_last': True})
+    assert r.status_code == 200, r.text
+    user = _captured_user(captured)
+    assert 'SPECIAL INSTRUCTIONS' in user
+    assert 'conclusion of the entire journey' in user
+
+
+def test_arrival_instructions_wait_for_the_final_scene(client, monkeypatch):
+    """The arrival is narrated where it happens — a mid-day scene of the
+    closing day does not jump the story to the destination."""
+    captured = _capture_prompt(monkeypatch)
+    char, ref = _uid('ns'), _uid('day')
+    r = client.post('/episodes', json={
+        'game_id': 'middle_earth',
+        'character': {'id': char, 'name': 'Celebrian'},
+        'episode_ref': ref,
+        'episode': {'index': 4, 'at': '1950-10-08', 'closes_arc': True},
+        'arc': 'the road to Rivendell',
+        'events': _events(),
+    })
+    assert r.status_code == 200, r.text
+    ep = r.json()
+    r = client.post(f"/episodes/{ep['episode_id']}/narrate-scene",
+                    json={'event_indices': [1, 0], 'is_first': True,
+                          'is_last': False})
+    assert r.status_code == 200, r.text
+    assert 'conclusion of the entire journey' not in _captured_user(captured)

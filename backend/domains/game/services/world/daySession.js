@@ -118,6 +118,11 @@ async function heavyResolution(state, { trip, startState, bag }) {
   bag.equipmentState = equipmentState;
   bag.endFate = endFate;
 
+  // The Fate is the final scene's business (#223): it rides the state so
+  // playScene can hand it to narrate-scene — a non-living fate renders
+  // the close terminal (the death narrated, the night never told).
+  state.fate = resolution.fate.fate;
+
   // Meals, the night itself — the epilogue joins the final scene now
   // that the day object carries what the night actually was.
   bucketEpilogue(state);
@@ -252,7 +257,7 @@ async function completeDaySession(row, state, { trip, bag, openingEnergy, openin
     [day.date, userId]
   );
   if (fate.halted) {
-    const END_CAUSE = { slain: 'slain', dead_exhaustion: 'exhaustion', dead_shadow: 'shadow' };
+    const END_CAUSE = { dead_exhaustion: 'exhaustion' };
     await pool.query(
       "UPDATE trips SET status = 'dead', end_cause = $1, ended_at = NOW() WHERE id = $2",
       [END_CAUSE[fate.fate] || null, trip.id]

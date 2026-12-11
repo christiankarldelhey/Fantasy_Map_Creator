@@ -503,9 +503,20 @@ test('resolveFate: shadow at its ceiling is madness, not death', () => {
   assert.equal(result.halted, false);
 });
 
-test('resolveFate: slain takes precedence over exhaustion', () => {
-  const result = resolveFate({ energy: 0, shadow: 100, encounterOutcomes: ['slain'] });
-  assert.equal(result.fate, 'slain');
+test('resolveFate: exhaustion is the only death — wounds never kill (#223)', () => {
+  // Deliberate design, decided in the hygiene audit: an attack never
+  // kills and the shadow's ceiling does not either. The slain/dead_shadow
+  // fate branches are gone; only energy at zero ends the journey.
+  const result = resolveFate({ energy: 0, shadow: 100 });
+  assert.equal(result.fate, 'dead_exhaustion');
+  assert.equal(result.status, 'dead');
+  assert.equal(result.halted, true);
+});
+
+test('resolveFate: shadow at its ceiling does not kill', () => {
+  const result = resolveFate({ energy: 50, shadow: 100 });
+  assert.equal(result.fate, 'living');
+  assert.equal(result.halted, false);
 });
 
 // ---------------------------------------------------------------------------
