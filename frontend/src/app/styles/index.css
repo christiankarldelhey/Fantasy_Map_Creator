@@ -29,7 +29,12 @@
 
 :root {
   --radius: 0.5rem;
-  
+}
+
+/* Wander (medieval) palette — the default. The [data-mode="wander"] selector
+   re-declares it so a wander subtree inside an explore ancestor still gets
+   the right values. */
+:root, [data-mode="wander"] {
   /* Medieval Map Palette - Parchment Backgrounds */
   --bg-parchment: #f4e4c1;
   --bg-parchment-light: #faf3e0;
@@ -70,37 +75,39 @@
   --shadow-dark: rgba(44, 36, 22, 0.3);
 }
 
-.dark {
-  /* Dark mode medieval palette */
-  --bg-parchment: #2c2416;
-  --bg-parchment-light: #3d3220;
-  --bg-parchment-dark: #1f1810;
-  --bg-parchment-aged: #2a2218;
-  --bg-parchment-old: #251e14;
-  
-  --bg-earth: #4a3c2a;
-  --bg-earth-light: #5a4a36;
-  --bg-earth-dark: #3a2e1e;
-  --bg-earth-deep: #2a2014;
-  
-  --text-ink-black: #f4e4c1;
-  --text-ink-brown: #d4c4a0;
-  --text-ink-light: #c9b896;
-  --text-ink-faded: #a08060;
-  
-  --accent-gold: #d4a520;
-  --accent-gold-light: #e8b830;
-  --accent-gold-dark: #b8860b;
-  --accent-gold-muted: #c9a018;
-  
-  --btn-leather: #a0522d;
-  --btn-leather-light: #b8623d;
-  --btn-leather-dark: #8b4513;
-  
-  --border-gold: #d4a520;
-  --border-earth: #5a4a36;
-  
-  --shadow-light: rgba(0, 0, 0, 0.3);
-  --shadow-medium: rgba(0, 0, 0, 0.5);
-  --shadow-dark: rgba(0, 0, 0, 0.7);
+/* Explore (admin) palette — minimal black & white with forest green accents.
+   Overrides every themed variable, including aged/old/deep/muted, which the
+   old inline-style override missed (they leaked parchment into explore mode). */
+[data-mode="explore"] {
+  --bg-parchment: #ffffff;
+  --bg-parchment-light: #ffffff;
+  --bg-parchment-dark: #f3f4f6;
+  --bg-parchment-aged: #f9fafb;
+  --bg-parchment-old: #f3f4f6;
+
+  --bg-earth: #f9fafb;
+  --bg-earth-light: #f3f4f6;
+  --bg-earth-dark: #e5e7eb;
+  --bg-earth-deep: #d1d5db;
+
+  --text-ink-black: #111827;
+  --text-ink-brown: #6b7280;
+  --text-ink-light: #9ca3af;
+  --text-ink-faded: #d1d5db;
+
+  --accent-gold: #1f4d2b;
+  --accent-gold-light: #2d6b3d;
+  --accent-gold-dark: #163620;
+  --accent-gold-muted: #6b8e6b;
+
+  --btn-leather: #1f4d2b;
+  --btn-leather-light: #2d6b3d;
+  --btn-leather-dark: #163620;
+
+  --border-gold: #6b8e6b;
+  --border-earth: #e5e7eb;
+
+  --shadow-light: rgba(0, 0, 0, 0.06);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.15);
 }
