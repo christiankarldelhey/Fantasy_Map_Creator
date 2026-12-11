@@ -1,26 +1,12 @@
 import { ref } from 'vue'
 import axios from 'axios'
-import { useUserSettings } from '@/composables/useUserSettings'
+import api from '@/shared/api/client'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 import { i18n } from '@/app/i18n'
 
-// Trip/day generation can call an LLM, so it needs a longer timeout than the
-// shared client (10s). We use a dedicated instance for this feature.
-const tripApi = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
-  timeout: 60000,
-  headers: { 'Content-Type': 'application/json' },
-})
-
-tripApi.interceptors.request.use(
-  config => {
-    const token = localStorage.getItem('me-auth-token')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
-  },
-  error => Promise.reject(error)
-)
+// Trip/day generation can call an LLM, so these requests override the shared
+// client's timeout per call.
+const LLM_TIMEOUT = { timeout: 60000 }
 
 export interface LatLng {
   lng: number
@@ -150,7 +136,7 @@ export function useTrips() {
     loading.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<Trip>('/trips', params)
+      const { data } = await api.post<Trip>('/trips', params, LLM_TIMEOUT)
       trip.value = data
       days.value = []
       // Persist as active trip in user settings
@@ -170,7 +156,7 @@ export function useTrips() {
     generating.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<DayPublicState>(`/trips/${tripId}/days`, options)
+      const { data } = await api.post<DayPublicState>(`/trips/${tripId}/days`, options, LLM_TIMEOUT)
       liveDay.value = data
       // The row exists from the moment the day is born — reload so the
       // geometry and the live state both reach the chapter view.
@@ -197,7 +183,7 @@ export function useTrips() {
     loading.value = true
     error.value = null
     try {
-      const { data } = await tripApi.get<TripDay[]>(`/trips/${tripId}/days`)
+      const { data } = await api.get<TripDay[]>(`/trips/${tripId}/days`, LLM_TIMEOUT)
       days.value = data.sort((a, b) => a.day_number - b.day_number)
       return data
     } catch (err) {
@@ -213,9 +199,10 @@ export function useTrips() {
     generating.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<DayPublicState>(
+      const { data } = await api.post<DayPublicState>(
         `/trips/${tripId}/days/${dayNumber}/choose`,
-        { interaction_id: interactionId, ...options }
+        { interaction_id: interactionId, ...options },
+        LLM_TIMEOUT
       )
       liveDay.value = data.status === 'completed' ? null : data
       if (data.status === 'completed') await getDays(tripId)
@@ -233,9 +220,10 @@ export function useTrips() {
     generating.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<DayPublicState>(
+      const { data } = await api.post<DayPublicState>(
         `/trips/${tripId}/days/${dayNumber}/cede`,
-        options
+        options,
+        LLM_TIMEOUT
       )
       liveDay.value = data.status === 'completed' ? null : data
       if (data.status === 'completed') await getDays(tripId)
@@ -251,7 +239,7 @@ export function useTrips() {
 
   async function getDayState(tripId: string, dayNumber: number): Promise<DayPublicState | null> {
     try {
-      const { data } = await tripApi.get<DayPublicState>(`/trips/${tripId}/days/${dayNumber}/state`)
+      const { data } = await api.get<DayPublicState>(`/trips/${tripId}/days/${dayNumber}/state`, LLM_TIMEOUT)
       liveDay.value = data.status === 'completed' ? null : data
       return data
     } catch (err) {
@@ -264,9 +252,10 @@ export function useTrips() {
     generating.value = true
     error.value = null
     try {
-      const { data } = await tripApi.post<TripDay>(
+      const { data } = await api.post<TripDay>(
         `/trips/${tripId}/days/${dayNumber}/redo-narration`,
-        options
+        options,
+        LLM_TIMEOUT
       )
       days.value = [...days.value.filter((d) => d.day_number !== data.day_number), data]
         .sort((a, b) => a.day_number - b.day_number)
@@ -282,7 +271,7 @@ export function useTrips() {
 
   async function getSystemPrompt(): Promise<string> {
     try {
-      const { data } = await tripApi.get<{ system_prompt: string }>('/trips/meta/system-prompt')
+      const { data } = await api.get<{ system_prompt: string }>('/trips/meta/system-prompt', LLM_TIMEOUT)
       return data.system_prompt || ''
     } catch (err) {
       console.error('❌ Error loading system prompt:', err)
@@ -294,7 +283,7 @@ export function useTrips() {
     loading.value = true
     error.value = null
     try {
-      const { data } = await tripApi.get<Trip>(`/trips/${tripId}`)
+      const { data } = await api.get<Trip>(`/trips/${tripId}`, LLM_TIMEOUT)
       trip.value = data
       return data
     } catch (err) {

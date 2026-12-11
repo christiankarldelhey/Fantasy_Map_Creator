@@ -1,8 +1,8 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/shared/api/client'
-import type { User } from './useUserSettings'
-import { useCharacter } from './useCharacter'
+import type { User } from '@/entities/user/model/useUserSettings'
+import { useCharacter } from '@/entities/character/model/useCharacter'
 import { i18n } from '@/app/i18n'
 
 const TOKEN_KEY = 'me-auth-token'

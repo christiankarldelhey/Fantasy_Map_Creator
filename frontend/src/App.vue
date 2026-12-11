@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useAuth } from '@/composables/useAuth'
-import { useUserSettings } from '@/composables/useUserSettings'
+import { useAuth } from '@/features/auth'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 import { useLanguage } from '@/composables/useLanguage'
 import { useGlobalClimateTime } from '@/composables/useGlobalClimateTime'
 

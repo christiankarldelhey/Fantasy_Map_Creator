@@ -1,5 +1,5 @@
 import { ref, computed, watch } from 'vue'
-import { useUserSettings } from './useUserSettings'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 
 function force1950(date: Date): Date {
   const d = new Date(date)

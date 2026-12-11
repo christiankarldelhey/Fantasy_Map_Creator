@@ -2,10 +2,10 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { X } from '@lucide/vue'
-import type { CharacterState } from '@/composables/useCharacter'
-import { useCharacter } from '@/composables/useCharacter'
+import type { CharacterState } from '@/entities/character/model/useCharacter'
+import { useCharacter } from '@/entities/character/model/useCharacter'
 import { useBreakpoint } from '@/composables/useBreakpoint'
-import { useInventory } from '@/composables/useInventory'
+import { useInventory } from '@/entities/character/model/useInventory'
 
 const { t } = useI18n()
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/cn'
 
 interface LoaderProps {
   size?: 'sm' | 'md' | 'lg'

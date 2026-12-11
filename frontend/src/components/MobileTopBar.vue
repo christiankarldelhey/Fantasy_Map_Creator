@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Leaf, Sprout, Sun, Snowflake, LogOut, User, Map, Compass, LogIn, Wrench, MoreVertical, Calendar, Languages } from '@lucide/vue'
-import { useCharacter } from '@/composables/useCharacter'
+import { useCharacter } from '@/entities/character/model/useCharacter'
 import { useGlobalClimateTime } from '@/composables/useGlobalClimateTime'
 import { useLanguage } from '@/composables/useLanguage'
 
