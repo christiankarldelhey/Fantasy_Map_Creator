@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 import maplibregl from 'maplibre-gl'
 import api from '@/shared/api/client'
-import { useCharacter } from './useCharacter'
-import { useUserSettings } from './useUserSettings'
+import { useCharacter } from '@/entities/character/model/useCharacter'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 import {
   initTripDayRoute,
   updateTripDayRouteProgress,

@@ -26,10 +26,35 @@ src/
 ├── widgets/      # Complex UI widgets
 ├── features/     # Business features
 ├── entities/     # Domain entities
-└── shared/       # Shared code
+├── shared/       # Shared code
+├── components/   # LEGACY — being migrated into layers, do not add files here
+└── composables/  # LEGACY — being migrated into layers, do not add files here
 ```
 
 See [docs/architecture.md](./docs/architecture.md) for detailed architecture documentation.
+
+### Where things live
+
+- **Anything that hits the API** goes through the shared axios instance
+  (`shared/api/client.ts` — the only axios instance in the app) and lives in
+  the layer that owns the concept: `entities/user` for `/users/me`,
+  `entities/character` for character state and inventory,
+  `features/auth` for login/register. Never create another axios instance —
+  override `timeout` or params per request instead.
+- **`entities/`** holds domain objects and their state composables
+  (`useCharacter`, `useInventory`, `useUserSettings`).
+- **`features/`** holds user-facing business capabilities (`auth`, `trip-play`
+  — trips, chapters and the live chapter — plus the explore `*-management`
+  CRUD features).
+- **Pure logic** (formatting, calculations, no API) belongs in `shared/lib/`
+  or the `model/` of its layer.
+
+### The migration rule
+
+`components/` and `composables/` are legacy pre-FSD locations. **Any PR that
+touches a file in either directory moves it to its FSD layer in the same PR.**
+New code never goes there. The remaining bulk migration is tracked in issue
+#232.
 
 ## Getting Started
 

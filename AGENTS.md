@@ -6,7 +6,9 @@ narrating a character's journey.
 ## Layout
 
 - `backend/` — Express + PostGIS. Game state, trips, directions, routing.
-- `frontend/` — Vue 3 + TypeScript + Vite + MapLibre. The map UI.
+- `frontend/` — Vue 3 + TypeScript + Vite + MapLibre. The map UI. FSD layout;
+  layer rules and the legacy-migration rule live in `frontend/README.md` —
+  read it before adding or moving frontend code.
 - `mind-engine/` — FastAPI + SQLAlchemy/Alembic. Narration + Mind Engine.
 - `mind-studio/` — separate Vue app for inspecting Mind state (built in Docker).
 - `database/` — seeds and seed-loading scripts.

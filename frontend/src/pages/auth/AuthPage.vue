@@ -169,7 +169,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/features/auth'
 import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 

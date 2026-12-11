@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import { useUserSettings } from './useUserSettings'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 import i18n, { type AppLocale } from '@/app/i18n'
 
 const STORAGE_KEY = 'narrative_language'

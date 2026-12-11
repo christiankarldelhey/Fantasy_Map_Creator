@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { X } from '@lucide/vue'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/cn'
 
 interface ModalProps {
   open?: boolean

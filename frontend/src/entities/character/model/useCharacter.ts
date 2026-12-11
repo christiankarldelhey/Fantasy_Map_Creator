@@ -1,6 +1,6 @@
 import { ref, watch } from 'vue'
 import api from '@/shared/api/client'
-import { useUserSettings } from './useUserSettings'
+import { useUserSettings } from '@/entities/user/model/useUserSettings'
 import { i18n } from '@/app/i18n'
 
 const TOKEN_KEY = 'me-auth-token'

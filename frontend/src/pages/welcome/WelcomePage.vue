@@ -10,7 +10,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { MapViewer } from '@/widgets/map-viewer'
 import WelcomeModal from './WelcomeModal.vue'
-import { useAuth } from '@/composables/useAuth'
+import { useAuth } from '@/features/auth'
 import api from '@/shared/api/client'
 
 const router = useRouter()

@@ -519,7 +519,7 @@ import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { useDirections, mapSearchResultToPoint } from '@/composables/useDirections'
-import { useCharacter } from '@/composables/useCharacter'
+import { useCharacter } from '@/entities/character/model/useCharacter'
 import { useLanguage } from '@/composables/useLanguage'
 
 const { t } = useI18n()
