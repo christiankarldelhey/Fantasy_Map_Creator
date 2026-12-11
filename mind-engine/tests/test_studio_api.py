@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-import app.narrate_day as narrate_module
+import app.mind.routes as routes_module
 from app.db import SessionLocal
 from app.mind.provisioning import DEFAULT_WIRING
 from app.mind.tables import (
@@ -65,13 +65,17 @@ def _live(client, char, n, name='Ilmare'):
 
 def _narrate(client, monkeypatch, ep_id, text):
     monkeypatch.setattr(
-        narrate_module, 'generate_narrative',
+        routes_module, 'generate_narrative',
         lambda *a, **k: {
             'text': text, 'ia_provider': 'test', 'temperature': 0.7,
             'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 1.0,
         },
     )
-    r = client.post(f'/episodes/{ep_id}/narrate', json={})
+    n_events = len(client.get(f'/episodes/{ep_id}').json().get('events') or [])
+    r = client.post(f'/episodes/{ep_id}/narrate-scene', json={
+        'event_indices': list(range(n_events)),
+        'is_first': True, 'is_last': True,
+    })
     assert r.status_code == 200, r.text
 
 

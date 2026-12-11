@@ -1,9 +1,9 @@
 // ============================================================================
-// Mind Engine client — open / narrate / close
+// Mind Engine client — open / narrate-scene / close
 // ----------------------------------------------------------------------------
 // Thin HTTP wrapper over the Mind Engine's episode lifecycle. Every call
-// has an explicit timeout and throws on failure — narrateDay catches and
-// falls back to /narrate-day. The mind never blocks the game.
+// has an explicit timeout and throws on failure — the callers catch; the
+// mind never blocks the game.
 // ============================================================================
 
 import { MIND_ENGINE_URL } from '../../../../mindEngineUrl.js';
@@ -39,13 +39,6 @@ async function post(path, body, timeoutMs) {
 export async function openEpisode(body) {
   const response = await post('/episodes', body, OPEN_TIMEOUT_MS);
   return { request: body, response };
-}
-
-/**
- * Narrate an opened episode. Returns NarrateDayResponse + mind context.
- */
-export function narrateEpisode(episodeId, language) {
-  return post(`/episodes/${episodeId}/narrate`, { language }, NARRATE_TIMEOUT_MS);
 }
 
 /**

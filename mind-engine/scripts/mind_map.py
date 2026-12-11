@@ -35,7 +35,7 @@ sys.path.insert(0, str(ENGINE))
 import yaml  # noqa: E402
 
 HANDLER_FILES = [ENGINE / 'app/mind/routes.py', ENGINE / 'app/studio/api.py']
-SCAN_DIRS = [ENGINE / 'app/mind', ENGINE / 'app']  # narrate_day lives at app/
+SCAN_DIRS = [ENGINE / 'app/mind', ENGINE / 'app']
 
 # ---------------------------------------------------------------- glossary
 
@@ -179,7 +179,7 @@ def source_hash():
     files = sorted(
         p for p in (ENGINE / 'app/mind').glob('**/*.py')
         if '__pycache__' not in p.parts
-    ) + [ENGINE / 'app/narrate_day.py', MANIFEST, GLOSSARY]
+    ) + [MANIFEST, GLOSSARY]
     if FIXTURE.exists():
         files.append(FIXTURE)
     for p in files:
@@ -336,15 +336,15 @@ def golden_run(narrate=False):
     import app.mind.tables as T
     from app.db import Base, SessionLocal, engine
     from app.mind.models import (
-        CloseEpisodeRequest, NarrateEpisodeRequest, OpenEpisodeRequest,
+        CloseEpisodeRequest, NarrateSceneRequest, OpenEpisodeRequest,
     )
-    from app.mind.routes import close_episode, narrate_episode, open_episode
+    from app.mind.routes import close_episode, narrate_scene, open_episode
     from app.mind.steps import trace_recording
 
     if not narrate:
         # Patch the names where the pipeline imported them — a stubbed
         # generation keeps --update deterministic and offline.
-        import app.narrate_day as nd
+        import app.mind.routes as scene_routes
         import app.mind.reflection as refl
         import app.mind.director as direc
         stub = {
@@ -352,8 +352,10 @@ def golden_run(narrate=False):
             'ia_provider': None, 'temperature': 0.0,
             'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 0.0,
         }
-        nd.generate_narrative = lambda *a, **k: dict(stub)
-        nd.translate_text = lambda text, lang: text
+        # The scenes import the generator into the routes module (#224) —
+        # the patch belongs where the pipeline looks the name up.
+        scene_routes.generate_narrative = lambda *a, **k: dict(stub)
+        scene_routes.translate_text = lambda text, lang: text
         refl.generate_narrative = lambda *a, **k: dict(stub)
         direc.complete_json = lambda *a, **k: None
 
@@ -378,14 +380,70 @@ def golden_run(narrate=False):
 
         req = OpenEpisodeRequest(**fixture['open_request'])
 
+        def hour_of(e):
+            w = (e or {}).get('when') or {}
+            h = w.get('hour')
+            if isinstance(h, (int, float)):
+                return h
+            return {'morning': 9, 'afternoon': 15, 'night': 21}.get(
+                w.get('phase'), 12)
+
+        buckets = [[], [], []]
+        for i, e in enumerate(fixture['open_request'].get('events') or []):
+            h = hour_of(e)
+            buckets[0 if h < 12 else 1 if h < 18 else 2].append(i)
+        scene_cuts = [b for b in buckets if b]
+
         trace = []
         with trace_recording(trace):
             opened = open_episode(req, db)
             ep_id = opened.episode_id
-            narrated = narrate_episode(ep_id, NarrateEpisodeRequest(
-                language=req.language or 'english'), db)
+            open_len = len(trace)
+
+            scene_dumps = []
+            continuation = None
+            last = len(scene_cuts) - 1
+            fate = fixture['open_request'].get('fate')
+            for si, idxs in enumerate(scene_cuts):
+                sc = narrate_scene(ep_id, NarrateSceneRequest(
+                    event_indices=idxs,
+                    is_first=si == 0,
+                    is_last=si == last,
+                    continuation=continuation,
+                    language=req.language or 'english',
+                    fate=fate if si == last else None,
+                ), db)
+                continuation = sc.narrative_so_far
+                scene_dumps.append(sc)
+            scenes_end = len(trace)
+
             closed = close_episode(
                 ep_id, CloseEpisodeRequest(outcome=fixture.get('outcome')), db)
+
+        # The chapter the reader would read, scene by scene — one dump
+        # shaped like the old batch's so the artifacts barely notice.
+        user_prompts = []
+        for i, sc in enumerate(scene_dumps):
+            prompt = sc.prompt
+            user = getattr(prompt, 'user', '') if prompt else ''
+            user_prompts.append(
+                f'=== SCENE {i + 1} of {len(scene_dumps)} ===\n{user}')
+        last_gen = scene_dumps[-1].generation if scene_dumps else None
+        gen_dump = (
+            last_gen.model_dump() if hasattr(last_gen, 'model_dump')
+            else (last_gen or {}))
+        narrated = {
+            'prompt': {'user': '\n\n'.join(user_prompts)},
+            'generation': {
+                **gen_dump,
+                'text': continuation,
+                'inner_text': continuation,
+            },
+            'scenes': [
+                sc.model_dump() if hasattr(sc, 'model_dump') else {}
+                for sc in scene_dumps
+            ],
+        }
 
         # A live row per stored concept — the example the map shows.
         samples = {}
@@ -416,9 +474,10 @@ def golden_run(narrate=False):
     return {
         'episode_id': ep_id,
         'trace': trace,
+        'trace_bounds': (open_len, scenes_end),
         'samples': samples,
         'open': opened.model_dump(),
-        'narrate': narrated.model_dump(),
+        'narrate': narrated,
         'close': closed.model_dump(),
         'request': fixture['open_request'],
         'outcome': fixture.get('outcome'),
@@ -514,8 +573,8 @@ sequenceDiagram
     H->>M: POST /episodes (OpenEpisodeRequest)
     M->>DB: episode row + perceive + evoke + needs + mood + brief + lens
     M-->>H: {episode_id}
-    H->>M: POST /episodes/{id}/narrate
-    M-->>H: prompt + generation + perceived_day + mood + lens_block
+    H->>M: POST /episodes/{id}/narrate-scene (one per stretch, in order)
+    M-->>H: scene_text + narrative_so_far (the chapter assembles)
     H->>M: POST /episodes/{id}/close {outcome}
     M->>DB: encode → patterns → decay → beliefs fade → regress → relations decay → reflect?
     M-->>H: CloseEpisodeResponse (counts + reflection)
@@ -659,10 +718,13 @@ def update(narrate):
     fixture_label = json.loads(FIXTURE.read_text()).get('label', '')
     test_idx = _load_test_index()
 
+    open_len, scenes_end = run['trace_bounds']
     all_t = [e for e in trace if e['test'] is None]
-    narr_i = next(
-        (i for i, e in enumerate(all_t)
-         if e['term'] == 'Inner language'), len(all_t))
+    # The replay cuts the trace where the telling happened: open steps
+    # precede the first scene, close steps follow the last one (#224 —
+    # scenes replaced the single batch narration as the boundary).
+    narr_i = open_len
+    close_start = scenes_end
     # The map's flow = top-level steps + phases nested inside a container
     # step. A phase is recognised by appearing exactly once; a helper
     # called in a loop (derive_feeling et al.) stays in graph.json only.
@@ -677,7 +739,7 @@ def update(narrate):
         ]
 
     open_entries = flow(all_t[:narr_i])
-    close_entries = flow(all_t[narr_i + 1:])
+    close_entries = flow(all_t[close_start:])
 
     graph = {
         'meta': {
@@ -690,7 +752,8 @@ def update(narrate):
         'request': run['request'],
         'steps': manifest['steps'],
         'test_rules': test_idx,
-        'trace': {'open': all_t[:narr_i], 'close': all_t[narr_i + 1:],
+        'trace': {'open': all_t[:narr_i], 'close': all_t[close_start:],
+                  'scenes': all_t[narr_i:close_start],
                   'flow': {'open': open_entries, 'close': close_entries}},
         'schemas': {
             'OpenEpisodeRequest': _model_schema('OpenEpisodeRequest'),
