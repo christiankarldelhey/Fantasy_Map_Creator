@@ -235,7 +235,6 @@ FELT_MAP_KEY = 'mind.felt_map'
 # 'it worked' says least of all.
 FELT_MAP = {
     # The body's verdicts — wounds and death are the day's real tone.
-    'tag:outcome:slain': 'despairing',
     'tag:outcome:badly wounded': 'distressed',
     'tag:outcome:wounded': 'distressed',
     # A failed pick worries before anything else about it.

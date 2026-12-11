@@ -44,7 +44,6 @@ const OUTCOME_TO_CONDITION = {
   unscathed: 'none',
   wounded: 'wounded',
   'badly wounded': 'badly_wounded',
-  slain: 'badly_wounded', // the trip ends anyway; keep the enum well-formed
 };
 
 function worstOutcome(outcomes) {

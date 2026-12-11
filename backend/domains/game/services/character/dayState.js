@@ -336,7 +336,7 @@ export function resolveDayState({
     halted = true;
   }
 
-  const fate = resolveFate({ energy: newEnergy, shadow: newShadow, encounterOutcomes: outcomes });
+  const fate = resolveFate({ energy: newEnergy, shadow: newShadow });
   const restedWell = restQuality != null && restQuality >= TUNING.REST_TRACK_MIN;
   const note = buildDayNote(day, day.overnight_interaction);
 

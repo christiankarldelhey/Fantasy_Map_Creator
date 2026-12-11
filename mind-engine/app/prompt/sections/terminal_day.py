@@ -22,16 +22,11 @@ def terminal_closing_instruction(character_name):
 
 # === THE END === — the fate's own last word (was narration_notes'
 # end_state): `fate` arrives on the wire already; the per-fate wording
-# lives here, with the rest of the terminal-day voice.
+# lives here, with the rest of the terminal-day voice. The only reachable
+# death is exhaustion — attacks never kill and the shadow's ceiling does
+# not (#223: the slain/dead_shadow branches dropped with the design
+# exclusions they encoded).
 _END_STATES = {
-    'slain': (
-        '=== THE END ===\nThis is the FINAL CHAPTER. {name} dies here. '
-        'Narrate the moment of death explicitly in the final movement. '
-        'Do not end the chapter with {name} still alive. The journey '
-        "ends here.\n\n=== MANDATORY ENDING ===\nYou must describe "
-        "{name}'s actual death. Do not transition to a night at camp; "
-        'the story stops at the moment {name} falls.'
-    ),
     'dead_exhaustion': (
         '=== THE END ===\nThis is the FINAL CHAPTER. Exhaustion finally '
         'claims {name}, who dies here. Narrate the collapse and final '
@@ -40,16 +35,6 @@ _END_STATES = {
         "=== MANDATORY ENDING ===\nYou must describe {name}'s death "
         'from exhaustion. Do not transition to a night at camp; the '
         "story stops at {name}'s final collapse."
-    ),
-    'dead_shadow': (
-        '=== THE END ===\nThis is the FINAL CHAPTER. The shadow finally '
-        'consumes {name}; {name} dies or is fully corrupted. Narrate '
-        'the corruption taking hold and the final end explicitly in '
-        'the final movement. Do not end the chapter with {name} merely '
-        'threatened or alive. The journey ends in darkness.\n\n'
-        '=== MANDATORY ENDING ===\nYou must describe the exact moment '
-        'the shadow consumes {name}. Do not transition to a night at '
-        'camp; the story stops at that moment.'
     ),
 }
 

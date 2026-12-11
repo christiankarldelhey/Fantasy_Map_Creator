@@ -463,6 +463,9 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
         opens_with_event_id: opensWithId,
         continuation: state.continuation || undefined,
         language,
+        // The Fate the heavy resolution settled at nightfall — only the
+        // final scene knows it (#223).
+        fate: scene.isLast ? state.fate : undefined,
       });
       sceneText = narrated.scene_text ?? '';
       timeRegister = narrated.time_register ?? '';

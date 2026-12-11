@@ -998,8 +998,14 @@ def narrate_scene(
             _encounter_prompt_shape(e)
             for e in events if e.get('type') == 'encounter'
         ]
+        # The day's Fate reaches only the final stretch (#223): resolved
+        # by the host at nightfall, it rides this scene's request. A
+        # non-living fate renders terminal — the night's beats stay out
+        # of the skeleton, the story stops at the death.
+        terminal = bool(
+            payload.is_last and payload.fate and payload.fate != 'living')
         skeleton = build_day_beats(
-            day, events=events, is_terminal=False,
+            day, events=events, is_terminal=terminal,
             previous_rest=_previous_rest(db, episode),
             memory_beats=_merged_beats(db, episode, mind),
             world_notes={},
@@ -1117,6 +1123,8 @@ def narrate_scene(
             continuation=payload.continuation,
             closing=closing,
             language=language,
+            fate=payload.fate,
+            closes_arc=bool(frame.get('closes_arc')),
         )
         generation = generate_narrative(prompt, day.get('day_number'))
         inner_text = generation.get('text') or ''

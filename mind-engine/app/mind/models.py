@@ -95,12 +95,15 @@ class OpenCharacter(BaseModel):
 class EpisodeFrame(BaseModel):
     """Where the Episode sits in the host's timeline (ADR-0016): its
     position and the in-world time label. Replaces day_number/date.
-    Terminality lives only in `fate` (`fate != 'living'` is the signal)."""
+    Death as an ending lives only in `fate` (`fate != 'living'` is the
+    signal); the arc completing — the journey reached — is the frame's
+    own fact, known from dawn: `closes_arc`."""
 
     model_config = ConfigDict(extra='forbid')
 
     index: Optional[int] = None
     at: Optional[str] = None
+    closes_arc: Optional[bool] = None
 
 
 class OpenEpisodeRequest(BaseModel):
@@ -278,6 +281,10 @@ class NarrateSceneRequest(BaseModel):
     opens_with_event_id: Optional[str] = None
     continuation: Optional[str] = None
     language: Optional[str] = None
+    # The day's Fate, resolved by the host at nightfall and riding only
+    # the final scene: non-'living' renders the stretch terminal — the
+    # death is narrated, the night is not (#223).
+    fate: Optional[str] = None
 
 
 class NarrateSceneResponse(BaseModel):

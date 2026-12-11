@@ -123,10 +123,6 @@ DEFAULT_SEMANTICS = {
         'weight': 0.85, 'body': {'pain': 0.6}, 'wakes': True,
     },
     'tag:outcome:unscathed': {'delta': {'affection': 0.05}, 'weight': 0.3},
-    'tag:outcome:slain': {
-        'delta': {'fear': 0.6, 'trust': -0.2},
-        'weight': 1.0, 'body': {'pain': 0.9},
-    },
     # Sustenance — a meal is comfort AND it feeds the body.
     'type:meal': {
         'delta': {'affection': 0.15, 'trust': 0.05},

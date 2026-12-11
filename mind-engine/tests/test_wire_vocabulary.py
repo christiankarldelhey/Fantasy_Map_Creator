@@ -19,7 +19,7 @@ WIRE_FORMS = [
 ]
 
 # rollResistance outcomes
-WIRE_OUTCOMES = ['unscathed', 'wounded', 'badly wounded', 'slain']
+WIRE_OUTCOMES = ['unscathed', 'wounded', 'badly wounded']
 
 # climateNotes weatherTags
 WIRE_WEATHER = [
