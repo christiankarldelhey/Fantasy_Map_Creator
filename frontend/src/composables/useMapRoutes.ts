@@ -1,10 +1,10 @@
 import maplibregl from 'maplibre-gl'
 import { lineString, point } from '@turf/helpers'
-import { medievalColors } from '@/app/theme/colors'
 import { i18n } from '@/app/i18n'
 import { chapterPanelMapPadding } from '@/shared/config/layout'
 
-const DANGER_RED = medievalColors.danger.base
+// MapLibre paint colors can't read CSS variables — hex values live here.
+const DANGER_RED = '#8b0000'
 
 // ============================================================================
 // Layer/source ID constants

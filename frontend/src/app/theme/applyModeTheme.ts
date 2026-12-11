@@ -1,36 +1,19 @@
-import { cssVariables, exploreCssVariables } from './colors'
-
 export type MapMode = 'explore' | 'wander'
 
 /**
- * Build a CSS style string with the theme variables for a given mode.
- * The same CSS variable names are used in both modes, but their values change.
- */
-export function getModeThemeVariables(mode: MapMode): Record<string, string> {
-  const variables = mode === 'explore' ? exploreCssVariables : cssVariables
-  return { ...variables }
-}
-
-/**
- * Apply the theme variables to a CSSStyleDeclaration (e.g. element.style).
+ * The palettes live in app/styles/index.css — :root / [data-mode="wander"]
+ * hold the medieval values, [data-mode="explore"] overrides them. Applying a
+ * theme is just flipping the attribute; the cascade does the rest.
  */
 export function applyModeTheme(element: HTMLElement | null, mode: MapMode): void {
   if (!element) return
-
-  const variables = getModeThemeVariables(mode)
-  Object.entries(variables).forEach(([key, value]) => {
-    element.style.setProperty(key, value)
-  })
+  element.dataset.mode = mode
 }
 
 /**
- * Clear theme variables from an element, falling back to the wander palette.
+ * Remove the attribute, falling back to the wander palette from :root.
  */
 export function clearModeTheme(element: HTMLElement | null): void {
   if (!element) return
-
-  const variables = { ...cssVariables, ...exploreCssVariables }
-  Object.keys(variables).forEach((key) => {
-    element.style.removeProperty(key)
-  })
+  delete element.dataset.mode
 }
