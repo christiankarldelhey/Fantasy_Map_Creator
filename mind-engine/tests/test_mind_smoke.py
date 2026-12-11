@@ -6,8 +6,7 @@
 # 2. Determinism: identical events[] -> identical perceived_day.
 # 3. Idempotency: open x2 and close x2 produce no duplicates.
 # 4. Narrative eval: the lens-reference check echoes evoked memories; the
-#    episode narrate prompt carries the mind section (LLM patched out).
-# 5. Degradation: /narrate-day works with the mind session dead.
+#    scene prompt carries the mind section (LLM patched out).
 #
 # These tests run against the real local Postgres (schema `mind`) — the
 # characters/presets they create use unique ids per run.
@@ -18,7 +17,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-import app.narrate_day as narrate_module
+import app.mind.routes as routes_module
 from app.db import SessionLocal
 from app.evals.narrative_checks import memory_echoes_in_text
 from app.mind.tables import MindPreset, Memory, PresetWiring
@@ -182,12 +181,14 @@ def test_narrate_episode_injects_mind(client, monkeypatch):
         'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 1.0,
     }
     monkeypatch.setattr(
-        narrate_module, 'generate_narrative', lambda *a, **k: fake
+        routes_module, 'generate_narrative', lambda *a, **k: fake
     )
 
     char = _uid('narr')
     opened = _open(client, char, 'd1', [MEAL_EVENT])
-    r = client.post(f"/episodes/{opened['episode_id']}/narrate", json={})
+    r = client.post(
+        f"/episodes/{opened['episode_id']}/narrate-scene", json={
+            'event_indices': [0], 'is_first': True, 'is_last': True})
     assert r.status_code == 422  # day: {} -> no narratable day
 
     payload = {
@@ -201,7 +202,9 @@ def test_narrate_episode_injects_mind(client, monkeypatch):
     r = client.post('/episodes', json=payload)
     assert r.status_code == 200, r.text
     ep_id = r.json()['episode_id']
-    rn = client.post(f'/episodes/{ep_id}/narrate', json={})
+    rn = client.post(f'/episodes/{ep_id}/narrate-scene', json={
+        'event_indices': [0], 'is_first': True, 'is_last': True,
+    })
     assert rn.status_code == 200, rn.text
     body = rn.json()
     # The standing material rides the system prompt; the mind's volatile
@@ -212,28 +215,3 @@ def test_narrate_episode_injects_mind(client, monkeypatch):
     assert body['generation']['text'] == fake['text']
     # the narrative echoes the meal the mind served
     assert memory_echoes_in_text('food: lembas', fake['text'])
-
-
-def test_narrate_day_degrades_when_mind_down(client, monkeypatch):
-    """Mind persistence dead -> /narrate-day still answers. The session
-    factory raising must not kill the stateless path."""
-    fake = {
-        'text': 'A quiet day on the road.', 'ia_provider': 'test',
-        'temperature': 0.7, 'frequency_penalty': 0.0,
-        'presence_penalty': 0.0, 'top_p': 1.0,
-    }
-    monkeypatch.setattr(
-        narrate_module, 'generate_narrative', lambda *a, **k: fake
-    )
-
-    def _dead_session():
-        raise RuntimeError('db down')
-
-    monkeypatch.setattr(main_module, 'SessionLocal', _dead_session)
-    r = client.post('/narrate-day', json={
-        'game_id': 'middle_earth',
-        'day': {'day_number': 1, 'date': '1950-01-19'},
-        'character': {'name': 'Tester'},
-    })
-    assert r.status_code == 200, r.text
-    assert r.json()['generation']['text'] == fake['text']

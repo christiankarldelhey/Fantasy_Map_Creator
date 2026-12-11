@@ -1,10 +1,9 @@
 # ============================================================================
 # Database plumbing for the Mind Engine persistence layer
 # ----------------------------------------------------------------------------
-# The narrator pipeline (/narrate-day) stays fully stateless and does not
-# import this module. Mind tables live in their own Postgres schema (`mind`),
-# so extracting this layer into its own database later is a connection-string
-# change, not a redesign.
+# Mind tables live in their own Postgres schema (`mind`), so extracting
+# this layer into its own database later is a connection-string change,
+# not a redesign.
 # ============================================================================
 import os
 

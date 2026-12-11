@@ -244,23 +244,6 @@ class CloseEpisodeResponse(BaseModel):
     degraded: bool = False
 
 
-class NarrateEpisodeRequest(BaseModel):
-    language: Optional[str] = None
-
-
-class NarrateEpisodeResponse(BaseModel):
-    """NarrateDayResponse + the episode's mind context. The narrative is
-    regenerated on each call — it is not persisted mind state."""
-
-    episode_id: str
-    prompt: PromptResponse
-    generation: GenerationResponse
-    perceived_day: List[PerceivedEvent] = []
-    mood: Mood = Mood()
-    lens_block: str = ''
-    check_results: List[Dict[str, Any]] = []
-    needs_active: List[Dict[str, Any]] = []
-    generation_meta: Dict[str, Any] = {}
 
 
 class NarrateSceneRequest(BaseModel):
@@ -285,6 +268,10 @@ class NarrateSceneRequest(BaseModel):
     # the final scene: non-'living' renders the stretch terminal — the
     # death is narrated, the night is not (#223).
     fate: Optional[str] = None
+    # A re-told day starts clean (#224): the redo re-narrates every scene
+    # and the first carries retell — the assembled narrative resets
+    # instead of doubling. Memory consolidated at close is untouched.
+    retell: Optional[bool] = None
 
 
 class NarrateSceneResponse(BaseModel):

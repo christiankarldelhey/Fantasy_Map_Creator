@@ -56,7 +56,7 @@ _A ready-made way of thinking (what to notice, how to remember, starting beliefs
 _Something the Character lived in an Episode, reported by the Host already put into words — a reading plus the Tags it connects by._
 
 - **lives in**: `wire events[] → mind.episodes.events`
-- **steps**: `perceive_events` (reads), `perception_check` (reads), `meaning_of` (reads), `derive_tags` (reads), `retrieve` (reads), `dialogue_recall` (reads), `update_mind_mood` (reads), `build_brief` (reads), `encode_episode` (reads), `narrate_day` (reads), `wake_event` (writes)
+- **steps**: `perceive_events` (reads), `perception_check` (reads), `meaning_of` (reads), `derive_tags` (reads), `retrieve` (reads), `dialogue_recall` (reads), `update_mind_mood` (reads), `build_brief` (reads), `encode_episode` (reads), `narrate_scene` (reads), `wake_event` (writes)
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
@@ -80,7 +80,7 @@ _What the host's world says about a Character right now: position, body, counter
 _The Host's verdict on how an Episode ends, declared before the Episode is narrated, so the Mind knows the closing before it tells the stretch._
 
 - **lives in**: `wire fate → mind.episodes.narrator_payload.fate`
-- **steps**: `resolve_from_outcome` (reads), `resolve_from_outcome` (reads), `narrate_day` (reads)
+- **steps**: `resolve_from_outcome` (reads), `resolve_from_outcome` (reads), `narrate_scene` (reads)
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
@@ -267,7 +267,7 @@ _An impression a Mind kept from something it lived._
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:act:walk", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
   ```
 
 ## Conviction
@@ -279,7 +279,7 @@ _A Memory at the deepest tier — where a Belief lives: one row, one truth._
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:act:walk", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
   ```
 
 ## Forgotten
@@ -301,7 +301,7 @@ _What the Mind lived and kept: its Memories, the Forgotten and the patterns repe
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:act:walk", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
   ```
 
 ## Belief
@@ -314,7 +314,7 @@ _Something the Mind holds true: a statement, how firmly it is held (from barely 
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:act:walk", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
   ```
 
 ## Relation
@@ -326,7 +326,7 @@ _The emotional sediment a Subject leaves in the Mind: not an entity in the world
 - **columns**: `id`, `game_id`, `character_id`, `subject`, `display_name`, `affection`, `trust`, `fear`, `familiarity`, `feeling`, `origin`, `last_fed_episode`, `last_surfaced_episode`
 - **example (golden day)**:
   ```json
-  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "tag:entity_type:trolls", "display_name": null, "affection": -0.49, "trust": 0.0, "fear": 0.0, "familiarity": 0.0, "feeling": null, "origin": "seed", "last_fed_episode": null}
+  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "tag:family:wargs", "display_name": null, "affection": -0.784, "trust": 0.0, "fear": 0.0, "familiarity": 0.0, "feeling": "hatred", "origin": "seed", "last_fed_episode": null}
   ```
 
 ## Lens
@@ -334,11 +334,11 @@ _The emotional sediment a Subject leaves in the Mind: not an entity in the world
 _What the Mind tells the narrator about an Episode: what matters to it, one central line and a few that connect to it._
 
 - **lives in**: `mind.episodes.brief + mind.episodes.lens_block`
-- **steps**: `direct` (reads), `render_lens` (reads), `narrate_day` (reads), `build_brief` (writes), `render_lens` (writes)
+- **steps**: `direct` (reads), `render_lens` (reads), `narrate_scene` (reads), `build_brief` (writes), `render_lens` (writes)
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
-  {"day": [{"id": "musing:mu_f5e2a6c2ab6e41e99f99a597055bb314", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_b8f7a30b707b4a9398b7ef6c18cd6d90", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
+  {"day": [{"id": "musing:mu_e64bbb2fc0db44f18108459270764e5e", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_10485ee9ba484deca4f183f14de1db09", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
   ```
 
 ## Focus
@@ -362,7 +362,7 @@ _An authored line of the Character's inner voice — how this person sounds insi
 - **columns**: `id`, `game_id`, `character_id`, `statement`, `tags`, `origin`, `formed_episode`, `last_spoke_episode`
 - **example (golden day)**:
   ```json
-  {"id": "mu_4020f21a6271491ca515b526d45f8578", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
+  {"id": "mu_b94310f8071b412fa1225b73552cd9ba", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
   ```
 
 ## Inner language
@@ -370,11 +370,11 @@ _An authored line of the Character's inner voice — how this person sounds insi
 _The single language the Mind Engine thinks and narrates in (English): World voice, Memories, Lens and narration all live in it._
 
 - **lives in**: `mind.episodes.narrative (the channel, not a row)`
-- **steps**: `narrate_day` (writes)
+- **steps**: `narrate_scene` (writes)
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
-  "<generation stubbed — run --narrate>"
+  "<generation stubbed — run --narrate>\n\n<generation stubbed — run --narrate>\n\n<generation stubbed — run --narrate>"
   ```
 
 ## Reflection

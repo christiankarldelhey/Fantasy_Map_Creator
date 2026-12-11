@@ -233,7 +233,8 @@ def test_the_focus_and_day_lines_appear_only_in_their_phase():
     beats (ADR-0019: the timeline keeps the phase boundary without the
     banner)."""
     from app.mind.lens import brief_beats, render_lens
-    from app.prompt.builder import build_day_prompt
+    from app.prompt.builder import build_day_beats
+    from app.prompt.scenes import build_scene_prompt
 
     gratitude = _belief(
         'After danger passes, gratitude is the sharpest feeling.',
@@ -245,12 +246,16 @@ def test_the_focus_and_day_lines_appear_only_in_their_phase():
         'climate': [], 'encounters': [], 'meals': [], 'locations': [],
         'biomes': [], 'regions': [],
     }
-    user = build_day_prompt(
-        day, trip={'name': 'Bree to Dale'}, character={'name': 'Aranath'},
-        mind_block=render_lens('Aranath', brief),
-        memory_beats=brief_beats(brief),
+    skeleton = build_day_beats(
+        day, memory_beats=brief_beats(brief),
         events=[{'type': 'ambience', 'when': {'phase': 'morning', 'hour': 9},
                  'data': {'reading': 'a lark over the stubble'}}],
+    )
+    user = build_scene_prompt(
+        beats=skeleton['beats'], trip={'name': 'Bree to Dale'},
+        character={'name': 'Aranath'},
+        mind_block=render_lens('Aranath', brief),
+        day_number=day['day_number'], is_first=True, is_last=True,
     )['user']
     lark = user.index('A lark over the stubble')
     first_orc = user.index('orc boots')

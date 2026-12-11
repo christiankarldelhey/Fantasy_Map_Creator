@@ -143,6 +143,39 @@ def test_scene_narrates_and_appends_to_episode_narrative(client, monkeypatch):
     db.close()
 
 
+def test_retell_replaces_the_original_telling(client, monkeypatch):
+    """A re-narrated day must not double: the first scene of the retelling
+    carries retell=True and the assembled narrative starts clean — the
+    memory was consolidated at close and is not the prose's business."""
+    _stub_llm(monkeypatch, text='First telling.')
+    opened = _open(client, _uid('ns'), _uid('day'))
+    ep_id = opened['episode_id']
+    r = client.post(f'/episodes/{ep_id}/narrate-scene', json={
+        'event_indices': [0, 1], 'is_first': True, 'is_last': True,
+    })
+    assert r.status_code == 200, r.text
+
+    monkeypatch.setattr(
+        routes_module, 'generate_narrative',
+        lambda *a, **k: {
+            'text': 'Second telling.',
+            'ia_provider': 'test', 'temperature': 0.7,
+            'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 1.0,
+        },
+    )
+    r = client.post(f'/episodes/{ep_id}/narrate-scene', json={
+        'event_indices': [0, 1], 'is_first': True, 'is_last': True,
+        'retell': True,
+    })
+    assert r.status_code == 200, r.text
+    assert r.json()['narrative_so_far'] == 'Second telling.'
+
+    db = SessionLocal()
+    episode = db.get(Episode, ep_id)
+    assert episode.narrative == 'Second telling.'
+    db.close()
+
+
 def test_second_scene_assembles_the_chapter_in_order(client, monkeypatch):
     _stub_llm(monkeypatch, text='A stretch of road.')
     opened = _open(client, _uid('ns'), _uid('day'))

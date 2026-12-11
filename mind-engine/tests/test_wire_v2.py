@@ -4,8 +4,8 @@
 # The payload speaks episode/arc/condition/events/fate; the legacy
 # day/trip_name/character_state/equipment_state fields are gone — and so
 # is narration_notes: the world reaches the episode only as events.
-# /narrate-day keeps its own contract for the mindless path. The narrator
-# payload stores the canonical channels; narrate rebuilds the day's
+# The narrator payload stores the canonical channels; the scene rebuilds
+# the day's
 # per-phase world material from episode.events.
 # ============================================================================
 import uuid
@@ -14,7 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-import app.narrate_day as narrate_module
+import app.mind.routes as routes_module
 from app.mind.models import OpenEpisodeRequest
 from conftest import open_state
 
@@ -80,7 +80,7 @@ def test_open_v2_narrate_uses_episode_frame(client, monkeypatch):
         'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'top_p': 1.0,
     }
     monkeypatch.setattr(
-        narrate_module, 'generate_narrative', lambda *a, **k: fake
+        routes_module, 'generate_narrative', lambda *a, **k: fake
     )
     char = _uid('v2n')
     r = client.post('/episodes', json={
@@ -108,7 +108,10 @@ def test_open_v2_narrate_uses_episode_frame(client, monkeypatch):
         ],
     })
     assert r.status_code == 200, r.text
-    rn = client.post(f"/episodes/{r.json()['episode_id']}/narrate", json={})
+    rn = client.post(
+        f"/episodes/{r.json()['episode_id']}/narrate-scene", json={
+            'event_indices': [0, 1, 2], 'is_first': True, 'is_last': True,
+        })
     assert rn.status_code == 200, rn.text
     body = rn.json()
     assert body['generation']['text'] == fake['text']

@@ -176,7 +176,7 @@ async function insertDayRow(trip, day, state, startState) {
 // The prompts the day was narrated with — one per scene in the new
 // model, assembled as a single document so the chapter inspector can
 // show exactly what the narrator was told, scene by scene.
-function buildPromptDoc(state) {
+export function buildPromptDoc(state) {
   // Only the user half of each scene's prompt rides here. The system
   // half is the standing contract — verbatim-identical in every call of
   // every day — and the inspector already shows it in its own System

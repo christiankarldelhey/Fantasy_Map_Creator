@@ -21,9 +21,8 @@ const RECENT_FORMS_CHAPTERS = 3;
 
 /**
  * Yesterday's facts for continuity, RAW (C13): names only, no sentence.
- * The mind-engine renders the 'In Chapter N…' line from world_notes —
- * only on the stateless /narrate-day path; mind-driven episodes recap
- * yesterday inside the lens from retained memories instead (C22).
+ * Mind-driven episodes recap yesterday inside the lens from retained
+ * memories (C22) — these raw facts ride the wire as events for perception.
  * @param {number} tripId
  * @param {number} dayNumber - the day being narrated
  * @returns {Promise<{day_number:number, regions:string[], locations:string[], encounters:string[]}|null>}
