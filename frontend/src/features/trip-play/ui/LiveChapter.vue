@@ -11,7 +11,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { splitParagraphs } from '../model/splitParagraphs'
 import { hasDropCap } from '../model/hasDropCap'
-import { Loader } from '@/components/ui/loader'
+import { Loader } from '@/shared/ui/loader'
 import type { DayPublicState } from '../model/useTrips'
 
 const { t } = useI18n()

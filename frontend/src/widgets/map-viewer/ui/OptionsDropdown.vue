@@ -137,9 +137,9 @@ import { ref, onMounted, onUnmounted, computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LogOut, Sun, User, Map, Compass, LogIn, Wrench, Trash2, Languages, SlidersHorizontal, Eye, Check } from '@lucide/vue'
 import { useAuth } from '@/features/auth'
-import { useLanguage } from '@/composables/useLanguage'
-import { Button } from '@/components/ui/button'
-import { Modal } from '@/components/ui/modal'
+import { useLanguage } from '@/app/i18n/useLanguage'
+import { Button } from '@/shared/ui/button'
+import { Modal } from '@/shared/ui/modal'
 
 const { t } = useI18n()
 const { language, setLanguage } = useLanguage()

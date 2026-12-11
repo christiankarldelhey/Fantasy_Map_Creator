@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useGlobalClimateTime } from '@/composables/useGlobalClimateTime'
+import { useGlobalClimateTime } from '@/entities/climate/model/useGlobalClimateTime'
 
 export function useCalendarState() {
   const { locale } = useI18n()

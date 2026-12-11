@@ -5,8 +5,8 @@ import { X, Navigation } from '@lucide/vue'
 import type { LocationDetails } from '../model/types'
 import { getClimateIcon } from '../model/useClimateIcon'
 import { useLocationImage } from '../model/useLocationImage'
-import { Button } from '@/components/ui/button'
-import { BottomSheet } from '@/components/ui/bottom-sheet'
+import { Button } from '@/shared/ui/button'
+import { BottomSheet } from '@/shared/ui/bottom-sheet'
 
 const { t } = useI18n()
 

@@ -52,7 +52,7 @@ import { useI18n } from 'vue-i18n'
 import CharacterSelectModal from './CharacterSelectModal.vue'
 import SeasonSelectModal from './SeasonSelectModal.vue'
 import LanguageSelectModal from './LanguageSelectModal.vue'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 
 const { t } = useI18n()
 

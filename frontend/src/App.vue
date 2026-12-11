@@ -2,8 +2,8 @@
 import { onMounted } from 'vue'
 import { useAuth } from '@/features/auth'
 import { useUserSettings } from '@/entities/user/model/useUserSettings'
-import { useLanguage } from '@/composables/useLanguage'
-import { useGlobalClimateTime } from '@/composables/useGlobalClimateTime'
+import { useLanguage } from '@/app/i18n/useLanguage'
+import { useGlobalClimateTime } from '@/entities/climate/model/useGlobalClimateTime'
 
 const { restoreSession, currentUser } = useAuth()
 const { user } = useUserSettings()

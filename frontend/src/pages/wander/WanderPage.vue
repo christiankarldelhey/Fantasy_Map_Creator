@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { MapViewer } from '@/widgets/map-viewer'
-import { useModeTheme } from '@/composables/useModeTheme'
+import { useModeTheme } from '@/app/theme/useModeTheme'
 
 useModeTheme('wander')
 </script>
