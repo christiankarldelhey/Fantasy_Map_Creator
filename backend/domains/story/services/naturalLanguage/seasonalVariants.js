@@ -25,7 +25,7 @@
 // ============================================================================
 
 import pool from '../../../../db.js';
-import { innerClimate } from '../../../map/services/data/climateData.js';
+import { innerClimate } from '../../adapters/mapClient.js';
 
 const SNOW_TEMP_MAX = 1.0;
 const RAIN_TOTAL_MIN = 1.5;
