@@ -19,7 +19,7 @@
   "15": "South Arthedain",
   "16": "Minhiriath",
   "17": "Rast Vorn",
-  "18": "Harithilien",
+  "18": "Ithilien",
   "19": "Lamedon",
   "20": "Dor-en-Emyl",
   "21": "Enedhwaith",
@@ -28,7 +28,7 @@
   "24": "Iron Hills",
   "25": "Dale",
   "26": "Ronalindon",
-  "27": "Ered Luin",
+  "27": "Southern Ered Luin",
   "28": "Ardolyalinya",
   "29": "Belegaer sea",
   "30": "Lairiardhon",
@@ -48,7 +48,7 @@
   "44": "Trollshaws",
   "45": "Coldfells",
   "46": "Angmar",
-  "47": "Ered Luin",
+  "47": "Northern Ered Luin",
   "48": "Numeriador",
   "49": "Ascahiriand",
   "50": "En Udanoriath",
@@ -23090,7 +23090,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The smell",
@@ -23134,7 +23134,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The silence on the other side",
@@ -23177,7 +23177,7 @@
    "id": "IT-A3",
    "kind": "ambient",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Nobody",
@@ -23271,7 +23271,7 @@
    "id": "IT-02",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The spring",
@@ -23321,7 +23321,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Henneth Annûn",
@@ -23377,7 +23377,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The road refuge",
@@ -23420,7 +23420,7 @@
    "id": "IT-05",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The south road",
@@ -23492,7 +23492,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The empty village",
@@ -23535,7 +23535,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Osgiliath",
@@ -23584,7 +23584,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Cair Andros",
@@ -23634,7 +23634,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Emyn Arnen",
@@ -23678,7 +23678,7 @@
    "id": "IT-10",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The ambush",
@@ -23750,7 +23750,7 @@
    "id": "IT-11",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The garden somebody uses",
@@ -23793,7 +23793,7 @@
    "id": "IT-12",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The Long Bridge",
@@ -23858,7 +23858,7 @@
    "id": "IT-13",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Where the river goes in",
@@ -23912,7 +23912,7 @@
    "id": "IT-14",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The Cypress Hills",
@@ -23977,7 +23977,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The wine house",
@@ -24024,7 +24024,7 @@
    "id": "IT-16",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The perfumery",
@@ -24072,7 +24072,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The ford stone",
@@ -24119,7 +24119,7 @@
    "id": "IT-18",
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The moon road",
@@ -24167,7 +24167,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "The Elves' village",
@@ -35147,9 +35147,8 @@
    "id": "EL-A1",
    "kind": "ambient",
    "region_ids": [
-    47,
-    34,
-    27
+    27,
+    47
    ],
    "name": {
     "en": "The blue",
@@ -35192,9 +35191,8 @@
    "id": "EL-A2",
    "kind": "ambient",
    "region_ids": [
-    47,
-    34,
-    27
+    27,
+    47
    ],
    "name": {
     "en": "The two sides",
@@ -35237,9 +35235,8 @@
    "id": "EL-A3",
    "kind": "ambient",
    "region_ids": [
-    47,
-    34,
-    27
+    27,
+    47
    ],
    "name": {
     "en": "The sound from below",
@@ -35611,7 +35608,7 @@
    "id": "NG-01",
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "Merlost",
@@ -35662,7 +35659,7 @@
    "id": "NG-02",
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "The fourteen",
@@ -35706,7 +35703,7 @@
    "id": "NG-03",
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "Tumnogoth Iaur",
@@ -35758,7 +35755,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "The Forge of Bril",
@@ -54248,7 +54245,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": null,
@@ -54303,7 +54300,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": null,
@@ -54359,7 +54356,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": null,
@@ -56002,7 +55999,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": null,

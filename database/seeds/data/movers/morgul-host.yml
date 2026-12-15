@@ -19,7 +19,7 @@ legs:
     from: '3018-06-21'
     to: '3018-12-31'
     # east bank held from the morning after the assault
-    region: Forithilien
+    region: Ithilien
     level: 5
     road_bias: { road_major: 2, off_road: -1 }
     visibility: signs

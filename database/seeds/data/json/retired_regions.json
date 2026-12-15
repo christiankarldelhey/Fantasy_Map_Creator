@@ -84,10 +84,27 @@
       "name": "Moria",
       "surviving_name": "Central Misty Mountains",
       "merge": "batch-2"
+    },
+    "75": {
+      "surviving": 18,
+      "name": "Forithilien",
+      "surviving_name": "Ithilien",
+      "merge": "batch-2"
+    },
+    "34": {
+      "surviving": 27,
+      "name": "Ered Luin Vales",
+      "surviving_name": "Southern Ered Luin",
+      "merge": "batch-2"
     }
   },
   "renamed": {
     "Ettenmoors": "Trollshaws",
-    "Central Anduin": "Northern Anduin"
+    "Central Anduin": "Northern Anduin",
+    "Harithilien": "Ithilien",
+    "Ered Luin": [
+      "Northern Ered Luin",
+      "Southern Ered Luin"
+    ]
   }
 }
