@@ -8,7 +8,7 @@ legs:
   - kind: presence
     from: '3017-01-01'
     to: '3018-12-31'
-    region: Dor Rhunen
+    region: Eothraim
     level: 4
     road_bias: { road_major: 1, off_road: -1 }
     visibility: hidden

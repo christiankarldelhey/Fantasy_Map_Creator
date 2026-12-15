@@ -1,35 +1,59 @@
 {
- "comment": "Region ids retired by merges, mapping retired_id -> surviving_id. Runtime should surface an explicit error when a retired id is referenced.",
- "retired": {
-  "63": {
-   "surviving": 62,
-   "name": "Wold",
-   "surviving_name": "Rohan",
-   "merge": "pilot"
-  },
-  "23": {
-   "surviving": 11,
-   "name": "Tolfalas",
-   "surviving_name": "Lebennin",
-   "merge": "batch-2"
-  },
-  "14": {
-   "surviving": 21,
-   "name": "Westmarch",
-   "surviving_name": "Enedhwaith",
-   "merge": "batch-2"
-  },
-  "19": {
-   "surviving": 13,
-   "name": "Lamedon",
-   "surviving_name": "Anfalas",
-   "merge": "batch-2"
-  },
-  "78": {
-   "surviving": 13,
-   "name": "Hairavercien",
-   "surviving_name": "Anfalas",
-   "merge": "batch-2"
+  "comment": "Region ids retired by merges, mapping retired_id -> surviving_id. Runtime should surface an explicit error when a retired id is referenced.",
+  "retired": {
+    "63": {
+      "surviving": 62,
+      "name": "Wold",
+      "surviving_name": "Rohan",
+      "merge": "pilot"
+    },
+    "23": {
+      "surviving": 11,
+      "name": "Tolfalas",
+      "surviving_name": "Lebennin",
+      "merge": "batch-2"
+    },
+    "14": {
+      "surviving": 21,
+      "name": "Westmarch",
+      "surviving_name": "Enedhwaith",
+      "merge": "batch-2"
+    },
+    "19": {
+      "surviving": 13,
+      "name": "Lamedon",
+      "surviving_name": "Anfalas",
+      "merge": "batch-2"
+    },
+    "78": {
+      "surviving": 13,
+      "name": "Hairavercien",
+      "surviving_name": "Anfalas",
+      "merge": "batch-2"
+    },
+    "43": {
+      "surviving": 44,
+      "name": "Trollshaws",
+      "surviving_name": "Ettenmoors",
+      "merge": "batch-2"
+    },
+    "6": {
+      "surviving": 1,
+      "name": "Dor Rhunen",
+      "surviving_name": "Eothraim",
+      "merge": "batch-2"
+    },
+    "60": {
+      "surviving": 16,
+      "name": "Mintyrnath",
+      "surviving_name": "Minhiriath",
+      "merge": "batch-2"
+    },
+    "50": {
+      "surviving": 55,
+      "name": "En Udanoriath",
+      "surviving_name": "Rammas Formen",
+      "merge": "batch-2"
+    }
   }
- }
 }

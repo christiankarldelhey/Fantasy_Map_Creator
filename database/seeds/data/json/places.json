@@ -4582,7 +4582,7 @@
    "id": "TS-00",
    "kind": "ambient",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "Entering the Trollshaws",
@@ -4646,7 +4646,7 @@
    "id": "TS-A1",
    "kind": "ambient",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The stone beneath",
@@ -4716,7 +4716,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The sounding water",
@@ -4768,7 +4768,7 @@
    "id": "TS-01",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The pools",
@@ -4848,7 +4848,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The dry cave",
@@ -4920,7 +4920,7 @@
    "id": "TS-03",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The water cave",
@@ -4983,7 +4983,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The cave that is",
@@ -5048,7 +5048,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The three",
@@ -5107,7 +5107,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The wall",
@@ -5156,7 +5156,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The warm stone",
@@ -5305,7 +5305,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The house",
@@ -5359,7 +5359,7 @@
    "id": "TS-10",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The trail",
@@ -5439,7 +5439,7 @@
    "id": "TS-12",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The burned pinewood",
@@ -5512,7 +5512,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The dry bridge",
@@ -5585,7 +5585,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The mill",
@@ -5642,7 +5642,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The rangers' shelter",
@@ -18544,7 +18544,7 @@
    "id": "TS-08",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The pinewood",
@@ -32666,7 +32666,6 @@
    "id": "MN-A1",
    "kind": "ambient",
    "region_ids": [
-    60,
     16
    ],
    "name": {
@@ -32711,7 +32710,6 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    60,
     16
    ],
    "name": {
@@ -32755,7 +32753,6 @@
    "id": "MN-A3",
    "kind": "ambient",
    "region_ids": [
-    60,
     16
    ],
    "name": {
@@ -32800,7 +32797,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Tharbad",
@@ -32860,7 +32857,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The South Gate",
@@ -32904,7 +32901,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The green tower",
@@ -32955,7 +32952,7 @@
    "id": "MN-04",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The crossing of the two roads",
@@ -32999,7 +32996,7 @@
    "id": "MN-05",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The swan marshes",
@@ -33043,7 +33040,7 @@
    "id": "MN-06",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The red hills",
@@ -33091,7 +33088,7 @@
    "id": "MN-07",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The Red Hundred",
@@ -33148,7 +33145,7 @@
    "id": "MN-08",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The forges",
@@ -33197,7 +33194,7 @@
    "id": "MN-09",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The closed mines",
@@ -33247,7 +33244,7 @@
    "id": "MN-10",
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "The summer of the ruffians",
@@ -37391,7 +37388,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -37443,7 +37439,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -37488,7 +37483,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -37533,7 +37527,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -37578,7 +37571,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -37624,7 +37616,6 @@
    "kind": "ambient",
    "region_ids": [
     1,
-    6,
     62
    ],
    "name": {
@@ -38759,7 +38750,7 @@
    "id": "DR-06",
    "kind": "place",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "The northern fords",
@@ -39484,7 +39475,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "The steppe",
@@ -39528,7 +39519,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "Burh Beorills",
@@ -39586,7 +39577,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "The last balbal",
@@ -39645,7 +39636,7 @@
    "id": "DR-05",
    "kind": "place",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "The gridded salt pan",
@@ -43417,7 +43408,7 @@
    "id": "TS-16",
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "The hollow pinewood",
@@ -53025,7 +53016,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": null,
@@ -53085,7 +53076,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": null,
@@ -59372,7 +59363,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
@@ -59420,7 +59411,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
@@ -59475,7 +59466,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
@@ -59532,7 +59523,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
@@ -59587,7 +59578,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
@@ -59636,7 +59627,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": null,
