@@ -34,7 +34,7 @@
     "43": {
       "surviving": 44,
       "name": "Trollshaws",
-      "surviving_name": "Ettenmoors",
+      "surviving_name": "Trollshaws",
       "merge": "batch-2"
     },
     "6": {
@@ -55,5 +55,8 @@
       "surviving_name": "Rammas Formen",
       "merge": "batch-2"
     }
+  },
+  "renamed": {
+    "Ettenmoors": "Trollshaws"
   }
 }

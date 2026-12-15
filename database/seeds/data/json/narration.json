@@ -5277,7 +5277,7 @@
     44
    ],
    "name": {
-    "en": "forest of Ettenmoors",
+    "en": "forest of Trollshaws",
     "es": null
    },
    "type": {
@@ -5310,7 +5310,7 @@
     44
    ],
    "name": {
-    "en": "hills of Ettenmoors",
+    "en": "hills of Trollshaws",
     "es": null
    },
    "type": {
@@ -5342,7 +5342,7 @@
     44
    ],
    "name": {
-    "en": "road of Ettenmoors",
+    "en": "road of Trollshaws",
     "es": null
    },
    "type": {
@@ -5374,7 +5374,7 @@
     44
    ],
    "name": {
-    "en": "trail of Ettenmoors",
+    "en": "trail of Trollshaws",
     "es": null
    },
    "type": {
@@ -29451,7 +29451,7 @@
     44
    ],
    "name": {
-    "en": "Ettenmoors",
+    "en": "Trollshaws",
     "es": null
    },
    "type": null,

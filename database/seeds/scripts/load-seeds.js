@@ -471,6 +471,37 @@ async function seedGeoJson({ label, file, table, getParams }) {
 // anything that cannot move blocks the delete and surfaces as a loud error —
 // that is the point: a stale reference should be visible, never silent.
 // ---------------------------------------------------------------------------
+// Encounter matrix entries are keyed by region NAME. Merging/renaming a
+// region means folding one name into another with max-level dedupe.
+async function mergeEncounterName(oldName, newName) {
+  const { rows: entRows } = await pool.query(
+    `SELECT id, probability_by_region FROM entities WHERE probability_by_region::text LIKE $1`,
+    [`%"${oldName}"%`]
+  );
+  let mergedCount = 0;
+  for (const ent of entRows) {
+    let arr;
+    try {
+      arr = typeof ent.probability_by_region === 'string' ? JSON.parse(ent.probability_by_region) : ent.probability_by_region;
+    } catch { continue; }
+    if (!Array.isArray(arr)) continue;
+    const oldEntry = arr.find((e) => e.region === oldName);
+    if (!oldEntry) continue;
+    const newEntry = arr.find((e) => e.region === newName);
+    const oldLevel = parseInt(oldEntry.probability) || 0;
+    if (newEntry) {
+      newEntry.probability = Math.max(parseInt(newEntry.probability) || 0, oldLevel);
+      arr = arr.filter((e) => e.region !== oldName);
+    } else {
+      oldEntry.region = newName;
+      oldEntry.probability = oldLevel;
+    }
+    await pool.query('UPDATE entities SET probability_by_region = $1 WHERE id = $2', [JSON.stringify(arr), ent.id]);
+    mergedCount++;
+  }
+  return mergedCount;
+}
+
 async function retireRegions() {
   const retiredPath = path.join(DATA_DIR, 'json/retired_regions.json');
   let retired = {};
@@ -502,35 +533,9 @@ async function retireRegions() {
     // Encounter matrix: probability_by_region is keyed by region NAME, so the
     // retired name would be dead weight. Merge into the surviving name with
     // max-level dedupe (the agreed rule) and drop the retired entry.
-    const retiredName = info.name;
-    const survivingName = info.surviving_name;
-    const { rows: entRows } = await pool.query(
-      `SELECT id, probability_by_region FROM entities WHERE probability_by_region::text LIKE $1`,
-      [`%"${retiredName}"%`]
-    );
-    let mergedCount = 0;
-    for (const ent of entRows) {
-      let arr;
-      try {
-        arr = typeof ent.probability_by_region === 'string' ? JSON.parse(ent.probability_by_region) : ent.probability_by_region;
-      } catch { continue; }
-      if (!Array.isArray(arr)) continue;
-      const retiredEntry = arr.find((e) => e.region === retiredName);
-      if (!retiredEntry) continue;
-      const survivingEntry = arr.find((e) => e.region === survivingName);
-      const retiredLevel = parseInt(retiredEntry.probability) || 0;
-      if (survivingEntry) {
-        survivingEntry.probability = Math.max(parseInt(survivingEntry.probability) || 0, retiredLevel);
-        arr = arr.filter((e) => e.region !== retiredName);
-      } else {
-        retiredEntry.region = survivingName;
-        retiredEntry.probability = retiredLevel;
-      }
-      await pool.query('UPDATE entities SET probability_by_region = $1 WHERE id = $2', [JSON.stringify(arr), ent.id]);
-      mergedCount++;
-    }
+    const mergedCount = await mergeEncounterName(info.name, info.surviving_name);
     if (mergedCount > 0) {
-      console.log(`   ↳ encounters: ${mergedCount} entities merged "${retiredName}" → "${survivingName}" (max-level dedupe)`);
+      console.log(`   ↳ encounters: ${mergedCount} entities merged "${info.name}" → "${info.surviving_name}" (max-level dedupe)`);
     }
 
     // region_ids int arrays: swap the retired id for the surviving one, deduped.
@@ -542,6 +547,19 @@ async function retireRegions() {
     );
     if (swap.rowCount > 0) {
       console.log(`   ↳ region_ids: ${swap.rowCount} entities moved ${oldId} → ${surviving}`);
+    }
+  }
+
+  // Renamed regions (survivors whose display name changed): same matrix fold,
+  // keyed purely by name — no rows to delete.
+  let renamed = {};
+  try {
+    renamed = JSON.parse(await fs.readFile(retiredPath, 'utf8')).renamed || {};
+  } catch { /* optional section */ }
+  for (const [oldName, newName] of Object.entries(renamed)) {
+    const n = await mergeEncounterName(oldName, newName);
+    if (n > 0) {
+      console.log(`✏️  Renamed region "${oldName}" → "${newName}": ${n} encounter entries moved`);
     }
   }
 }
