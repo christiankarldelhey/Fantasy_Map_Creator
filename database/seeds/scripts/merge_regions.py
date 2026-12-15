@@ -22,7 +22,8 @@ DATA = BASE / 'data'
 
 # (surviving_id, surviving_name, [(retired_id, retired_name), ...])
 MERGES = [
-    (25, 'Dale', [(10, 'Esgaroth')]),
+    (32, 'Harlindon', [(28, 'Ardolyalinya'), (30, 'Lairiardhon'), (31, 'Lildardhon'), (33, 'Ardquetto')]),
+    (53, 'Forlindon', [(49, 'Ascahiriand'), (51, 'Mänoriand'), (64, 'Apariach'), (65, 'Vinyalas')]),
 ]
 
 
@@ -216,6 +217,9 @@ def main():
     ret = json.load(open(ret_path))
     for e in ret['retired'].values():
         name_map.setdefault(e['name'], e['surviving_name'])
+    for old_rn, new_rn in (ret.get('renamed') or {}).items():
+        if not isinstance(new_rn, list):
+            name_map.setdefault(old_rn, new_rn)
     for yf in sorted(_glob.glob(str(DATA / 'movers/*.yml'))):
         y = open(yf).read()
         orig = y

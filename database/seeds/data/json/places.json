@@ -33,7 +33,7 @@
   "29": "Belegaer sea",
   "30": "Lairiardhon",
   "31": "Lildardhon",
-  "32": "South Harlindon",
+  "32": "Harlindon",
   "33": "Ardquetto",
   "34": "Ered Luin Vales",
   "35": "Northern Anduin",
@@ -54,7 +54,7 @@
   "50": "En Udanoriath",
   "51": "Mänoriand",
   "52": "Celanoriand",
-  "53": "Sandariand",
+  "53": "Forlindon",
   "54": "Talath Muil",
   "55": "Rammas Formen",
   "56": "Evendim Hills",
@@ -13261,7 +13261,7 @@
    "id": "LI-O12",
    "kind": "place",
    "region_ids": [
-    31
+    32
    ],
    "name": {
     "en": "The house of the one who came back",
@@ -14820,7 +14820,7 @@
    "id": "LI-N3",
    "kind": "place",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": "The high peatbog",
@@ -15119,7 +15119,7 @@
    "id": "LI-N10",
    "kind": "place",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": "The tidal causeway",
@@ -50115,7 +50115,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50172,7 +50172,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50228,7 +50228,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50284,7 +50284,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50341,7 +50341,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50396,7 +50396,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": null,
@@ -50452,7 +50452,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": null,
@@ -50513,7 +50513,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": null,
@@ -50573,7 +50573,7 @@
    "id": "AD-3",
    "kind": "place",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": null,
@@ -50622,7 +50622,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": null,
@@ -50677,7 +50677,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    33
+    32
    ],
    "name": {
     "en": null,
@@ -50733,7 +50733,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    33
+    32
    ],
    "name": {
     "en": null,
@@ -50789,7 +50789,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    33
+    32
    ],
    "name": {
     "en": null,
@@ -50845,7 +50845,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    33
+    32
    ],
    "name": {
     "en": null,
@@ -50900,7 +50900,7 @@
    "id": "AQ-5",
    "kind": "place",
    "region_ids": [
-    33
+    32
    ],
    "name": {
     "en": null,
@@ -57114,7 +57114,7 @@
    "id": "LA-1",
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57163,7 +57163,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57219,7 +57219,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57275,7 +57275,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57331,7 +57331,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57387,7 +57387,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57443,7 +57443,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57499,7 +57499,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": null,
@@ -57960,7 +57960,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    31
+    32
    ],
    "name": {
     "en": null,
@@ -58015,7 +58015,7 @@
    "id": "MA-1",
    "kind": "place",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": null,
@@ -58064,7 +58064,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": null,
@@ -58119,7 +58119,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": null,
@@ -58173,7 +58173,7 @@
    "id": "MA-4",
    "kind": "place",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": null,
@@ -59651,7 +59651,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": null,
@@ -59707,7 +59707,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": null,
@@ -59763,7 +59763,7 @@
    "id": "AS-3",
    "kind": "place",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": null,
@@ -59819,7 +59819,7 @@
    "id": "AS-4",
    "kind": "place",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": null,

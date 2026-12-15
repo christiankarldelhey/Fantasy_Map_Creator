@@ -3,7 +3,7 @@
   "features": [
     {
       "type": "Feature",
-      "properties": { "name": "South Harlindon to the Grey Havens" },
+      "properties": { "name": "Harlindon to the Grey Havens" },
       "geometry": {
         "type": "LineString",
         "coordinates": [
