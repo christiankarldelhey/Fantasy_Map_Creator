@@ -49,50 +49,63 @@ DECLARE
     v_transition_distance_km DECIMAL := 50; -- 50 km transition zone
     v_is_transition BOOLEAN := FALSE;
     v_result JSON;
-    v_climate_data RECORD;
-    v_neighbors JSON;
 BEGIN
     -- Create point geometry
     v_point := ST_SetSRID(ST_MakePoint(p_lon, p_lat), 4326);
-    
-    -- Find the main region containing the point
-    SELECT 
-        r.id,
-        r.name,
-        r.climate_zone_id
-    INTO v_main_region_id, v_main_region_name, v_main_climate_zone_id
+
+    -- Narrative context: which region holds the point (display only — climate
+    -- no longer depends on region boundaries)
+    SELECT r.id, r.name
+    INTO v_main_region_id, v_main_region_name
     FROM regions r
     WHERE ST_Contains(r.geom, v_point)
     LIMIT 1;
-    
-    -- If point is not in any region, return null
-    IF v_main_region_id IS NULL THEN
+
+    -- Climate is its own spatial layer: which climate zone polygon holds the point
+    SELECT cz.id
+    INTO v_main_climate_zone_id
+    FROM climate_zones cz
+    WHERE cz.geom IS NOT NULL AND ST_Contains(cz.geom, v_point)
+    LIMIT 1;
+
+    -- Legacy fallback for climates without geometry: region's relational link
+    IF v_main_climate_zone_id IS NULL AND v_main_region_id IS NOT NULL THEN
+        SELECT r.climate_zone_id INTO v_main_climate_zone_id
+        FROM regions r WHERE r.id = v_main_region_id;
+    END IF;
+
+    IF v_main_climate_zone_id IS NULL THEN
         RETURN json_build_object(
-            'error', 'Point not found in any region'
+            'error', 'Point not found in any climate zone'
         );
     END IF;
-    
-    -- Calculate distance to the boundary of the main region
-    SELECT 
+
+    -- Distance to the boundary of the climate zone (not the region)
+    SELECT
         ST_Distance(
             v_point::geography,
-            ST_Boundary(r.geom)::geography
+            ST_Boundary(cz.geom)::geography
         ) / 1000 -- Convert meters to km
     INTO v_distance_to_boundary
-    FROM regions r
-    WHERE r.id = v_main_region_id;
-    
-    -- Check if in transition zone
+    FROM climate_zones cz
+    WHERE cz.id = v_main_climate_zone_id AND cz.geom IS NOT NULL;
+
+    -- Zones without geometry never blend
+    IF v_distance_to_boundary IS NULL THEN
+        v_distance_to_boundary := v_transition_distance_km;
+    END IF;
+
     IF v_distance_to_boundary < v_transition_distance_km THEN
         v_is_transition := TRUE;
     END IF;
-    
-    -- If not in transition zone, return original climate data
+
+    -- If not in transition zone, return single-zone climate data
     IF NOT v_is_transition THEN
-        SELECT 
+        SELECT
             json_build_object(
                 'region_id', v_main_region_id,
                 'region_name', v_main_region_name,
+                'climate_zone_id', v_main_climate_zone_id,
                 'is_transition_zone', FALSE,
                 'transition_distance_km', v_distance_to_boundary,
                 'climate', json_build_object(
@@ -110,94 +123,76 @@ BEGIN
         WHERE cd.climate_zone_id = v_main_climate_zone_id
           AND cd.time = p_timestamp
         LIMIT 1;
-        
-        -- If no climate data found for timestamp, return error
+
         IF v_result IS NULL THEN
             RETURN json_build_object(
                 'error', 'No climate data found for the specified timestamp'
             );
         END IF;
-        
+
         RETURN v_result;
     END IF;
-    
-    -- === TRANSITION ZONE: Blend with neighboring regions ===
 
-    -- Find neighboring regions within 50km buffer and calculate blended values in one CTE
-    WITH neighboring_regions AS (
+    -- === TRANSITION ZONE: Blend with neighboring climate zones ===
+    WITH neighboring_zones AS (
         SELECT
-            r.id as region_id,
-            r.name as region_name,
-            r.climate_zone_id,
+            cz.id as climate_zone_id,
             ST_Distance(
                 v_point::geography,
-                ST_Centroid(r.geom)::geography
+                ST_Centroid(cz.geom)::geography
             ) / 1000 as distance_km
-        FROM regions r
-        WHERE r.id != v_main_region_id
-          AND r.climate_zone_id IS NOT NULL
+        FROM climate_zones cz
+        WHERE cz.id != v_main_climate_zone_id
+          AND cz.geom IS NOT NULL
           AND ST_Intersects(
               ST_Buffer(v_point::geography, v_transition_distance_km * 1000),
-              r.geom::geography
+              cz.geom::geography
           )
     ),
-    -- Calculate inverse distance weights
-    weighted_regions AS (
+    weighted_zones AS (
         SELECT
-            nr.region_id,
-            nr.region_name,
-            nr.climate_zone_id,
-            nr.distance_km,
-            -- Weight = 1 / distance (with minimum distance of 1km to avoid division by zero)
-            1.0 / GREATEST(nr.distance_km, 1.0) as weight
-        FROM neighboring_regions nr
+            nz.climate_zone_id,
+            nz.distance_km,
+            1.0 / GREATEST(nz.distance_km, 1.0) as weight
+        FROM neighboring_zones nz
     ),
-    -- Add main region with high weight
-    all_regions AS (
+    all_zones AS (
         SELECT
-            v_main_region_id as region_id,
-            v_main_region_name as region_name,
             v_main_climate_zone_id as climate_zone_id,
             v_distance_to_boundary as distance_km,
             1.0 / GREATEST(v_distance_to_boundary, 1.0) as weight
         UNION ALL
-        SELECT region_id, region_name, climate_zone_id, distance_km, weight
-        FROM weighted_regions
+        SELECT climate_zone_id, distance_km, weight
+        FROM weighted_zones
     ),
-    -- Normalize weights to sum to 1
-    normalized_regions AS (
+    normalized_zones AS (
         SELECT
-            region_id,
-            region_name,
             climate_zone_id,
             distance_km,
             weight / SUM(weight) OVER () as normalized_weight
-        FROM all_regions
+        FROM all_zones
     ),
-    -- Join with climate data and calculate blended values
     climate_with_weights AS (
         SELECT
-            nr.region_id,
-            nr.region_name,
-            nr.distance_km,
-            nr.normalized_weight,
+            nz.climate_zone_id,
+            nz.distance_km,
+            nz.normalized_weight,
             cd.temperature_2m,
             cd.precipitation,
             cd.wind_speed_10m,
             cd.wind_direction_10m,
             cd.relative_humidity_2m,
             cd.cloud_cover,
-            sin(radians(cd.wind_direction_10m)) * cd.wind_speed_10m * nr.normalized_weight as sin_component,
-            cos(radians(cd.wind_direction_10m)) * cd.wind_speed_10m * nr.normalized_weight as cos_component
-        FROM normalized_regions nr
-        JOIN climate_data cd ON cd.climate_zone_id = nr.climate_zone_id
+            sin(radians(cd.wind_direction_10m)) * cd.wind_speed_10m * nz.normalized_weight as sin_component,
+            cos(radians(cd.wind_direction_10m)) * cd.wind_speed_10m * nz.normalized_weight as cos_component
+        FROM normalized_zones nz
+        JOIN climate_data cd ON cd.climate_zone_id = nz.climate_zone_id
         WHERE cd.time = p_timestamp
     ),
     blended_climate AS (
         SELECT
             json_agg(json_build_object(
-                'region_id', cw.region_id,
-                'region_name', cw.region_name,
+                'climate_zone_id', cw.climate_zone_id,
                 'distance_km', cw.distance_km,
                 'weight', cw.normalized_weight
             )) as neighbors_json,
@@ -226,27 +221,27 @@ BEGIN
         json_build_object(
             'region_id', v_main_region_id,
             'region_name', v_main_region_name,
+            'climate_zone_id', v_main_climate_zone_id,
             'is_transition_zone', TRUE,
             'transition_distance_km', v_distance_to_boundary,
-            'neighboring_regions', bc.neighbors_json,
+            'neighboring_zones', bc.neighbors_json,
             'climate', bc.climate_json
         )
     INTO v_result
     FROM blended_climate bc;
-    
-    -- If no climate data found, return error
+
     IF v_result IS NULL THEN
         RETURN json_build_object(
             'error', 'No climate data found for the specified timestamp'
         );
     END IF;
-    
+
     RETURN v_result;
 END;
 $$;
 
-COMMENT ON FUNCTION get_climate_at_point_with_transition IS 
-'Returns climate data at a point with transition zone blending when within 50km of region boundary';
+COMMENT ON FUNCTION get_climate_at_point_with_transition IS
+'Returns climate data at a point — climate zones are their own spatial layer, independent of region boundaries; blends neighbor zones within 50km of a climate boundary';
 
 -- ============================================================================
 -- 2. Detected Peaks Table (for elevation/mountain detection)

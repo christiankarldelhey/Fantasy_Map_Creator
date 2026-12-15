@@ -1,6 +1,7 @@
 import express from 'express';
 import pool from '../../../db.js';
 import { getMoonPhase } from '../services/data/moonPhase.js';
+import { assertRegionNotRetired } from '../services/retiredRegions.js';
 
 const router = express.Router();
 
@@ -11,6 +12,7 @@ router.get('/current', async (req, res, next) => {
     if (!region_id) {
       return res.status(400).json({ error: 'region_id is required' });
     }
+    assertRegionNotRetired(region_id);
 
     // Calcular timestamp: usar el proporcionado o mapear fecha actual a 1950
     let timestamp1950;
@@ -82,6 +84,7 @@ router.get('/current', async (req, res, next) => {
 router.get('/region/:regionId', async (req, res, next) => {
   try {
     const { regionId } = req.params;
+    assertRegionNotRetired(regionId);
 
     // Obtener metadatos y promedios anuales/mensuales simplificados
     const metadataQuery = `

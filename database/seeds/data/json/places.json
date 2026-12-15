@@ -24240,10 +24240,9 @@
    "id": "DE-A1",
    "kind": "ambient",
    "region_ids": [
-    20,
-    19,
-    23,
-    11
+    11,
+    13,
+    20
    ],
    "name": {
     "en": "The sea is there",
@@ -24286,10 +24285,9 @@
    "id": "DE-A2",
    "kind": "ambient",
    "region_ids": [
-    20,
-    19,
-    23,
-    11
+    11,
+    13,
+    20
    ],
    "name": {
     "en": "The Corsairs",
@@ -24332,10 +24330,9 @@
    "id": "DE-A3",
    "kind": "ambient",
    "region_ids": [
-    20,
-    19,
-    23,
-    11
+    11,
+    13,
+    20
    ],
    "name": {
     "en": "Two peoples",
@@ -24917,7 +24914,7 @@
    "id": "DE-07",
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The mountain village",
@@ -24961,7 +24958,7 @@
    "id": "DE-08",
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The summer camp",
@@ -25006,7 +25003,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Pyre Hill",
@@ -25050,7 +25047,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The raiders' pass",
@@ -25125,7 +25122,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The pass castle",
@@ -25163,7 +25160,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The valley of the barrows",
@@ -25207,7 +25204,7 @@
    "id": "DE-06",
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "The island",
@@ -25243,7 +25240,7 @@
    "id": "DE-20",
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "The eastern cliffs",
@@ -25288,7 +25285,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "The southern caves",
@@ -25330,7 +25327,7 @@
    "id": "DE-22",
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "The wreck beach",
@@ -25381,7 +25378,7 @@
    "id": "DE-23",
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "The village on the land side",
@@ -29511,8 +29508,8 @@
    "id": "LM-A1",
    "kind": "ambient",
    "region_ids": [
-    19,
-    14
+    13,
+    21
    ],
    "name": {
     "en": "The range above",
@@ -29555,8 +29552,8 @@
    "id": "LM-A2",
    "kind": "ambient",
    "region_ids": [
-    19,
-    14
+    13,
+    21
    ],
    "name": {
     "en": "The single road",
@@ -29599,8 +29596,8 @@
    "id": "LM-A3",
    "kind": "ambient",
    "region_ids": [
-    19,
-    14
+    13,
+    21
    ],
    "name": {
     "en": "Stone and metal",
@@ -29644,7 +29641,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The ore village",
@@ -29694,7 +29691,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The chartered village",
@@ -29739,7 +29736,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The supply ford",
@@ -29789,7 +29786,7 @@
    "id": "LM-04",
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Tarlang",
@@ -29833,7 +29830,7 @@
    "id": "LM-05",
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The Wet Woods",
@@ -29883,7 +29880,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "The Lord's hall",
@@ -29934,8 +29931,8 @@
    "id": "LM-07",
    "kind": "place",
    "region_ids": [
-    14,
-    19
+    13,
+    21
    ],
    "name": {
     "en": "The Dark Door",
@@ -29998,8 +29995,8 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    14,
-    19
+    13,
+    21
    ],
    "name": {
     "en": "The village of the Door",
@@ -30047,7 +30044,7 @@
    "id": "WM-A1",
    "kind": "ambient",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The other side",
@@ -30091,7 +30088,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The northern castle",
@@ -30135,7 +30132,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The pass tower",
@@ -30179,7 +30176,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The trade post",
@@ -30224,7 +30221,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The pioneers' hamlet",
@@ -30269,7 +30266,7 @@
    "id": "HV-A1",
    "kind": "ambient",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The water coming down",
@@ -30307,7 +30304,7 @@
    "id": "HV-A2",
    "kind": "ambient",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The forest above",
@@ -30346,7 +30343,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The town of the high valley",
@@ -30391,7 +30388,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The stronghold",
@@ -30435,7 +30432,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "Cûm Arelaid",
@@ -30478,7 +30475,7 @@
    "id": "HV-04",
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The falls in the gorge",
@@ -30521,7 +30518,7 @@
    "id": "HV-05",
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "The hunters' valley",
@@ -30854,7 +30851,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "The farms",
@@ -37393,10 +37390,9 @@
    "id": "ET-A1",
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "The wuirprik",
@@ -37446,10 +37442,9 @@
    "id": "ET-A2",
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "The wealth one wears",
@@ -37492,10 +37487,9 @@
    "id": "ET-A3",
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "The longhouse",
@@ -37538,10 +37532,9 @@
    "id": "RO-A1",
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "The wind",
@@ -37584,10 +37577,9 @@
    "id": "RO-A2",
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "Everyone rides",
@@ -37631,10 +37623,9 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    62,
-    63,
     1,
-    6
+    6,
+    62
    ],
    "name": {
     "en": "What was here before",
@@ -38676,7 +38667,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "Wold",
@@ -38723,7 +38714,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "The Wold winter",
@@ -38822,7 +38813,7 @@
    "intensity": 1,
    "kind": "ambient",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "The forest's edge",
@@ -38876,7 +38867,7 @@
    "id": "WO-05",
    "kind": "place",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "The Wold spring",
@@ -38933,7 +38924,7 @@
    "id": "WO-06",
    "kind": "ambient",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "The thorn spinney",
@@ -44099,7 +44090,7 @@
    "id": "WO-00",
    "kind": "ambient",
    "region_ids": [
-    63
+    62
    ],
    "name": {
     "en": "Entering the Wold",
@@ -56429,7 +56420,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": null,
@@ -56485,7 +56476,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": null,
@@ -56535,7 +56526,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": null,
@@ -57605,7 +57596,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": null,
@@ -57666,7 +57657,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": null,
@@ -57726,7 +57717,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": null,
@@ -57787,7 +57778,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": null,
@@ -57851,7 +57842,7 @@
    "id": "LM-14",
    "kind": "place",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": null,
@@ -60695,7 +60686,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": null,
@@ -60753,7 +60744,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -60810,7 +60801,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -60865,7 +60856,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -60926,7 +60917,7 @@
    "id": "WM-13",
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -60980,7 +60971,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -61035,7 +61026,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,
@@ -61090,7 +61081,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": null,

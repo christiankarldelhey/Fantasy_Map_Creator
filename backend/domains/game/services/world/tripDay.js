@@ -481,12 +481,14 @@ async function sampleLegContext(legGeoJSON) {
  * when no climate zone covers the point. */
 async function climateAnalogAtPoint(lng, lat) {
   try {
+    // Climate is its own spatial layer: resolve the zone polygon directly,
+    // independent of which region holds the point.
     const { rows } = await pool.query(
       `SELECT cz.analog_lat, cz.analog_location
-       FROM regions r
-       JOIN climate_zones cz ON cz.id = r.climate_zone_id
+       FROM climate_zones cz
        WHERE cz.analog_lat IS NOT NULL
-         AND ST_Intersects(r.geom, ST_SetSRID(ST_MakePoint($1, $2), 4326))
+         AND cz.geom IS NOT NULL
+         AND ST_Intersects(cz.geom, ST_SetSRID(ST_MakePoint($1, $2), 4326))
        LIMIT 1`,
       [lng, lat]
     );

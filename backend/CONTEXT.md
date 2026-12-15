@@ -126,3 +126,13 @@ _Avoid_: source, reference, citation
 **in-world rule**:
 Every narratable field — `name`, `lore`, `base`, `base_lore`, `variants`, `sections`, `secret`, `beats`, `options`, `traveller_use` — is written entirely inside Middle-earth. Real-world sources (countries, authors, works, folklore traditions, historical analogues) never appear in them: name the model and the record loses its lore. Real-world material lives only in `origin` (per-record inspiration) or in `design-context.json` (region design packages — the un-seeded authoring notebooks that once were `ctx_*` lore records).
 _Avoid_: breaking the fourth wall, meta references
+
+### Land — what the traveller is inside of
+
+**Region**:
+The narrative, cultural and political unit of the map — what answers "where am I" in story terms (Harlindon, Rohan, the Lone-lands). A region is the scope of encounters, depictions, ambients and regional arrivals, and the unit a traveller remembers having crossed. A region deliberately ignores environmental variation inside itself: contrasts of weather and vegetation within one region are internal texture, not a reason to split it. Underground realms have no region of their own — the map knows only the surface (Moria is part of the Central Misty Mountains, not a region).
+_Avoid_: province, zone, biome, climate region
+
+**Climate Zone**:
+The environmental layer of the map, independent of regions — a latitudinal, altitudinal or maritime pattern of cold, wet and season, originally modelled on a real-world analogue (Köppen class, analogue location). One region may hold several Climate Zones (Ithilien's warm south and shadowed north, the Coldfells' high rock and plague-empty moors); one Climate Zone may span several regions. A point of the map resolves both answers separately: what land you are in (Region) and what the sky is doing to you (Climate Zone).
+_Avoid_: region climate, weather type

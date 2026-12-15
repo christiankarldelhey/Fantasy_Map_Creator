@@ -794,56 +794,13 @@
    }
   },
   {
-   "id": "dep:biome:14:forest",
+   "id": "dep:biome:21:hills",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
-    "en": "forest of Westmarch",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Oak and beech hangers on the down-slopes, tall and little-visited, dark yew standing in the combes.",
-      "The woods are old, but the pasture between them is older.",
-      "Foxgloves and hart's-tongue in the shady hollows."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The hangers stream in the rain; water runs down the combe-paths, and the foxgloves hang their bells heavy with wet."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Westmarch",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:14:hills",
-   "kind": "depiction",
-   "region_ids": [
-    14
-   ],
-   "name": {
-    "en": "hills of Westmarch",
+    "en": "hills of Enedhwaith",
     "es": null
    },
    "type": {
@@ -880,13 +837,13 @@
    }
   },
   {
-   "id": "dep:biome:14:mountains_high",
+   "id": "dep:biome:21:mountains_high",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
-    "en": "mountains_high of Westmarch",
+    "en": "mountains_high of Enedhwaith",
     "es": null
    },
    "type": {
@@ -912,13 +869,13 @@
    }
   },
   {
-   "id": "dep:biome:14:mountains_low",
+   "id": "dep:biome:21:mountains_low",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
-    "en": "mountains_low of Westmarch",
+    "en": "mountains_low of Enedhwaith",
     "es": null
    },
    "type": {
@@ -945,13 +902,13 @@
    }
   },
   {
-   "id": "dep:biome:14:mountains_med",
+   "id": "dep:biome:21:mountains_med",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
-    "en": "mountains_med of Westmarch",
+    "en": "mountains_med of Enedhwaith",
     "es": null
    },
    "type": {
@@ -975,81 +932,6 @@
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Westmarch",
     "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:14:road",
-   "kind": "depiction",
-   "region_ids": [
-    14
-   ],
-   "name": {
-    "en": "road of Westmarch",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The road west to the Tower Hills and the Havens beyond — once busy with kings' business, now quiet, its milestones green with lichen.",
-      "Elves pass on it seldom, and when they do they do not hurry back."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Westmarch",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:14:trail",
-   "kind": "depiction",
-   "region_ids": [
-    14
-   ],
-   "name": {
-    "en": "trail of Westmarch",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Green lanes between the sheep-downs, over the old earthworks and under the beeches.",
-      "Paths from the Shire lands join them here and there, though the folk of the east come seldom this far."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain blows across the downs in veils; the green lanes run wet, the beeches drip, and the Tower Hills are lost ahead in the murk."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Westmarch",
-    "category": "trail"
    }
   },
   {
@@ -1689,282 +1571,6 @@
    }
   },
   {
-   "id": "dep:biome:19:forest",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "forest of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The dark fir-wood of the Dimholt clings to the mountain's root — black trees that seem untouched by light, where old stones stand in rows like sentinels before a hidden door."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The black trees of the Dimholt are rimed and still; frost fills the hollow between the ancient stones, and the dark beyond the door seems to breathe the cold."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:19:hills",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "hills of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Green upland pastures above the Morthond vale, falling away in steep grassy slopes to the black river below.",
-      "The southern cliffs rise sheer beyond, like a wall of stone."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Snow lies on the high pastures and the vale runs grey beneath it; lights begin to flicker early in the dwellings below."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:19:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "mountains_high of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The high snows stand remote and bright; at their feet the mountain's shadow fills the upper vale through most of the day, and the cold comes down before the light goes."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The high peaks are a wall of winter; their snow reaches down to the black wood, and the vale below is a grey pool of dusk."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:19:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "mountains_low of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The foothills of the White Mountains rise in long grassy spurs; sheep-paths wind among gorse and stone, and the high flocks graze where the air thins."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow fills the spurs and the sheep-paths vanish; the dark firs of the Dimholt carry it in heavy black folds."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:19:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "mountains_med of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The southern wall of Ered Nimrais towers over the vale — white peaks above the black wood of Dimholt and the dark door that no foot returns from."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:19:road",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "road of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The road runs up the vale beside the black water of the Morthond, passing under the shadow of the cliffs to the mountain hamlets and the high stone circles of the old folk."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain falls grey on the vale and the Morthond rises dark and fast; the cliffs run with thin silver threads of water."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:19:trail",
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "trail of Lamedon",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Old paths climb the grass slopes to the high pastures; one darker track enters the Dimholt and ends at the upright stone like a warning finger, and beyond it there is no path."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "A cold comes down off the high snows and pools in the upper vale; the paths are white with frost and the black wood is silent."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lamedon",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:1:forest",
    "kind": "depiction",
    "region_ids": [
@@ -2545,235 +2151,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Tol Fuin",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:23:forest",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "forest of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cultivated, Mediterranean woodland: groves of holm-oak, chestnut and cypress give way to olive and almond on the warmer slopes, with orchards and flowering vales.",
-      "The undergrowth is aromatic with broom, thyme and rockrose; tended, sunlit, prosperous woods."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:23:hills",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "hills of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Fertile foothills of the White Mountains, terraced with vine and olive and laced with clear streams.",
-      "Warm and sunlit, the green skirts where mountain meets tilled land."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:23:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "mountains_high of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The high White Mountains, the Ered Nimrais, crowned with perpetual snow and glacier above the treeline.",
-      "Knife-edged ridges and sheer pale walls blaze in the sun; the cold is absolute, the silence broken only by wind and distant ice."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:23:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "mountains_low of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The green foothills of the White Mountains, terraced with olive and vine where they meet the lowlands, laced with shepherd-paths and tumbling brooks.",
-      "Warm, fertile and sunlit, the gentlest face of the great range."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:23:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "mountains_med of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The middle slopes of the Ered Nimrais, where forest yields to alpine meadow and grey crag.",
-      "Cloud snags on the ridges, streams fall in white threads, and the air thins and chills as the green runs out into stone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:23:road",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "road of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A well-kept Gondorian road of fitted stone, straight and sure, with drainage and standing waymarks; the traffic of trade and soldiery keeps it busy and its verges clear."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:23:trail",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "trail of Tolfalas",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A trodden countryside path between orchards and terraces, sun-warm and clear, worn smooth by shepherds and farmhands."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Tolfalas",
     "category": "trail"
    }
   },
@@ -9479,173 +8856,9 @@
      "phrases": [
       "The hill-tracks are white lines in the sere grass; the dale-streams are rimed at their edges, and the high refuges are cold and empty."
      ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Rohan",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:63:forest",
-   "kind": "depiction",
-   "region_ids": [
-    63
-   ],
-   "name": {
-    "en": "forest of Wold",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Sparse woods of birch and thorn stand on the northern slopes; toward the east the great dark line of Fangorn's eaves marks the land's end."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The birch-woods stand white and bare; the tracks are lost in drifted grass, and the dark line of Fangorn is blurred by falling snow."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wold",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:63:plain",
-   "kind": "depiction",
-   "region_ids": [
-    63
-   ],
-   "name": {
-    "en": "plain of Wold",
-    "es": null
-   },
-   "type": {
-    "en": "plain",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "cold",
-     "phrases": [
-      "A grey cold lies on the Wold; the land is a frozen sea of pale grass, and the dark of Fangorn is a black wall on the horizon."
-     ]
-    },
-    {
-     "id": "base",
-     "phrases": [
-      "The Wold is a high rolling grassland — lonelier and wilder than the fields of the south, empty downs where the northern herds graze and the wind has the run of the sky."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The Wold lies sere and empty; frost whitens the long grass and the northern wind drives thin snow across the open downs."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wold",
-    "category": "plain"
-   }
-  },
-  {
-   "id": "dep:biome:63:road",
-   "kind": "depiction",
-   "region_ids": [
-    63
-   ],
-   "name": {
-    "en": "road of Wold",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "No true roads cross the Wold — only the green tracks of the Riders going north to the downs, and the old path toward the Fords of the Entwash."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The green tracks are hard under frost; the way north is an empty line between white field and grey sky."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wold",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:63:trail",
-   "kind": "depiction",
-   "region_ids": [
-    63
-   ],
-   "name": {
-    "en": "trail of Wold",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Grass tracks wind over the rolling uplands; eastward they fade where the dark forest begins and the land falls away to the Entwash's banks."
-     ]
     },
     {
      "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
      "phrases": [
       "Rain drives over the open downs; the grass-tracks run with water and the mist hides the dark eaves of the forest to the east."
      ]
@@ -9653,7 +8866,7 @@
    ],
    "payload": {
     "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wold",
+    "region_name": "Rohan",
     "category": "trail"
    }
   },
@@ -12200,235 +11413,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Druwaith Laur",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:78:forest",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "forest of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cultivated, Mediterranean woodland: groves of holm-oak, chestnut and cypress give way to olive and almond on the warmer slopes, with orchards and flowering vales.",
-      "The undergrowth is aromatic with broom, thyme and rockrose; tended, sunlit, prosperous woods."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:78:hills",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "hills of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Fertile foothills of the White Mountains, terraced with vine and olive and laced with clear streams.",
-      "Warm and sunlit, the green skirts where mountain meets tilled land."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:78:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "mountains_high of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The high White Mountains, the Ered Nimrais, crowned with perpetual snow and glacier above the treeline.",
-      "Knife-edged ridges and sheer pale walls blaze in the sun; the cold is absolute, the silence broken only by wind and distant ice."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:78:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "mountains_low of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The green foothills of the White Mountains, terraced with olive and vine where they meet the lowlands, laced with shepherd-paths and tumbling brooks.",
-      "Warm, fertile and sunlit, the gentlest face of the great range."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:78:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "mountains_med of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The middle slopes of the Ered Nimrais, where forest yields to alpine meadow and grey crag.",
-      "Cloud snags on the ridges, streams fall in white threads, and the air thins and chills as the green runs out into stone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:78:road",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "road of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A well-kept Gondorian road of fitted stone, straight and sure, with drainage and standing waymarks; the traffic of trade and soldiery keeps it busy and its verges clear."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:78:trail",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "trail of Hairavercien",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A trodden countryside path between orchards and terraces, sun-warm and clear, worn smooth by shepherds and farmhands."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Hairavercien",
     "category": "trail"
    }
   },
@@ -15441,7 +14425,7 @@
    "id": "dep:loc:1045",
    "kind": "depiction",
    "region_ids": [
-    23
+    11
    ],
    "name": {
     "en": "Tolfalas",
@@ -21399,7 +20383,7 @@
    "id": "dep:loc:451",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Beldwin",
@@ -21549,7 +20533,7 @@
    "id": "dep:loc:456",
    "kind": "depiction",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Calembel",
@@ -21699,7 +20683,7 @@
    "id": "dep:loc:461",
    "kind": "depiction",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Ethring",
@@ -21939,7 +20923,7 @@
    "id": "dep:loc:470",
    "kind": "depiction",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Ossarnen",
@@ -22877,7 +21861,7 @@
    "id": "dep:loc:506",
    "kind": "depiction",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "Saerthondost",
@@ -23207,7 +22191,7 @@
    "id": "dep:loc:518",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Tilmendir",
@@ -25463,7 +24447,7 @@
    "id": "dep:loc:607",
    "kind": "depiction",
    "region_ids": [
-    19
+    13
    ],
    "name": {
     "en": "Glanhir",
@@ -25917,7 +24901,7 @@
    "id": "dep:loc:628",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Derwath",
@@ -25947,7 +24931,7 @@
    "id": "dep:loc:630",
    "kind": "depiction",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "Annon Wain",
@@ -26037,7 +25021,7 @@
    "id": "dep:loc:633",
    "kind": "depiction",
    "region_ids": [
-    78
+    13
    ],
    "name": {
     "en": "Cum Arelaid",
@@ -27771,7 +26755,7 @@
    "id": "dep:loc:982",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Rendûl",
@@ -27801,7 +26785,7 @@
    "id": "dep:loc:983",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Nineryn",
@@ -27831,7 +26815,7 @@
    "id": "dep:loc:984",
    "kind": "depiction",
    "region_ids": [
-    14
+    21
    ],
    "name": {
     "en": "Dol Faeren",
@@ -28097,16 +27081,22 @@
     ]
    },
    "aspect": {
-    "en": "Lebennin, the Place of Five Waters, is the rich, river-laced heartland of Gondor between the White Mountains and the Anduin, a fertile province of rolling fields, busy ports and Sea-lords whose fleets fight Corsairs and smugglers across the Bay of Belfalas.",
+    "en": "Lebennin, the Place of Five Waters, is the rich, river-laced heartland of Gondor between the White Mountains and the Anduin, a fertile province of rolling fields, busy ports and Sea-lords whose fleets fight Corsairs and smugglers across the Bay of Belfalas. Off its coast lies Tolfalas, the volcanic island of the oiolair trees — Gondor's strangest possession, visited by scholars and fishermen but never settled.",
     "es": null
    },
    "rotation": [
     "Agricultural heartland of southern Gondor, laced by five rivers that fertilise its plains and wetlands. Grey-stone villages, busy river-ports and the densest population in all Gondor make this a prosperous and vital land.",
+    "Volcanic island in the Bay of Belfalas with peaks, fumaroles and hot springs. The sacred oiolair trees grow only here; sea turtles nest on its dark beaches. Dramatic beauty and geological instability in equal measure.",
     "Five rivers threading a fertile plain, the most productive land in southern Gondor. Grey-stone villages on every ford, busy river-ports and a population dense enough to make a real city feel natural here.",
+    "Volcanic island in the Bay of Belfalas, with hot springs, fumaroles and the dark oiolair trees that grow nowhere else in the world. The geology is unstable; the beauty is extreme.",
     "Silver-green meadows of niphredil and simbelmynë in the wet margins; orchards on the river-terraces; fields of grain in the flat centre. The land has been worked for so long it barely remembers being wild.",
+    "The oiolair trees rise thirty feet from their own heat, flowering year-round from the warmth of the volcanic ground. Sea turtles nest on the black beaches each summer without fail; the combination makes this island unlike any other place.",
     "The Gilnduin, Celos, Serni, Erui — the five rivers give the province its name and its wealth. Each has its mills, its tolls and its garrison. Each floods in spring and runs slow and green in summer.",
+    "Peaks visible from the Gondorian coast on clear days, with steam rising from the flanks. The beaches are black volcanic sand that burns the foot in summer; the sea around them turns turquoise in shallow water.",
     "A mild maritime climate with rainy winters and warm summers, rarely extreme in either direction. The one thing Lebennin has never had to worry about is drought; the five rivers see to that.",
-    "Dense settlement by Gondorian standards: farmsteads visible from each other's chimneys, roads maintained by local guilds, river traffic day and night. If Gondor has a heartland, this is it."
+    "The volcanic interior keeps the island warmer than the surrounding sea; the coastal strip is almost tropical by Gondorian standards. The centre is unpredictable — fumaroles vent without warning.",
+    "Dense settlement by Gondorian standards: farmsteads visible from each other's chimneys, roads maintained by local guilds, river traffic day and night. If Gondor has a heartland, this is it.",
+    "No permanent population, and Gondor has never quite decided what to do with it. Scholars visit for the oiolair trees; fishermen use the sheltered coves; the island has its own agenda."
    ],
    "facts": {
     "land": [
@@ -28267,16 +27257,28 @@
     ]
    },
    "aspect": {
-    "en": "Southern Gondor comprises the fertile river valleys, coastal plains, highland vales and mountain flanks between the White Mountains (Ered Nimrais) and the Bay of Belfalas, encompassing the provinces of Lebennin, Belfalas/Dor-en-Ernil, Lamedon, Anfalas and the Pinnath Gelin—the heartland of Númenórean civilization in Middle-earth.",
+    "en": "Anfalas, the Long Shore, is the quiet western reach of Gondor from the salt marshes of the coast to the high vales under the White Mountains — fishermen in flat-bottomed boats and shepherds of the Pinnath Gelin below, herdsmen and miners of the Morthond valleys above, all of them largely indifferent to what Gondor decides in Minas Tirith. At the head of the vale the Dimholt stands black, and the oldest things of the mountains are not spoken of.",
     "es": null
    },
    "rotation": [
     "Long shore of salt marshes, estuaries and reed-beds where sea and land blur. Fishermen in flat-bottomed boats and sheep-farming on the Pinnath Gelin sustain this region quietly forgotten by politics but essential to the south.",
+    "The Vale of Morthond — a broad green bay of grass beneath the southern cliffs of the White Mountains, where the Blackroot river comes down cold and loud out of the heights.",
+    "Sub-region in the upper Morthond valleys, defined by its rock fords: easy summer crossings over bright water, dangerous winter traps of ice and flood. Pine and mountain birch, Gondorian miners and alpine herders in the high vales.",
     "Salt marsh, estuary and reed-bed where the land keeps forgetting to end. Flat-bottomed boats work the channels between reed-islands; the shepherds on the Pinnath Gelin above watch the same fog every morning.",
+    "On the mountain's root stands the Dimholt, a wood of black trees where the light does not enter; beyond its ancient stones the Dark Door waits, and the Paths of the Dead go under the mountain.",
+    "Upper Morthond valleys defined by rock fords — easy enough in summer, lethal traps of ice and flood in winter. Pine and mountain birch on the valley sides, Gondorian miners at the ore-faces and alpine herders moving between the high pastures.",
     "Sparse coastal oak and pine survive on the headlands, wind-scoured and stunted, rooted in rock above the fishing villages. Below them, the salt makes everything short and tough.",
+    "Green upland pastures climb to long spurs and sheer cliffs; the vale is fertile and the hills are high, and the mountain's shadow fills the head of the valley through most of the day.",
+    "Stone pines on the lower mountain slopes mix into mast-pines and then pure conifer above a certain altitude. Lebethron grows in the highest valleys — dark and dense, prized for its workability and its particular smell.",
     "The Pinnath Gelin hills are the spine of the region — green enough in summer, grey in winter — with a few rivers cutting down to an Anduin estuary that smells of tidal mud at low water.",
+    "A mountain vale of long light and early dusk — the sun leaves it soon, the lights come on early in the dwellings below, and the sound of the Morthond fills the evening.",
+    "The Morthond runs fast and clear between limestone walls; in winter the fords freeze from the edges inward and the stones below the ice are audible at night. The sound is beautiful and the crossing is not.",
     "A temperate maritime climate that means grey drizzle more than dramatic weather. The coast rarely sees frost; the hills behind it sometimes do. The sea rules the mood of the land.",
-    "Fishermen who know every tide-channel and shepherds who know every pass in the Pinnath Gelin, and both groups largely indifferent to what Gondor decides in Minas Tirith."
+    "The folk are herdsmen and high-farmers, mountain-men of Gondor; they keep the stone circles of the older world and do not speak of the wood at the valley's head.",
+    "Sub-Mediterranean mountain climate: warm and dry in summer when the valley traps heat between the valley-walls; cold and snow-bound in winter when the passes close. Brief dramatic springs when the snowmelt turns the fords white.",
+    "Fishermen who know every tide-channel and shepherds who know every pass in the Pinnath Gelin, and both groups largely indifferent to what Gondor decides in Minas Tirith.",
+    "Deep snow on the heights in winter, green water-meadows in spring; the cold comes down off the peaks before the light fails, and the river runs loud under icy banks.",
+    "Gondorian miners who know the ore-veins and alpine herders who know the high pastures and both of whom know the ford-timings better than any map records. The knowledge is local and doesn't travel well."
    ],
    "facts": {
     "land": [
@@ -28344,107 +27346,33 @@
    },
    "payload": {
     "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:14",
-   "intensity": 1,
-   "kind": "depiction",
-   "region_ids": [
-    14
-   ],
-   "name": {
-    "en": "Westmarch",
-    "es": null
    },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     14
-    ]
-   },
-   "aspect": {
-    "en": "Rohan is a beautiful territory and one of the jewels of the Gondorian crown, a wide land of rolling pastures and coombes dominated by the towering peaks of the White Mountains, home of the semi‑nomadic Horse‑lords who became the Rohirrim after T.A. 2510.",
-    "es": null
-   },
-   "rotation": [
-    "Western frontier of Gondor between the Fords of Isen and the Andrast. Heather-covered hills, swift rivers and a Gondorian presence that fades westward. Dunlendish farmers have filled the void left by the departed Dúnedain.",
-    "The western edge of Gondor, where the kingdom's authority thins like the heather on the hills. Dunlendish farmers fill the land the Dúnedain left; the Isen to the north is the real frontier.",
-    "Heather hills and swift rivers, the terrain of a border country that knows it is a border country. The roads are maintained but watched; the wayhouses are fortified and the innkeepers ask questions.",
-    "Hills and upland moors carry the western spurs of the White Mountains to their end above the sea. Beneath them, in the valleys, farmland that has changed hands so many times its ownership is the oldest local argument.",
-    "Cold winds from the Atlantic sweep up the coast and stall against the mountains; rain is reliable. The summers are never warm enough for Gondorian tastes, which is partly why the Dúnedain left.",
-    "Dunlendish settlers who remember their own history of displacement and farm accordingly — defensively, quietly, keeping what they hold and expecting to have to hold it harder tomorrow."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "The Riddermark (Rohan proper)",
-      "category": "region",
-      "biome_hint": "broad temperate grasslands with high plains, coombes, and mountain foothills",
-      "description": "The Green Province of Calenardhon after T.A. 2510, granted to the Othod by Steward Cirion; bounded roughly by the Anduin on the east, the Isen on the west, the White Mountains on the south, and Fangorn and the Limlight on the north."
-     },
-     {
-      "name": "The Wold",
-      "category": "subregion",
-      "biome_hint": "windy chalk downs suited to sheep pasture",
-      "description": "Steeply folded, semi‑arid downs forming the northeastern part of Rohan; green but treeless hills of short, springy grass and heather, with porous chalky rock where rain drains off quickly."
-     },
-     {
-      "name": "East Emnet and West Emnet",
-      "category": "subregion",
-      "biome_hint": "deep fertile grasslands ideal for horse herds",
-      "description": "Vast carpets of tall grass forming the central plains; East Emnet stretches between the Wold and the Entwash, West Emnet between Fangorn, the Misty Mountains, and the Deeping Stream."
-     },
-     {
-      "name": "Eastfold and Westfold",
-      "category": "subregion",
-      "biome_hint": "rolling foothill pastures with coombes and stream‑cut valleys",
-      "description": "Rich, well‑watered pastures along the northern flanks of the White Mountains, cut by streams from the high valleys; Westfold holds the Deeping Coomb and Hornburg, Eastfold contains Harrowdale and the Snowbourne."
-     },
-     {
-      "name": "Westmarch",
-      "category": "subregion",
-      "biome_hint": "windswept frontier grassland with high rainfall and superb grazing",
-      "description": "Westernmost area of Rohan, lying west and south of the Gap between the Angren (Isen) and Adorn; lightly settled, often threatened by Dunlendings, with the best grass and finest horses in the realm."
-     },
-     {
-      "name": "Gap of Rohan",
-      "category": "pass",
-      "biome_hint": "broad, windy mountain gap with river valleys",
-      "description": "Forty‑mile‑wide strategic pass between the southern Misty Mountains and the northwestern White Mountains, only about 3,700 feet high at its center, providing a grassy doorway between Eriador and lands east and south."
-     },
-     {
-      "name": "White Mountains (Ered Nimrais edge)",
-      "category": "mountain-range",
-      "biome_hint": "alpine mountains with snowfields, cliffs, caves, and conifer woods on lower slopes",
-      "description": "Snow‑covered limestone and marble range rising steeply from Rohan’s meadows, with jagged peaks like the Thrihyrne, Starkhorn, Irensaga, and Dwimorberg; carved by glaciers into alpine valleys such as the Deeping Coomb and Harrowdale."
-     },
-     {
-      "name": "Major rivers of Rohan",
-      "category": "river-system",
-      "biome_hint": "cold snow‑fed rivers, fens in the Entwash delta, and trout streams in mountain valleys",
-      "description": "The Isen and Adorn feed the Westmarch; the Entwash rises in Fangorn and winds through the heart of Rohan before breaking into a fen‑filled delta at its mouths; the Snowbourne rises in the White Mountains at Harrowdale; the Limlight separates the East Emnet from Lórien."
-     }
-    ],
-    "notes": "This region object focuses on Rohan in the Rohirric Age (T.A. 2510 onward), but the same land supports earlier Othod settlements; sub‑sites like Edoras, Helm’s Deep, and Dunharrow can be handled as separate site objects tied to this region.",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "The Horse‑lords are a wandering people whose history passes through three main stages—othraim in southern Rhovanion, othod in the vales of the Anduin, and Rohirrim in Rohan—remaining semi‑nomadic and horse‑centered but evolving from scattered clans to a unified kingdom at the heart of western trade and war."
+   "variants": [
+    {
+     "id": "cold",
+     "phrases": [
+      "The cold of Lamedon is a mountain cold sharpened by old dread — it pours off the high snows and stops at the black eaves of the Dimholt."
+     ]
     },
-    "source": {
-     "supplement": "Riders of Rohan",
-     "supplement_code": null
+    {
+     "id": "winter",
+     "tags": [
+      "season:winter"
+     ],
+     "phrases": [
+      "Lamedon in winter is a green vale gone grey — snow on the high fields, lights early in the windows, and the Blackroot running loud under its cold banks."
+     ]
     },
-    "products": null
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
+    {
+     "id": "snow",
+     "tags": [
+      "weather:snow"
+     ],
+     "phrases": [
+      "Snow wraps the upper vale and the feet of the White Mountains; the Morthond runs black between white banks, and the Dimholt is a dark mouth in the white."
+     ]
+    }
+   ]
   },
   {
    "id": "dep:reg:15",
@@ -28865,132 +27793,6 @@
    }
   },
   {
-   "id": "dep:reg:19",
-   "intensity": 1,
-   "kind": "depiction",
-   "region_ids": [
-    19
-   ],
-   "name": {
-    "en": "Lamedon",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     19
-    ]
-   },
-   "aspect": {
-    "en": "Southern Gondor comprises the fertile river valleys, coastal plains, highland vales and mountain flanks between the White Mountains (Ered Nimrais) and the Bay of Belfalas, encompassing the provinces of Lebennin, Belfalas/Dor-en-Ernil, Lamedon, Anfalas and the Pinnath Gelin—the heartland of Númenórean civilization in Middle-earth.",
-    "es": null
-   },
-   "rotation": [
-    "The Vale of Morthond — a broad green bay of grass beneath the southern cliffs of the White Mountains, where the Blackroot river comes down cold and loud out of the heights.",
-    "On the mountain's root stands the Dimholt, a wood of black trees where the light does not enter; beyond its ancient stones the Dark Door waits, and the Paths of the Dead go under the mountain.",
-    "Green upland pastures climb to long spurs and sheer cliffs; the vale is fertile and the hills are high, and the mountain's shadow fills the head of the valley through most of the day.",
-    "A mountain vale of long light and early dusk — the sun leaves it soon, the lights come on early in the dwellings below, and the sound of the Morthond fills the evening.",
-    "The folk are herdsmen and high-farmers, mountain-men of Gondor; they keep the stone circles of the older world and do not speak of the wood at the valley's head.",
-    "Deep snow on the heights in winter, green water-meadows in spring; the cold comes down off the peaks before the light fails, and the river runs loud under icy banks."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Lebennin (Land of Five Rivers)",
-      "category": "river-plain",
-      "biome_hint": "temperate fertile lowlands with mixed agriculture, river floodplains, boggy bottomland and mountain-fringe conifer forests",
-      "description": "The heartland of Southern Gondor, a fertile central plain watered by the Gilnduin, Celos, Serni, Erui and their tributaries; the most populous and productive province, dominated by farmland with boggy bottomlands near the rivers and conifer-covered mountain valleys to the north.[file:73]"
-     },
-     {
-      "name": "Dor-en-Ernil / Belfalas",
-      "category": "coastal-peninsula",
-      "biome_hint": "rocky Mediterranean-type coast with mountain mineral wealth, pine forests and maritime influence",
-      "description": "The rocky peninsula and coastal province of the Prince of Belfalas, containing the Ered Torthonion and the citadel of Dol Amroth; silver-rich mountains, the sacred kirinki birds and the Elven haven Edhellond define its character.[file:73]"
-     },
-     {
-      "name": "Anfalas and Pinnath Gelin",
-      "category": "coastal-plain",
-      "biome_hint": "low coastal plain with fens, salt marshes, fishing grounds and rolling highland pasture",
-      "description": "A long, thin coastal land west of the Morthond with flat, waterlogged plains, fens and rich fishing grounds; the Pinnath Gelin highlands to the north support wool-producing sheep and a timber-mining economy.[file:73]"
-     },
-     {
-      "name": "Lamedon",
-      "category": "mountain-province",
-      "biome_hint": "forested mountain vales and upland pastures with mineral-rich geology",
-      "description": "Mountain province of the White Mountains rich in iron, copper and silver deposits; a militarized zone in early Third Age history, later transformed into a province supporting mining communities and highland farming.[file:73]"
-     },
-     {
-      "name": "Cape of Andrast",
-      "category": "cape",
-      "biome_hint": "wet Atlantic-type rocky cape with steep valleys, heavy rainfall and primitive settlement",
-      "description": "The rugged, rain-battered westernmost cape of Southern Gondor where the White Mountains bend into the sea; steep-sided green valleys and bare peaks home to the Dunir (Orodbedhrim), essentially untouched by Gondorian civilization.[file:73]"
-     },
-     {
-      "name": "Ethir Anduin (Great Delta)",
-      "category": "estuarine-delta",
-      "biome_hint": "subtropical-type estuarine delta with marshes, swamps, tidal channels and rich aquatic biodiversity",
-      "description": "The vast, meandering delta of the Anduin where it meets the Bay of Belfalas, created by the Númenórean Downfall's Great Wave; a unique ecosystem of swamps, channels, marsh and tidal flats with crocodiles, fishing cats and swamp tribes.[file:73]"
-     },
-     {
-      "name": "Tolfalas",
-      "category": "volcanic-island",
-      "biome_hint": "geologically active island with volcanic soils, hot springs, endemic sacred trees and nesting sea turtles",
-      "description": "A volcanic island in the Bay of Belfalas with dramatic topography, hot springs, active minor eruptions and the sacred oiolair trees; settlement has always been marginal due to geological instability.[file:73]"
-     },
-     {
-      "name": "Bay of Belfalas",
-      "category": "bay",
-      "biome_hint": "warm temperate sea with rich coastal fisheries, marine mammals, whale migration routes and volatile weather",
-      "description": "The great bay forming the southern coast of Gondor, sitting on the continental shelf and rich in marine life; critical for trade, fishing and naval power but plagued by unpredictable storms and Corsair threats.[file:73]"
-     }
-    ],
-    "notes": "Southern Gondor's natural environment has been extensively reshaped by Númenórean colonization; the biomes encoded here reflect the Third Age T.A. 1640 state, not a pristine natural landscape; the most 'wild' zones are the Cape of Andrast, Ethir Anduin delta, upper mountain vales and Tolfalas. Harondor (the arid plateau south of the Poros) is treated as a separate region.[file:73]",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "Southern Gondor is the most populous and civilized part of Gondor, dominated by Dúnedain nobility and the Daen-Dúnedain mixed population of the river plains, with Daen highlanders (Orodbedhrim) in the upland vales, swamp peoples in the Ethir Anduin, and Grey-elves at Edhellond."
-    },
-    "source": {
-     "supplement": "Southern Gondor: The Land",
-     "supplement_code": null
-    },
-    "products": null
-   },
-   "variants": [
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold of Lamedon is a mountain cold sharpened by old dread — it pours off the high snows and stops at the black eaves of the Dimholt."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Lamedon in winter is a green vale gone grey — snow on the high fields, lights early in the windows, and the Blackroot running loud under its cold banks."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow wraps the upper vale and the feet of the White Mountains; the Morthond runs black between white banks, and the Dimholt is a dark mouth in the white."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:2",
    "kind": "depiction",
    "region_ids": [
@@ -29150,16 +27952,22 @@
     ]
    },
    "aspect": {
-    "en": "Dunland is the rugged foothill and plateau country south of the Glanduin, east of the Gwathló and north of the Isen, a land of highlands and plains ruled by fractious Dunlending clans who herd, raid and scheme along the vital Old South Road and the Isen Gap.",
+    "en": "Enedhwaith, the middle-folk land, is the empty Atlantic country between the Gwathló and the Isen — heathland, peat bog and low oak depopulated since the northern wars, where Gwathuirim tribes cling to the margins and Dunlendish farmers drift westward into the fading edges of Gondor's authority. Neither kingdom truly holds it; the land does what it likes.",
     "es": null
    },
    "rotation": [
     "Wild land between the Gwathló and the Isen, of heathland, peat bogs and low oaks. Depopulated since the wars of the north, the Gwathuirim tribes survive at its margins. A landscape of bleak beauty under vast Atlantic skies.",
+    "Western frontier of Gondor between the Fords of Isen and the Andrast. Heather-covered hills, swift rivers and a Gondorian presence that fades westward. Dunlendish farmers have filled the void left by the departed Dúnedain.",
     "Heathland and peat bog under Atlantic skies, almost entirely depopulated since the northern wars. The Gwathuirim cling to its margins; the interior is open, bleak and genuinely beautiful in the right light.",
+    "The western edge of Gondor, where the kingdom's authority thins like the heather on the hills. Dunlendish farmers fill the land the Dúnedain left; the Isen to the north is the real frontier.",
     "What the Númenóreans and then Sauron didn't fell, the climate finished: Enedhwaith is now low oak and heather on rolling ground, with bogs filling the valley-bottoms. The forest is coming back, slowly, on its own terms.",
+    "Heather hills and swift rivers, the terrain of a border country that knows it is a border country. The roads are maintained but watched; the wayhouses are fortified and the innkeepers ask questions.",
     "The Gwathló runs the eastern edge and the Isen cuts the south; between them the land does what it likes. No roads are maintained here; only sheep-tracks and the routes the Gwathuirim memorised generations ago.",
+    "Hills and upland moors carry the western spurs of the White Mountains to their end above the sea. Beneath them, in the valleys, farmland that has changed hands so many times its ownership is the oldest local argument.",
     "Relentless Atlantic weather that makes every season an argument. The mild temperature means it doesn't snow often, but the damp and wind are constant. The light has a particular quality in autumn.",
-    "Gwathuirim tribes on the fringes, herding and keeping themselves to themselves. They have no use for either Gondor or Rohan; their ancestral memory stretches back to before either existed."
+    "Cold winds from the Atlantic sweep up the coast and stall against the mountains; rain is reliable. The summers are never warm enough for Gondorian tastes, which is partly why the Dúnedain left.",
+    "Gwathuirim tribes on the fringes, herding and keeping themselves to themselves. They have no use for either Gondor or Rohan; their ancestral memory stretches back to before either existed.",
+    "Dunlendish settlers who remember their own history of displacement and farm accordingly — defensively, quietly, keeping what they hold and expecting to have to hold it harder tomorrow."
    ],
    "facts": {
     "land": [
@@ -29300,99 +28108,6 @@
      "supplement_code": "3003 (fan-made)"
     },
     "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:23",
-   "kind": "depiction",
-   "region_ids": [
-    23
-   ],
-   "name": {
-    "en": "Tolfalas",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     23
-    ]
-   },
-   "aspect": {
-    "en": "Lebennin, the Place of Five Waters, is the rich, river-laced heartland of Gondor between the White Mountains and the Anduin, a fertile province of rolling fields, busy ports and Sea-lords whose fleets fight Corsairs and smugglers across the Bay of Belfalas.",
-    "es": null
-   },
-   "rotation": [
-    "Volcanic island in the Bay of Belfalas with peaks, fumaroles and hot springs. The sacred oiolair trees grow only here; sea turtles nest on its dark beaches. Dramatic beauty and geological instability in equal measure.",
-    "Volcanic island in the Bay of Belfalas, with hot springs, fumaroles and the dark oiolair trees that grow nowhere else in the world. The geology is unstable; the beauty is extreme.",
-    "The oiolair trees rise thirty feet from their own heat, flowering year-round from the warmth of the volcanic ground. Sea turtles nest on the black beaches each summer without fail; the combination makes this island unlike any other place.",
-    "Peaks visible from the Gondorian coast on clear days, with steam rising from the flanks. The beaches are black volcanic sand that burns the foot in summer; the sea around them turns turquoise in shallow water.",
-    "The volcanic interior keeps the island warmer than the surrounding sea; the coastal strip is almost tropical by Gondorian standards. The centre is unpredictable — fumaroles vent without warning.",
-    "No permanent population, and Gondor has never quite decided what to do with it. Scholars visit for the oiolair trees; fishermen use the sheltered coves; the island has its own agenda."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Lebennin proper – Place of Five Waters",
-      "category": "region",
-      "biome_hint": "fertile temperate lowlands cut by multiple rivers",
-      "description": "The central province of Gondor bounded by the White Mountains to the north, Gilrain and Dor-en-Ernil to the west, the Anduin and South Ithilien to the east, and the Bay of Belfalas and Ethir Anduin to the south, defined by five cool rivers rising in the gleaming Ered Nimrais.[file:30]"
-     },
-     {
-      "name": "White Mountains (Ered Nimrais) above Lebennin",
-      "category": "mountain-range",
-      "biome_hint": "alpine highlands with snow peaks and forested lower vales",
-      "description": "Snow-capped mountains forming the northern boundary of Lebennin, with gleaming peaks, remote vales, Daen and Drúedain sites, and passes leading toward Dunharrow and other ancient highland centers.[file:30]"
-     },
-     {
-      "name": "Bay of Belfalas and coastal fringe",
-      "category": "coast",
-      "biome_hint": "temperate sea-coast with bays, shoals and busy shipping lanes",
-      "description": "Lebennin’s southern edge meets the Bay of Belfalas, where numerous ships crowd the waters off its ports, smugglers and Corsairs prowl, and storms and reefs challenge even skilled Gondorian captains.[file:30]"
-     },
-     {
-      "name": "Ethir Anduin",
-      "category": "delta-marsh",
-      "biome_hint": "large river delta with brackish marsh and sandbars",
-      "description": "The swampy delta and marshy flanks at the mouth of the Anduin, a maze of shifting channels and shoals where smugglers avoid royal duties and Haradrim and Corsairs hunt among unpredictable waters.[file:30]"
-     },
-     {
-      "name": "Pelargir",
-      "category": "city",
-      "biome_hint": "major river-port city on broad temperate river",
-      "description": "The great port city on the Anduin founded in S.A. 2350 by the Faithful, oldest city of Gondor, capital of Lebennin and home of the Royal Fleet, the finest harbor in the kingdom and a focal point in the war against Corsairs.[file:30]"
-     },
-     {
-      "name": "Balimur Swamps and Balibogach",
-      "category": "marsh-stronghold",
-      "biome_hint": "freshwater marsh with narrow channels and smuggler paths",
-      "description": "Marshy region associated with smugglers’ stronghold Balibogach in southern Lebennin, where Balimur Runner boats with shallow draft slip along hidden waterways.[file:30]"
-     },
-     {
-      "name": "Road network – Gondor Road and coastal routes",
-      "category": "road",
-      "biome_hint": "well-travelled roads across rolling farmland and river crossings",
-      "description": "The Gondor Road runs through Lebennin to Linhir and points west, with busy inns along the routes to Dol Amroth and Lamedon; traffic remains brisk despite raids and war.[file:30]"
-     }
-    ],
-    "notes": "This Lebennin object treats the province as the central Gondorian coastal heartland described in Sea-Lords of Gondor, suitable as a single climatic and cultural region node: sub-areas like Pelargir’s urban districts, Balimur Swamps or individual mountain valleys can be broken out later as separate region or site objects if you want finer resolution.[file:30]",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "Lebennin’s population is a layered mix: Númenórean-descended Dúnedain and urban Gondorians in the cities and ports, rural folk and Dunnish highlanders in the uplands, Drúedain in remote mountain valleys, Marshmen in the Ethir Anduin, and a constant presence of Sea-lords, sailors and smugglers bound up with the Bay of Belfalas."
-    },
-    "source": {
-     "supplement": "Sea-Lords of Gondor",
-     "supplement_code": null
-    },
-    "products": null
    },
    "payload": {
     "origin": "backfill:regions"
@@ -33166,136 +31881,16 @@
    },
    "rotation": [
     "The Riddermark — a sea of grass between the Entwash and the White Mountains, where the wind never rests and the horse-lords' green ways run under a huge sky.",
-    "Green foothills climb to the white southern wall; Edoras stands on its hill in the vale of Harrowdale, and the Golden Hall shines when the sun is on it.",
-    "The mountains behind the Mark hold the deep refuges — the gorge of Harrowdale, the high green Firienfeld, and the Dwimorberg's dark door where the Paths of the Dead begin.",
-    "Streams thread the dales — the Snowbourn loud over its stones, the Entwash slow and green along the edge of Fangorn, and the Isen running cold out of the Gap.",
-    "Hot summers of high grass and hard winters of sere plain; the wind comes off the northern snows without a hill to stop it, and the rain sweeps the open Mark in grey veils.",
-    "Horse-country through and through — the mounds of the kings stand green on the road to Edoras, and the heralds' horns echo off the mountain wall at dawn."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "The Riddermark (Rohan proper)",
-      "category": "region",
-      "biome_hint": "broad temperate grasslands with high plains, coombes, and mountain foothills",
-      "description": "The Green Province of Calenardhon after T.A. 2510, granted to the Othod by Steward Cirion; bounded roughly by the Anduin on the east, the Isen on the west, the White Mountains on the south, and Fangorn and the Limlight on the north."
-     },
-     {
-      "name": "The Wold",
-      "category": "subregion",
-      "biome_hint": "windy chalk downs suited to sheep pasture",
-      "description": "Steeply folded, semi‑arid downs forming the northeastern part of Rohan; green but treeless hills of short, springy grass and heather, with porous chalky rock where rain drains off quickly."
-     },
-     {
-      "name": "East Emnet and West Emnet",
-      "category": "subregion",
-      "biome_hint": "deep fertile grasslands ideal for horse herds",
-      "description": "Vast carpets of tall grass forming the central plains; East Emnet stretches between the Wold and the Entwash, West Emnet between Fangorn, the Misty Mountains, and the Deeping Stream."
-     },
-     {
-      "name": "Eastfold and Westfold",
-      "category": "subregion",
-      "biome_hint": "rolling foothill pastures with coombes and stream‑cut valleys",
-      "description": "Rich, well‑watered pastures along the northern flanks of the White Mountains, cut by streams from the high valleys; Westfold holds the Deeping Coomb and Hornburg, Eastfold contains Harrowdale and the Snowbourne."
-     },
-     {
-      "name": "Westmarch",
-      "category": "subregion",
-      "biome_hint": "windswept frontier grassland with high rainfall and superb grazing",
-      "description": "Westernmost area of Rohan, lying west and south of the Gap between the Angren (Isen) and Adorn; lightly settled, often threatened by Dunlendings, with the best grass and finest horses in the realm."
-     },
-     {
-      "name": "Gap of Rohan",
-      "category": "pass",
-      "biome_hint": "broad, windy mountain gap with river valleys",
-      "description": "Forty‑mile‑wide strategic pass between the southern Misty Mountains and the northwestern White Mountains, only about 3,700 feet high at its center, providing a grassy doorway between Eriador and lands east and south."
-     },
-     {
-      "name": "White Mountains (Ered Nimrais edge)",
-      "category": "mountain-range",
-      "biome_hint": "alpine mountains with snowfields, cliffs, caves, and conifer woods on lower slopes",
-      "description": "Snow‑covered limestone and marble range rising steeply from Rohan’s meadows, with jagged peaks like the Thrihyrne, Starkhorn, Irensaga, and Dwimorberg; carved by glaciers into alpine valleys such as the Deeping Coomb and Harrowdale."
-     },
-     {
-      "name": "Major rivers of Rohan",
-      "category": "river-system",
-      "biome_hint": "cold snow‑fed rivers, fens in the Entwash delta, and trout streams in mountain valleys",
-      "description": "The Isen and Adorn feed the Westmarch; the Entwash rises in Fangorn and winds through the heart of Rohan before breaking into a fen‑filled delta at its mouths; the Snowbourne rises in the White Mountains at Harrowdale; the Limlight separates the East Emnet from Lórien."
-     }
-    ],
-    "notes": "This region object focuses on Rohan in the Rohirric Age (T.A. 2510 onward), but the same land supports earlier Othod settlements; sub‑sites like Edoras, Helm’s Deep, and Dunharrow can be handled as separate site objects tied to this region.",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "The Horse‑lords are a wandering people whose history passes through three main stages—othraim in southern Rhovanion, othod in the vales of the Anduin, and Rohirrim in Rohan—remaining semi‑nomadic and horse‑centered but evolving from scattered clans to a unified kingdom at the heart of western trade and war."
-    },
-    "source": {
-     "supplement": "Riders of Rohan",
-     "supplement_code": null
-    },
-    "products": null
-   },
-   "variants": [
-    {
-     "id": "summer",
-     "tags": [
-      "season:summer"
-     ],
-     "phrases": [
-      "Rohan in high summer is a green sea of grass and wind; the larks are up, the horses are sleek, and the mountains stand blue and far."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "Cold on the Mark is a wind-cold, endless and searching; it has the whole width of the plain to gather in, and it comes like a spear."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The Mark under winter is a sea of grey grass under a white wall; the wind is the lord of it, and the land rings hollow under the hooves."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:63",
-   "intensity": 1,
-   "kind": "depiction",
-   "region_ids": [
-    63
-   ],
-   "name": {
-    "en": "Wold",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     63
-    ]
-   },
-   "aspect": {
-    "en": "Rohan is a beautiful territory and one of the jewels of the Gondorian crown, a wide land of rolling pastures and coombes dominated by the towering peaks of the White Mountains, home of the semi‑nomadic Horse‑lords who became the Rohirrim after T.A. 2510.",
-    "es": null
-   },
-   "rotation": [
     "The Wold — the high empty grasslands of the north Mark, rolling uplands where the herds graze far from any hall and the sky is the largest thing in the world.",
-    "Lonelier than the fields of the south — thorn-brakes and birch on the slopes, and the dark eaves of Fangorn closing the eastern horizon like a wall.",
+    "Green foothills climb to the white southern wall; Edoras stands on its hill in the vale of Harrowdale, and the Golden Hall shines when the sun is on it.",
     "No roads, only grass-tracks; the Riders' ways run north over the downs to the Entwash fords, and the going is all open sky and long wind.",
+    "The mountains behind the Mark hold the deep refuges — the gorge of Harrowdale, the high green Firienfeld, and the Dwimorberg's dark door where the Paths of the Dead begin.",
+    "Lonelier than the fields of the south — thorn-brakes and birch on the slopes, and the dark eaves of Fangorn closing the eastern horizon like a wall.",
+    "Streams thread the dales — the Snowbourn loud over its stones, the Entwash slow and green along the edge of Fangorn, and the Isen running cold out of the Gap.",
     "The northern herds winter here and the wolf and the winter are both hungry; the Wold is the Mark's far edge and feels it.",
+    "Hot summers of high grass and hard winters of sere plain; the wind comes off the northern snows without a hill to stop it, and the rain sweeps the open Mark in grey veils.",
     "Mist comes up off the Entwash valley at dusk and the forest to the east is a black line under the stars; the nights here are enormous.",
+    "Horse-country through and through — the mounds of the kings stand green on the road to Edoras, and the heralds' horns echo off the mountain wall at dawn.",
     "A country for riders and weather — cold, wind, and the smell of distance; there is no shelter on the Wold, only the sky."
    ],
    "facts": {
@@ -33364,18 +31959,23 @@
    },
    "variants": [
     {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
+     "id": "summer",
      "phrases": [
-      "The Wold in winter is the loneliest part of the Mark — white downs, black thorn-brakes, and the far dark of Fangorn like a wall between worlds."
+      "Rohan in high summer is a green sea of grass and wind; the larks are up, the horses are sleek, and the mountains stand blue and far."
      ]
     },
     {
      "id": "cold",
      "phrases": [
+      "Cold on the Mark is a wind-cold, endless and searching; it has the whole width of the plain to gather in, and it comes like a spear.",
       "Cold on the Wold is a northern cold; it comes down the vale of the Anduin and across the empty downs, and there is no hill to hide behind."
+     ]
+    },
+    {
+     "id": "winter",
+     "phrases": [
+      "The Mark under winter is a sea of grey grass under a white wall; the wind is the lord of it, and the land rings hollow under the hooves.",
+      "The Wold in winter is the loneliest part of the Mark — white downs, black thorn-brakes, and the far dark of Fangorn like a wall between worlds."
      ]
     }
    ],
@@ -34740,105 +33340,6 @@
     "source": {
      "supplement": "Gondor Regional / Anfalas & Andrast Borderlands",
      "supplement_code": "Drúwaith Iaur Notes"
-    },
-    "products": null
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:78",
-   "kind": "depiction",
-   "region_ids": [
-    78
-   ],
-   "name": {
-    "en": "Hairavercien",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     78
-    ]
-   },
-   "aspect": {
-    "en": "Southern Gondor comprises the fertile river valleys, coastal plains, highland vales and mountain flanks between the White Mountains (Ered Nimrais) and the Bay of Belfalas, encompassing the provinces of Lebennin, Belfalas/Dor-en-Ernil, Lamedon, Anfalas and the Pinnath Gelin—the heartland of Númenórean civilization in Middle-earth.",
-    "es": null
-   },
-   "rotation": [
-    "Sub-region in the upper Morthond valleys, defined by its rock fords: easy summer crossings over bright water, dangerous winter traps of ice and flood. Pine and mountain birch, Gondorian miners and alpine herders in the high vales.",
-    "Upper Morthond valleys defined by rock fords — easy enough in summer, lethal traps of ice and flood in winter. Pine and mountain birch on the valley sides, Gondorian miners at the ore-faces and alpine herders moving between the high pastures.",
-    "Stone pines on the lower mountain slopes mix into mast-pines and then pure conifer above a certain altitude. Lebethron grows in the highest valleys — dark and dense, prized for its workability and its particular smell.",
-    "The Morthond runs fast and clear between limestone walls; in winter the fords freeze from the edges inward and the stones below the ice are audible at night. The sound is beautiful and the crossing is not.",
-    "Sub-Mediterranean mountain climate: warm and dry in summer when the valley traps heat between the valley-walls; cold and snow-bound in winter when the passes close. Brief dramatic springs when the snowmelt turns the fords white.",
-    "Gondorian miners who know the ore-veins and alpine herders who know the high pastures and both of whom know the ford-timings better than any map records. The knowledge is local and doesn't travel well."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Lebennin (Land of Five Rivers)",
-      "category": "river-plain",
-      "biome_hint": "temperate fertile lowlands with mixed agriculture, river floodplains, boggy bottomland and mountain-fringe conifer forests",
-      "description": "The heartland of Southern Gondor, a fertile central plain watered by the Gilnduin, Celos, Serni, Erui and their tributaries; the most populous and productive province, dominated by farmland with boggy bottomlands near the rivers and conifer-covered mountain valleys to the north.[file:73]"
-     },
-     {
-      "name": "Dor-en-Ernil / Belfalas",
-      "category": "coastal-peninsula",
-      "biome_hint": "rocky Mediterranean-type coast with mountain mineral wealth, pine forests and maritime influence",
-      "description": "The rocky peninsula and coastal province of the Prince of Belfalas, containing the Ered Torthonion and the citadel of Dol Amroth; silver-rich mountains, the sacred kirinki birds and the Elven haven Edhellond define its character.[file:73]"
-     },
-     {
-      "name": "Anfalas and Pinnath Gelin",
-      "category": "coastal-plain",
-      "biome_hint": "low coastal plain with fens, salt marshes, fishing grounds and rolling highland pasture",
-      "description": "A long, thin coastal land west of the Morthond with flat, waterlogged plains, fens and rich fishing grounds; the Pinnath Gelin highlands to the north support wool-producing sheep and a timber-mining economy.[file:73]"
-     },
-     {
-      "name": "Lamedon",
-      "category": "mountain-province",
-      "biome_hint": "forested mountain vales and upland pastures with mineral-rich geology",
-      "description": "Mountain province of the White Mountains rich in iron, copper and silver deposits; a militarized zone in early Third Age history, later transformed into a province supporting mining communities and highland farming.[file:73]"
-     },
-     {
-      "name": "Cape of Andrast",
-      "category": "cape",
-      "biome_hint": "wet Atlantic-type rocky cape with steep valleys, heavy rainfall and primitive settlement",
-      "description": "The rugged, rain-battered westernmost cape of Southern Gondor where the White Mountains bend into the sea; steep-sided green valleys and bare peaks home to the Dunir (Orodbedhrim), essentially untouched by Gondorian civilization.[file:73]"
-     },
-     {
-      "name": "Ethir Anduin (Great Delta)",
-      "category": "estuarine-delta",
-      "biome_hint": "subtropical-type estuarine delta with marshes, swamps, tidal channels and rich aquatic biodiversity",
-      "description": "The vast, meandering delta of the Anduin where it meets the Bay of Belfalas, created by the Númenórean Downfall's Great Wave; a unique ecosystem of swamps, channels, marsh and tidal flats with crocodiles, fishing cats and swamp tribes.[file:73]"
-     },
-     {
-      "name": "Tolfalas",
-      "category": "volcanic-island",
-      "biome_hint": "geologically active island with volcanic soils, hot springs, endemic sacred trees and nesting sea turtles",
-      "description": "A volcanic island in the Bay of Belfalas with dramatic topography, hot springs, active minor eruptions and the sacred oiolair trees; settlement has always been marginal due to geological instability.[file:73]"
-     },
-     {
-      "name": "Bay of Belfalas",
-      "category": "bay",
-      "biome_hint": "warm temperate sea with rich coastal fisheries, marine mammals, whale migration routes and volatile weather",
-      "description": "The great bay forming the southern coast of Gondor, sitting on the continental shelf and rich in marine life; critical for trade, fishing and naval power but plagued by unpredictable storms and Corsair threats.[file:73]"
-     }
-    ],
-    "notes": "Southern Gondor's natural environment has been extensively reshaped by Númenórean colonization; the biomes encoded here reflect the Third Age T.A. 1640 state, not a pristine natural landscape; the most 'wild' zones are the Cape of Andrast, Ethir Anduin delta, upper mountain vales and Tolfalas. Harondor (the arid plateau south of the Poros) is treated as a separate region.[file:73]",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "Southern Gondor is the most populous and civilized part of Gondor, dominated by Dúnedain nobility and the Daen-Dúnedain mixed population of the river plains, with Daen highlanders (Orodbedhrim) in the upland vales, swamp peoples in the Ethir Anduin, and Grey-elves at Edhellond."
-    },
-    "source": {
-     "supplement": "Southern Gondor: The Land",
-     "supplement_code": null
     },
     "products": null
    },
