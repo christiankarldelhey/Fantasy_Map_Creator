@@ -3688,7 +3688,7 @@
     "kind": "contact",
     "entity_id": "ca5be08c-8bfc-4a61-ad18-a975f513fa61",
     "entity_type": "hobbits",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "observed_activity",
     "tags": [
@@ -4074,7 +4074,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [
@@ -4113,7 +4113,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [
@@ -4152,7 +4152,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [
@@ -4191,7 +4191,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [
@@ -4230,7 +4230,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [
@@ -4269,7 +4269,7 @@
     "kind": "contact",
     "entity_id": "c89386a2-b71f-4243-ab0d-e15d4094c152",
     "entity_type": "humans",
-    "region_id": 60,
+    "region_id": 16,
     "cultural_family": "dunadan_north",
     "form": "brief_exchange",
     "tags": [

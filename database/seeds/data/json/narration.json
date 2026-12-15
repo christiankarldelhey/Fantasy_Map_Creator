@@ -3840,7 +3840,7 @@
     35
    ],
    "name": {
-    "en": "forest of Central Anduin",
+    "en": "forest of Northern Anduin",
     "es": null
    },
    "type": {
@@ -3881,7 +3881,7 @@
     35
    ],
    "name": {
-    "en": "marsh of Central Anduin",
+    "en": "marsh of Northern Anduin",
     "es": null
    },
    "type": {
@@ -3922,7 +3922,7 @@
     35
    ],
    "name": {
-    "en": "plain of Central Anduin",
+    "en": "plain of Northern Anduin",
     "es": null
    },
    "type": {
@@ -3969,7 +3969,7 @@
     35
    ],
    "name": {
-    "en": "road of Central Anduin",
+    "en": "road of Northern Anduin",
     "es": null
    },
    "type": {
@@ -4020,7 +4020,7 @@
     35
    ],
    "name": {
-    "en": "trail of Central Anduin",
+    "en": "trail of Northern Anduin",
     "es": null
    },
    "type": {
@@ -4042,167 +4042,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Central Anduin",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:36:forest",
-   "kind": "depiction",
-   "region_ids": [
-    36
-   ],
-   "name": {
-    "en": "forest of Ronen-in-Anduin",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Wooded slopes climb from the lake-shore at the field of the green lawns — groves of rowan and oak beneath the heights, where a small spring rises and falls beside the grey water."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain fills the springs and darkens the lawns; Rauros roars louder through the wet, and the mist of the falls mingles with low cloud."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ronen-in-Anduin",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:36:marsh",
-   "kind": "depiction",
-   "region_ids": [
-    36
-   ],
-   "name": {
-    "en": "marsh of Ronen-in-Anduin",
-    "es": null
-   },
-   "type": {
-    "en": "marsh",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Southward the land breaks into tangled fens before the marshes of the dead — a wilderness of reeds, pools and boggy ground, drear and unkind under a low sky."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "A bitter east wind moves over the fens; the pools skin with ice at their edges, and the reeds hiss like steel."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The fens spread and swell in the rain; every hollow is a pool, and mist and water make a single grey country."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ronen-in-Anduin",
-    "category": "marsh"
-   }
-  },
-  {
-   "id": "dep:biome:36:road",
-   "kind": "depiction",
-   "region_ids": [
-    36
-   ],
-   "name": {
-    "en": "road of Ronen-in-Anduin",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The River below the Falls is the way south — but the way is broken by the rapids of Sarn Gebir and the great fall of Rauros, and the portage is steep and stony."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ronen-in-Anduin",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:36:trail",
-   "kind": "depiction",
-   "region_ids": [
-    36
-   ],
-   "name": {
-    "en": "trail of Ronen-in-Anduin",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Old paths climb from the lawns to the high seats of the hills — worn stone steps split by tree-roots, where the watchers of Gondor once looked east across the water."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The stone steps are slick with frost and the high seat stands cold and empty; below, the Falls thunder on regardless through the white land."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ronen-in-Anduin",
     "category": "trail"
    }
   },
@@ -5142,310 +4981,13 @@
    }
   },
   {
-   "id": "dep:biome:42:forest",
-   "kind": "depiction",
-   "region_ids": [
-    42
-   ],
-   "name": {
-    "en": "forest of En Egladil",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Grim, broken upland woods of stunted oak, pine and thorn strewn with mossy boulders, cold and ill-tended.",
-      "In the Trollshaws and Ettenmoors the trees shelter trolls and worse among the tumbled grey stones."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Egladil",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:42:hills",
-   "kind": "depiction",
-   "region_ids": [
-    42
-   ],
-   "name": {
-    "en": "hills of En Egladil",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Bleak boulder-strewn moor-hills of grey rock and coarse grass, cold and trackless, where trolls den among the tumbled stones and the wind moans across empty heights."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Egladil",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:42:road",
-   "kind": "depiction",
-   "region_ids": [
-    42
-   ],
-   "name": {
-    "en": "road of En Egladil",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A broken remnant of an old Dunadan road, its stones heaved apart by frost and root, half-reclaimed by heather; a grim and little-mended way where travellers are watched from the hills."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Egladil",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:42:trail",
-   "kind": "depiction",
-   "region_ids": [
-    42
-   ],
-   "name": {
-    "en": "trail of En Egladil",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Barely a trail at all, a lost thread through the black-pine hollows, marked only by old blazes cut in the bark and half healed over by time."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Egladil",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:43:forest",
-   "kind": "depiction",
-   "region_ids": [
-    43
-   ],
-   "name": {
-    "en": "forest of Trollshaws",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain soaks the woods for days on end; fires will not kindle, and the dripping of the beeches goes on long after the sky has cleared."
-     ]
-    },
-    {
-     "id": "base",
-     "phrases": [
-      "Thick woods of beech and oak cover the broken ground, dim even at noon.",
-      "The shade is old and uneasy; travellers speak low here without knowing why."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Trollshaws",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:43:hills",
-   "kind": "depiction",
-   "region_ids": [
-    43
-   ],
-   "name": {
-    "en": "hills of Trollshaws",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Snow fills the hollows and the ravines; the stony paths are treacherous with ice, and the mountain wind drives flakes like ash through the trees."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold settles in the folds of the hills; even the streams run quieter, and the rock holds the frost long after noon."
-     ]
-    },
-    {
-     "id": "base",
-     "phrases": [
-      "Steep stony hills folded into ravines and hollows — troll-country, where the caves in the rock are best left unsearched and the fires seen among the trees at night are best left alone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Trollshaws",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:43:road",
-   "kind": "depiction",
-   "region_ids": [
-    43
-   ],
-   "name": {
-    "en": "road of Trollshaws",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The Road runs wet and gloomy under streaming skies; the fords rise brown and fast, and the stone of the hills shines black with wet."
-     ]
-    },
-    {
-     "id": "base",
-     "phrases": [
-      "The Road climbs and winds among the hills, fording stony streams that rush down noisy and cold from the mountains; its verges are grown over and the land remembers crueller times."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Trollshaws",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:43:trail",
-   "kind": "depiction",
-   "region_ids": [
-    43
-   ],
-   "name": {
-    "en": "trail of Trollshaws",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "cold",
-     "phrases": [
-      "Ice feathers the rocks beside the path and every breath smokes; the hollows below are pits of shadow and cold fern."
-     ]
-    },
-    {
-     "id": "base",
-     "phrases": [
-      "Stony paths wind downhill beside rock walls, dropping into bush-filled hollows on the far side; every turn demands a pause and a listening."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Trollshaws",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:44:forest",
    "kind": "depiction",
    "region_ids": [
     44
    ],
    "name": {
-    "en": "forest of Ettenmoors",
+    "en": "forest of Trollshaws",
     "es": null
    },
    "type": {
@@ -5478,7 +5020,7 @@
     44
    ],
    "name": {
-    "en": "hills of Ettenmoors",
+    "en": "hills of Trollshaws",
     "es": null
    },
    "type": {
@@ -5510,7 +5052,7 @@
     44
    ],
    "name": {
-    "en": "road of Ettenmoors",
+    "en": "road of Trollshaws",
     "es": null
    },
    "type": {
@@ -5542,7 +5084,7 @@
     44
    ],
    "name": {
-    "en": "trail of Ettenmoors",
+    "en": "trail of Trollshaws",
     "es": null
    },
    "type": {
@@ -6397,210 +5939,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Woodland Realm",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:50:forest",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "forest of En Udanoriath",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Scrub of blackthorn and wind-bent birch reclaiming the fallow fields, thickening where the ditches failed.",
-      "Old orchards gone wild still bear a sour fruit no one picks.",
-      "These are woods that grew where a countryside died."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Udanoriath",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:50:hills",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "hills of En Udanoriath",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Bare downs running north toward the marches, watch-towers roofless along the crests.",
-      "Grass lies over the plough-ridges of a dead countryside — the man-less lands.",
-      "The wind has the hills to itself now, and the wolves."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The roofless towers stand white-shouldered over a dead countryside; the snow fills the old plough-ridges and the marches are very quiet."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Udanoriath",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:50:marsh",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "marsh of En Udanoriath",
-    "es": null
-   },
-   "type": {
-    "en": "marsh",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Sullen meres stand in the hollows where the drains were let fail, reeds marching over drowned field-lines.",
-      "Eel-dark water, unvisited.",
-      "Only the rising of wildfowl marks a traveller's passing."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Udanoriath",
-    "category": "marsh"
-   }
-  },
-  {
-   "id": "dep:biome:50:road",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "road of En Udanoriath",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The old war-road runs east toward the marches, hard-kept by patrols and little else.",
-      "Its verges grow long and its waystones stand far apart.",
-      "Whoever shares it with you is armed, or is no one at all."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Udanoriath",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:50:trail",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "trail of En Udanoriath",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Tracks that are more the wolf's and the brigand's than the herdsman's — faint ways between ruined steads, crossing grass-grown furrows.",
-      "Cautious folk step light here, and do not stop."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow lies unbroken on the war-road; the wolf-tracks cross it where they will.",
-      "To walk it is to be the only mark upon a white land."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain falls on the man-less lands without witness; the furrows fill, the ruined steads drip, and the wolves go to ground in the thorn."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The empty downs lie iron-hard under frost; breath smokes and sound carries far.",
-      "Nothing moves on the war-road but the wind and what hunts in it."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "En Udanoriath",
     "category": "trail"
    }
   },
@@ -7834,136 +7172,6 @@
    }
   },
   {
-   "id": "dep:biome:59:forest",
-   "kind": "depiction",
-   "region_ids": [
-    59
-   ],
-   "name": {
-    "en": "forest of South Downs",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A mixed land more than a wood: fertile lowland plains and pasture broken by ragged copses of oak and birch, the thinned remnant of older forest.",
-      "Harsh winds scour the uplands while the river-vales lie green and tilled, dotted with the heath and bracken reclaiming abandoned ground."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "South Downs",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:59:hills",
-   "kind": "depiction",
-   "region_ids": [
-    59
-   ],
-   "name": {
-    "en": "hills of South Downs",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Low chalk-and-turf downs rolling to the horizon, dotted with ancient barrows and crowned here and there by weathered stone.",
-      "Open, windswept, and brooding over the old graves."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "South Downs",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:59:road",
-   "kind": "depiction",
-   "region_ids": [
-    59
-   ],
-   "name": {
-    "en": "road of South Downs",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A weathered stretch of the Great North Road, once proud and now patched and rutted, its milestones toppled; still used by merchant caravans that move in numbers, wary of the empty leagues between towns."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "South Downs",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:59:trail",
-   "kind": "depiction",
-   "region_ids": [
-    59
-   ],
-   "name": {
-    "en": "trail of South Downs",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A faint field-path through heath and old pasture, easy to lose where the bracken has swallowed it, threading between grass-grown barrows."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "South Downs",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:5:forest",
    "kind": "depiction",
    "region_ids": [
@@ -8226,136 +7434,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Parth Celebrant",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:60:forest",
-   "kind": "depiction",
-   "region_ids": [
-    60
-   ],
-   "name": {
-    "en": "forest of Mintyrnath",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A mixed land more than a wood: fertile lowland plains and pasture broken by ragged copses of oak and birch, the thinned remnant of older forest.",
-      "Harsh winds scour the uplands while the river-vales lie green and tilled, dotted with the heath and bracken reclaiming abandoned ground."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mintyrnath",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:60:hills",
-   "kind": "depiction",
-   "region_ids": [
-    60
-   ],
-   "name": {
-    "en": "hills of Mintyrnath",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Low chalk-and-turf downs rolling to the horizon, dotted with ancient barrows and crowned here and there by weathered stone.",
-      "Open, windswept, and brooding over the old graves."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mintyrnath",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:60:road",
-   "kind": "depiction",
-   "region_ids": [
-    60
-   ],
-   "name": {
-    "en": "road of Mintyrnath",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A weathered stretch of the Great North Road, once proud and now patched and rutted, its milestones toppled; still used by merchant caravans that move in numbers, wary of the empty leagues between towns."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mintyrnath",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:60:trail",
-   "kind": "depiction",
-   "region_ids": [
-    60
-   ],
-   "name": {
-    "en": "trail of Mintyrnath",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A faint field-path through heath and old pasture, easy to lose where the bracken has swallowed it, threading between grass-grown barrows."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mintyrnath",
     "category": "trail"
    }
   },
@@ -9493,172 +8571,10 @@
    }
   },
   {
-   "id": "dep:biome:69:forest",
+   "id": "dep:biome:1:hills",
    "kind": "depiction",
    "region_ids": [
-    69
-   ],
-   "name": {
-    "en": "forest of Wilderness of Arnor",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cold pine and spruce on the mountain skirts, dark and resinous, the needled floor muffling every step.",
-      "Mist pools between the trunks; old boundary-stones and broken walls of lost Arnor surface among the roots."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wilderness of Arnor",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:69:hills",
-   "kind": "depiction",
-   "region_ids": [
-    69
-   ],
-   "name": {
-    "en": "hills of Wilderness of Arnor",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Stony upland shoulders rising toward the High Pass, grass and lichen over grey rock, strewn with the rubble of old watch-towers and the boundary-marks of a lost realm."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wilderness of Arnor",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:69:road",
-   "kind": "depiction",
-   "region_ids": [
-    69
-   ],
-   "name": {
-    "en": "road of Wilderness of Arnor",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A faint remnant of a Dunadan road climbing toward the High Pass, its stones scattered and grass-grown, more memory of a road than a road itself."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wilderness of Arnor",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:69:trail",
-   "kind": "depiction",
-   "region_ids": [
-    69
-   ],
-   "name": {
-    "en": "trail of Wilderness of Arnor",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A faint upland trace among the pines, marked by cairns half-fallen, that fades into scree near the high places."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Wilderness of Arnor",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:6:forest",
-   "kind": "depiction",
-   "region_ids": [
-    6
-   ],
-   "name": {
-    "en": "forest of Dor Rhunen",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cultivated, Mediterranean woodland: groves of holm-oak, chestnut and cypress give way to olive and almond on the warmer slopes, with orchards and flowering vales.",
-      "The undergrowth is aromatic with broom, thyme and rockrose; tended, sunlit, prosperous woods."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor Rhunen",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:6:hills",
-   "kind": "depiction",
-   "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "hills of Dor Rhunen",
@@ -9685,102 +8601,6 @@
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Dor Rhunen",
     "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:6:plain",
-   "kind": "depiction",
-   "region_ids": [
-    6
-   ],
-   "name": {
-    "en": "plain of Dor Rhunen",
-    "es": null
-   },
-   "type": {
-    "en": "plain",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Dry southern steppe of bleached grass and thornscrub, shimmering with heat, rolling flat and vast toward the unknown east."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor Rhunen",
-    "category": "plain"
-   }
-  },
-  {
-   "id": "dep:biome:6:road",
-   "kind": "depiction",
-   "region_ids": [
-    6
-   ],
-   "name": {
-    "en": "road of Dor Rhunen",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A well-kept Gondorian road of fitted stone, straight and sure, with drainage and standing waymarks; the traffic of trade and soldiery keeps it busy and its verges clear."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor Rhunen",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:6:trail",
-   "kind": "depiction",
-   "region_ids": [
-    6
-   ],
-   "name": {
-    "en": "trail of Dor Rhunen",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A trodden countryside path between orchards and terraces, sun-warm and clear, worn smooth by shepherds and farmhands."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor Rhunen",
-    "category": "trail"
    }
   },
   {
@@ -9954,218 +8774,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Eregion",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:71:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "mountains_high of Moria",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The horn of Caradhras rises into a world of storm; snow and ice lash its shoulders, and thunder rolls through its hollows when the mountain is angry."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "On the high slopes the snow falls thick and blinding; the wind heaps it in the clefts, and the mountain seems to breathe a white malice."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold on Caradhras is beyond frost and wind; it is a hatred in the stone itself, and no fire at its feet will warm it."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Moria",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:71:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "mountains_low of Moria",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Barren foothills of red and grey stone, cut by the dry beds of streams that once ran bright.",
-      "The bones of the great city lie beneath, and the hills keep their counsel."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain fills the empty stream-beds for an hour and the hills run with sudden water; then the channels fall silent and red-stained again."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Moria",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:71:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "mountains_med of Moria",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Three peaks stand over the hidden doors — Caradhras cruel and tall, Celebdil, and Fanuidhol — and below them the Dimrill Dale lies silent around the dark water of Mirrormere."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow closes over the Dimrill Dale and the Stair; the passes fill with drifting white, and the peaks above are lost in storm."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Winter wraps the Dale in deep snow and Mirrormere lies black and still, reflecting only the stars and the shoulders of the peaks."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Moria",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:71:road",
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "road of Moria",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The road to the West-gate climbs by the black mere and the last hollies, ending at sheer cliffs and doors that have been shut a thousand years."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Moria",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:71:trail",
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "trail of Moria",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Rough tracks cross the Dimrill Dale beside Mirrormere's dark water; the Dimrill Stair climbs the falls beside them, worn by feet that are long gone."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "The trail to the Stair vanishes under drifted snow; the way is memory and guesswork between white walls of stone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Moria",
     "category": "trail"
    }
   },
@@ -15499,7 +14107,7 @@
    "id": "dep:loc:1083",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Entamundo",
@@ -16797,7 +15405,7 @@
    "id": "dep:loc:1140",
    "kind": "depiction",
    "region_ids": [
-    6
+    1
    ],
    "name": {
     "en": "Burh Beorills",
@@ -21013,7 +19621,7 @@
    "id": "dep:loc:473",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Tharbad",
@@ -21587,7 +20195,7 @@
    "id": "dep:loc:494",
    "kind": "depiction",
    "region_ids": [
-    42
+    81
    ],
    "name": {
     "en": "Fennas Drunnin",
@@ -21617,7 +20225,7 @@
    "id": "dep:loc:495",
    "kind": "depiction",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "Herubar Gûlar",
@@ -21677,7 +20285,7 @@
    "id": "dep:loc:498",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Filimer",
@@ -22465,7 +21073,7 @@
    "id": "dep:loc:530",
    "kind": "depiction",
    "region_ids": [
-    42
+    81
    ],
    "name": {
     "en": "Iant Methed",
@@ -22585,7 +21193,7 @@
    "id": "dep:loc:534",
    "kind": "depiction",
    "region_ids": [
-    36
+    35
    ],
    "name": {
     "en": "Framsburg",
@@ -23223,7 +21831,7 @@
    "id": "dep:loc:557",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Metraith",
@@ -23347,7 +21955,7 @@
    "id": "dep:loc:562",
    "kind": "depiction",
    "region_ids": [
-    36
+    35
    ],
    "name": {
     "en": "Gundabad",
@@ -23993,7 +22601,7 @@
    "id": "dep:loc:588",
    "kind": "depiction",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "Cameth Brin",
@@ -24811,7 +23419,7 @@
    "id": "dep:loc:625",
    "kind": "depiction",
    "region_ids": [
-    71
+    39
    ],
    "name": {
     "en": "Moria",
@@ -26233,7 +24841,7 @@
    "id": "dep:loc:914",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Dinach",
@@ -26447,7 +25055,7 @@
    "id": "dep:loc:958",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Argond",
@@ -26481,7 +25089,7 @@
    "id": "dep:loc:959",
    "kind": "depiction",
    "region_ids": [
-    60
+    16
    ],
    "name": {
     "en": "Undrond",
@@ -26891,16 +25499,22 @@
     ]
    },
    "aspect": {
-    "en": "The territory of the Eothraim comprises the vast, fertile southern plains and rolling grasslands of southern Dor Rhunen, southwest of the Eorstan Hills and extending west toward Greenwood the Great. Watered by the Warwater and Surubeki rivers, this lush environment is home to the Eothraim—fierce, honest, and courageous horse-masters who live as semi-nomadic herders and hunters.",
+    "en": "The wide grass east of the forest, running from the tall-grass prairie of the Warwater and Surubeki in the north — where a semi-nomadic horse-people own the land by moving across it — down to the semi-arid short-grass steppe toward the shadow of Dagorlad, crossed by Easterling tribes in dust-raising columns. The wind rules all of it; the horizon is always the same distance away.",
     "es": null
    },
    "rotation": [
     "Great tall-grass plains where the Warwater and Surubeki feed the pastures of a semi-nomadic horse-people. The wind rules the landscape and the horizon is always wide. The Eothraim live by following their herds.",
+    "Vast semi-arid steppes south of the Sea of Rhûn, swept by Easterling nomadic tribes of brutal reputation. The Dagorlad closes the south and the shadow of Mordor haunts the southwest horizon. A land without law or mercy.",
     "Grass taller than a horse's shoulder, bending all one direction in the east wind. The Eothraim read the land by its moving — which way the herds have gone, which way the rain is coming — and they are rarely wrong.",
+    "Short-grass steppe and scrub desert running south toward the shadow of Dagorlad. Easterling tribes cross it in columns that raise dust visible for a day's ride; no one lingers here who doesn't have to.",
     "Wild rye and sweet grass run unbroken to the horizon, with willows marking the hidden courses of the Warwater and Surubeki. The Entwives are said to have walked here once, and the richness of the soil still answers for it.",
+    "Feathergrass and rough sedge bend low in the east wind, the only vegetation on the flat where the soil grows thin and the rock shows through. Water is the only reason anyone stops anywhere in this landscape.",
     "The plains flatten so completely that a rider on the ridge can see tomorrow's weather arriving from two days away. No hills interrupt; the only shelter is the river-valley, where poplars cluster and the water slows.",
+    "The horizon is always the same distance away. The plateau drops toward the Dagorlad in the south with no visible transition — the land simply gets harder and emptier and more hostile without explanation.",
     "Summers here are warm and long enough to fatten cattle, winters cold enough to kill the careless. Between them a brief furious spring when the plains flower gold and white before the grass reclaims everything.",
-    "A semi-nomadic horse-people who own the land by moving across it. Their camps leave no mark; only the cropped grass and the wheel-ruts of the wagons say anyone passed at all."
+    "Summers are burning and dry; winters short enough to be cruel. The Easterlings who cross this land in any season do so fast, with enough water calculated to the last skin.",
+    "A semi-nomadic horse-people who own the land by moving across it. Their camps leave no mark; only the cropped grass and the wheel-ruts of the wagons say anyone passed at all.",
+    "Nomadic raiders and traders who belong to no kingdom. Their allegiances shift with the wind and whoever can make the better offer. Mordor's shadow on the southwest horizon has shaped their entire politics."
    ],
    "facts": {
     "land": [
@@ -27513,13 +26127,16 @@
     ]
    },
    "aspect": {
-    "en": "Cardolan, the Land of Red Hills, is the southern successor-kingdom of Arnor between the Baranduin and the Gwathló–Mitheithel, a windswept land of treeless plains, red downs, marshy river basins and the barrow‑haunted hills whose shattered Dúnedain realm never fully recovered from war, civil strife and plague.",
+    "en": "Minhiriath, the land between the Baranduin and the Gwathló, is the deforested heart of lost Cardolan: once dense woodland felled for the Númenórean shipyards, now a flat waterlogged plain of birch-and-bracken ruin in the west and high wind-scoured red downs in the northeast, where barrows crown the ridges and Tharbad's decaying bridge is the one claim to consequence. Depopulated since the Great Plague; the land is slowly making its own decisions about what comes next.",
     "es": null
    },
    "rotation": [
     "Deforested plain between the Baranduin and the Gwathló, once dense woodland felled by the Númenóreans for their shipyards. Depopulated since the Great Plague, with abandoned villages in the scrub and Dúnedain barrows across the open land.",
+    "The northeastern half of Cardolan — high, wind-scoured country of red downs and barrow-crowned ridges, thin turf breaking against the richer floodplain pockets of the upper Gwathló.",
     "The plain between the two great rivers, once dense woodland that the Númenóreans felled for their shipyards. Abandoned since the Great Plague, with scrub growing back through the ruins of villages and the mounds of Dúnedain graves.",
+    "Red earth under pale grass. Long ridges run northeast toward the Pinnath Ceren and the grave-mounds of Tyrn Gorthad; more stone and sky than soil, and sheep where anything grows at all.",
     "Birch and bracken on the old field-systems, bramble over the village foundations. The land is slowly making its own decisions about what comes next, with no one watching closely enough to object.",
+    "Tharbad, where the road crosses the Gwathló on its old stone bridge, is the land's one claim to consequence. Beyond it the country empties into moor and ridge and the graves of kings no one names.",
     "Flat, broad and waterlogged in the wet seasons, when the Gwathló and Baranduin both push their floodplains outward. In summer it dries to a country of pale grass and old earthworks.",
     "Atlantic weather from the west meets nothing to stop it on this plain. Rain arrives in long grey curtains; the winters are damp rather than severe, which doesn't mean they're easy.",
     "Wandering Gwathuirim tribes and the occasional Dúnedain Ranger who comes through quickly and tells no one why. No permanent settlements; the last ones died with the Great Plague.",
@@ -29144,7 +27761,7 @@
     35
    ],
    "name": {
-    "en": "Central Anduin",
+    "en": "Northern Anduin",
     "es": null
    },
    "type": null,
@@ -29157,16 +27774,22 @@
     ]
    },
    "aspect": {
-    "en": "The High Pass (Cirith Forn en Andrath, S. 'High-climbing Pass of the North') cuts through the central Misty Mountains connecting Rivendell and Eriador in the west to the upper Anduin Vales and Rhovanion in the east. It encompasses the Orcish stronghold of Goblin-gate, the eyrie of the Great Eagles, the Northman market-town of Maethelburg, the western foothills of Rhudaur, and the broad river plain of the Anduin. Geology consists of limestone and granite with massive igneous basalt intrusions. western foothills consist of red sandstone, while eastern valleys contain oily black shale; rich in copper, iron, silver, gold, and mithril.",
+    "en": "The vales of the Great River from the wooded banks and willow-islands of the middle vale down to the stern splendour of the south — boats go south with the current until Sarn Gebir bars the way, and below the narrows the River opens on still water and long fens before Nen Hithoel, the Argonath and the thunder of Rauros. The River is the road here; everything else is mist, weather and the long grey light on the water.",
     "es": null
    },
    "rotation": [
     "The middle vale of the Great River — broad grey water running south between wooded banks, misty at dawn and hiding the far shore under curtains of rain.",
+    "The south vale of Anduin — the long lake of Nen Hithoel under bare peaks, the dark gorge of the Argonath above it, and the thunder of Rauros at its foot.",
     "Woods and willow-islands crowd the eastern shore; the west is open grassland rolling away under a wide sky. The river narrows and quickens where the channel steepens.",
+    "The River opens from the narrows into still water ringed by wooded slopes; the green lawns of the old landing lie under the hills where the high seats of the watch once stood.",
     "The River is the road here — boats go south with the current until the rapids of Sarn Gebir bar the way, where white water breaks on tooth-like rocks and the portage is steep and stony.",
+    "Eastward the land rises into the Emyn Muil — a knife-edged country of cliffs and gullies where the rock is broken and the going is slow and cruel.",
     "At dusk mist lies among the trees and along the pale margins of the water; stars come out over the stony hills, and the river carries small uncertain sounds through the dark.",
+    "Below the Falls the land falls away to fens and then the dead meres; the River's song here is all the sound there is, and it is loud.",
     "Between the banks the world narrows to water and wind — rain that curtains the view, fog that hides the shores, and after the storm a hard bright sky.",
-    "Below the narrowing gorge the river opens again on still water and long fens; the reeds whisper in the grey light and small birds pipe among them."
+    "The mists of the falls hang golden in the afternoon; the water's fury shakes the quiet air, and the spray rises like smoke from the deep channel.",
+    "Below the narrowing gorge the river opens again on still water and long fens; the reeds whisper in the grey light and small birds pipe among them.",
+    "A stern and splendid country — water, rock and height; the pillars of the kings stand in the narrows, and the River goes on south whether the land permits or not."
    ],
    "facts": {
     "land": [
@@ -29223,108 +27846,22 @@
    "variants": [
     {
      "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
      "phrases": [
-      "The Vale of Anduin in winter is a grey country of mist and pale water; the river runs dark and the high banks stand cold and bare on either side."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain on the Anduin is a curtain drawn across the world; the far shore vanishes, and there is only the hiss of water falling on water."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "A cold from the north rides the river-valley; it comes down the channel before dawn, and the mist along the banks is grey ice made air."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:36",
-   "kind": "depiction",
-   "region_ids": [
-    36
-   ],
-   "name": {
-    "en": "Ronen-in-Anduin",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     36
-    ]
-   },
-   "aspect": {
-    "en": "Ronen-in-Anduin is the eastern floodplains and low rolling hills bordering the Great River Anduin as it passes through the territory of Rhovanion. It represents a transition zone between the river valleys and the wide eastern steppes.",
-    "es": null
-   },
-   "rotation": [
-    "The south vale of Anduin — the long lake of Nen Hithoel under bare peaks, the dark gorge of the Argonath above it, and the thunder of Rauros at its foot.",
-    "The River opens from the narrows into still water ringed by wooded slopes; the green lawns of the old landing lie under the hills where the high seats of the watch once stood.",
-    "Eastward the land rises into the Emyn Muil — a knife-edged country of cliffs and gullies where the rock is broken and the going is slow and cruel.",
-    "Below the Falls the land falls away to fens and then the dead meres; the River's song here is all the sound there is, and it is loud.",
-    "The mists of the falls hang golden in the afternoon; the water's fury shakes the quiet air, and the spray rises like smoke from the deep channel.",
-    "A stern and splendid country — water, rock and height; the pillars of the kings stand in the narrows, and the River goes on south whether the land permits or not."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Anduin Margins",
-      "category": "plain",
-      "biome_hint": "river floodplains merging into semi-arid grassy steppe",
-      "description": "The low, rolling floodplains bordering the river."
-     }
-    ],
-    "notes": "Ronen-in-Anduin is highly vulnerable to raids from Easterlings crossing the River Running.",
-    "people": {
-     "symbol": "None",
-     "military": "Local clan militia.",
-     "population": "2,000 Northmen.",
-     "description": "Inhabited by scattered Northmen herders and wandering Easterling scouts."
-    },
-    "source": {
-     "supplement": "MERP / ICE Supplements",
-     "supplement_code": "Rhovanion Notes"
-    },
-    "products": "Beef, hides, horses, grains."
-   },
-   "variants": [
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain over the long lake is a grey world of falling water and rising mist; the Falls thunder unseen behind the curtain."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
+      "The Vale of Anduin in winter is a grey country of mist and pale water; the river runs dark and the high banks stand cold and bare on either side.",
       "The lake-country in winter is a stern land — dark water, white-crowned peaks about the falls, and the sound of Rauros rolling through the cold."
      ]
     },
     {
+     "id": "rain",
+     "phrases": [
+      "Rain on the Anduin is a curtain drawn across the world; the far shore vanishes, and there is only the hiss of water falling on water.",
+      "Rain over the long lake is a grey world of falling water and rising mist; the Falls thunder unseen behind the curtain."
+     ]
+    },
+    {
      "id": "cold",
      "phrases": [
+      "A cold from the north rides the river-valley; it comes down the channel before dawn, and the mist along the banks is grey ice made air.",
       "A keen cold comes down the ravines of the Emyn Muil; it carries the smell of the dead meres and leaves the stones ringing."
      ]
     }
@@ -29572,16 +28109,22 @@
     ]
    },
    "aspect": {
-    "en": "The High Pass (Cirith Forn en Andrath, S. 'High-climbing Pass of the North') cuts through the central Misty Mountains connecting Rivendell and Eriador in the west to the upper Anduin Vales and Rhovanion in the east. It encompasses the Orcish stronghold of Goblin-gate, the eyrie of the Great Eagles, the Northman market-town of Maethelburg, the western foothills of Rhudaur, and the broad river plain of the Anduin. Geology consists of limestone and granite with massive igneous basalt intrusions. western foothills consist of red sandstone, while eastern valleys contain oily black shale; rich in copper, iron, silver, gold, and mithril.",
+    "en": "The high spine of the world at its widest — three great peaks over the Dimrill Dale, the Redhorn Gate and the deceptive high passes where the weather is a will and not a climate. And beneath the feet of the mountains run the deep ways of Khazad-dûm: the stone is old and hollow, the silence below is not empty, and the land about the gates is the shell of a kingdom — barren red foothills, the last hollies, and the still black water of Mirrormere.",
     "es": null
    },
    "rotation": [
     "The high spine of the world — three great peaks over the Dimrill Dale, Caradhras cruel and tallest, with snow above the cloud-line and storm for a gatekeeper.",
+    "The land about Moria's gates — barren foothills of red stone where the hollies stand last and the dry watercourse of the Sirannon runs down to a dark and watchful mere.",
     "Pine and bare rock on the lower slopes; above the tree-line are grey shoulders, hanging valleys, and ledge-paths where a storm can fill the night with thunder and falling ice.",
+    "Above the hidden doors the three peaks tower — Caradhras, Celebdil, Fanuidhol. The Dimrill Dale below them is silent around the still black water of Mirrormere.",
     "The passes are the gates between east and west — the Redhorn Gate and the high, deceptive ways where the paths lie and the mountain decides who may cross.",
+    "The old road climbs to cliffs and shut doors; the Stair beside the falls is worn by feet that vanished an age ago. The country is the shell of a kingdom.",
     "Beneath the feet of the mountains run the deep ways of Moria; the stone is old and hollow, and the silence below is not empty.",
+    "Beneath the hills the deep halls go down past light and knowledge — vast pillared dark where drums sound and the water is cold enough to freeze the heart.",
     "At sunset the ridges cast long shadows down onto the lowlands; between the trees open glimpses of green plains that seem far below and far away.",
-    "The weather here is a will, not a climate — it closes the passes in snow, sends lightning through the hollows, and lets none pass unconsidered."
+    "A high cold land; snow lies long in the Dale, and the peaks keep their storms like a grudge. The wind off Caradhras has malice in it.",
+    "The weather here is a will, not a climate — it closes the passes in snow, sends lightning through the hollows, and lets none pass unconsidered.",
+    "Nothing is here that is not stone, silence, or shadow; yet the stars in Mirrormere are the fairest sight in a land of ruins, and the Dale is holy ground to the dwarves."
    ],
    "facts": {
     "land": [
@@ -29638,26 +28181,23 @@
    "variants": [
     {
      "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
      "phrases": [
-      "The Misty Mountains in winter are a white rampart across the world; the passes are sealed, and the peaks hold their storms like a grudge."
+      "The Misty Mountains in winter are a white rampart across the world; the passes are sealed, and the peaks hold their storms like a grudge.",
+      "Moria's gates in winter face a white and hollow land; the Dimrill Dale is drifted deep, and the old road is a rumour under the snow."
      ]
     },
     {
      "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
      "phrases": [
-      "On the high passes the snow is a living thing — it drifts, it blinds, it buries; the mountains shut their gates and the wind walks abroad."
+      "On the high passes the snow is a living thing — it drifts, it blinds, it buries; the mountains shut their gates and the wind walks abroad.",
+      "Snow falls on Moria's hidden doors as it fell when the doors were open; the mountain keeps its secrets equally under white or stone."
      ]
     },
     {
      "id": "cold",
      "phrases": [
-      "The cold of the high passes is thin, bright, and murderous; it numbs the hands on the rock and turns the breath to ice."
+      "The cold of the high passes is thin, bright, and murderous; it numbs the hands on the rock and turns the breath to ice.",
+      "The cold about the West-gate is the cold of deep places — it seeps up out of the earth as much as it blows down from the peaks."
      ]
     }
    ],
@@ -29972,105 +28512,11 @@
    }
   },
   {
-   "id": "dep:reg:42",
-   "intensity": 2,
-   "kind": "depiction",
-   "region_ids": [
-    42
-   ],
-   "name": {
-    "en": "En Egladil",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     42
-    ]
-   },
-   "aspect": {
-    "en": "Rhudaur is the eastern successor state of Arnor, a rugged, sparsely settled land between the Ettenmoors, the Trollshaws and the Angle. It stretches from the Ettenmoors and Ettendales in the north down through the Pinefells and Trollshaws to the rolling lowlands between the rivers Mitheithel and Bruinen, forming a harsh frontier of jagged hills, evergreen forests, boggy vales and predator-haunted woodlands.",
-    "es": null
-   },
-   "rotation": [
-    "The Angle enclosed between the Mitheithel and Bruinen, once the heart of Dúnedain Rhudaur. Deep fertile soil now largely abandoned, palisaded Hillmen villages on the hilltops and Dúnedain tower-ruins rising among the trees.",
-    "The Angle between the Mitheithel and Bruinen, once the fertile heart of Dúnedain Rhudaur. Deep soil now abandoned, Hillmen palisades on the hilltops and the old Dúnedain towers rising above their own ruins in the trees.",
-    "The soil here is some of the best in Rhudaur — silt from two rivers, deep and workable. The Hillmen farm it efficiently; the tower-ruins above them are a kind of complaint about who owns what and since when.",
-    "The rivers form a natural enclosure; the interior of the Angle is sheltered and relatively flat. Its agricultural value was why the Dúnedain valued it; it's why the Hillmen want it too.",
-    "Cool and wet enough for good grass; sheltered enough from the mountain winds to grow grain. The same qualities that made it Arnor's breadbasket make it worth holding now.",
-    "Hillmen who hold the land with Angmar's blessing and watch the fords of both rivers. The palisaded villages are defensive because they know what happened to the Dúnedain who were here before."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Ettenmoors (Môr Ithvaen, 'Granite Sea')",
-      "category": "highland-fells",
-      "biome_hint": "cold, rocky highland with minimal soil, scattered hardy vegetation and extreme terrain",
-      "description": "Northernmost highlands of Rhudaur, a landscape of large hills and boulder-strewn terrain created by the uplift of the Misty Mountains. Jagged, little-weathered fells hold very little topsoil; boulders from child-sized to villa-sized lie in 'crazy jumbles' through which passage is impossible for anything larger than a rabbit. The region is bleak, treacherous and ideal for Trolls and other large predators.[file:132]"
-     },
-     {
-      "name": "Ettendales",
-      "category": "spring-fed-hills",
-      "biome_hint": "cool, boggy hill region with springs, stagnant wetlands and patchy grass/heath",
-      "description": "Hill country south of the Ettenmoors, with smaller hills and less granite. The Ettendales hold many springs feeding the Mitheithel but suffer from poor drainage; vales between hills contain stagnant bogs, especially during spring thaw. Despite their water resources, the bogs make travel dangerous and limit settlement.[file:132]"
-     },
-     {
-      "name": "Pinefells / Coldfells",
-      "category": "evergreen-highlands",
-      "biome_hint": "cool evergreen forested hills with well-drained soils and persistent cold winds",
-      "description": "Highlands immediately south and east of the Ettendales, similar in structure but better drained and heavily wooded. Dominated by evergreen forests, the region is known as the Pinefells; others call them 'Coldfells' due to the legendary cool winds and waters. It forms a heavily forested, cold highland belt between the Ettendales and Trollshaws.[file:132]"
-     },
-     {
-      "name": "Trollshaws",
-      "category": "wooded-hills",
-      "biome_hint": "cool-temperate mosaic of wooded groves, brush and open grassland in broken hill terrain",
-      "description": "Central Rhudaur between the Mitheithel and Bruinen, rugged hill country with woodland scattered across it. Trees form small dense patches separated by open ground; heavy brush along grove edges extends inward where canopy thins. Popular with wolves, it is also the winter ground for Rhudaur’s vast herds of losrandir and the favored haunt of Hill Trolls.[file:132]"
-     },
-     {
-      "name": "Coed Drug ('Evilwood')",
-      "category": "ancient-forest",
-      "biome_hint": "dark, old-growth forest with closed canopy, thick understorey and a supernatural atmosphere",
-      "description": "The most significant forest in Rhudaur, growing on the southern side of the Trollshaws above the Great East Road. An ancient, dense dual stand of woods, it exudes unease and 'latent evil'. Home to Forest Trolls and huge wolves; its immense trees block most sunlight, leaving the interior perpetually dim. Some inner places are said never to be touched by sun or moonlight, and even Elves and Hillmen fear to enter.[file:132]"
-     },
-     {
-      "name": "The Angle (lowlands between Mitheithel and Bruinen)",
-      "category": "windy-lowlands",
-      "biome_hint": "cool-temperate grassland and light woodland with strong winds and limited fertile pockets along rivers",
-      "description": "Rolling grassy hills south of the Coed Drug and between the rivers, broken by jagged fells and occasional stands of trees. Constant northeast winds and rain off the fells strip away topsoil, so agriculture is difficult except along relatively protected and fertile riverbanks. It forms Rhudaur’s main lowland and agricultural zone, albeit poor compared to the rest of Eriador.[file:132]"
-     },
-     {
-      "name": "Oiolad ('Endless Plain' of the Eredoriath)",
-      "category": "open-plain",
-      "biome_hint": "open grassland/plain adjoining Rhudaur, serving as raiding and travel corridor",
-      "description": "Flat plain west of the Mitheithel beyond Rhudaur’s lowlands, used as raiding ground by the Rhudaurrim and Hillmen into more favored regions. While technically outside core Rhudaur, it is closely linked to its economy and warfare, providing a contrast to the rugged homeland fells.[file:132]"
-     }
-    ],
-    "notes": "This object isolates Rhudaur as a region within Arnor: The Land, focusing on geographic subzones (Ettenmoors, Ettendales, Pinefells/Coldfells, Trollshaws, Coed Drug, Angle) and mapping the general Flora & Fauna of Eriador onto these specific landscapes. The key Rhudaur-specific ecological elements are the Pinefells evergreens, the Coed Drug ancient 'Evilwood', the losrandir herds and the concentration of Hill and Forest Trolls. Climate and hydrology are dominated by snow-fed highlands (Ettenmoors/Ettendales) and the swift Mitheithel, with constant winds limiting agriculture to narrow riverine bands.[file:132]",
-    "people": {
-     "symbol": "None",
-     "military": "4,500 Warriors and Eastern Mercenaries, usually grouped according to tribe.",
-     "population": "50,000: 35,000 Hillmen in thirteen tribes and 15,000 Dunlendings in eleven tribes.",
-     "description": "Rhudaur’s population is sparse and concentrated in hill-country and strategic sites such as Cameth Brin and the Angle. Politically, it is the easternmost and least stable of Arnor’s successor realms, dominated by Hillmen and later influenced or controlled by Angmar. The Arnor book’s detailed cultural and political treatment is split across Arnor: The Land and Arnor: The People; here we focus on the geographic side, noting the Hillmen and Rhudaurrim as the characteristic inhabitants of this harsh landscape."
-    },
-    "source": {
-     "supplement": "Arnor: The Land",
-     "supplement_code": "MERP 2023"
-    },
-    "products": "Hides, copper, mercenaries."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:43",
+   "id": "dep:reg:44",
    "intensity": 3,
    "kind": "depiction",
    "region_ids": [
-    43
+    44
    ],
    "name": {
     "en": "Trollshaws",
@@ -30082,19 +28528,25 @@
    "tags": [],
    "refs": {
     "region": [
-     43
+     44
     ]
    },
    "aspect": {
-    "en": "Rhudaur is the eastern successor state of Arnor, a rugged, sparsely settled land between the Ettenmoors, the Trollshaws and the Angle. It stretches from the Ettenmoors and Ettendales in the north down through the Pinefells and Trollshaws to the rolling lowlands between the rivers Mitheithel and Bruinen, forming a harsh frontier of jagged hills, evergreen forests, boggy vales and predator-haunted woodlands.",
+    "en": "The troll-country east of the Lone-lands, all of it ruined Rhudaur underneath: high peat moors and heather hills in the north where no tree grows to size and no one patrols, and below the mountains' western feet the Trollshaws — thick beech-woods over stony ravines where the Road begins its climb and the caves in the rock are not all empty. The shade of the evil kingdom has never quite left the hills.",
     "es": null
    },
    "rotation": [
+    "Northern moorlands of Rhudaur, windy peat-bogs and heather hills claimed by Trolls and Orcs since the fall of the Dúnedain. Brown water, grey horizons and the snow-capped Misty Mountains visible only on rare clear days.",
     "The Trollshaws — the woods and broken hills under the mountains' western feet, where the Road begins its climb and the trolls have their holes.",
+    "Windy peat-bogs and heather hills on Rhudaur's northern edge, Orc and Troll country since the Dúnedain abandoned it. Brown water, grey horizons and the snow-capped Misty Mountains on the rare days it clears.",
     "Thick beech-woods over stony ravines; the ground folds and drops, the streams come down loud and cold, and the caves in the rock are not all empty.",
+    "Heather and coarse grass on well-drained ground; blanket bog where the drainage fails, which is most places. The moors are traversable but slow, and they have the character of land that discourages lingering.",
     "The Road through the shaws is a hard wet way — soaked camps, drowned fords, and the smell of woodsmoke that may not come from friends.",
+    "No trees of any size — the altitude and the wind combine to prevent it. The Misty Mountains form the southern horizon; Angmar's territory begins somewhere to the north with no visible marker.",
     "Old and uneasy country; the ruins on the heights were Rhudaur's, and the shade of that evil kingdom has never quite left the hills.",
+    "Cold, wet and windy year-round. The altitude keeps the temperature down; the Atlantic weather keeps the moisture up. In winter the bog freezes in the night-frosts and partially thaws in the day.",
     "A land of dripping woods and sudden hollows; by night the fires that show among the trees should be passed by, not approached.",
+    "Trolls and Orcs who have found the emptiness useful. No one patrols here; nothing maintains a claim. The moors belong to whoever is walking them at any given moment, which is usually something unpleasant.",
     "Rain here is long and cold and fires will not light; winter fills the ravines with snow and the ways are treacherous until spring."
    ],
    "facts": {
@@ -30155,6 +28607,9 @@
     },
     "products": "Hides, copper, mercenaries."
    },
+   "payload": {
+    "origin": "backfill:regions"
+   },
    "variants": [
     {
      "id": "rain",
@@ -30180,104 +28635,7 @@
       "The cold gathers in the folds of the Trollshaws and stays; the caves breathe it and the paths are fangs of ice."
      ]
     }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:44",
-   "intensity": 3,
-   "kind": "depiction",
-   "region_ids": [
-    44
-   ],
-   "name": {
-    "en": "Ettenmoors",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     44
-    ]
-   },
-   "aspect": {
-    "en": "Rhudaur is the eastern successor state of Arnor, a rugged, sparsely settled land between the Ettenmoors, the Trollshaws and the Angle. It stretches from the Ettenmoors and Ettendales in the north down through the Pinefells and Trollshaws to the rolling lowlands between the rivers Mitheithel and Bruinen, forming a harsh frontier of jagged hills, evergreen forests, boggy vales and predator-haunted woodlands.",
-    "es": null
-   },
-   "rotation": [
-    "Northern moorlands of Rhudaur, windy peat-bogs and heather hills claimed by Trolls and Orcs since the fall of the Dúnedain. Brown water, grey horizons and the snow-capped Misty Mountains visible only on rare clear days.",
-    "Windy peat-bogs and heather hills on Rhudaur's northern edge, Orc and Troll country since the Dúnedain abandoned it. Brown water, grey horizons and the snow-capped Misty Mountains on the rare days it clears.",
-    "Heather and coarse grass on well-drained ground; blanket bog where the drainage fails, which is most places. The moors are traversable but slow, and they have the character of land that discourages lingering.",
-    "No trees of any size — the altitude and the wind combine to prevent it. The Misty Mountains form the southern horizon; Angmar's territory begins somewhere to the north with no visible marker.",
-    "Cold, wet and windy year-round. The altitude keeps the temperature down; the Atlantic weather keeps the moisture up. In winter the bog freezes in the night-frosts and partially thaws in the day.",
-    "Trolls and Orcs who have found the emptiness useful. No one patrols here; nothing maintains a claim. The moors belong to whoever is walking them at any given moment, which is usually something unpleasant."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Ettenmoors (Môr Ithvaen, 'Granite Sea')",
-      "category": "highland-fells",
-      "biome_hint": "cold, rocky highland with minimal soil, scattered hardy vegetation and extreme terrain",
-      "description": "Northernmost highlands of Rhudaur, a landscape of large hills and boulder-strewn terrain created by the uplift of the Misty Mountains. Jagged, little-weathered fells hold very little topsoil; boulders from child-sized to villa-sized lie in 'crazy jumbles' through which passage is impossible for anything larger than a rabbit. The region is bleak, treacherous and ideal for Trolls and other large predators.[file:132]"
-     },
-     {
-      "name": "Ettendales",
-      "category": "spring-fed-hills",
-      "biome_hint": "cool, boggy hill region with springs, stagnant wetlands and patchy grass/heath",
-      "description": "Hill country south of the Ettenmoors, with smaller hills and less granite. The Ettendales hold many springs feeding the Mitheithel but suffer from poor drainage; vales between hills contain stagnant bogs, especially during spring thaw. Despite their water resources, the bogs make travel dangerous and limit settlement.[file:132]"
-     },
-     {
-      "name": "Pinefells / Coldfells",
-      "category": "evergreen-highlands",
-      "biome_hint": "cool evergreen forested hills with well-drained soils and persistent cold winds",
-      "description": "Highlands immediately south and east of the Ettendales, similar in structure but better drained and heavily wooded. Dominated by evergreen forests, the region is known as the Pinefells; others call them 'Coldfells' due to the legendary cool winds and waters. It forms a heavily forested, cold highland belt between the Ettendales and Trollshaws.[file:132]"
-     },
-     {
-      "name": "Trollshaws",
-      "category": "wooded-hills",
-      "biome_hint": "cool-temperate mosaic of wooded groves, brush and open grassland in broken hill terrain",
-      "description": "Central Rhudaur between the Mitheithel and Bruinen, rugged hill country with woodland scattered across it. Trees form small dense patches separated by open ground; heavy brush along grove edges extends inward where canopy thins. Popular with wolves, it is also the winter ground for Rhudaur’s vast herds of losrandir and the favored haunt of Hill Trolls.[file:132]"
-     },
-     {
-      "name": "Coed Drug ('Evilwood')",
-      "category": "ancient-forest",
-      "biome_hint": "dark, old-growth forest with closed canopy, thick understorey and a supernatural atmosphere",
-      "description": "The most significant forest in Rhudaur, growing on the southern side of the Trollshaws above the Great East Road. An ancient, dense dual stand of woods, it exudes unease and 'latent evil'. Home to Forest Trolls and huge wolves; its immense trees block most sunlight, leaving the interior perpetually dim. Some inner places are said never to be touched by sun or moonlight, and even Elves and Hillmen fear to enter.[file:132]"
-     },
-     {
-      "name": "The Angle (lowlands between Mitheithel and Bruinen)",
-      "category": "windy-lowlands",
-      "biome_hint": "cool-temperate grassland and light woodland with strong winds and limited fertile pockets along rivers",
-      "description": "Rolling grassy hills south of the Coed Drug and between the rivers, broken by jagged fells and occasional stands of trees. Constant northeast winds and rain off the fells strip away topsoil, so agriculture is difficult except along relatively protected and fertile riverbanks. It forms Rhudaur’s main lowland and agricultural zone, albeit poor compared to the rest of Eriador.[file:132]"
-     },
-     {
-      "name": "Oiolad ('Endless Plain' of the Eredoriath)",
-      "category": "open-plain",
-      "biome_hint": "open grassland/plain adjoining Rhudaur, serving as raiding and travel corridor",
-      "description": "Flat plain west of the Mitheithel beyond Rhudaur’s lowlands, used as raiding ground by the Rhudaurrim and Hillmen into more favored regions. While technically outside core Rhudaur, it is closely linked to its economy and warfare, providing a contrast to the rugged homeland fells.[file:132]"
-     }
-    ],
-    "notes": "This object isolates Rhudaur as a region within Arnor: The Land, focusing on geographic subzones (Ettenmoors, Ettendales, Pinefells/Coldfells, Trollshaws, Coed Drug, Angle) and mapping the general Flora & Fauna of Eriador onto these specific landscapes. The key Rhudaur-specific ecological elements are the Pinefells evergreens, the Coed Drug ancient 'Evilwood', the losrandir herds and the concentration of Hill and Forest Trolls. Climate and hydrology are dominated by snow-fed highlands (Ettenmoors/Ettendales) and the swift Mitheithel, with constant winds limiting agriculture to narrow riverine bands.[file:132]",
-    "people": {
-     "symbol": "None",
-     "military": "4,500 Warriors and Eastern Mercenaries, usually grouped according to tribe.",
-     "population": "50,000: 35,000 Hillmen in thirteen tribes and 15,000 Dunlendings in eleven tribes.",
-     "description": "Rhudaur’s population is sparse and concentrated in hill-country and strategic sites such as Cameth Brin and the Angle. Politically, it is the easternmost and least stable of Arnor’s successor realms, dominated by Hillmen and later influenced or controlled by Angmar. The Arnor book’s detailed cultural and political treatment is split across Arnor: The Land and Arnor: The People; here we focus on the geographic side, noting the Hillmen and Rhudaurrim as the characteristic inhabitants of this harsh landscape."
-    },
-    "source": {
-     "supplement": "Arnor: The Land",
-     "supplement_code": "MERP 2023"
-    },
-    "products": "Hides, copper, mercenaries."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
+   ]
   },
   {
    "id": "dep:reg:45",
@@ -30300,16 +28658,22 @@
     ]
    },
    "aspect": {
-    "en": "The High Pass (Cirith Forn en Andrath, S. 'High-climbing Pass of the North') cuts through the central Misty Mountains connecting Rivendell and Eriador in the west to the upper Anduin Vales and Rhovanion in the east. It encompasses the Orcish stronghold of Goblin-gate, the eyrie of the Great Eagles, the Northman market-town of Maethelburg, the western foothills of Rhudaur, and the broad river plain of the Anduin. Geology consists of limestone and granite with massive igneous basalt intrusions. western foothills consist of red sandstone, while eastern valleys contain oily black shale; rich in copper, iron, silver, gold, and mithril.",
+    "en": "The empty north under the mountains: high foothills of bare rock and north wind where Orcs, wolves and Eagles divide the country, and below them the desolate moorland that was once the most populous part of Arnor — heather growing through farmsteads fifty years gone, roads the Dúnedain built connecting nothing to nothing, and Rangers who know every barrow and ford moving through in pairs.",
     "es": null
    },
    "rotation": [
     "Northern foothills of the Misty Mountains where bare rock and north wind admit neither comfort nor shelter. Mountain Orcs, wolves and Eagles are the chief inhabitants; the trails to the High Pass begin among this bare stone.",
+    "Desolate moorland of northwestern Eriador, the combined result of Angmar's wars, the Great Plague and abandonment. Heather over old farmsteads, peat-brown rivers and wandering Dúnedain Rangers as the only witnesses.",
     "Northern foothills of the Misty Mountains where bare rock and north wind admit nothing gentle. Mountain Orcs, wolves and Great Eagles divide the altitude between them; the trails to the High Pass begin here.",
+    "Desolate moorland in northwestern Eriador, the combined result of Angmar's wars and the Great Plague and the simple mathematics of abandonment. Heather over old farmsteads and Dúnedain Rangers as the only witnesses.",
     "Sparse alpine grass on the lower slopes, bare rock above. The treeline is lower here than anywhere on the range because the north wind comes off the Ettenmoors without warming.",
+    "Heather and bracken growing through what were farmsteads fifty years ago. The outlines of field-boundaries are still there; the buildings have mostly fallen into themselves. It's archaeology pretending to be landscape.",
     "The approach to the High Pass begins in these foothills, which means everything here is transitional — lower than the pass but already cold, exposed, and fundamentally unwelcoming.",
+    "A vast emptiness that was once the most populous part of the north. The roads are still there — the Dúnedain maintained them — but they connect ruins to ruins and the traffic is sparse.",
     "Wind-scoured and cold, with snow possible in any month and reliable from autumn to late spring. The brief summer is more of a pause than a season.",
-    "Mountain Orcs using the cave-systems as bases; Great Eagles nesting on the highest crags; wolves that cross the pass in winter when the lower hunting is poor. No one here is particularly interested in human affairs."
+    "Cold, wet and grey for most of the year, with the north wind coming down from Forochel without much interruption. The moorland feels more like weather than like land.",
+    "Mountain Orcs using the cave-systems as bases; Great Eagles nesting on the highest crags; wolves that cross the pass in winter when the lower hunting is poor. No one here is particularly interested in human affairs.",
+    "Dúnedain Rangers who know every barrow-mound and ruin and ford in this emptiness. They travel it in pairs and return with information about what is moving. It is their land in the sense that no one else claims it."
    ],
    "facts": {
     "land": [
@@ -30774,63 +29138,6 @@
    }
   },
   {
-   "id": "dep:reg:50",
-   "kind": "depiction",
-   "region_ids": [
-    50
-   ],
-   "name": {
-    "en": "En Udanoriath",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     50
-    ]
-   },
-   "aspect": {
-    "en": "En Udanoriath, meaning the 'No-Man's-Land' or the 'Dwelling-less Waste', is a bleak, barren, and wind-scarred frontier zone located between the southern border of Angmar and the northern boundaries of Arthedain (near the North Downs). This cold highland waste is a desolate, rocky steppe plagued by bitter northern winds and constant military skirmishes. It serves as a buffer and raiding corridor where the Witch-king's patrols clash with Arnor's remnants, overseen by spy-towers like Mindil Cargash.",
-    "es": null
-   },
-   "rotation": [
-    "Barren steppe buffer zone between Angmar and the North Downs of Arthedain, the Witch-king's raiding corridor. Rocky and wind-scoured, with spy-towers disguised as ruins; in winter the blizzard kills in the open within hours.",
-    "Barren steppe buffer zone between Angmar and the North Downs, the Witch-king's raiding corridor. Rocky, wind-scoured, with spy-towers disguised as ruins; the blizzard can kill in the open within hours in winter.",
-    "Minimal tundra vegetation — moss, stunted grass, the occasional hardy scrub in a wind-shadow. The land offers nothing except transit; it has been used for transit since Angmar found it useful as a corridor.",
-    "Flat ground between two higher territories with no natural feature to encourage stopping. The ruined towers along the edge could be old Dúnedain watchtowers or Angmar's eyes dressed in old stone; in practice the distinction is academic.",
-    "The worst of the cold channels through here between the northern wastes and Arthedain. Wind chill rather than ambient temperature is the danger; the wind off the Forodwaith comes through without obstacle.",
-    "Nobody lives here by choice. Angmar's patrols move through; Ranger scouts move through. The steppe is defined entirely by what it connects."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "En Udanoriath Frontier",
-      "category": "plain",
-      "biome_hint": "cold, dry highland plateau with shattered boulders and howling winds",
-      "description": "The desolate, rocky plateau between Angmar and Arthedain."
-     }
-    ],
-    "notes": "A highly dangerous warfront where any travelers are viewed as spies and hunted down.",
-    "people": {
-     "symbol": "None",
-     "military": "Sauron's orc warbands, warg-riders, Ranger scouts.",
-     "population": "None (military patrols only).",
-     "description": "Entirely devoid of permanent settlements; traversed only by soldiers, orc warbands, and Dunlending mercenaries."
-    },
-    "source": {
-     "supplement": "Angmar: Land of the Witch-king",
-     "supplement_code": "Angmar Notes"
-    },
-    "products": "None"
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:51",
    "kind": "depiction",
    "region_ids": [
@@ -31170,16 +29477,22 @@
     ]
    },
    "aspect": {
-    "en": "The Rammas Forod (Sindarin 'Great Wall of the North'; Adûnaic Ramênytunêny, actually 'South-wall') is a low chain of hills dividing the down-lands of northern Arthedain from the watershed of the Wash Tundra. To the west it widens into the Talath Muil, while to the east its hills thin out and merge into the Everlasting Plain. Born as debris from the collapse of the Iron Mountains in the War of Wrath, the ridge has shed rock and soil into the valleys on either side, allowing modest forests to grow along its flanks. Clear air and narrow defiles offer room for small farms and gardens, and for a time the Rammas served as a religious retreat for the Faithful of Arnor.",
+    "en": "The northern frontier of Arthedain: the Rammas Formen itself, a pale limestone escarpment dividing the cultivated down-lands from everything north, and beyond it the Dwelling-less Waste — barren wind-scoured steppe between the North Downs and the border of Angmar, the Witch-king's old raiding corridor, where nothing lives by choice and the ruined towers could be either kingdom's.",
     "es": null
    },
    "rotation": [
     "Natural limestone escarpment crossing northern Arthedain, the kingdom's first geological line of defence. Blackthorn and hawthorn on its slopes, few watched passes and the sensation of crossing a threshold into colder country.",
+    "Barren steppe buffer zone between Angmar and the North Downs of Arthedain, the Witch-king's raiding corridor. Rocky and wind-scoured, with spy-towers disguised as ruins; in winter the blizzard kills in the open within hours.",
     "Limestone escarpment crossing northern Arthedain, the kingdom's first geological boundary. Blackthorn and hawthorn on the slopes, with few passes watched and the threshold feeling of crossing from one kind of country into a colder one.",
+    "Barren steppe buffer zone between Angmar and the North Downs, the Witch-king's raiding corridor. Rocky, wind-scoured, with spy-towers disguised as ruins; the blizzard can kill in the open within hours in winter.",
     "The escarpment supports a sudden burst of spring vegetation on its south face — blackthorn, hawthorn, wildflowers in the limestone crevices. The north face is bare and the wind off it is a different quality of cold.",
+    "Minimal tundra vegetation — moss, stunted grass, the occasional hardy scrub in a wind-shadow. The land offers nothing except transit; it has been used for transit since Angmar found it useful as a corridor.",
     "A natural wall of pale limestone with a sharp break in topography. South of it, the cultivated land of Arthedain; north of it, the increasingly empty and cold ground toward the northern frontiers.",
+    "Flat ground between two higher territories with no natural feature to encourage stopping. The ruined towers along the edge could be old Dúnedain watchtowers or Angmar's eyes dressed in old stone; in practice the distinction is academic.",
     "The south face catches sun and shelter; the north face catches everything that comes down from Forochel. The difference in microclimate between the two sides of the escarpment is visible in what grows.",
-    "Watched passes rather than continuous wall; a patrol-point rather than a fortification. The Dúnedain who monitor the crossings know which passes are used and by whom, and that knowledge is the defence."
+    "The worst of the cold channels through here between the northern wastes and Arthedain. Wind chill rather than ambient temperature is the danger; the wind off the Forodwaith comes through without obstacle.",
+    "Watched passes rather than continuous wall; a patrol-point rather than a fortification. The Dúnedain who monitor the crossings know which passes are used and by whom, and that knowledge is the defence.",
+    "Nobody lives here by choice. Angmar's patrols move through; Ranger scouts move through. The steppe is defined entirely by what it connects."
    ],
    "facts": {
     "land": [
@@ -31428,285 +29741,6 @@
      ]
     }
    ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:59",
-   "intensity": 3,
-   "kind": "depiction",
-   "region_ids": [
-    59
-   ],
-   "name": {
-    "en": "South Downs",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     59
-    ]
-   },
-   "aspect": {
-    "en": "Arthedain is the northern Dúnedain kingdom in Eriador, cradled between the Blue Mountains and the Misty Mountains and bounded by the rivers Lhûn and Baranduin, a cool, sparsely populated realm of rocky hills, downs, marshes, and the Shire, ruled from Fornost as the last Númenórean realm in the North in T.A. 1640.",
-    "es": null
-   },
-   "rotation": [
-    "Chalk hills of southern Cardolan, once the granary of the southern Arnor kingdom. Dúnedain towers on the crests, wild pasture where wheat fields once grew and nomadic shepherds in a land that history has forgotten.",
-    "Chalk hills of southern Cardolan, once the grain country of Arnor's southern kingdom. Dúnedain towers standing on the crests above wild pasture that has replaced the wheat; nomadic shepherds in a land that history has finished with.",
-    "The native forest was felled centuries ago and never replanted; the chalk now carries open pasture and the occasional bramble thicket where the seeds found purchase. The land is recovering toward something, slowly.",
-    "Rolling chalk downs with the towers on the heights — visible from miles away, too thin to garrison, too significant to demolish. The paths below them are still used because paths on chalk endure.",
-    "Southern Cardolan's climate is milder than the north — shorter winters, earlier springs, the southern influence of Belegaer moderating both extremes. The grass grows well; the towers stand in weather that could be worse.",
-    "Shepherds who have no particular connection to the Dúnedain history beneath their feet. They use the tower-ruins as shelter when the weather closes in."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forochel and the Icy North",
-      "category": "region",
-      "biome_hint": "arctic coastal tundra and sea-ice",
-      "description": "The far northern portion of Arthedain reaches toward the Ice-bay of Forochel and the Forodwaith, a realm of ice-plains, tundra and bitter cold, inhabited mainly by the Lossoth and visited by Dúnedain only in times of dire need.[file:25]"
-     },
-     {
-      "name": "North Downs",
-      "category": "upland-hills",
-      "biome_hint": "rocky downs with thin soils and open grass-heath",
-      "description": "High rolling hills east of Lake Evendim, forming rocky ridges that march across northeastern Arthedain like massive natural altars; they shelter and overlook Fornost and serve as a defensive barrier toward Angmar.[file:25]"
-     },
-     {
-      "name": "Lake Nenuial (Lake Evendim)",
-      "category": "lake",
-      "biome_hint": "cool upland lake with stony shores and reeds",
-      "description": "A large blue lake in north-central Arthedain, sheltered on three sides by the Hills of Evendim, with the ruined first capital of Annúminas on its southern shore.[file:25]"
-     },
-     {
-      "name": "Annúminas",
-      "category": "ruined-city",
-      "biome_hint": "ruins on windy lake-hills",
-      "description": "Elendil’s original capital of Arnor on the southern shore of Lake Evendim, once a glittering Númenórean city and now a crumbling ruin of marble and stone razed in T.A. 1409.[file:25]"
-     },
-     {
-      "name": "Fornost Erain",
-      "category": "city",
-      "biome_hint": "fortified hill-city in rocky uplands",
-      "description": "The Northern Fortress of the Kings, built on the southern slopes of the North Downs, ringed by dikes and walls, now the capital of Arthedain and seat of its Royal Court and Seers in T.A. 1640.[file:25]"
-     },
-     {
-      "name": "Baranduin / Brandywine River",
-      "category": "river",
-      "biome_hint": "temperate river valley with mixed woodland and farmland",
-      "description": "A swift yet meandering river flowing over 500 miles from Lake Evendim to the Sea south of Harlindon, forming a major barrier and artery, with key crossings at the Brandywine Bridge and Sarn Ford and providing the Shire with water and fertile valley lands.[file:25]"
-     },
-     {
-      "name": "Southern Arthedain and the Shire",
-      "category": "region",
-      "biome_hint": "temperate lowland farmland and hedged hills",
-      "description": "The fertile southern part of the kingdom, once neglected by Dúnedain concerned with war, now intensively farmed and settled by hobbits of the Shire, with rolling hills, rich fields and the Green Hill Country.[file:25]"
-     },
-     {
-      "name": "Weather Hills and Amon Sûl",
-      "category": "ridge-hills",
-      "biome_hint": "treeless limestone ridges and exposed summits",
-      "description": "Barren rocky ridges in the southeast forming a natural wall along the border, culminating at Weathertop (Amon Sûl), a thousand-foot hill that once bore the chief northern palantír tower and still dominates the Great East Road.[file:25]"
-     },
-     {
-      "name": "Midgewater Marshes",
-      "category": "marsh",
-      "biome_hint": "cool, insect-ridden freshwater bog",
-      "description": "Buzzing bogs below the Weather Hills, carved in glacial times and now collecting stagnant water in treacherous pools swarming with midges, making overland travel slow and unpleasant.[file:25]"
-     },
-     {
-      "name": "White Downs, Far Downs and Tower Hills",
-      "category": "downs-and-hills",
-      "biome_hint": "chalk downs with short turf and coastal influence",
-      "description": "Chalk cliffs and downs in the west of the Shire leading up to the Emyn Beraid (Tower Hills), where three ancient white towers overlook the estuary of the Lhûn and house a westward-looking palantír.[file:25]"
-     },
-     {
-      "name": "Bree-land and the Greenway",
-      "category": "settled-hills",
-      "biome_hint": "temperate hill-country with fields and woodland patches",
-      "description": "Region around Bree-hill where the Great East Road crosses the old North–South road (Greenway); Bree is surrounded by ditches, dikes and hedges rather than walls, and serves as a weathered but still significant stop for travelers and traders.[file:25]"
-     }
-    ],
-    "notes": "This Arthedain object is meant to capture the realm as described around T.A. 1640 in Rangers of the North, with climate and landforms usable as a base layer for pathfinding, biome assignment and climate modeling; more focused regions like Angmar, Cardolan and Rhudaur are handled in their own supplements.[file:25]",
-    "people": {
-     "symbol": "Black field displaying Seven Stars",
-     "military": "Royal Forces: 540 Men at Arms. 370 Cavalry. 1,000 Rangers. Noble Forces: 2,150 Men at Arms. 620 Cavalry. 3,000 Levy.",
-     "population": "50,000 Dúnedain (not including the Shire and Bree-land).",
-     "description": "Arthedain’s population is dominated by the high Men of the Dúnedain, with important minorities including the hobbits of the Shire, the Lossoth of Forochel, rivermen on the northern waters, Bree-landers at the crossroads, and scattered Northmen and Dunlendish groups on the borders."
-    },
-    "source": {
-     "supplement": "Rangers of the North",
-     "supplement_code": null
-    },
-    "products": "Wool, grain, silver, copper, books."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:6",
-   "intensity": 2,
-   "kind": "depiction",
-   "region_ids": [
-    6
-   ],
-   "name": {
-    "en": "Dor Rhunen",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     6
-    ]
-   },
-   "aspect": {
-    "en": "Dor Rhunen, the 'Land of the East,' comprises the semi-arid, vast southern plains and rolling grasslands surrounding the southern shores of the Sea of Rhûn. Extending southwest toward the desolate Battle Plain of Dagorlad and bordered to the south by the ash-choked fences of Mordor, this is a harsh, wind-swept buffer territory. It is heavily influenced by the cultures of Rohan and the Wold to the west, but dominated by exceptionally brutal nomadic Easterling tribes, such as the Variags, Nuriags, and Asdriags, who frequently raid the trade caravans.",
-    "es": null
-   },
-   "rotation": [
-    "Vast semi-arid steppes south of the Sea of Rhûn, swept by Easterling nomadic tribes of brutal reputation. The Dagorlad closes the south and the shadow of Mordor haunts the southwest horizon. A land without law or mercy.",
-    "Short-grass steppe and scrub desert running south toward the shadow of Dagorlad. Easterling tribes cross it in columns that raise dust visible for a day's ride; no one lingers here who doesn't have to.",
-    "Feathergrass and rough sedge bend low in the east wind, the only vegetation on the flat where the soil grows thin and the rock shows through. Water is the only reason anyone stops anywhere in this landscape.",
-    "The horizon is always the same distance away. The plateau drops toward the Dagorlad in the south with no visible transition — the land simply gets harder and emptier and more hostile without explanation.",
-    "Summers are burning and dry; winters short enough to be cruel. The Easterlings who cross this land in any season do so fast, with enough water calculated to the last skin.",
-    "Nomadic raiders and traders who belong to no kingdom. Their allegiances shift with the wind and whoever can make the better offer. Mordor's shadow on the southwest horizon has shaped their entire politics."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Southern Dor Rhunen Grasslands",
-      "category": "plain",
-      "biome_hint": "semi-arid dry grasslands with sparse thorny scrub and high exposure",
-      "description": "The dry, vast plains transitioning into the desolation of Dagorlad to the west and Mordor to the south."
-     }
-    ],
-    "notes": "Dor Rhunen serves as a dangerous, lawless transition zone connecting the western lands of Rhovanion with the eastern expanses of Khand.",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "A highly volatile frontier populated by warlike nomadic horsemen, brutal Easterling tribes, and occasional raiding Orc bands."
-    },
-    "source": {
-     "supplement": "Sea of Rhûn (MERP / ICE 2011)",
-     "supplement_code": "Rhûn Notes"
-    },
-    "products": null
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:60",
-   "intensity": 1,
-   "kind": "depiction",
-   "region_ids": [
-    60
-   ],
-   "name": {
-    "en": "Mintyrnath",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     60
-    ]
-   },
-   "aspect": {
-    "en": "Cardolan, the Land of Red Hills, is the southern successor-kingdom of Arnor between the Baranduin and the Gwathló–Mitheithel, a windswept land of treeless plains, red downs, marshy river basins and the barrow‑haunted hills whose shattered Dúnedain realm never fully recovered from war, civil strife and plague.",
-    "es": null
-   },
-   "rotation": [
-    "The northeastern half of Cardolan — high, wind-scoured country of red downs and barrow-crowned ridges, thin turf breaking against the richer floodplain pockets of the upper Gwathló.",
-    "Red earth under pale grass. Long ridges run northeast toward the Pinnath Ceren and the grave-mounds of Tyrn Gorthad; more stone and sky than soil, and sheep where anything grows at all.",
-    "Tharbad, where the road crosses the Gwathló on its old stone bridge, is the land's one claim to consequence. Beyond it the country empties into moor and ridge and the graves of kings no one names."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Cardolan proper",
-      "category": "region",
-      "biome_hint": "treeless temperate plains with river basins and red downs",
-      "description": "All lands between Baranduin and Gwathló–Mitheithel as far north as the Great East Road, roughly six hundred miles by one hundred and fifty, divided by the Old North Road into Minhiriath (Region of the Streams) and Mintyrnath (Region of the Downs). [file:31]"
-     },
-     {
-      "name": "Minhiriath",
-      "category": "region",
-      "biome_hint": "semi‑arid temperate plain with many streams and floodplain pockets",
-      "description": "The southwestern half of Cardolan, a nearly featureless, gently seaward‑sloping plain cut by countless small rivers and streams toward Baranduin, Gwathló and the sea, with generally poor soils suited mainly to sheep, except along streams and in the richly silted Gwathló basin.[file:31]"
-     },
-     {
-      "name": "Mintyrnath",
-      "category": "region",
-      "biome_hint": "windswept hills and downs with thin turf and scattered woods",
-      "description": "The northeastern half, a complex of red downs, highlands and basins including the Pinnath Ceren, Barrow‑downs, South Downs, Girithlin highlands and parts of the Gwathló basin; windswept, infertile ridges alternate with richer floodplains.[file:31]"
-     },
-     {
-      "name": "Barrow-downs (Tyrn Gorthad) and South Downs",
-      "category": "downs",
-      "biome_hint": "open chalk and limestone ridges with short turf and barrow mounds",
-      "description": "A line of ridges running northeast with steep southwestern faces and long gentle slopes, largely treeless and infertile, famed for ancient Adan passage‑graves, royal barrows and later the Wight‑haunted mounds of Cardolan’s princes.[file:31]"
-     },
-     {
-      "name": "Old Forest (Taur Iaur)",
-      "category": "forest",
-      "biome_hint": "dense temperate old‑growth forest with hostile, uneven ground",
-      "description": "Dark, dangerous woodland west of the Barrow‑downs between them and Baranduin, where resentful ancient trees remain from the primordial forest and house Tom Bombadil’s domain; little inhabited and largely unexplored by Cardolani.[file:31]"
-     },
-     {
-      "name": "Pinnath Ceren and Girithlin highlands",
-      "category": "highlands",
-      "biome_hint": "rocky red and white ridges, thin soils, cool and windy",
-      "description": "Red‑tinted ridges atop a small plateau and the higher Girithlin highlands, rich in iron ores and marble, historically centers of resistance and mining, but exposed to erosion and only marginally fertile beyond scattered farming pockets.[file:31]"
-     },
-     {
-      "name": "Gwathló basin and Nîn‑in‑Eilph",
-      "category": "river-basin-and-marsh",
-      "biome_hint": "rich alluvial farmland and extensive freshwater marshes",
-      "description": "The wide, flood‑prone basin of the Gwathló, narrow near the sea but spreading to almost eighty miles near Tharbad, with extremely fertile silted farmlands on the floodplain and the four‑hundred‑square‑mile Swanfleet Marshes of alkali bogs and swans where Mitheithel and Glanduin join.[file:31]"
-     },
-     {
-      "name": "Rast Vorn and Eryn Vorn",
-      "category": "peninsula-and-forest",
-      "biome_hint": "coastal dark forest on broken, foggy, reef‑strewn shores",
-      "description": "A dark, mostly unexplored peninsula south of the Baranduin’s mouth with treacherous shoal‑ridden, fog‑shrouded coasts and the ancient Dark Woods inhabited by Beffraen; considered one of the most dangerous coasts known to Dúnadan mariners.[file:31]"
-     },
-     {
-      "name": "Tharbad and environs",
-      "category": "city-and-marsh",
-      "biome_hint": "urban island in broad, seasonally flooded river marsh",
-      "description": "The great river‑port city raised above surrounding fenland at the Gwathló crossing, protected by immense dikes and causeways and straddling the river with wondrous bridges; later reduced by siege, plague and flood to a decaying but still strategic free city in the marshes.[file:31]"
-     }
-    ],
-    "notes": "This Cardolan object treats the realm at its mid‑Third Age extent around T.A. 1640 as a single climatic and cultural region node, combining Minhiriath and Mintyrnath into one macro‑region for your model; more detailed political units like Saralainn, Tharbad, individual principalities or the Warlord’s domain can be spun out later as separate objects if finer resolution is needed.[file:31]",
-    "people": {
-     "symbol": "Varies",
-     "military": "Each Prince and Lord commands about 100 warriors in a personal retinue and can raise 200-800 levy troops in 2-3 weeks. Most often, however, the Lords rely upon mercenary bands and the Dunnish tribes in the region for military muscle. Gondor and Arthedain also maintain garrisons in Cardolan to ensure the safety of the trade routes.",
-     "population": "48,000 Cardolani (not including populations of Saralainn or the Cantons).",
-     "description": "Cardolan’s population mixes Dúnedain princes and warriors, Eriadoran Northmen, Dunlendings, Beffraen and later southern refugees; after the Kingdom’s fall the land fragments into rival principalities, mercenary companies, peasant rebels, Gondorian garrisons and eventually bandit‑ridden ruins under the shadow of Angmar."
-    },
-    "source": {
-     "supplement": "Lost Realm of Cardolan",
-     "supplement_code": null
-    },
-    "products": "Wool, textiles, trade, mercenaries."
-   },
    "payload": {
     "origin": "backfill:regions"
    }
@@ -32453,94 +30487,6 @@
    }
   },
   {
-   "id": "dep:reg:69",
-   "intensity": 3,
-   "kind": "depiction",
-   "region_ids": [
-    69
-   ],
-   "name": {
-    "en": "Wilderness of Arnor",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     69
-    ]
-   },
-   "aspect": {
-    "en": "The High Pass (Cirith Forn en Andrath, S. 'High-climbing Pass of the North') cuts through the central Misty Mountains connecting Rivendell and Eriador in the west to the upper Anduin Vales and Rhovanion in the east. It encompasses the Orcish stronghold of Goblin-gate, the eyrie of the Great Eagles, the Northman market-town of Maethelburg, the western foothills of Rhudaur, and the broad river plain of the Anduin. Geology consists of limestone and granite with massive igneous basalt intrusions. western foothills consist of red sandstone, while eastern valleys contain oily black shale; rich in copper, iron, silver, gold, and mithril.",
-    "es": null
-   },
-   "rotation": [
-    "Desolate moorland of northwestern Eriador, the combined result of Angmar's wars, the Great Plague and abandonment. Heather over old farmsteads, peat-brown rivers and wandering Dúnedain Rangers as the only witnesses.",
-    "Desolate moorland in northwestern Eriador, the combined result of Angmar's wars and the Great Plague and the simple mathematics of abandonment. Heather over old farmsteads and Dúnedain Rangers as the only witnesses.",
-    "Heather and bracken growing through what were farmsteads fifty years ago. The outlines of field-boundaries are still there; the buildings have mostly fallen into themselves. It's archaeology pretending to be landscape.",
-    "A vast emptiness that was once the most populous part of the north. The roads are still there — the Dúnedain maintained them — but they connect ruins to ruins and the traffic is sparse.",
-    "Cold, wet and grey for most of the year, with the north wind coming down from Forochel without much interruption. The moorland feels more like weather than like land.",
-    "Dúnedain Rangers who know every barrow-mound and ruin and ford in this emptiness. They travel it in pairs and return with information about what is moving. It is their land in the sense that no one else claims it."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Anduin Vales (eastern lowlands)",
-      "category": "river-plain",
-      "biome_hint": "temperate river valley with lush meadows, broadleaf groves, wetland margins and open farmland",
-      "description": "The broad valley plain east of the Misty Mountains, gently sloping eastward and southward; easily traversed open terrain with grassy meadows, river marshes, elm and oak groves, and scattered Northman homesteads and trading towns. Maethelburg is the main settlement, a fortified hill-town at the confluence of the Anduin and Sirros (Foamflood). The Great River here is the main highway, plied by Northman cnearras (shallow-draught clinker-built craft) trading between Maethelburg and Gondor.[file:88]"
-     },
-     {
-      "name": "Western Foothills of Rhudaur",
-      "category": "highland-moorland",
-      "biome_hint": "cold Atlantic-type rugged moorland and forested ravines with bog, heather and ancient conifer cover",
-      "description": "The rugged, forested foothills and moorland west of the Misty Mountains in the territory of Rhudaur; grim stony heights, deep ravines, ancient pine-shrouded valleys and heather-covered moorland, cut by treacherous bogs. Home to Hillmen clans and prowled by Stone-trolls and Orcs at night; nearly impassable without a guide except along the Great East Road (which ends at the Ford of Bruinen).[file:88]"
-     },
-     {
-      "name": "High Pass (Cirith Forn en Andrath)",
-      "category": "mountain-pass",
-      "biome_hint": "subarctic alpine pass with permanent snowcaps, glaciers, scree slopes and fierce storm exposure",
-      "description": "A double-branched pass through the Misty Mountains connecting Rivendell to the Anduin: the lower branch (Pass of Imladris, c.3,500 ft) permits horses and wagons but is controlled by Goblin-gate at its summit; the upper mountain-path (over 5,000 ft) is passable only on foot or by mule/pony, steep and exposed to storms but less Orc-infested. Both branches are snow-blocked from Hithui to Gwirith. The pass is riddled with scree, avalanche risk, tumbling boulders and the constant threat of Giants above and Orcs below.[file:88]"
-     },
-     {
-      "name": "Goblin-Gate (Goblin-town underground)",
-      "category": "underground-complex",
-      "biome_hint": "karst limestone cave system with ice caves (upper), inhabited city levels, fungi caves, and deep mine shafts",
-      "description": "A vast network of natural limestone caverns expanded and connected by Orcish mining over millennia, stretching up to 40 miles between the Wolf Gate (main western entrance at the pass summit) and the Back Door (eastern exit to the Anduin slopes), with further passages to the Fungi Caves, Mine levels, and reputed deep shafts connecting to the Underdeeps of Moria. At T.A. 1640: the Great Goblin rules from the City Level; Gollum has not yet arrived (that happens c.T.A. 2470). Underground lakes, underground rivers, stalactites, ice caves (upper levels), massive fungi forests (lower levels) and deep mine shafts all present in the complex.[file:88]"
-     },
-     {
-      "name": "Eagles' Eyrie (Amon Thyrir pinnacle)",
-      "category": "mountain-peak",
-      "biome_hint": "bare alpine rock pinnacle above the tree line, surrounded by high-altitude thermals and glaciated peaks",
-      "description": "A solitary rock pinnacle rising above the mountain crags east of the High Pass, inaccessible except by flight; crowned by the vast bowl-shaped nest (up to 40 ft diameter, several tons) of the Lord of the Eagles. The surrounding high peaks and thermal columns of warm rising air are the domain of a small population of Great Eagles, each controlling a territory of 200+ sq miles of mountain terrain.[file:88]"
-     },
-     {
-      "name": "Giants' Isle (mountain vale)",
-      "category": "mountain-vale",
-      "biome_hint": "remote high-altitude vale with rock, scree, glacial streams and no human habitation",
-      "description": "A secluded area of high mountain vales where Stone Giants are concentrated; largely avoided by all other peoples. The Giants hurl boulders during thunderstorms and have occupied these heights since the First Age. No settlement is possible here.[file:88]"
-     }
-    ],
-    "notes": "This module is centered on T.A. 1640 (primary time period), with additional adventures set in T.A. 2940 (time of The Hobbit, when Gollum is already in the caves and Thorin's company passes through) and F.A. 1. The fauna and flora data reflect the T.A. 1640 baseline. Goblin-gate's internal geography is partially procedurally generated (Random Features Table in the module) and not fully fixed on maps—only key route passages are mapped. The region connects westward to Rivendell/Eriador and eastward to northern Mirkwood via Maethelburg and the Old Ford, making it a critical chokepoint on the Misty Mountains.[file:88] The longest and highest mountain chain in the west, serving as a formidable glacial barrier between Eriador and Rhovanion. Heavy snows and glaciers cover peaks above 11,500 feet year-round. It is riddled with Orc-holds, Dwarven caverns, and the under-deeps.",
-    "people": {
-     "symbol": "None",
-     "military": "100 Beornings. 60 Burgwards of Maethelburg. 900 Militia (3-4 weeks to raise, organized by clan). 135 Eagles (allies).",
-     "population": "7,000 Northmen plus 150 Stoor Hobbits.",
-     "description": "The region is sparsely populated by several distinct peoples: Northmen (Nenedain) in the Anduin Vales, Beornings on the eastern bank, Hillmen in the rough hills of Rhudaur, and Orcs in the mountain strongholds, alongside rarer presences of Elves, Dwarves, Giants and Eagles."
-    },
-    "source": {
-     "supplement": "Goblin-Gate and Eagles' Eyrie",
-     "supplement_code": "MERP 8070"
-    },
-    "products": "Grain, hides, cattle, honey, amber, tin."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:7",
    "intensity": 2,
    "kind": "depiction",
@@ -32776,90 +30722,6 @@
      "id": "cold",
      "phrases": [
       "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:71",
-   "intensity": 4,
-   "kind": "depiction",
-   "region_ids": [
-    71
-   ],
-   "name": {
-    "en": "Moria",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     71
-    ]
-   },
-   "aspect": {
-    "en": "Moria, or Khazad-dûm, is the ancient and legendary underground Dwarf-city of the House of Durin, carved deep beneath the Misty Mountains. Now a vast, dark abyss occupied by Orcs, Cave-Trolls, and the shadow of the Balrog.",
-    "es": null
-   },
-   "rotation": [
-    "The land about Moria's gates — barren foothills of red stone where the hollies stand last and the dry watercourse of the Sirannon runs down to a dark and watchful mere.",
-    "Above the hidden doors the three peaks tower — Caradhras, Celebdil, Fanuidhol. The Dimrill Dale below them is silent around the still black water of Mirrormere.",
-    "The old road climbs to cliffs and shut doors; the Stair beside the falls is worn by feet that vanished an age ago. The country is the shell of a kingdom.",
-    "Beneath the hills the deep halls go down past light and knowledge — vast pillared dark where drums sound and the water is cold enough to freeze the heart.",
-    "A high cold land; snow lies long in the Dale, and the peaks keep their storms like a grudge. The wind off Caradhras has malice in it.",
-    "Nothing is here that is not stone, silence, or shadow; yet the stars in Mirrormere are the fairest sight in a land of ruins, and the Dale is holy ground to the dwarves."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Deeps of Moria",
-      "category": "cave",
-      "biome_hint": "subterranean mine-shafts and stone bridges over deep abysses",
-      "description": "The bottomless mines and subterranean pits where mithril is found."
-     }
-    ],
-    "notes": "Moria is a place of absolute darkness, feared by Elves and Men alike.",
-    "people": {
-     "symbol": "Durin's Folk: Seven Stars in a Triangular Formation",
-     "military": "Mansion Watch and Weapon Host.",
-     "population": "60,000 Naugrim (historically) / 20,000 Orcs (currently).",
-     "description": "Currently occupied by the Orc-hordes of the Misty Mountains and a few isolated dwarven parties."
-    },
-    "source": {
-     "supplement": "MERP / ICE Supplements",
-     "supplement_code": "Moria Notes"
-    },
-    "products": "Precious metals, gems, finished products, Mithril."
-   },
-   "variants": [
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Moria's gates in winter face a white and hollow land; the Dimrill Dale is drifted deep, and the old road is a rumour under the snow."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow falls on Moria's hidden doors as it fell when the doors were open; the mountain keeps its secrets equally under white or stone."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold about the West-gate is the cold of deep places — it seeps up out of the earth as much as it blows down from the peaks."
      ]
     }
    ],
@@ -33675,16 +31537,28 @@
     ]
    },
    "aspect": {
-    "en": "Rhudaur is the eastern successor state of Arnor, a rugged, sparsely settled land between the Ettenmoors, the Trollshaws and the Angle. It stretches from the Ettenmoors and Ettendales in the north down through the Pinefells and Trollshaws to the rolling lowlands between the rivers Mitheithel and Bruinen, forming a harsh frontier of jagged hills, evergreen forests, boggy vales and predator-haunted woodlands.",
+    "en": "The Lone-lands are the empty heart of Eriador between the last farms of Bree-land and the mountains' feet — low rolling hills of tussock and thorn where the East Road runs pale and straight through country that was ploughed once and is heather now. Two kinds of inhabited country break the emptiness: the Angle between the Mitheithel and the Bruinen, deep-soiled and held by Hillmen with Angmar's blessing, and the chalk downs of the south where shepherds shelter in towers too significant to demolish and too thin to garrison.",
     "es": null
    },
    "rotation": [
     "The Lone-lands — a wilderness of low rolling hills, tussock and thorn between the last farms and the mountains' feet, where the East Road runs empty for a hundred miles.",
+    "The Angle enclosed between the Mitheithel and Bruinen, once the heart of Dúnedain Rhudaur. Deep fertile soil now largely abandoned, palisaded Hillmen villages on the hilltops and Dúnedain tower-ruins rising among the trees.",
+    "Chalk hills of southern Cardolan, once the granary of the southern Arnor kingdom. Dúnedain towers on the crests, wild pasture where wheat fields once grew and nomadic shepherds in a land that history has forgotten.",
     "This was once ploughed country under the old kingdom; now the only walls are ruins and the only fields are heather and bog. The mounds on the ridges are the graves of forts.",
+    "The Angle between the Mitheithel and Bruinen, once the fertile heart of Dúnedain Rhudaur. Deep soil now abandoned, Hillmen palisades on the hilltops and the old Dúnedain towers rising above their own ruins in the trees.",
+    "Chalk hills of southern Cardolan, once the grain country of Arnor's southern kingdom. Dúnedain towers standing on the crests above wild pasture that has replaced the wheat; nomadic shepherds in a land that history has finished with.",
     "The East Road is the single thread of travel — pale and straight through empty land, with the mountains ahead and nothing behind but the wind.",
+    "The soil here is some of the best in Rhudaur — silt from two rivers, deep and workable. The Hillmen farm it efficiently; the tower-ruins above them are a kind of complaint about who owns what and since when.",
+    "The native forest was felled centuries ago and never replanted; the chalk now carries open pasture and the occasional bramble thicket where the seeds found purchase. The land is recovering toward something, slowly.",
     "Willow and alder in the wet bottoms, bare stone on the heights; the streams run loud after rain and the land is all water or all dust by turns.",
+    "The rivers form a natural enclosure; the interior of the Angle is sheltered and relatively flat. Its agricultural value was why the Dúnedain valued it; it's why the Hillmen want it too.",
+    "Rolling chalk downs with the towers on the heights — visible from miles away, too thin to garrison, too significant to demolish. The paths below them are still used because paths on chalk endure.",
     "No villages, no inns, no watch. The sky is the biggest thing here, and the weather owns it — rain and cold and the long searching wind.",
-    "After rain the clouds break and a wandering moon shows the drowned country; the Road shines wet and the hills are black on every side."
+    "Cool and wet enough for good grass; sheltered enough from the mountain winds to grow grain. The same qualities that made it Arnor's breadbasket make it worth holding now.",
+    "Southern Cardolan's climate is milder than the north — shorter winters, earlier springs, the southern influence of Belegaer moderating both extremes. The grass grows well; the towers stand in weather that could be worse.",
+    "After rain the clouds break and a wandering moon shows the drowned country; the Road shines wet and the hills are black on every side.",
+    "Hillmen who hold the land with Angmar's blessing and watch the fords of both rivers. The palisaded villages are defensive because they know what happened to the Dúnedain who were here before.",
+    "Shepherds who have no particular connection to the Dúnedain history beneath their feet. They use the tower-ruins as shelter when the weather closes in."
    ],
    "facts": {
     "land": [
@@ -35467,7 +33341,7 @@
    "id": "ovn:10",
    "kind": "depiction",
    "region_ids": [
-    71
+    39
    ],
    "name": null,
    "type": null,

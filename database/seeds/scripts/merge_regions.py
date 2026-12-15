@@ -22,9 +22,10 @@ DATA = BASE / 'data'
 
 # (surviving_id, surviving_name, [(retired_id, retired_name), ...])
 MERGES = [
-    (11, 'Lebennin', [(23, 'Tolfalas')]),
-    (21, 'Enedhwaith', [(14, 'Westmarch')]),
-    (13, 'Anfalas', [(19, 'Lamedon'), (78, 'Hairavercien')]),
+    (81, 'Lone-lands', [(42, 'En Egladil'), (59, 'South Downs')]),
+    (35, 'Northern Anduin', [(36, 'Ronen-in-Anduin')]),
+    (45, 'Coldfells', [(69, 'Wilderness of Arnor')]),
+    (39, 'Central Misty Mountains', [(71, 'Moria')]),
 ]
 
 
@@ -50,7 +51,8 @@ def main():
         feats[surv_id]['geometry'] = mapping(merged)
         feats[surv_id]['properties']['area_km2'] = str(area)
     g['features'] = [f for f in g['features'] if f['properties']['id'] not in retire_geo]
-    json.dump(g, open(geo_path, 'w'), ensure_ascii=False)
+    json.dump(g, open(geo_path, 'w'), ensure_ascii=False, indent=2)
+    open(geo_path, 'a').write('\n')
     print(f'regions.geojson: {len(g["features"])} features ({len(retire_geo)} dissolved)')
 
     # ---------- 2. retired_regions.json ----------
@@ -70,7 +72,12 @@ def main():
     remap = {rid: surv_id for surv_id, _sn, retired in MERGES for rid, _rn in retired}
 
     # ---------- 3. region_ids in narration/places ----------
-    for jf in ['narration.json', 'places.json', 'entities_narration.json', 'interactions.json']:
+    # Serialization formats must match the originals byte-for-byte or the diff
+    # becomes unreadable: narration indent=1, entities_narration indent=2,
+    # geojson indent=2. places.json has mixed hand-edited formatting, so it is
+    # edited with targeted regex on the raw text instead of a json round-trip.
+    INDENTS = {'narration.json': 1, 'entities_narration.json': 2}
+    for jf in ['narration.json', 'entities_narration.json']:
         p = DATA / 'json' / jf
         d = json.load(open(p))
         recs = d.get('records', []) if isinstance(d, dict) else d
@@ -80,8 +87,25 @@ def main():
             if isinstance(ids, list) and any(i in remap for i in ids):
                 r['region_ids'] = sorted(set(remap.get(i, i) for i in ids))
                 n += 1
-        json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+        json.dump(d, open(p, 'w'), ensure_ascii=False, indent=INDENTS[jf])
+        open(p, 'a').write('\n')
         print(f'{jf}: {n} records remapped')
+
+    # places.json — targeted text edits inside region_ids arrays only
+    places_path = DATA / 'json/places.json'
+    raw = open(places_path).read()
+    pat = re.compile(r'"region_ids": \[((?:\n\s+\d+,?)+)\n(\s+)\]')
+    def _repl(m):
+        nums = [int(x.strip().rstrip(',')) for x in m.group(1).strip().split('\n')]
+        if not any(x in remap for x in nums):
+            return m.group(0)
+        new = sorted(set(remap.get(x, x) for x in nums))
+        ind = re.match(r'\n(\s+)\d', m.group(1)).group(1)
+        body = ''.join(f'\n{ind}{x},' for x in new[:-1]) + f'\n{ind}{new[-1]}'
+        return '"region_ids": [' + body + '\n' + m.group(2) + ']'
+    raw, nsub = pat.subn(_repl, raw)
+    open(places_path, 'w').write(raw)
+    print(f'places.json: region_ids arrays rewritten')
 
     # ---------- 4. locations.sql ----------
     # Column order varies per row and inhabitant strings contain commas, so we
@@ -186,6 +210,23 @@ def main():
             n3 += 1
     json.dump(en, open(en_path, 'w'), ensure_ascii=False, indent=2)
     print(f'entities_narration.json: {n3} contact region_ids remapped')
+
+
+    # ---------- 6. movers reference regions by name in their legs ----------
+    import glob as _glob
+    name_map = {rname: sname for _sid, sname, retired in MERGES for _rid, rname in retired}
+    # include all historically retired names so repeat runs stay correct
+    ret = json.load(open(ret_path))
+    for e in ret['retired'].values():
+        name_map.setdefault(e['name'], e['surviving_name'])
+    for yf in sorted(_glob.glob(str(DATA / 'movers/*.yml'))):
+        y = open(yf).read()
+        orig = y
+        for old_name, new_name in name_map.items():
+            y = re.sub(r'\b' + re.escape(old_name) + r'\b', new_name, y)
+        if y != orig:
+            open(yf, 'w').write(y)
+            print(f'movers/{yf.split("/")[-1]}: region names remapped')
 
 
 if __name__ == '__main__':
