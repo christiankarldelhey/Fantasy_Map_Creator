@@ -473,7 +473,7 @@ async function seedGeoJson({ label, file, table, getParams }) {
 // ---------------------------------------------------------------------------
 // Encounter matrix entries are keyed by region NAME. Merging/renaming a
 // region means folding one name into another with max-level dedupe.
-async function mergeEncounterName(oldName, newName) {
+async function mergeEncounterName(oldName, newName, copyMode = false) {
   if (oldName === newName) return 0; // self-merge would delete the entries
   const { rows: entRows } = await pool.query(
     `SELECT id, probability_by_region FROM entities WHERE probability_by_region::text LIKE $1`,
@@ -492,7 +492,9 @@ async function mergeEncounterName(oldName, newName) {
     const oldLevel = parseInt(oldEntry.probability) || 0;
     if (newEntry) {
       newEntry.probability = Math.max(parseInt(newEntry.probability) || 0, oldLevel);
-      arr = arr.filter((e) => e.region !== oldName);
+      if (!copyMode) arr = arr.filter((e) => e.region !== oldName);
+    } else if (copyMode) {
+      arr.push({ ...oldEntry, region: newName, probability: oldLevel });
     } else {
       oldEntry.region = newName;
       oldEntry.probability = oldLevel;
@@ -557,10 +559,25 @@ async function retireRegions() {
   try {
     renamed = JSON.parse(await fs.readFile(retiredPath, 'utf8')).renamed || {};
   } catch { /* optional section */ }
-  for (const [oldName, newName] of Object.entries(renamed)) {
-    const n = await mergeEncounterName(oldName, newName);
-    if (n > 0) {
-      console.log(`✏️  Renamed region "${oldName}" → "${newName}": ${n} encounter entries moved`);
+  for (const [oldName, target] of Object.entries(renamed)) {
+    if (Array.isArray(target)) {
+      // Fork rename: the old name covered several regions that were never
+      // distinguished in the matrix (e.g. both Ered Luin halves). Duplicate
+      // the entries to every new name — copying, not moving, for all but the
+      // last target, which absorbs the originals.
+      const targets = target;
+      for (let i = 0; i < targets.length; i++) {
+        const copyMode = i < targets.length - 1;
+        const n = await mergeEncounterName(oldName, targets[i], copyMode);
+        if (n > 0) {
+          console.log(`✏️  Forked region "${oldName}" → "${targets[i]}": ${n} encounter entries ${copyMode ? 'copied' : 'moved'}`);
+        }
+      }
+    } else {
+      const n = await mergeEncounterName(oldName, target);
+      if (n > 0) {
+        console.log(`✏️  Renamed region "${oldName}" → "${target}": ${n} encounter entries moved`);
+      }
     }
   }
 }

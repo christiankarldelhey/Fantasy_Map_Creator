@@ -1403,7 +1403,7 @@
     18
    ],
    "name": {
-    "en": "forest of Harithilien",
+    "en": "forest of Ithilien",
     "es": null
    },
    "type": {
@@ -1445,7 +1445,7 @@
     18
    ],
    "name": {
-    "en": "hills of Harithilien",
+    "en": "hills of Ithilien",
     "es": null
    },
    "type": {
@@ -1495,7 +1495,7 @@
     18
    ],
    "name": {
-    "en": "road of Harithilien",
+    "en": "road of Ithilien",
     "es": null
    },
    "type": {
@@ -1536,7 +1536,7 @@
     18
    ],
    "name": {
-    "en": "trail of Harithilien",
+    "en": "trail of Ithilien",
     "es": null
    },
    "type": {
@@ -2600,7 +2600,7 @@
     27
    ],
    "name": {
-    "en": "forest of Ered Luin",
+    "en": "forest of Southern Ered Luin",
     "es": null
    },
    "type": {
@@ -2651,7 +2651,7 @@
     27
    ],
    "name": {
-    "en": "mountains_low of Ered Luin",
+    "en": "mountains_low of Southern Ered Luin",
     "es": null
    },
    "type": {
@@ -2693,7 +2693,7 @@
     27
    ],
    "name": {
-    "en": "mountains_med of Ered Luin",
+    "en": "mountains_med of Southern Ered Luin",
     "es": null
    },
    "type": {
@@ -2735,7 +2735,7 @@
     27
    ],
    "name": {
-    "en": "road of Ered Luin",
+    "en": "road of Southern Ered Luin",
     "es": null
    },
    "type": {
@@ -2776,7 +2776,7 @@
     27
    ],
    "name": {
-    "en": "trail of Ered Luin",
+    "en": "trail of Southern Ered Luin",
     "es": null
    },
    "type": {
@@ -3641,195 +3641,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Ardquetto",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:34:forest",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "forest of Ered Luin Vales",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Birch, rowan and pine in the sheltered vales beneath the blue ridges — bright in autumn, loud with meltwater in spring.",
-      "The vales hold the wood; the heights hold the wind."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain in the vales is half river; the birch and rowan drip, the streams answer from below, and the mist sits where the wood ends."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ered Luin Vales",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:34:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "mountains_low of Ered Luin Vales",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Heather-clad shoulders of grey stone rising from the vales, cut by cold west-running streams.",
-      "Steep but never deadly, the air sharp with resin and sea-wind."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow lies on the shoulders above the vales; the heather shows through in dark patches, and the streams run loud beneath the ice-edges."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ered Luin Vales",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:34:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "mountains_med of Ered Luin Vales",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The high bare crests above the vales — rock breaking through the heath, wind singing in the gullies, the rubble of vanished dwarf-mansions on the scree."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ered Luin Vales",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:34:road",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "road of Ered Luin Vales",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The vale road runs south along the Lhun toward the Gulf and the Havens — the way the Elves take when they take their leave, and the way the deer take to the water."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ered Luin Vales",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:34:trail",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "trail of Ered Luin Vales",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Paths along the cold streams and up the spur-crests — the old valley ways between the dwarf-holds and the sea."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain brings the streams up loud and fast; the paths along the water are dark with wet, and the blue ridges are lost in low cloud."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ered Luin Vales",
     "category": "trail"
    }
   },
@@ -5406,7 +5217,7 @@
     47
    ],
    "name": {
-    "en": "forest of Ered Luin",
+    "en": "forest of Northern Ered Luin",
     "es": null
    },
    "type": {
@@ -5457,7 +5268,7 @@
     47
    ],
    "name": {
-    "en": "mountains_low of Ered Luin",
+    "en": "mountains_low of Northern Ered Luin",
     "es": null
    },
    "type": {
@@ -5499,7 +5310,7 @@
     47
    ],
    "name": {
-    "en": "mountains_med of Ered Luin",
+    "en": "mountains_med of Northern Ered Luin",
     "es": null
    },
    "type": {
@@ -5541,7 +5352,7 @@
     47
    ],
    "name": {
-    "en": "road of Ered Luin",
+    "en": "road of Northern Ered Luin",
     "es": null
    },
    "type": {
@@ -5582,7 +5393,7 @@
     47
    ],
    "name": {
-    "en": "trail of Ered Luin",
+    "en": "trail of Northern Ered Luin",
     "es": null
    },
    "type": {
@@ -9430,179 +9241,6 @@
    }
   },
   {
-   "id": "dep:biome:75:forest",
-   "kind": "depiction",
-   "region_ids": [
-    75
-   ],
-   "name": {
-    "en": "forest of Forithilien",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The woods thin toward the Morgul Vale — dark ilex and ash, and pale silent groves where the light seems poisoned.",
-      "Near the Cross-roads the trees stand as if listening for the enemy's drums."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The pale woods drip with cold dew; the leaves hang limp and black, and the Morgul-mist creeps among the trunks like a living thing."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Forithilien",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:75:hills",
-   "kind": "depiction",
-   "region_ids": [
-    75
-   ],
-   "name": {
-    "en": "hills of Forithilien",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The northern hills are steep and wild, cleft by the black cleft of the Morgul Vale.",
-      "White pinnacles and broken towers look down on a land that was once all gardens."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "Cold seeps out of the Vale; the white pinnacles are sharp in the freezing air, and the stream below steams like a breath in the cold."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The hills stand bare and colourless; ice rims the pools of the Morgulduin and the dead white flowers nod in the cold meadows."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Forithilien",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:75:road",
-   "kind": "depiction",
-   "region_ids": [
-    75
-   ],
-   "name": {
-    "en": "road of Forithilien",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The wraith-road comes down out of the Vale to meet the Harad Road at the Cross-roads — a pale way between the dead city and the land of shadow.",
-      "A broken statue of a king keeps watch there, crowned now with trailing flowers."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain falls thin and cold on the haunted road; the carved king's crown of flowers is beaten down with wet, and the white stone glistens."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Forithilien",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:75:trail",
-   "kind": "depiction",
-   "region_ids": [
-    75
-   ],
-   "name": {
-    "en": "trail of Forithilien",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Stair-paths cut between sheer faces of rock climb the western wall of the Vale — the Straight Stair and the Winding Stair, narrow, cracked by forgotten winters, and watched from above."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Ice glazes the narrow stairs; the crevices hold old snow, and the red glow above is blurred by cold mist."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Forithilien",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:76:forest",
    "kind": "depiction",
    "region_ids": [
@@ -13423,7 +13061,7 @@
    "id": "dep:loc:1058",
    "kind": "depiction",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Rianbar",
@@ -14077,7 +13715,7 @@
    "id": "dep:loc:1082",
    "kind": "depiction",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "Luithen",
@@ -18837,7 +18475,7 @@
    "id": "dep:loc:445",
    "kind": "depiction",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "Nornhabar",
@@ -18961,7 +18599,7 @@
    "id": "dep:loc:450",
    "kind": "depiction",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Cair Andros",
@@ -22421,7 +22059,7 @@
    "id": "dep:loc:581",
    "kind": "depiction",
    "region_ids": [
-    34
+    27
    ],
    "name": {
     "en": "Tumnogoth Iaur",
@@ -22481,7 +22119,7 @@
    "id": "dep:loc:584",
    "kind": "depiction",
    "region_ids": [
-    75
+    18
    ],
    "name": {
     "en": "Osgiliath",
@@ -26330,7 +25968,7 @@
     18
    ],
    "name": {
-    "en": "Harithilien",
+    "en": "Ithilien",
     "es": null
    },
    "type": null,
@@ -26343,16 +25981,22 @@
     ]
    },
    "aspect": {
-    "en": "Harithilien is South Ithilien, a distinct, fertile, and beautiful region bordering Harondor and Mordor. It is characterized by volcanic soils enriched by the Ephel Dúath, featuring ancient ruined estates of Gondor, hidden ranger outposts, and lush vegetation.",
+    "en": "Ithilien, the garden of Gondor gone half-wild, is the fair and scarred land between the Anduin and the Ephel Dúath — in the south a singing country of gorse and cedar, hidden falls and green pools where the herbs answer the rain; in the north the edge of the Shadow, where the Morgul Vale cuts the hills and the wraith-road meets the Harad Road at the crowned and broken king. One land, two weathers of the soul — and through both of them the Rangers move on hidden paths, fighting a slow war that the green things are still winning in the south and losing in the north.",
     "es": null
    },
    "rotation": [
     "Southern Ithilien — the garden of Gondor gone half-wild: hills of gorse and heath, woods of fir and cedar, and glades thick with herbs that the sun turns to incense.",
+    "Northern Ithilien at the edge of the Shadow — the Morgul Vale cuts the hills, its stream polluted and its air oppressive, and the dead city stands at its mouth.",
     "A singing land under a shadowed sky — streams thread the glades to hidden falls and green pools, and the air is fresh with a sweetness that recalls the distant North.",
+    "The land was once the garden of Gondor; now the pale luminous meadows of the vale steam with deadly vapour, and the water sounds cold and cruel in the dark.",
     "Rangers' country; the paths are hidden and the lookouts are secret. The ruins of Gondor's watch-places stand among the trees, still held against the East.",
+    "The wraith-road and the Harad Road meet at the Cross-roads; a broken statue of a king sits crowned with white flowers, a small defiance of green in the grey land.",
     "The land is fair but scarred — fire-marks in the clearings, trampled glades, and always the dark line of the Ephel Dúath closing the eastern sky.",
+    "Sheer stairs climb the vale's western wall — the Straight and the Winding Stairs, cut between rock faces and riddled with the crevices of forgotten winters.",
     "Warm and sweet in summer, grey and sleeping in winter; rain comes soft and fragrant off the mountains and the herbs answer it.",
-    "Water is the music of Ithilien — singing streams, hidden waterfalls, and dark pools under the green shade; the land will not be made ugly while the water runs."
+    "The woods grow paler and more silent as the vale nears; beyond the eastern rim the sky is stained red, and it is hard to tell dawn from the fires of Mordor.",
+    "Water is the music of Ithilien — singing streams, hidden waterfalls, and dark pools under the green shade; the land will not be made ugly while the water runs.",
+    "Rangers still move in the northern hills, and the green things of Ithilien fight a slow war against the valley's poison — a fair land in the Shadow's hand, but not yet dead."
    ],
    "facts": {
     "land": [
@@ -26379,29 +26023,27 @@
    "variants": [
     {
      "id": "summer",
-     "tags": [
-      "season:summer"
-     ],
      "phrases": [
       "Ithilien in summer is a garden gone half-wild — gold gorse, sweet herbs, and green glades under a warm sun, with the shadowed mountains always at the edge of sight."
      ]
     },
     {
      "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
      "phrases": [
-      "Winter strips Ithilien to grey heath and dark wood; it is still fair, but a fair thing sleeping under frost, with the East waiting beyond the river."
+      "Winter strips Ithilien to grey heath and dark wood; it is still fair, but a fair thing sleeping under frost, with the East waiting beyond the river.",
+      "Northern Ithilien in winter is a pale country at the edge of the Shadow — frost on the broken towers, ice in the Morgul's steam, and the red sky beyond the pass."
      ]
     },
     {
      "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
      "phrases": [
       "Rain on Ithilien is soft and fragrant; it beads the gorse, quickens the herbs, and washes the smoke of the East from the clean northern air."
+     ]
+    },
+    {
+     "id": "cold",
+     "phrases": [
+      "A cold that is not all of winter hangs about the Vale; it breathes off the poisoned stream and climbs the stairs on silent feet."
      ]
     }
    ],
@@ -27009,7 +26651,7 @@
     27
    ],
    "name": {
-    "en": "Ered Luin",
+    "en": "Southern Ered Luin",
     "es": null
    },
    "type": null,
@@ -27022,16 +26664,22 @@
     ]
    },
    "aspect": {
-    "en": "Ered Luin, also known as the Blue Mountains, is an ancient mountain range separating Lindon from Eriador. Extending 590 miles from the Ice Bay of Forochel down to Orod Elu in the south, the range is formed of grey rock with a bluish tint caused by a high concentration of copper ores. The mountains are riddled with natural caverns, marble and limestone formations, and once held precious metals, though Dwarvish mining has left them depleted of gold except for minor remote veins. Geology consists of marble and limestone with folded sandstone and shale foothills. abundant copper, iron, and tin ores are actively mined by the dwarves (naugrim).",
+    "en": "The southern half of the Blue Mountains where the Gulf of Lhûn cuts the range and the Grey Havens keep their white quays — tall pine-woods older than any living woods in the west, the sheltered valleys of the Nan-i-Naugrim with their fourteen Dwarven hall-fortresses, and the last port of the Elves on the coast. Everything here smells of the Sea, and the ships that leave do not return.",
     "es": null
    },
    "rotation": [
     "The Blue Mountains and green Lindon between them and the Sea — the last piece of drowned Beleriand, split by the Gulf of Lhûn where the water comes far inland.",
+    "Sub-alpine valleys and gorges of the Ered Luin with fourteen Dwarven hall-fortresses, including Merlost over the ruins of Belegost. Firs on rock walls, snowmelt waterfalls and the constant ring of Dwarven picks.",
     "Tall pine-woods and oakwoods on the seaward slopes, older than any other living woods in the west. The range itself is old and worn, its peaks low and blue in the sea-haze.",
+    "Sub-alpine valleys and gorges of the Ered Luin with fourteen Dwarven hall-fortresses from Merlost southward. Firs on rock walls, snowmelt waterfalls audible from a mile and the ring of Dwarven picks carried on the wind.",
     "West of the gulf lie the Grey Havens and the white quays; the ships that leave them do not return. The road to the water is the oldest road still travelled.",
+    "The valleys between the mountain faces are genuinely sheltered — warmer and drier than the exposed ridgelines above, cold enough for good timber and the kind of silence that sits around heavy industry.",
     "Dwarf-halls and elven havens share the land — the mountains hold the mansions of old Nogrod's kin, and the coast keeps the last ports of the Eldar.",
+    "Merlost above the ruins of Belegost: a name that carries the weight of what was lost in the First Age. The new halls are solid and practical and the Dwarves who live in them have their own relationship with that history.",
     "Sea-weather rules here — long grey rains, salt wind, snow that lies long on the high moors but rarely in the sheltered vales.",
-    "Everything in Lindon smells of the Sea; even the mountain streams run with a salt wind behind them, and the sunsets over the water are the last sight of the world."
+    "Short summers when the snowmelt waterfalls are at full volume; long winters when the snow fills the valley-floors and the only warmth is inside the mountain. The Dwarves prefer the inside; the valleys are for moving between.",
+    "Everything in Lindon smells of the Sea; even the mountain streams run with a salt wind behind them, and the sunsets over the water are the last sight of the world.",
+    "Dwarven craftsmen and miners who have organised their entire lives around the mountain. Outsiders pass through on the east-west trade route; the Dwarves observe and occasionally engage."
    ],
    "facts": {
     "land": [
@@ -27691,63 +27339,6 @@
      "supplement_code": "3003 (fan-made)"
     },
     "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:34",
-   "kind": "depiction",
-   "region_ids": [
-    34
-   ],
-   "name": {
-    "en": "Ered Luin Vales",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     34
-    ]
-   },
-   "aspect": {
-    "en": "The Ered Luin Vales encompass the central valleys, river passes, and sub-alpine basins of the Blue Mountains. This region is centered around the Nan-i-Naugrim (Dwarven Vale) and the headwaters of the River Annuduin, where the Dwarves established a complex network of fourteen holds, including Merlost, built on the ruins of ancient Belegost.",
-    "es": null
-   },
-   "rotation": [
-    "Sub-alpine valleys and gorges of the Ered Luin with fourteen Dwarven hall-fortresses, including Merlost over the ruins of Belegost. Firs on rock walls, snowmelt waterfalls and the constant ring of Dwarven picks.",
-    "Sub-alpine valleys and gorges of the Ered Luin with fourteen Dwarven hall-fortresses from Merlost southward. Firs on rock walls, snowmelt waterfalls audible from a mile and the ring of Dwarven picks carried on the wind.",
-    "The valleys between the mountain faces are genuinely sheltered — warmer and drier than the exposed ridgelines above, cold enough for good timber and the kind of silence that sits around heavy industry.",
-    "Merlost above the ruins of Belegost: a name that carries the weight of what was lost in the First Age. The new halls are solid and practical and the Dwarves who live in them have their own relationship with that history.",
-    "Short summers when the snowmelt waterfalls are at full volume; long winters when the snow fills the valley-floors and the only warmth is inside the mountain. The Dwarves prefer the inside; the valleys are for moving between.",
-    "Dwarven craftsmen and miners who have organised their entire lives around the mountain. Outsiders pass through on the east-west trade route; the Dwarves observe and occasionally engage."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Nan-i-Naugrim (Dwarven Vale)",
-      "category": "valley",
-      "biome_hint": "sub-alpine valley with cold rivers and coniferous margins",
-      "description": "The central valley of the Ered Luin, home to fourteen Dwarven holds situated along the headwaters of the River Annuduin."
-     }
-    ],
-    "notes": "The Dwarven Vale serves as a central hub of trade and industry in western Eriador, connecting Elven Lindon with the kingdoms of Men.",
-    "people": {
-     "symbol": "A Hammer surmounted by Three Tongues of Flame",
-     "military": "490 Warriors. 2,100 Warrior Levy.",
-     "population": "7,200 Naugrim.",
-     "description": "The primary population of the vales is Dwarves of Durin's Folk and descendants of Belegost and Nogrod."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Finished goods, iron, tin, copper, lead."
    },
    "payload": {
     "origin": "backfill:regions"
@@ -28833,7 +28424,7 @@
     47
    ],
    "name": {
-    "en": "Ered Luin",
+    "en": "Northern Ered Luin",
     "es": null
    },
    "type": null,
@@ -28846,13 +28437,12 @@
     ]
    },
    "aspect": {
-    "en": "Ered Luin, also known as the Blue Mountains, is an ancient mountain range separating Lindon from Eriador. Extending 590 miles from the Ice Bay of Forochel down to Orod Elu in the south, the range is formed of grey rock with a bluish tint caused by a high concentration of copper ores. The mountains are riddled with natural caverns, marble and limestone formations, and once held precious metals, though Dwarvish mining has left them depleted of gold except for minor remote veins. Geology consists of marble and limestone with folded sandstone and shale foothills. abundant copper, iron, and tin ores are actively mined by the dwarves (naugrim).",
+    "en": "The northern half of the Blue Mountains — the long high spine running toward the Ice Bay of Forochel, pine-wooded on the seaward slopes, bare and snowbound on the high moors. Sea-weather rules: long grey rains, salt wind, snow that lies long. The range is old and worn, and the Dwarf-halls of its southern valleys feel far away up here.",
     "es": null
    },
    "rotation": [
     "The Blue Mountains and green Lindon between them and the Sea — the last piece of drowned Beleriand, split by the Gulf of Lhûn where the water comes far inland.",
     "Tall pine-woods and oakwoods on the seaward slopes, older than any other living woods in the west. The range itself is old and worn, its peaks low and blue in the sea-haze.",
-    "West of the gulf lie the Grey Havens and the white quays; the ships that leave them do not return. The road to the water is the oldest road still travelled.",
     "Dwarf-halls and elven havens share the land — the mountains hold the mansions of old Nogrod's kin, and the coast keeps the last ports of the Eldar.",
     "Sea-weather rules here — long grey rains, salt wind, snow that lies long on the high moors but rarely in the sheltered vales.",
     "Everything in Lindon smells of the Sea; even the mountain streams run with a salt wind behind them, and the sunsets over the water are the last sight of the world."
@@ -30999,93 +30589,6 @@
      "id": "heat",
      "phrases": [
       "Heat rules the plateau — the air is a kiln-breath through the fumes, the stone burns the foot, and the only water is warm and bitter."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:75",
-   "intensity": 2,
-   "kind": "depiction",
-   "region_ids": [
-    75
-   ],
-   "name": {
-    "en": "Forithilien",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     75
-    ]
-   },
-   "aspect": {
-    "en": "Forithilien, or North Ithilien, is the northern part of Gondor’s eastern Anduin province between the Great River and the Ephel Dúath, stretching from the Dead Marshes and Nindalf southward to the valley of the Ithilduin (later Morgulduin). It is the section of Ithilien most clearly shown in The Lord of the Rings, where Frodo, Sam and Gollum travel towards Cirith Ungol and where Faramir’s rangers maintain secret refuges like Henneth Annûn. In Gondor’s strength it is famed as a fair, fertile land of climbing woods, swift streams and rich gardens; by the late Third Age it is largely depopulated and serves as a hidden war-ground between Gondor’s rangers and the forces moving out of Mordor.",
-    "es": null
-   },
-   "rotation": [
-    "Northern Ithilien at the edge of the Shadow — the Morgul Vale cuts the hills, its stream polluted and its air oppressive, and the dead city stands at its mouth.",
-    "The land was once the garden of Gondor; now the pale luminous meadows of the vale steam with deadly vapour, and the water sounds cold and cruel in the dark.",
-    "The wraith-road and the Harad Road meet at the Cross-roads; a broken statue of a king sits crowned with white flowers, a small defiance of green in the grey land.",
-    "Sheer stairs climb the vale's western wall — the Straight and the Winding Stairs, cut between rock faces and riddled with the crevices of forgotten winters.",
-    "The woods grow paler and more silent as the vale nears; beyond the eastern rim the sky is stained red, and it is hard to tell dawn from the fires of Mordor.",
-    "Rangers still move in the northern hills, and the green things of Ithilien fight a slow war against the valley's poison — a fair land in the Shadow's hand, but not yet dead."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "North Ithilien wooded hill-belt",
-      "category": "foothills",
-      "biome_hint": "warm-temperate wooded hills with mixed broadleaf and conifer trees, many herbs and flowers, and frequent small streams",
-      "description": "The main band of climbing woods and hills between the Anduin valley floor and the lower slopes of the Ephel Dúath, forming the landscape through which Frodo, Sam and Gollum travel and where most of Faramir’s ranger activity occurs.[web:221][web:226]"
-     },
-     {
-      "name": "Ravines and waterfall basins (Henneth Annûn-type sites)",
-      "category": "ravines",
-      "biome_hint": "cool, moist microclimates with shade-tolerant plants, mosses and ferns within an otherwise warm region",
-      "description": "Steep-sided ravines and cliff basins where swift streams drop from the slopes into sheltered bowls; these host waterfalls like Henneth Annûn and provide ideal locations for hidden refuges, with dense vegetation and complex microclimates.[web:221][web:226]"
-     },
-     {
-      "name": "Anduin-margin terraces and clearings",
-      "category": "river-terraces",
-      "biome_hint": "fertile, well-watered ground with a mix of wild herbs, former garden species and meadow plants",
-      "description": "Terraces and clearings along the westward edge of North Ithilien overlooking or near the Anduin, where earlier Gondorian settlement had fields, gardens and small harbours, now mostly overgrown but still forming more open, fertile patches within the general woodland.[web:221][web:224]"
-     }
-    ],
-    "notes": "For your map and biome system, treat Forithilien as Tolkien’s primary Ithilien zone: a north-central, warm-temperate Anduin–Ephel Dúath belt with exceptional plant richness, many small streams and ravines, and a human geography dominated in the late Third Age by rangers and war traffic rather than settled towns.[web:221][web:224][web:225][web:226][web:228]",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "In Forithilien’s late Third Age state, permanent civilian settlement has largely withdrawn across the Anduin, but its land still bears the imprint of Gondor’s earlier occupation and its present use as a hidden war-front. The primary human presence is Faramir’s rangers, operating from secret refuges among the woods and cliffs, with enemy movements from Mordor crossing the region along roads and tracks."
-    },
-    "source": {
-     "supplement": "Tolkien (LotR) with Ithilien / Gondor regional material",
-     "supplement_code": "LOTRO / Ithilien notes"
-    },
-    "products": null
-   },
-   "variants": [
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Northern Ithilien in winter is a pale country at the edge of the Shadow — frost on the broken towers, ice in the Morgul's steam, and the red sky beyond the pass."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "A cold that is not all of winter hangs about the Vale; it breathes off the poisoned stream and climbs the stairs on silent feet."
      ]
     }
    ],
