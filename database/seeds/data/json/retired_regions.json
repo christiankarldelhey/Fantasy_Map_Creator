@@ -54,9 +54,40 @@
       "name": "En Udanoriath",
       "surviving_name": "Rammas Formen",
       "merge": "batch-2"
+    },
+    "42": {
+      "surviving": 81,
+      "name": "En Egladil",
+      "surviving_name": "Lone-lands",
+      "merge": "batch-2"
+    },
+    "59": {
+      "surviving": 81,
+      "name": "South Downs",
+      "surviving_name": "Lone-lands",
+      "merge": "batch-2"
+    },
+    "36": {
+      "surviving": 35,
+      "name": "Ronen-in-Anduin",
+      "surviving_name": "Northern Anduin",
+      "merge": "batch-2"
+    },
+    "69": {
+      "surviving": 45,
+      "name": "Wilderness of Arnor",
+      "surviving_name": "Coldfells",
+      "merge": "batch-2"
+    },
+    "71": {
+      "surviving": 39,
+      "name": "Moria",
+      "surviving_name": "Central Misty Mountains",
+      "merge": "batch-2"
     }
   },
   "renamed": {
-    "Ettenmoors": "Trollshaws"
+    "Ettenmoors": "Trollshaws",
+    "Central Anduin": "Northern Anduin"
   }
 }

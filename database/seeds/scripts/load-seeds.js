@@ -474,6 +474,7 @@ async function seedGeoJson({ label, file, table, getParams }) {
 // Encounter matrix entries are keyed by region NAME. Merging/renaming a
 // region means folding one name into another with max-level dedupe.
 async function mergeEncounterName(oldName, newName) {
+  if (oldName === newName) return 0; // self-merge would delete the entries
   const { rows: entRows } = await pool.query(
     `SELECT id, probability_by_region FROM entities WHERE probability_by_region::text LIKE $1`,
     [`%"${oldName}"%`]

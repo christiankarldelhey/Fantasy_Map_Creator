@@ -17,7 +17,7 @@ legs:
   - kind: presence
     from: '3017-06-01'
     to: '3018-12-31'
-    region: Wilderness of Arnor
+    region: Coldfells
     level: 3
     road_bias: { off_road: 1, road_major: -1 }
     visibility: signs
