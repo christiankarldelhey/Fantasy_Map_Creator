@@ -22,8 +22,7 @@ DATA = BASE / 'data'
 
 # (surviving_id, surviving_name, [(retired_id, retired_name), ...])
 MERGES = [
-    (18, 'Ithilien', [(75, 'Forithilien')]),
-    (27, 'Southern Ered Luin', [(34, 'Ered Luin Vales')]),
+    (25, 'Dale', [(10, 'Esgaroth')]),
 ]
 
 
