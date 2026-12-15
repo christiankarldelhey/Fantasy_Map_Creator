@@ -1,147 +1,6 @@
 {
  "records": [
   {
-   "id": "dep:biome:10:forest",
-   "kind": "depiction",
-   "region_ids": [
-    10
-   ],
-   "name": {
-    "en": "forest of Esgaroth",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Wooded shores ring the Long Lake — pine on the steep mountain flanks and willow on the wet margins; the trees of Mirkwood's eaves come down to the water's edge."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Snow lies on the pines above the lake and the shores are rimmed with ice; the Long Lake is grey steel under white hills."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain mists the pines and raises the lake; the southern arms spread over their margins and the marsh-paths drown under brown water."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Esgaroth",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:10:road",
-   "kind": "depiction",
-   "region_ids": [
-    10
-   ],
-   "name": {
-    "en": "road of Esgaroth",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The ways of Esgaroth are waterways — the channels between the lake's long arms and the current of the Forest River, spanned by the wooden streets and piers of Lake-town."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The channels skin with ice at the lake's edge; the town's lanterns reflect on black water and the wooden ways creak and sway in the cold."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain beats on the lake and the wooden town; the channels blur, the lanterns halo in the wet, and the water rises around the piles."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Esgaroth",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:10:trail",
-   "kind": "depiction",
-   "region_ids": [
-    10
-   ],
-   "name": {
-    "en": "trail of Esgaroth",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "On land, marshy paths skirt the lake's southern arms; on the water the ways are marked by piles and lanterns between the hidden channels."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The marsh-paths are frozen mud; the reeds are dead and white, and the lake-wind comes across the open water like a blade."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Esgaroth",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:11:forest",
    "kind": "depiction",
    "region_ids": [
@@ -21995,7 +21854,7 @@
    "id": "dep:loc:578",
    "kind": "depiction",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "Esgaroth",
@@ -25181,138 +25040,6 @@
    }
   },
   {
-   "id": "dep:reg:10",
-   "intensity": 2,
-   "kind": "depiction",
-   "region_ids": [
-    10
-   ],
-   "name": {
-    "en": "Esgaroth",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     10
-    ]
-   },
-   "aspect": {
-    "en": "Northern Mirkwood is the northern half of the great forest once known as Greenwood the Great, stretching between the Anduin, the Grey Mountains, the Withered Heath and the upper River Running, and including Thranduil’s woodland realm, the Long Lake, the Lonely Mountain and the Iron Hills.",
-    "es": null
-   },
-   "rotation": [
-    "Lake-town on the Long Lake — a wooden town on piles over the water, reached by a great bridge, where the trade of the Woodland Realm comes down the Forest River in barrels.",
-    "The lake stretches long between the mountains and the wood; its southern arms end in marsh and winding channels where the river gathers itself and plunges over cascades.",
-    "The ways are waterways — boats and barges where other towns have carts, and lantern-lit piers instead of streets. The town's life is the lake's life.",
-    "Cold winds and falling leaves mark the autumn; in winter the margins freeze and the wooden ways creak over black water. The lake remembers the Dragon's wrath and the Master's fall.",
-    "Mountain on the north horizon — the Lonely Mountain fills the sky beyond the lake-head, and all roads of the eye run to it.",
-    "A grey, wet, busy place — fish-fires and woodsmoke on the water, gulls crying round the barrels, and the mountains reflected broken in the ripples."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Northern Mirkwood proper",
-      "category": "region",
-      "biome_hint": "large temperate conifer–broadleaf forest with hills, marshes and river-valleys",
-      "description": "The northern half of Mirkwood, north of the Men-i-Naugrim and between the Anduin, the Grey Mountains, the Withered Heath and the upper River Running, including Thranduil’s realm and vast tracts of deep forest."
-     },
-     {
-      "name": "Ered Mithrin (Grey Mountains)",
-      "category": "mountain-range",
-      "biome_hint": "cold temperate to subarctic mountains with rock, snow and conifer bands",
-      "description": "A long, jagged range north of Mirkwood with peaks over 6000 feet, snowfields in winter and numerous lairs of dragons, Great Eagles, giants and hardy mountain folk."
-     },
-     {
-      "name": "Withered Heath",
-      "category": "upland",
-      "biome_hint": "cold, rocky heath with sparse vegetation and dragon-haunted cliffs",
-      "description": "The desolate, frost-scarred upland east of the Grey Mountains and north of Erebor that has long served as the breeding ground and hunting territory of dragons."
-     },
-     {
-      "name": "Long Lake",
-      "category": "lake",
-      "biome_hint": "cold temperate lake with marshy margins and nearby low hills",
-      "description": "A long, narrow lake east of Mirkwood, essentially a glacial trench filled to the brim by the Forest River, feeding the River Running and supporting Lake-town and its trade."
-     },
-     {
-      "name": "Forest River (Taurduin)",
-      "category": "river",
-      "biome_hint": "mountain-fed river with gorges, marshes and mixed forest banks",
-      "description": "River flowing from the Grey Mountains through the northern forest into Long Lake, cutting gorges with stone cliffs and shingle banks and forming the Long Marshes near its mouth."
-     },
-     {
-      "name": "Anduin (upper course)",
-      "category": "river",
-      "biome_hint": "large temperate river with floodplains, bluffs and mixed woodland",
-      "description": "The upper Anduin flowing south along the western edge of Mirkwood, defining the forest’s western boundary and offering fertile vales for Northmen and Beijabar."
-     },
-     {
-      "name": "Long Marshes",
-      "category": "wetland",
-      "biome_hint": "cool-temperate marsh with reeds, shallow pools and islets",
-      "description": "Expansive marshlands of brackish pools and islets along the lower Forest River near Long Lake, teeming with insects, birds, amphibians and small mammals."
-     },
-     {
-      "name": "Mountains of Mirkwood",
-      "category": "mountain-range",
-      "biome_hint": "low to mid-elevation karst hills with forested slopes and caves",
-      "description": "Lower, older limestone mountains within the forest that extend to its eastern edge, riddled with caverns ideal for caches, lairs and hidden strongholds."
-     },
-     {
-      "name": "Rhovanion plains (northern fringe)",
-      "category": "plain",
-      "biome_hint": "cool temperate steppe and farmland with scattered groves",
-      "description": "The open grasslands and gentle hills east of the forest and south of the Iron Hills, used by Northmen as grazing land and farmland."
-     }
-    ],
-    "notes": "This object treats Northern Mirkwood as the combined forest, mountain and river system north of the Men-i-Naugrim in T.A. 1640, including Thranduil’s woodland realm, the Grey Mountains, Long Lake, Erebor’s immediate environs and the Iron Hills; specific cities such as Lake-town and Dale can be modeled as separate site objects.",
-    "people": {
-     "symbol": "Dark Green Beech Leaf on a Grass Green Field",
-     "military": "1,900 Elite Warriors and Rangers. 2,100 Warriors. 200 Raft-elf Warriors.",
-     "population": "224 Sinda Elves; 38,000 Silvan Elves.",
-     "description": "Northern Mirkwood in T.A. 1640 is a sparsely civilized frontier containing Thranduil’s Wood-elves, Dwarves of the Iron Hills and Erebor, multiple Northmen cultures in valleys and plains, and scattered Beijabar and other folk in the hills, all living under the growing long-range shadow of Dol Guldur and the aftermath of the Great Plague."
-    },
-    "source": {
-     "supplement": "Northern Mirkwood – The Wood-Elves Realm",
-     "supplement_code": null
-    },
-    "products": "Silk, timber, jewelry, herbs, fruit."
-   },
-   "variants": [
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Esgaroth under winter is a grey lake in a white land — black water, white shores, and the wooden town huddled on its piles in the ice-wind."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain on the Long Lake is a grey hammering on water and wood; the lake rises, the piers stream, and the mountains are ghosts."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold comes off the lake and into the bones; the wooden ways are slick with ice and the water is the colour of old iron."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:11",
    "intensity": 1,
    "kind": "depiction",
@@ -26487,16 +26214,22 @@
     ]
    },
    "aspect": {
-    "en": "The Grey Mountains (Ered Mithrin) form a long, cold northern range between Mirkwood and the Forodwaith, with abrupt cliffs above the Wilderland, gentler northern slopes fading into tundra and the Talath Oiohelka, and the dragon-haunted basin of the Withered Heath between the eastern forks of the range.",
+    "en": "Dale, the barding realm, is one kingdom in two pieces of water and stone: the walled town in the green valley under Erebor, rebuilt where the dragon's desolation once lay grey for miles, and Lake-town on its piles over the Long Lake, where the trade of the north comes down the Forest River and the Mountain fills the sky beyond the lake-head. Men of Dale and dwarves of the Mountain share the valley; the ways of the lake are waterways. Between them the land that was burned bare is creeping back to green, year by year, and the memory of the fire is a grey line in the stone.",
     "es": null
    },
    "rotation": [
     "The valley of the Lonely Mountain — green fields and a walled town rebuilt where a dragon's desolation once lay grey for miles. Erebor's peak stands over all, and the River Running comes down beside the gate.",
+    "Lake-town on the Long Lake — a wooden town on piles over the water, reached by a great bridge, where the trade of the Woodland Realm comes down the Forest River in barrels.",
     "Young pine and rowan clothe the slopes where the old burning was; the scars in the rock are still visible above the new green. Ravens keep their watch on Ravenhill as they did when the Mountain was a kingdom.",
+    "The lake stretches long between the mountains and the wood; its southern arms end in marsh and winding channels where the river gathers itself and plunges over cascades.",
     "The road to the Front Gate runs beside the river under the Mountain's shadow; below, the valley opens to the plain where the grey ruins of the old town were a warning for an age.",
+    "The ways are waterways — boats and barges where other towns have carts, and lantern-lit piers instead of streets. The town's life is the lake's life.",
     "A mountain valley of sharp seasons — deep snow in winter, green flood of growth in spring, and the cold shade of the peak even at midsummer.",
+    "Cold winds and falling leaves mark the autumn; in winter the margins freeze and the wooden ways creak over black water. The lake remembers the Dragon's wrath and the Master's fall.",
     "Men of Dale and dwarves of the Mountain share the valley; the sound of hammers comes up from the forges under the hill, and the town prospers again under the King under the Mountain.",
-    "South and west the land was once burned bare; now the woods creep back year by year, and the memory of the fire is a grey line in the stone."
+    "Mountain on the north horizon — the Lonely Mountain fills the sky beyond the lake-head, and all roads of the eye run to it.",
+    "South and west the land was once burned bare; now the woods creep back year by year, and the memory of the fire is a grey line in the stone.",
+    "A grey, wet, busy place — fish-fires and woodsmoke on the water, gulls crying round the barrels, and the mountains reflected broken in the ripples."
    ],
    "facts": {
     "land": [
@@ -26559,18 +26292,13 @@
    "variants": [
     {
      "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
      "phrases": [
-      "Dale under winter is a white valley beneath a white Mountain; the river runs dark between ice-rimmed banks, and the old desolation is buried clean."
+      "Dale under winter is a white valley beneath a white Mountain; the river runs dark between ice-rimmed banks, and the old desolation is buried clean.",
+      "Esgaroth under winter is a grey lake in a white land — black water, white shores, and the wooden town huddled on its piles in the ice-wind."
      ]
     },
     {
      "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
      "phrases": [
       "Snow on Dale hides the old scars; the valley is a white sea around the grey island of the Mountain, and the raven-call is the only sound."
      ]
@@ -26578,7 +26306,14 @@
     {
      "id": "cold",
      "phrases": [
-      "The cold of Dale is the Mountain's breath — it comes down off the high snows and pools in the valley, and the raven-guards huddle on their ridge."
+      "The cold of Dale is the Mountain's breath — it comes down off the high snows and pools in the valley, and the raven-guards huddle on their ridge.",
+      "The cold comes off the lake and into the bones; the wooden ways are slick with ice and the water is the colour of old iron."
+     ]
+    },
+    {
+     "id": "rain",
+     "phrases": [
+      "Rain on the Long Lake is a grey hammering on water and wood; the lake rises, the piers stream, and the mountains are ghosts."
      ]
     }
    ],

@@ -96,6 +96,12 @@
       "name": "Ered Luin Vales",
       "surviving_name": "Southern Ered Luin",
       "merge": "batch-2"
+    },
+    "10": {
+      "surviving": 25,
+      "name": "Esgaroth",
+      "surviving_name": "Dale",
+      "merge": "batch-2"
     }
   },
   "renamed": {

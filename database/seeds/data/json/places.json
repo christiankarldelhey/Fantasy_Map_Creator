@@ -22087,8 +22087,7 @@
    "id": "ER-A1",
    "kind": "ambient",
    "region_ids": [
-    25,
-    10
+    25
    ],
    "name": {
     "en": "What got better",
@@ -22131,8 +22130,7 @@
    "id": "ER-A2",
    "kind": "ambient",
    "region_ids": [
-    25,
-    10
+    25
    ],
    "name": {
     "en": "The dragon",
@@ -22175,8 +22173,7 @@
    "id": "ER-A3",
    "kind": "ambient",
    "region_ids": [
-    25,
-    10
+    25
    ],
    "name": {
     "en": "The ravens",
@@ -22658,7 +22655,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "Esgaroth",
@@ -22739,7 +22736,7 @@
    "intensity": 3,
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The old piles",
@@ -22792,7 +22789,7 @@
    "id": "ER-11",
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The barrel boom",
@@ -22862,7 +22859,7 @@
    "id": "ER-12",
    "kind": "ambient",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The lake",
@@ -22917,7 +22914,7 @@
    "id": "ER-13",
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The stake landing",
@@ -22982,7 +22979,7 @@
    "id": "ER-14",
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The eel mound",
@@ -23039,7 +23036,7 @@
    "id": "ER-15",
    "kind": "place",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "The barrel bend",
@@ -43599,7 +43596,7 @@
    "id": "ES-00",
    "kind": "ambient",
    "region_ids": [
-    10
+    25
    ],
    "name": {
     "en": "Entering Esgaroth",
