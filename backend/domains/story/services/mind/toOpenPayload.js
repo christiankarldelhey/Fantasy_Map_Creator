@@ -12,7 +12,6 @@
 // ============================================================================
 
 import { toEvents } from './toEvents.js';
-import { buildWorldNotes } from '../naturalLanguage/worldNotes.js';
 
 const pick = (obj, keys) =>
   Object.fromEntries(keys.filter((k) => obj?.[k] !== undefined).map((k) => [k, obj[k]]));
@@ -70,48 +69,6 @@ function slimEncounter(e) {
   };
 }
 
-function slimDay(d) {
-  return {
-    date: d.date ?? null,
-    day_number: d.day_number ?? null,
-    is_last_day: d.is_last_day ?? null,
-    distance_km: d.distance_km ?? null,
-    walking_hours: d.walking_hours ?? null,
-    road_types: d.road_types ?? {},
-    regions: (d.regions || []).map((r) =>
-      pick(r, ['id', 'name', 'cultural_family', 'description', 'description_summary'])
-    ),
-    terrain_phrases: d.terrain_phrases ?? {},
-    biomes: (d.biomes || []).map((b) =>
-      pick(b, ['type', 'hour_float', 'fraction', 'total_area_km2'])
-    ),
-    locations: (d.locations || []).map((l) =>
-      pick(l, ['id', 'name', 'type', 'region', 'region_id', 'aspect', 'aspect_es', 'presence', 'presence_es', 'population', 'inhabitants', 'cultural_family', 'hour', 'hour_float', 'distance_km', 'size_radius_km', 'influence_radius_km', 'sighted', 'sighted_hour_float', 'sighted_hour', 'sighted_direction', 'visited', 'title', 'indoor', 'entered', 'hostile', 'told'])
-    ),
-    lodging: d.lodging
-      ? pick(d.lodging, ['paid', 'cost', 'coinsAfter', 'sheltered', 'turnedAway', 'charity', 'charityCheck', 'place'])
-      : null,
-    water_crossings: (d.water_crossings || []).map((w) =>
-      pick(w, ['name', 'type', 'aspect', 'crossing_type', 'hour_float'])
-    ),
-    climate: (d.climate || []).map(slimClimate).filter(Boolean),
-    nighttime_climate: (d.nighttime_climate || []).map(slimClimate).filter(Boolean),
-    moon_phase: d.moon_phase ? pick(d.moon_phase, ['phase', 'age_days', 'illumination']) : null,
-    // The day's solar anchors ({sunrise, sunset} in clock hours) — the
-    // engine's clock phrases move with the season, never digits.
-    daylight: d.daylight ?? null,
-    encounters: (d.encounters || []).map(slimEncounter),
-    meals: (d.meals || []).map((m) => pick(m, ['slot', 'food', 'drink'])),
-    overnight_location: d.overnight_location ?? null,
-    overnight_interaction: d.overnight_interaction ?? null,
-    // ADR-0016: on the episode wire `ambient` is absent — resolved
-    // situations ride events[] as 'ambience' events (toEvents.ambienceEvents).
-    // The STATELESS payload keeps it: without events[], buildWorldNotes
-    // needs the resolved items to lay them into `ambience` per phase.
-    ambient: d.ambient ?? null,
-    elevation_profile: d.elevation_profile ?? null,
-  };
-}
 
 // Detectors declare snake_case fields (detectors.py: 'days_without_food',
 // 'distance_km', ...); the host reports some of them camelCase. The
@@ -175,47 +132,3 @@ export function toOpenPayload({
   };
 }
 
-/**
- * Build the stateless /narrate-day body (NarrateDayRequest, camelCase).
- * A narrator without a mind has no Memory to consult — it needs the
- * resolved day itself plus explicit continuity. Its contract is its own;
- * nothing of the episode wire shapes it.
- */
-export function toNarrateDayBody({
-  day,
-  trip,
-  character,
-  language = 'english',
-  characterState = null,
-  equipmentState = null,
-  fate = null,
-  previousDay = null,
-  recentDayClimates = [],
-}) {
-  const daySlim = slimDay(day);
-  // World voice (issue #52): the stateless prompt has no events to read,
-  // so the whole verbalized day rides here.
-  daySlim.world_notes = buildWorldNotes({
-    day: daySlim,
-    tripName: trip.name ?? null,
-    characterName: character.name ?? 'The traveller',
-    characterState,
-    equipmentState,
-    fate,
-    previousDay,
-    recentDayClimates,
-    rng: typeof day.rng === 'function' ? day.rng : Math.random,
-  });
-  return {
-    day: daySlim,
-    trip: { name: trip.name ?? null },
-    character: slimCharacter(character),
-    language,
-    characterState,
-    equipmentState,
-    fate,
-    previousDay,
-    recentDayClimates,
-    world_notes: daySlim.world_notes,
-  };
-}

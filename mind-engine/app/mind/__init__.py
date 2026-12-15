@@ -1,7 +1,7 @@
 # ============================================================================
 # Mind Engine — character interiority layer
 # ----------------------------------------------------------------------------
-# Owns the open/narrate/close episode lifecycle, perception, memory, beliefs
-# and mood. Sits beside the stateless Narrator pipeline (/narrate-day), which
-# stays untouched until A9 integrates the two.
+# Owns the episode lifecycle — open, scene narration, close — plus
+# perception, memory, beliefs and mood. Scenes are the only way a day is
+# told (ADR-0023); the stateless batch narrator is gone (#224).
 # ============================================================================

@@ -7,13 +7,33 @@
 # happened, clock hours spoken as natural time, weather told once and only
 # re-told when it changes, and the overnight stated where the day opens.
 # ============================================================================
-from app.prompt.builder import build_day_prompt
+from app.prompt.builder import build_day_beats
+from app.prompt.scenes import build_scene_prompt
 
 
 def _prompt(**kwargs):
+    # The day told in one scene (#224): the skeleton these tests pin is
+    # the same one the batch assembled — build_day_beats is shared.
     kwargs.setdefault('day', {'day_number': 4, 'date': '1950-10-08'})
     kwargs.setdefault('character', {'name': 'Aranath'})
-    return build_day_prompt(**kwargs)['user']
+    day = kwargs.pop('day')
+    character = kwargs.pop('character')
+    events = kwargs.pop('events', [])
+    memory_beats = kwargs.pop('memory_beats', None)
+    skeleton = build_day_beats(
+        day, events=events, memory_beats=memory_beats or [],
+        is_terminal=kwargs.pop('is_terminal', False),
+        previous_rest=kwargs.pop('previous_rest', None),
+        world_notes=kwargs.pop('world_notes', None))
+    return build_scene_prompt(
+        beats=skeleton['beats'], character=character,
+        trip=kwargs.pop('trip', {}),
+        mind_block=kwargs.pop('mind_block', ''),
+        daylight=day.get('daylight'),
+        day_number=day.get('day_number'),
+        is_first=True, is_last=True,
+        **kwargs,
+    )['user']
 
 
 def test_one_chronological_skeleton_no_phase_banners():
@@ -21,7 +41,7 @@ def test_one_chronological_skeleton_no_phase_banners():
         {'type': 'land', 'when': {'phase': 'morning', 'hour': 9.0},
          'data': {'subtype': 'place', 'reading': 'a village: sighted far off'}},
     ])
-    assert '=== TODAY ===' in user
+    assert '=== THIS STRETCH ===' in user
     assert '=== MORNING ===' not in user
     assert '=== AFTERNOON ===' not in user
     assert 'NIGHT AT CAMP' not in user
@@ -649,7 +669,7 @@ def test_the_chapters_rules_close_the_prompt_under_their_title():
          'data': {'reading': 'bread and cheese'}},
     ])
     assert "=== THE CHAPTER'S RULES ===" in user
-    assert user.index('=== TODAY ===') < user.index(
+    assert user.index('=== THIS STRETCH ===') < user.index(
         "=== THE CHAPTER'S RULES ===")
     assert 'no one is met' in user
 

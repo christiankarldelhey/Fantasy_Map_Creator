@@ -178,11 +178,12 @@ steps:
   - {fn: body_projection,         term: Detector,   reads: [Detector],               writes: [Condition]}
   - {fn: project_body,            term: Detector,   reads: [Condition],              writes: [Condition]}
   - {fn: derive_feeling,          term: Feeling,    reads: [Mood],                   writes: [Feeling]}
-  - {fn: narrate_day,             term: Inner language, reads: [Event, Lens, Fate],  writes: ['Inner language']}
+  - {fn: narrate_scene,           term: Inner language, reads: [Event, Lens, Fate],  writes: ['Inner language']}
 
 # Public app.mind functions called from route handlers that are plumbing,
 # not steps. Adding a name here is a decision too — the skill proposes it.
 internal:
+  - step                     # the @step decorator itself — annotation machinery
   - effective_character      # card merge: stored card beats wire card
   - link_evoked              # joins evoked ids onto perceived items
   - need_snapshot            # need rows → wire dicts

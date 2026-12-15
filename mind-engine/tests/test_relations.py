@@ -471,9 +471,9 @@ def test_the_standing_self_speaks_in_scene(client, monkeypatch):
     """A mind that has met orcs carries them — and the fear SPEAKS where
     the world touches it: the narrated prompt's afternoon block carries
     the disposition, the lens header does not. Nothing floats."""
-    import app.narrate_day as narrate_module
+    import app.mind.routes as routes_module
     monkeypatch.setattr(
-        narrate_module, 'generate_narrative',
+        routes_module, 'generate_narrative',
         lambda *a, **k: {
             'text': 'narrated', 'ia_provider': 'test',
             'temperature': 0.7, 'frequency_penalty': 0.0,
@@ -502,7 +502,11 @@ def test_the_standing_self_speaks_in_scene(client, monkeypatch):
     })
     assert r.status_code == 200, r.text
     ep_id = r.json()['episode_id']
-    r = client.post(f"/episodes/{ep_id}/narrate", json={})
+    n_events = len(client.get(f'/episodes/{ep_id}').json().get('events') or [])
+    r = client.post(f"/episodes/{ep_id}/narrate-scene", json={
+        'event_indices': list(range(n_events)),
+        'is_first': True, 'is_last': True,
+    })
     assert r.status_code == 200, r.text
     user = r.json()['prompt']['user']
     assert 'What the world has made of them' not in user

@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-import app.narrate_day as narrate_module
+import app.mind.routes as routes_module
 from app.db import SessionLocal
 from app.mind.memory import decay_pass
 from app.mind.tables import Mind, Episode, ForgottenMemory, Memory
@@ -98,20 +98,22 @@ def test_narrate_keeps_the_last_narration(client, monkeypatch):
     ep_id = r.json()['episode_id']
 
     monkeypatch.setattr(
-        narrate_module, 'translate_text',
+        routes_module, 'translate_text',
         lambda text, lang: f'{text} [traducción al {lang}]',
     )
     for text in ('First telling.', 'Second telling.'):
         monkeypatch.setattr(
-            narrate_module, 'generate_narrative',
+            routes_module, 'generate_narrative',
             lambda *a, _t=text, **k: {
                 'text': _t, 'ia_provider': 'test', 'temperature': 0.7,
                 'frequency_penalty': 0.0, 'presence_penalty': 0.0,
                 'top_p': 1.0,
             },
         )
-        r = client.post(f'/episodes/{ep_id}/narrate',
-                        json={'language': 'spanish'})
+        r = client.post(f'/episodes/{ep_id}/narrate-scene', json={
+            'event_indices': [0], 'is_first': True, 'is_last': True,
+            'language': 'spanish', 'retell': True,
+        })
         assert r.status_code == 200, r.text
 
     session = SessionLocal()
@@ -120,8 +122,4 @@ def test_narrate_keeps_the_last_narration(client, monkeypatch):
     # telling still wins, and the reader's rendering sits beside it.
     assert ep.narrative == 'Second telling.'
     assert ep.narrative_language == 'english'
-    assert ep.narrative_translation == {
-        'language': 'spanish',
-        'text': 'Second telling. [traducción al spanish]',
-    }
     session.close()

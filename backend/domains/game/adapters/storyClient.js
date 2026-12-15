@@ -18,7 +18,6 @@ export {
   loadPreviousDay,
   loadRecentDayClimates,
 } from '../../story/services/narrator/tripHistory.js';
-export { narrateDay } from '../../story/services/narrator/narrateDay.js';
 export {
   closeEpisode,
   resetMind,

@@ -9,8 +9,8 @@ sequenceDiagram
     H->>M: POST /episodes (OpenEpisodeRequest)
     M->>DB: episode row + perceive + evoke + needs + mood + brief + lens
     M-->>H: {episode_id}
-    H->>M: POST /episodes/{id}/narrate
-    M-->>H: prompt + generation + perceived_day + mood + lens_block
+    H->>M: POST /episodes/{id}/narrate-scene (one per stretch, in order)
+    M-->>H: scene_text + narrative_so_far (the chapter assembles)
     H->>M: POST /episodes/{id}/close {outcome}
     M->>DB: encode → patterns → decay → beliefs fade → regress → relations decay → reflect?
     M-->>H: CloseEpisodeResponse (counts + reflection)

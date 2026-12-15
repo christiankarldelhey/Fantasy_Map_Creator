@@ -15,7 +15,7 @@
 import pool from '../db.js';
 import { resolveEncounter } from '../domains/game/services/world/interactionResolver.js';
 import { resolveDayChoices } from '../domains/game/services/world/interactionEngine.js';
-import { openEpisode, narrateEpisode } from '../domains/story/services/mind/mindClient.js';
+import { openEpisode, narrateScene } from '../domains/story/services/mind/mindClient.js';
 import { toOpenPayload } from '../domains/story/services/mind/toOpenPayload.js';
 
 const characterId = process.argv.find((a) => a.startsWith('--mind='))?.slice(7) ?? 'demo-celebrian-cdc527';
@@ -92,11 +92,15 @@ if (process.argv.includes('--narrate')) {
   const opened = await openEpisode(body);
   const episodeId = opened?.response?.episode_id;
   console.log('\n=== episode opened:', episodeId, '===');
-  const lang = process.argv.includes('--en') ? 'en' : 'es';
-  const narration = await narrateEpisode(episodeId, lang);
+  // Scenes are the only telling (#224): the whole day in one stretch.
+  const lang = process.argv.includes('--en') ? 'english' : 'spanish';
+  const narration = await narrateScene(episodeId, {
+    event_indices: (body.events ?? []).map((_, i) => i),
+    is_first: true, is_last: true, language: lang,
+  });
   console.log('\n=== NARRATION ===');
   console.log('response keys:', Object.keys(narration ?? {}));
-  const gen = narration?.generation ?? narration?.narrative ?? narration;
+  const gen = narration?.scene_text ?? narration?.generation ?? narration?.narrative ?? narration;
   console.log(typeof gen === 'string' ? gen : JSON.stringify(gen, null, 1).slice(0, 6000));
   if (narration?.prompt) {
     const fs = await import('fs');

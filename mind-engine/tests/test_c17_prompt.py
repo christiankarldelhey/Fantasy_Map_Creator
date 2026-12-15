@@ -10,9 +10,21 @@
 from types import SimpleNamespace
 
 from app.mind.lens import brief_beats, render_lens
-from app.prompt.builder import build_day_prompt
+from app.prompt.builder import build_day_beats
+from app.prompt.scenes import build_scene_prompt
 from app.prompt.sections.character import (
     mind_today_section, narrator_lens_section)
+
+
+def _whole_day_user(day, character, events=None, mind_block=''):
+    """The day told in one scene (#224): same skeleton and sections the
+    batch assembled, cut as a single stretch."""
+    skeleton = build_day_beats(day, events=events or [])
+    return build_scene_prompt(
+        beats=skeleton['beats'], character=character, trip={},
+        mind_block=mind_block, day_number=day.get('day_number'),
+        is_first=True, is_last=True,
+    )
 
 
 def _memory(desc):
@@ -51,9 +63,9 @@ def test_lens_section_empty_without_personality():
 
 
 def test_prompt_has_no_anti_repetition_context():
-    prompt = build_day_prompt(
-        day={'day_number': 5, 'date': '1950-01-19'},
-        character={'name': 'Aranath'},
+    prompt = _whole_day_user(
+        {'day_number': 5, 'date': '1950-01-19'},
+        {'name': 'Aranath'},
     )
     user = prompt['user']
     assert 'AVOID THESE PHRASES' not in user
@@ -62,14 +74,14 @@ def test_prompt_has_no_anti_repetition_context():
 
 
 def test_prompt_places_mind_state_in_user_before_the_road():
-    prompt = build_day_prompt(
-        day={'day_number': 1, 'date': '1950-01-19'},
-        character={'name': 'Celebrian', 'system_prompt': 'She speaks little.'},
+    prompt = _whole_day_user(
+        {'day_number': 1, 'date': '1950-01-19'},
+        {'name': 'Celebrian', 'system_prompt': 'She speaks little.'},
         mind_block="Celebrian today.\nStirring today:\n- a ranger's question",
     )
     user = prompt['user']
     mind_i = user.index('=== CELEBRIAN TODAY ===')
-    road_i = user.index('=== TODAY ===')
+    road_i = user.index('=== THIS STRETCH ===')
     assert mind_i < road_i
     assert 'THE MIND OF' not in user
 
@@ -77,9 +89,9 @@ def test_prompt_places_mind_state_in_user_before_the_road():
 def test_standing_material_rides_the_system_prompt():
     """Header, authored lens and chapter boilerplate are stable across
     days — they live in system; user is the day alone."""
-    prompt = build_day_prompt(
-        day={'day_number': 1, 'date': '1950-01-19'},
-        character={'name': 'Aranath', 'system_prompt': 'Watch the wind.'},
+    prompt = _whole_day_user(
+        {'day_number': 1, 'date': '1950-01-19'},
+        {'name': 'Aranath', 'system_prompt': 'Watch the wind.'},
     )
     system, user = prompt['system'], prompt['user']
     assert '=== ARANATH ===' in system
@@ -87,7 +99,7 @@ def test_standing_material_rides_the_system_prompt():
     assert 'Watch the wind.' in system
     assert 'HOW TO USE THE LAND NOTES' in system
     assert 'ENCOUNTER RULES' in system
-    assert '=== TODAY ===' in user
+    assert '=== THIS STRETCH ===' in user
     for boilerplate in (
             "NARRATOR'S LENS", 'HOW TO USE THE LAND NOTES',
             'ENCOUNTER RULES'):
@@ -130,9 +142,9 @@ def test_ambience_event_reading_lands_in_the_timeline():
     """A resolved ambient situation is an 'ambience' event (#158); its
     reading must reach the narrator, at the day's position it belongs
     to (ADR-0019)."""
-    prompt = build_day_prompt(
-        day={'day_number': 3, 'date': '1950-01-19'},
-        character={'name': 'Aranath'},
+    prompt = _whole_day_user(
+        {'day_number': 3, 'date': '1950-01-19'},
+        {'name': 'Aranath'},
         events=[
             {'type': 'ambience', 'when': {'phase': 'afternoon', 'hour': 15},
              'data': {'reading': 'a stump, huge and rotten, two leagues from the nearest tree'}},
@@ -141,8 +153,7 @@ def test_ambience_event_reading_lands_in_the_timeline():
         ],
     )
     user = prompt['user']
-    today = user.index('=== TODAY ===')
-    assert today < user.index('A stump, huge and rotten') < user.index('A hedge for a windbreak')
+    assert user.index('A stump, huge and rotten') < user.index('A hedge for a windbreak')
 
 
 def test_land_events_reach_the_timeline_in_order():
@@ -151,9 +162,9 @@ def test_land_events_reach_the_timeline_in_order():
     terrain phrases, water crossings and region entries all carry the
     prose the narrator lays out — the day's whole spatial skeleton, in
     the order the road met it."""
-    prompt = build_day_prompt(
-        day={'day_number': 4, 'date': '1950-01-19'},
-        character={'name': 'Aranath'},
+    prompt = _whole_day_user(
+        {'day_number': 4, 'date': '1950-01-19'},
+        {'name': 'Aranath'},
         events=[
             {'type': 'land', 'when': {'phase': 'morning'},
              'data': {'subtype': 'place',
@@ -169,7 +180,7 @@ def test_land_events_reach_the_timeline_in_order():
         ],
     )
     user = prompt['user']
-    assert '=== TODAY ===' in user
+    assert '=== THIS STRETCH ===' in user
     assert user.index('The chalk lies open to the sky') < user.index('A ford of brown water')
     assert user.index('A ford of brown water') < user.index('Crossed into Bree')
     assert 'A village: sighted far off to the east.' in user

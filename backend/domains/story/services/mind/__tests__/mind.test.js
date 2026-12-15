@@ -3,14 +3,13 @@
 // ----------------------------------------------------------------------------
 // Covers the Node half of the degradation contract: toEvents translates a
 // resolved day into the generic events[] contract, and mindClient throws
-// when the Mind Engine is unreachable — which is what trips narrateDay's
-// catch and routes it back to the stateless /narrate-day. (The fallback
-// endpoint itself is covered in mind-engine/tests/test_mind_smoke.py.)
+// when the Mind Engine is unreachable — the caller's catch is what keeps
+// the day playing without narration. Scenes are the only telling (#224).
 // ============================================================================
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { toEvents } from '../toEvents.js';
-import { toNarrateDayBody, toOpenPayload } from '../toOpenPayload.js';
+import { toOpenPayload } from '../toOpenPayload.js';
 
 // Point the client at a dead port BEFORE importing it — the URL is captured
 // at module load. Port 9 (discard) refuses connections: the mind is down.
@@ -805,18 +804,6 @@ test('the open payload carries raw state, never rendered blocks (C10)', () => {
   assert.equal(body.condition_block, undefined);
   assert.equal(body.equipment_block, undefined);
   assert.equal(body.end_state_block, undefined);
-
-  const narrate = toNarrateDayBody({
-    day: DAY,
-    trip: { id: 't1', name: 'Test trip' },
-    character: { name: 'Tester' },
-    characterState: { energy: 40, shadow: 55 },
-    equipmentState: { rations: 1, waterHeld: 0, waterCapacity: 1 },
-    fate: 'living',
-  });
-  assert.equal(narrate.characterState.shadow, 55);
-  assert.equal(narrate.equipmentState.waterCapacity, 1);
-  assert.equal(narrate.fate, 'living');
 });
 
 test('the open payload only emits keys the wire model declares', () => {
@@ -848,39 +835,6 @@ test('the open payload only emits keys the wire model declares', () => {
     'arc', 'character', 'condition', 'episode', 'episode_ref', 'events',
     'fate', 'game_id', 'language',
   ]);
-  // The stateless contract keeps its own day shape — the slim whitelist
-  // still applies to it, built separately by toNarrateDayBody.
-  const narrate = toNarrateDayBody({
-    day: {
-      ...DAY,
-      encounters: [{
-        hour: '10:00', phase: 'morning', region: 'lone-lands',
-        entity: {
-          name: 'Wolves', type: 'beast', family: 'canines', active: 'all-day',
-          description: 'd', description_summary: 's',
-        },
-        interaction: {
-          form: 'attacks', outcome: 'wounded', prose_hint: 'p',
-          dialogue_content: { topic: 'threat' }, hintKey: 'k', night_timing: 'mid_night',
-        },
-      }],
-    },
-    trip: { id: 't1' },
-    character: { name: 'Tester' },
-  });
-  const encounter = narrate.day.encounters[0];
-  assert.deepEqual(
-    Object.keys(encounter).sort(),
-    ['entity', 'hour', 'interaction', 'phase', 'region']
-  );
-  assert.deepEqual(
-    Object.keys(encounter.entity).sort(),
-    ['active', 'description', 'description_summary', 'family', 'name', 'type']
-  );
-  assert.deepEqual(
-    Object.keys(encounter.interaction).sort(),
-    ['dialogue_content', 'form', 'hintKey', 'night_timing', 'outcome', 'prose_hint']
-  );
 });
 
 test('the open payload forwards all ten character skills', () => {
@@ -902,7 +856,8 @@ test('the open payload forwards all ten character skills', () => {
 });
 
 test('mindClient throws when the mind is unreachable', async () => {
-  // The rejection is what trips narrateDay's catch -> /narrate-day.
+  // The rejection is what the caller's catch degrades on — the mind
+  // never blocks the game.
   await assert.rejects(
     openEpisode({ game_id: 'g', character: { id: 'c' }, episode_ref: 'r', events: [] }),
     (err) => err instanceof Error

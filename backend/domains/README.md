@@ -12,15 +12,15 @@ only the code is partitioned.
   inventory, encounters selection, day generation. Owns every table that
   changes per user/character/trip.
 - **story/** — the Node-side half of Mind Engine: contract translators
-  (mind/toEvents.js, toOpenPayload.js), the HTTP seam (mindClient.js,
-  narrateDay.js), narrative continuity *shaping* (tripHistory.js — SQL
+  (mind/toEvents.js, toOpenPayload.js), the HTTP seam (mindClient.js),
+  narrative continuity *shaping* (tripHistory.js — SQL
   itself lives in game/services/world/tripHistoryReads.js, reached through
   story/adapters/gameClient.js) and story-owned phrase banks
   (naturalLanguage/terrainPhrases.js, phraseVices.js). Prompt assembly and
   the LLM call itself live in the mind-engine Python service
-  (../../mind-engine); narrateDay.js calls it over HTTP
-  (`POST /episodes`, `/narrate-day` fallback). No direct reads of game or
-  map tables — those cross adapters/*Client.js only.
+  (../../mind-engine); the day player narrates it scene by scene over HTTP
+  (`POST /episodes`, `/episodes/{id}/narrate-scene`). No direct reads of
+  game or map tables — those cross adapters/*Client.js only.
 
 ## The adapter rule
 
@@ -31,7 +31,7 @@ domain's `adapters/*Client.js` (e.g. `game/adapters/mapClient.js`,
 adapter is just a re-export — a plain function call, same process. That's the
 seam: if a domain is ever extracted into its own deployed service, only its
 callers' adapter files need to change (e.g. to `fetch()` calls), not the call
-sites themselves. `story/services/narrator/narrateDay.js` already does this
+sites themselves. `story/services/mind/mindClient.js` already does this
 for the mind-engine (a real `fetch()`, since that domain is now a separate
 Python service).
 

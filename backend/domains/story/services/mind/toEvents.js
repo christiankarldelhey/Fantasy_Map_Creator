@@ -778,7 +778,7 @@ export function restEvent(day) {
  * Vitals and mileage are NOT events — the body's state rides the wire's
  * `condition` channel (toOpenPayload), which is what detectors read.
  * @param {Object} params
- * @param {Object} params.day - resolved day (same object narrateDay receives)
+ * @param {Object} params.day - resolved day (as the day player produces it)
  * @param {Object} params.trip
  * @param {Object} params.character - narrator character snapshot
  * @param {Object} [params.previousDay] - yesterday's names (region entries)

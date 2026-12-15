@@ -16,7 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-import app.narrate_day as narrate_module
+import app.mind.routes as routes_module
 from app.db import SessionLocal
 from app.mind.memory import episode_date
 from app.mind.retrieval import memory_age_days
@@ -169,17 +169,18 @@ def test_the_wake_is_the_days_first_event(client, monkeypatch):
     assert state['perceived_day'][0]['reading'] == wake['reading']
 
     monkeypatch.setattr(
-        narrate_module, 'generate_narrative',
+        routes_module, 'generate_narrative',
         lambda *a, **k: {
             'text': 'told.', 'ia_provider': 'test', 'temperature': 0.7,
             'frequency_penalty': 0.0, 'presence_penalty': 0.0,
             'top_p': 1.0,
         },
     )
-    r = client.post(f"/episodes/{d2['episode_id']}/narrate", json={})
+    r = client.post(f"/episodes/{d2['episode_id']}/narrate-scene", json={
+        'event_indices': [0, 1], 'is_first': True, 'is_last': True,
+    })
     assert r.status_code == 200, r.text
-    user = r.json()['prompt']['user']
-    today = user[user.index('=== TODAY ==='):user.index("CHAPTER")]
+    today = r.json()['prompt']['user']
     assert today.count('they wake at a sheltered dell') == 1
     assert today.index('they wake at a sheltered dell') < \
         today.index('A lark over the stubble')

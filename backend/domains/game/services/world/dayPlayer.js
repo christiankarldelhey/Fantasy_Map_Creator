@@ -490,6 +490,9 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
     timeRegister,
     eventIds: bucket.map((e) => e.id),
     endsAtFork: scene.endsAtFork != null && due.paused,
+    // The fork this scene opens on, when it does — the redo re-narrates
+    // with the same resolution framing (#224).
+    opensWithEventId: opensWithId ?? null,
     prompt: scenePrompt,
   });
 

@@ -16,8 +16,6 @@ from fastapi.responses import RedirectResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from app.ai import is_ai_configured  # noqa: E402
-from app.models import NarrateDayRequest, NarrateDayResponse  # noqa: E402
-from app.narrate_day import narrate_day  # noqa: E402
 from app.prompt.system_prompt import SYSTEM_PROMPT  # noqa: E402
 
 # The Mind persistence layer is optional by design: if sqlalchemy is missing
@@ -93,25 +91,3 @@ def system_prompt():
     return {'system_prompt': SYSTEM_PROMPT}
 
 
-@app.post('/narrate-day', response_model=NarrateDayResponse)
-def narrate_day_endpoint(payload: NarrateDayRequest):
-    # Mind-down degradation: if a session can't even open, narrate without
-    # the NL pack — the stateless path never depends on persistence.
-    try:
-        session = SessionLocal() if (SessionLocal and payload.game_id) else None
-    except Exception:  # noqa: BLE001
-        session = None
-    try:
-        result = narrate_day(
-            day=payload.day,
-            trip=payload.trip,
-            character=payload.character,
-            language=payload.language,
-            fate=payload.fate,
-            previous_day=payload.previousDay,
-            world_notes=getattr(payload, 'world_notes', None),
-        )
-        return result
-    finally:
-        if session is not None:
-            session.close()

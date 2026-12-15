@@ -2,19 +2,16 @@ import express from 'express';
 import pool from '../../../db.js';
 import { MIND_ENGINE_URL } from '../../../mindEngineUrl.js';
 import { generateDay } from '../services/world/tripDay.js';
+import { renarrateDayScenes } from '../services/world/redoNarration.js';
+import { buildPromptDoc } from '../services/world/daySession.js';
 import { resolveDayChoices } from '../services/world/interactionEngine.js';
 import { createSeededRng } from '../services/world/encounters.js';
 import {
   computeRoute,
-  climateStats,
   endpointOnWater,
 } from '../adapters/mapClient.js';
 import {
-  collectTravellerState,
-  closeEpisode,
   loadRecentEncounterForms,
-  narrateDay,
-  notableItemsOf,
 } from '../adapters/storyClient.js';
 import { loadNarratorCharacter } from '../services/character/narratorCharacter.js';
 import { loadPreviousLocationRows } from '../services/world/tripHistoryReads.js';
@@ -22,8 +19,6 @@ import { authenticateToken } from '../../../middleware/auth.js';
 import {
   loadCharacterState,
   applyDayState,
-  resolveFate,
-  TUNING,
   resolveDayState,
   shadowSpawnFactor,
   shadowBand,
@@ -32,8 +27,6 @@ import {
   isHostileLocation,
 } from '../services/character/index.js';
 import {
-  loadInventory,
-  aggregateEffects,
   applyInventoryChanges,
   provisionForTrip,
 } from '../services/character/inventory.js';
@@ -535,99 +528,31 @@ router.post('/:id/days/:dayNumber/redo-narration', authenticateToken, async (req
     }
     const existingDay = dayRes.rows[0];
 
-    const character = await loadNarratorCharacter(trip.character_id);
-
-    let characterState = null;
-    let equipmentState = null;
-    let endFate = null;
-    if (trip.character_id) {
-      const startState = await loadCharacterState(trip.character_id);
-      const energyEnd = existingDay.energy_end != null ? existingDay.energy_end : (startState ? startState.energy : 100);
-      const shadowEnd = existingDay.shadow_end != null ? existingDay.shadow_end : (startState ? startState.shadow : 0);
-
-      const inventoryRows = await loadInventory(trip.character_id);
-      const effects = aggregateEffects(inventoryRows);
-      const { meanTemperature } = climateStats(existingDay.climate);
-
-      const fate = resolveFate({ energy: energyEnd, shadow: shadowEnd });
-
-      ({ characterState, equipmentState, fate: endFate } = await collectTravellerState({
-        characterId: trip.character_id,
-        tripId: trip.id,
-        energy: energyEnd,
-        shadow: shadowEnd,
-        wounded: startState?.wounded ?? 'none',
-        sick: startState?.sick ?? false,
-        fate: fate.fate,
-        meanTemperature,
-        coldShift: effects.coldShift,
-        rations: effects.rations,
-        daysWithoutFood: startState?.days_without_food ?? 0,
-        coins: startState?.coins ?? TUNING.STARTING_COINS,
-        turnedAway: existingDay.overnight_interaction?.turned_away ?? false,
-        notableItems: notableItemsOf(inventoryRows),
-      }));
+    // Scenes are the only narration flow (#224): the redo re-TELLS the
+    // day over the events already lived — nothing re-perceives, nothing
+    // re-resolves. A day without its scene machinery never happened in
+    // a way that can be retold.
+    const state = existingDay.live_state;
+    if (!state || !Array.isArray(state.scenes) || state.scenes.length === 0) {
+      return res.status(422).json({
+        error: 'This day was not lived scene by scene — there is no telling to redo',
+      });
+    }
+    if (!state.episodeId) {
+      return res.status(422).json({
+        error: 'The mind never witnessed this day — it cannot be re-narrated',
+      });
     }
 
-    // Reconstruct the day object that buildDayPrompt expects
-    const day = {
-      day_number: existingDay.day_number,
-      date: existingDay.date,
-      distance_km: existingDay.distance_km,
-      geometry: existingDay.geometry,
-      regions: existingDay.regions || [],
-      terrain_phrases: existingDay.terrain_phrases || {},
-      biomes: existingDay.biomes || [],
-      altitude: existingDay.altitude || [],
-      road_types: existingDay.road_types || {},
-      locations: existingDay.locations || [],
-      climate: existingDay.climate || [],
-      encounters: existingDay.encounters || [],
-      thoughts: existingDay.thoughts || null,
-      overnight_location: existingDay.overnight_location || null,
-      // Only the persisted columns survive a rehydration — enough for the
-      // mind's rest event (the description text never round-trips).
-      overnight_interaction: existingDay.rest_quality != null || existingDay.shadow_effect != null
-        ? { rest_quality: existingDay.rest_quality, shadow_effect: existingDay.shadow_effect }
-        : null,
-      elevation_profile: existingDay.elevation_profile || null,
-      is_last_day: existingDay.is_last_day || false,
-      meals: existingDay.meals || [],
-      // These fields are used by buildDayPrompt for variety selection;
-      // use a stable rng so the prompt structure doesn't shift on redo.
-      rng: Math.random,
-    };
+    await renarrateDayScenes(state, { language: req.body?.language || 'english' });
 
-    const { prompt, generation, mind_off } = await narrateDay({
-      day,
-      trip,
-      character,
-      language: req.body?.language || 'english',
-      characterState,
-      equipmentState,
-      fate: endFate,
-    });
-
+    const narrative = state.scenes.map((s) => s.prose).filter(Boolean).join('\n\n');
     const updateRes = await pool.query(
       `UPDATE trip_days
-       SET prompt = $1, narrative = $2,
-           ia_provider = $3, temperature = $4, frequency_penalty = $5,
-           presence_penalty = $6, top_p = $7,
-           mind_open = COALESCE(mind_open, $10)
-       WHERE trip_id = $8 AND day_number = $9
+       SET narrative = $1, live_state = $2, prompt = $3
+       WHERE id = $4
        RETURNING *`,
-      [
-        prompt.user,
-        generation.text,
-        generation.ia_provider,
-        generation.temperature,
-        generation.frequency_penalty,
-        generation.presence_penalty,
-        generation.top_p,
-        trip.id,
-        dayNumber,
-        mind_off ? JSON.stringify({ status: 'off', ...mind_off }) : null,
-      ]
+      [narrative, JSON.stringify(state), buildPromptDoc(state), existingDay.id]
     );
 
     res.json(updateRes.rows[0]);

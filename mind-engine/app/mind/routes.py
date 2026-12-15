@@ -6,8 +6,8 @@
 # GET  /episodes/{id}     — episode state (debug).
 # GET  /mind/state/{cid}  — character mind profile (shell until A5).
 #
-# DB failures degrade to 503 — the stateless /narrate-day path keeps working
-# and the host can always fall back to it.
+# DB failures degrade to 503 — the host treats the mind as optional and
+# the day still plays without narration.
 # ============================================================================
 import logging
 import re
@@ -42,6 +42,7 @@ from app.mind.memory import (
 )
 from app.mind.choosing import choose
 from app.mind.events import flat_data, wake_event
+from app.mind.steps import step
 from app.mind.needs import (
     need_items,
     need_snapshot,
@@ -61,8 +62,6 @@ from app.mind.models import (
     EpisodeStateResponse,
     MindStateResponse,
     Mood,
-    NarrateEpisodeRequest,
-    NarrateEpisodeResponse,
     NarrateSceneRequest,
     NarrateSceneResponse,
     OpenEpisodeRequest,
@@ -78,11 +77,24 @@ from app.mind.models import (
     ResetMindRequest,
 )
 from app.models import (
-    GenerationResponse, NarrateDayRequest, PromptResponse)
+    GenerationResponse, PromptResponse)
 import copy
 
 from app.ai import generate_narrative, translate_text
-from app.narrate_day import INNER_LANGUAGE, _reader_language, narrate_day
+# The narration language contract (ADR 0003), once narrate_day's: the
+# inner language is what the Mind keeps and measures; any other reader
+# language is a translation of the finished text, never a second telling.
+INNER_LANGUAGE = 'english'
+
+_LANGUAGE_NAMES = {
+    'en': 'english', 'es': 'spanish', 'fr': 'french', 'de': 'german',
+    'it': 'italian', 'pt': 'portuguese', 'nl': 'dutch', 'ca': 'catalan',
+}
+
+
+def _reader_language(language):
+    lang = (language or INNER_LANGUAGE).lower()
+    return _LANGUAGE_NAMES.get(lang, lang)
 from app.prompt.builder import build_day_beats
 from app.prompt.scenes import build_scene_prompt
 from app.mind.packs import (
@@ -853,117 +865,9 @@ def _merged_beats(db, episode, mind):
     return beats
 
 
-@router.post('/episodes/{episode_id}/narrate', response_model=NarrateEpisodeResponse)
-def narrate_episode(
-    episode_id: str,
-    payload: NarrateEpisodeRequest,
-    db: Session = Depends(get_session),
-):
-    """Narrate through the mind: wraps the existing narrate_day pipeline
-    (NOT a rewrite) with the episode's narrator_payload, injecting the
-    rendered lens + salient readings as a new prompt section. Regenerates
-    on each call — narrative is not persisted mind state."""
-    try:
-        episode = db.get(Episode, episode_id)
-        if episode is None:
-            raise HTTPException(status_code=404, detail='episode not found')
-        stored = episode.narrator_payload or {}
-        frame = stored.get('episode') or {}
-        if not frame.get('at'):
-            raise HTTPException(
-                status_code=422,
-                detail='episode has no narratable day',
-            )
-        try:
-            req = NarrateDayRequest.model_validate(episode.narrator_payload)
-            # ADR-0016: episodes carry episode/arc and no `day`; the
-            # prompt's frame is back-filled and the per-phase world
-            # material is rebuilt from episode.events themselves.
-            day = {'date': frame['at']}
-            if frame.get('index') is not None:
-                day['day_number'] = frame['index']
-            if req.fate and req.fate != 'living':
-                day['is_last_day'] = True
-            # Encounters reach the narrator through events now (ADR-0016):
-            # rebuild the legacy per-phase shape from episode.events.
-            if not day.get('encounters'):
-                day['encounters'] = [
-                    _encounter_prompt_shape(e)
-                    for e in (episode.events or [])
-                    if e.get('type') == 'encounter'
-                ]
-        except ValidationError as exc:
-            raise HTTPException(
-                status_code=422,
-                detail=f'invalid narrator_payload: {exc.errors()[:3]}',
-            )
-        mind = (
-            db.query(Mind)
-            .filter_by(
-                game_id=episode.game_id, character_id=episode.character_id
-            )
-            .one_or_none()
-        )
-        result = narrate_day(
-            day=day,
-            trip=req.trip,
-            character=req.character,
-            language=payload.language or req.language,
-            fate=req.fate,
-            # The episode's own events carry the per-phase world prose
-            # (weather/meal/terrain/place/water readings).
-            events=episode.events or [],
-            # The spine's first fixed point: today's dawn opens where
-            # last night was spent.
-            previous_rest=_previous_rest(db, episode),
-            mind_block=episode.lens_block or '',
-            # C35: the brief's day lines ride inside their phase. And
-            # the standing self speaks in scene, not in preamble — each
-            # disposition lands where the world touches it, or waits
-            # for the quietest hour (ADR 0017).
-            memory_beats=_merged_beats(db, episode, mind),
-        )
-        generation = result['generation'] or {}
-        # ADR 0003: the Mind keeps and measures the inner-language text;
-        # the reader's language is a translation stored beside it.
-        inner = generation.get('inner_text') or generation.get('text')
-        if inner:
-            episode.narrative = inner
-            episode.narrative_language = INNER_LANGUAGE
-            episode.narrative_translation = (
-                {'language': generation['language'], 'text': generation['text']}
-                if generation.get('language') != INNER_LANGUAGE
-                and generation.get('text')
-                else None
-            )
-        episode.narrated_at = datetime.now(timezone.utc)
-        if episode.status == 'open':
-            episode.status = 'narrated'
-        db.commit()
-        return NarrateEpisodeResponse(
-            episode_id=episode.id,
-            prompt=result['prompt'],
-            generation=generation,
-            perceived_day=[
-                PerceivedEvent(**e) for e in (episode.perceived_day or [])
-            ],
-            mood=Mood(**(mind.mood or {})) if mind else Mood(),
-            lens_block=episode.lens_block or '',
-            check_results=_check_results(episode),
-            needs_active=episode.needs_active or [],
-            generation_meta={
-                k: v for k, v in generation.items()
-                if k not in ('text', 'inner_text')
-            },
-        )
-    except SQLAlchemyError as exc:
-        db.rollback()
-        log.warning('narrate_episode failed: %s', exc)
-        raise HTTPException(status_code=503, detail='mind persistence unavailable')
-
-
 @router.post('/episodes/{episode_id}/narrate-scene',
              response_model=NarrateSceneResponse)
+@step('Inner language')
 def narrate_scene(
     episode_id: str,
     payload: NarrateSceneRequest,
@@ -1131,6 +1035,10 @@ def narrate_scene(
 
         # The chapter assembles in order: each scene's prose appends, so
         # the close reads the day whole — memory, resonance, the reader.
+        # A retelling starts clean: the redo replaces the telling, it
+        # never doubles it (#224).
+        if payload.retell:
+            episode.narrative = None
         prior = (episode.narrative or '').strip()
         assembled = (prior + '\n\n' + inner_text).strip() if prior \
             else inner_text
