@@ -125,6 +125,25 @@ async function seedKingdoms() {
 }
 
 // ---------------------------------------------------------------------------
+// Climate infrastructure: the spatial layer the climate seeding depends on.
+// Idempotent — the geom column, its index and the transition function are
+// created or replaced, never duplicated. The function body is extracted from
+// migrations/railway_critical_objects.sql so there is exactly one source.
+// ---------------------------------------------------------------------------
+async function ensureClimateInfrastructure() {
+  await pool.query('ALTER TABLE climate_zones ADD COLUMN IF NOT EXISTS geom GEOMETRY(GEOMETRY, 4326)');
+  await pool.query('CREATE INDEX IF NOT EXISTS idx_climate_zones_geom ON climate_zones USING GIST(geom)');
+  const migPath = path.join(__dirname, '../../migrations/railway_critical_objects.sql');
+  const mig = await fs.readFile(migPath, 'utf8');
+  const start = mig.indexOf('CREATE OR REPLACE FUNCTION get_climate_at_point_with_transition(');
+  const commentMarker = 'COMMENT ON FUNCTION get_climate_at_point_with_transition';
+  const end = mig.indexOf(commentMarker);
+  if (start === -1 || end === -1) throw new Error('climate function block not found in railway_critical_objects.sql');
+  await pool.query(mig.slice(start, end));
+  console.log('🌡️  Climate infrastructure ready (spatial layer + transition function)');
+}
+
+// ---------------------------------------------------------------------------
 // Seed: climate_zones
 // ---------------------------------------------------------------------------
 async function seedClimateZones() {
@@ -445,6 +464,87 @@ async function seedGeoJson({ label, file, table, getParams }) {
   console.log(`✅ ${label}: ${count} rows (processed: ${inserted}, skipped: ${skipped})`);
 }
 
+
+// ---------------------------------------------------------------------------
+// Retired regions: rows absorbed by merges must not survive in the table.
+// References still pointing at them are moved to the surviving region first;
+// anything that cannot move blocks the delete and surfaces as a loud error —
+// that is the point: a stale reference should be visible, never silent.
+// ---------------------------------------------------------------------------
+async function retireRegions() {
+  const retiredPath = path.join(DATA_DIR, 'json/retired_regions.json');
+  let retired = {};
+  try {
+    retired = JSON.parse(await fs.readFile(retiredPath, 'utf8')).retired || {};
+  } catch {
+    return;
+  }
+  for (const [oldId, info] of Object.entries(retired)) {
+    const surviving = info.surviving;
+    const moved = await pool.query('UPDATE locations SET region_id = $1 WHERE region_id = $2', [surviving, parseInt(oldId)]);
+    if (moved.rowCount > 0) {
+      console.log(`   ↳ ${moved.rowCount} locations moved from retired region ${oldId} to ${surviving}`);
+    }
+    const movedEN = await pool.query('UPDATE entities_narration SET region_id = $1 WHERE region_id = $2', [surviving, parseInt(oldId)]);
+    if (movedEN.rowCount > 0) {
+      console.log(`   ↳ ${movedEN.rowCount} entities_narration rows moved from retired region ${oldId} to ${surviving}`);
+    }
+    try {
+      const del = await pool.query('DELETE FROM regions WHERE id = $1', [parseInt(oldId)]);
+      if (del.rowCount > 0) {
+        console.log(`🗑️  Retired region ${oldId} ("${info.name}") removed — merged into ${surviving} ("${info.surviving_name}")`);
+      }
+    } catch (err) {
+      console.error(`❌ RETIRED REGION ${oldId} ("${info.name}") could not be deleted — stale references remain: ${err.message}`);
+      throw err;
+    }
+
+    // Encounter matrix: probability_by_region is keyed by region NAME, so the
+    // retired name would be dead weight. Merge into the surviving name with
+    // max-level dedupe (the agreed rule) and drop the retired entry.
+    const retiredName = info.name;
+    const survivingName = info.surviving_name;
+    const { rows: entRows } = await pool.query(
+      `SELECT id, probability_by_region FROM entities WHERE probability_by_region::text LIKE $1`,
+      [`%"${retiredName}"%`]
+    );
+    let mergedCount = 0;
+    for (const ent of entRows) {
+      let arr;
+      try {
+        arr = typeof ent.probability_by_region === 'string' ? JSON.parse(ent.probability_by_region) : ent.probability_by_region;
+      } catch { continue; }
+      if (!Array.isArray(arr)) continue;
+      const retiredEntry = arr.find((e) => e.region === retiredName);
+      if (!retiredEntry) continue;
+      const survivingEntry = arr.find((e) => e.region === survivingName);
+      const retiredLevel = parseInt(retiredEntry.probability) || 0;
+      if (survivingEntry) {
+        survivingEntry.probability = Math.max(parseInt(survivingEntry.probability) || 0, retiredLevel);
+        arr = arr.filter((e) => e.region !== retiredName);
+      } else {
+        retiredEntry.region = survivingName;
+        retiredEntry.probability = retiredLevel;
+      }
+      await pool.query('UPDATE entities SET probability_by_region = $1 WHERE id = $2', [JSON.stringify(arr), ent.id]);
+      mergedCount++;
+    }
+    if (mergedCount > 0) {
+      console.log(`   ↳ encounters: ${mergedCount} entities merged "${retiredName}" → "${survivingName}" (max-level dedupe)`);
+    }
+
+    // region_ids int arrays: swap the retired id for the surviving one, deduped.
+    const swap = await pool.query(
+      `UPDATE entities
+       SET region_ids = (SELECT array_agg(DISTINCT x ORDER BY x) FROM unnest(array_append(region_ids, $2::int)) AS x WHERE x <> $1)
+       WHERE region_ids @> ARRAY[$1]::int[]`,
+      [parseInt(oldId), surviving]
+    );
+    if (swap.rowCount > 0) {
+      console.log(`   ↳ region_ids: ${swap.rowCount} entities moved ${oldId} → ${surviving}`);
+    }
+  }
+}
 
 // ---------------------------------------------------------------------------
 // Backfill locations.region_id from point-in-polygon after regions are loaded
@@ -1692,6 +1792,7 @@ async function main() {
     await ensureConstraints();
     await ensureSchema();
     await seedKingdoms();
+    await ensureClimateInfrastructure();
     await seedClimateZones();
     await seedEntities();
     await backfillEntityFamilies();
@@ -1723,6 +1824,23 @@ async function main() {
           nullIfEmpty(f.properties.chance_of_encounter) !== null ? parseFloat(f.properties.chance_of_encounter) : null,
           nullIfEmpty(f.properties.population_ratio) !== null ? parseFloat(f.properties.population_ratio) : 0.5,
           nullIfEmpty(f.properties.cultural_family),
+          JSON.stringify(f.geometry),
+        ],
+      }),
+    });
+
+    // Climate zones are their own spatial layer, independent of regions:
+    // geometry comes from the geojson, attributes from the CSV seed above.
+    await retireRegions();
+
+    await seedGeoJson({
+      label: 'climate-zone geometry',
+      file: path.join(DATA_DIR, 'geojson/climate_zones.geojson'),
+      table: 'climate_zones',
+      getParams: (f) => ({
+        sql: `UPDATE climate_zones SET geom = ST_GeomFromGeoJSON($2) WHERE id = $1`,
+        params: [
+          parseInt(f.properties.climate_zone_id),
           JSON.stringify(f.geometry),
         ],
       }),

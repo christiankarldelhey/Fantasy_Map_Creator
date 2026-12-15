@@ -384,14 +384,16 @@ CREATE TABLE IF NOT EXISTS climate_zones (
     analog_location VARCHAR(255),
     analog_lat DECIMAL,
     analog_lon DECIMAL,
+    geom GEOMETRY(GEOMETRY, 4326),  -- Climate is a spatial layer of its own, independent of regions
     created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_climate_zones_koppen ON climate_zones(koppen);
 CREATE INDEX IF NOT EXISTS idx_climate_zones_analog_location ON climate_zones(analog_location);
+CREATE INDEX IF NOT EXISTS idx_climate_zones_geom ON climate_zones USING GIST(geom);
 
-COMMENT ON TABLE climate_zones IS 'Climate zones with 1-to-1 relationship to regions';
+COMMENT ON TABLE climate_zones IS 'Climate zones — an independent spatial layer: a point resolves its region and its climate zone separately';
 COMMENT ON COLUMN climate_zones."desc" IS 'Combined description and notes from original climate data';
 COMMENT ON COLUMN climate_zones.temperature IS 'Temperature pattern (converted from °F to °C)';
 COMMENT ON COLUMN climate_zones.precipitation IS 'Precipitation pattern (converted from inches to mm)';
