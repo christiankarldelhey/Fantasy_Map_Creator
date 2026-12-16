@@ -583,6 +583,59 @@ async function retireRegions() {
 }
 
 // ---------------------------------------------------------------------------
+// Editorial encounter overrides (data/json/encounter_overrides.json). The
+// matrix lives in the DB and is keyed by region NAME, so editorial curation
+// (cuts of merge noise, level rebalances, connecting existing entities that
+// obviously belong) must be reproducible data applied at every seed-load —
+// never hand-edits that only exist in one environment. Idempotent by
+// construction: remove deletes, set_level writes the exact target value.
+// ---------------------------------------------------------------------------
+async function applyEncounterOverrides() {
+  const filePath = path.join(DATA_DIR, 'json/encounter_overrides.json');
+  let overrides = [];
+  try {
+    overrides = JSON.parse(await fs.readFile(filePath, 'utf8')).overrides || [];
+  } catch {
+    return;
+  }
+  let applied = 0;
+  for (const ov of overrides) {
+    const { rows } = await pool.query('SELECT id, probability_by_region FROM entities WHERE name = $1', [ov.entity]);
+    if (rows.length === 0) {
+      console.error(`❌ encounter override: entity "${ov.entity}" not found`);
+      continue;
+    }
+    for (const ent of rows) {
+      let arr;
+      try {
+        arr = typeof ent.probability_by_region === 'string' ? JSON.parse(ent.probability_by_region) : ent.probability_by_region;
+      } catch { continue; }
+      if (!Array.isArray(arr)) arr = [];
+      const entry = arr.find((e) => e.region === ov.region);
+      if (ov.action === 'remove') {
+        if (!entry) continue; // already absent — idempotent no-op
+        arr = arr.filter((e) => e.region !== ov.region);
+      } else if (ov.action === 'set_level') {
+        if (entry) {
+          if (parseInt(entry.probability) === ov.level) continue; // already applied
+          entry.probability = ov.level;
+        } else {
+          arr.push({ region: ov.region, probability: ov.level });
+        }
+      } else {
+        console.error(`❌ encounter override: unknown action "${ov.action}" for ${ov.entity}/${ov.region}`);
+        continue;
+      }
+      await pool.query('UPDATE entities SET probability_by_region = $1 WHERE id = $2', [JSON.stringify(arr), ent.id]);
+      applied++;
+    }
+  }
+  if (applied > 0) {
+    console.log(`🎯 encounter overrides: ${applied} editorial adjustments applied`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Backfill locations.region_id from point-in-polygon after regions are loaded
 // ---------------------------------------------------------------------------
 async function backfillLocationRegions() {
@@ -1868,6 +1921,7 @@ async function main() {
     // Climate zones are their own spatial layer, independent of regions:
     // geometry comes from the geojson, attributes from the CSV seed above.
     await retireRegions();
+    await applyEncounterOverrides();
 
     await seedGeoJson({
       label: 'climate-zone geometry',

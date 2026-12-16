@@ -9,6 +9,8 @@
 
 ### I. Apertura editorial
 
+> **Nota post-fusión.** Este perfil fue escrito antes de la consolidación de regiones. Desde entonces la región absorbió **Mintyrnath**, su mitad costera atlántica, y el mood quedó formalizado así: **el reino ahogado — marismas, carroñeros humanos, velas de cadáveres**. La herida ecológica descrita abajo se extiende ahora hasta el mar: la misma tierra saqueada termina en un litoral bajo y pantanoso donde la gente de Saralainn y los clanes de la costa viven del trueque y del rescate de naufragios. La tabla de encuentros ya fue saneada en la pasada de limpieza (los leones manchados quedaron como relato raro, no fauna común).
+
 Minhiriath es una herida ecológica antes que una ruina política. Cardolan terminó como reino en 1409 y se vació del todo con la Gran Plaga de 1636, pero esta tierra ya estaba rota desde mucho antes: los númenóreanos talaron el bosque entero para construir barcos, el suelo se lavó, el río bajó cargado de limo y el bosque no volvió nunca. La región no debería escribirse como simple abandono medieval. Es una factura de cinco mil años que sigue pagándose.
 
 La lente editorial propuesta es la de un Hardy desforestado y casi beckettiano: un horizonte repetido, una tierra que no ofrece referencias, pueblos que persisten por obstinación y restos de infraestructura demasiado grandes para la población actual. No es el páramo humano de Rhudaur ni la hospitalidad del sur de Arthedain. Es una pradera degradada donde la geometría de un imperio —calzadas rectas, muelles, ciudades— sobrevive como evidencia de una extracción terminada.

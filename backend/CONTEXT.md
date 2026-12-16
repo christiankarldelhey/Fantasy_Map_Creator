@@ -136,3 +136,7 @@ _Avoid_: province, zone, biome, climate region
 **Climate Zone**:
 The environmental layer of the map, independent of regions — a latitudinal, altitudinal or maritime pattern of cold, wet and season, originally modelled on a real-world analogue (Köppen class, analogue location). One region may hold several Climate Zones (Ithilien's warm south and shadowed north, the Coldfells' high rock and plague-empty moors); one Climate Zone may span several regions. A point of the map resolves both answers separately: what land you are in (Region) and what the sky is doing to you (Climate Zone).
 _Avoid_: region climate, weather type
+
+**Mood**:
+A region's canonical one-line editorial identity — "the garden at war" for Ithilien, "the deep dark" for the Central Misty Mountains — written in the region's narrative profile (`docs/perfiles-regiones/`). Not data: no field, no table. It is the rubric editorial curation is checked against — whether an encounter, a rotation or a place belongs is judged by asking if it serves the region's Mood. The curation rule of thumb: cut what is evidently absurd, reduce what is improbable-but-explicable, keep what has a plausible story.
+_Avoid_: theme, vibe, tone setting
