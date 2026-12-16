@@ -2670,133 +2670,6 @@
    }
   },
   {
-   "id": "dep:biome:28:forest",
-   "kind": "depiction",
-   "region_ids": [
-    28
-   ],
-   "name": {
-    "en": "forest of Ardolyalinya",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Wind-pruned hawthorn and stunted sycamore crouched in the cliff-top hollows, salted grey on their seaward side.",
-      "In the sheltered coombes behind the headlands small woods of oak stand greener, kept from the gale."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The cliff-top woods hiss under the rain, salt on the wind; in the coombes the oaks drip and the ferns drink."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardolyalinya",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:28:road",
-   "kind": "depiction",
-   "region_ids": [
-    28
-   ],
-   "name": {
-    "en": "road of Ardolyalinya",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The coast-road runs along the headlands above the surf, from cape to cape, with beacon-heights at the great promontories.",
-      "To the west the sea stands like a wall of light; the Elves walk it the way a man walks a garden-wall, looking out."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardolyalinya",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:28:trail",
-   "kind": "depiction",
-   "region_ids": [
-    28
-   ],
-   "name": {
-    "en": "trail of Ardolyalinya",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cliff-paths dipping to seal-coves and bird-ledges, salt spray drying white on the grass.",
-      "Puffins and guillemots crowd the stacks below.",
-      "Where the path drops, the sea comes close enough to wet your feet."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Sea-rain drives across the headlands; the cliff-paths stream, the puffins are gone to sea, and the surf comes up white to meet the weather."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Winter gales strip the headlands bare; the sea runs high and grey-green, and the paths along the capes are walked by no one at all."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardolyalinya",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:29:road",
    "kind": "depiction",
    "region_ids": [
@@ -3026,257 +2899,13 @@
    }
   },
   {
-   "id": "dep:biome:30:forest",
-   "kind": "depiction",
-   "region_ids": [
-    30
-   ],
-   "name": {
-    "en": "forest of Lairiardhon",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Scattered groves of whitebeam, rowan and wild apple above the meadows, bent by the sea-wind but green to the last branch.",
-      "Birdsong fills them in season — the land's name given leaf."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain bends over the groves of whitebeam and rowan; the meadow-paths run wet, and the birdsong stops and starts between the showers."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lairiardhon",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:30:road",
-   "kind": "depiction",
-   "region_ids": [
-    30
-   ],
-   "name": {
-    "en": "road of Lairiardhon",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The way along the sheltered bays runs between the flower-meadows and the dunes, mild and bright.",
-      "In high summer the meadows blaze with wildflowers; in grey months the light still comes off the water wide and soft."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lairiardhon",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:30:trail",
-   "kind": "depiction",
-   "region_ids": [
-    30
-   ],
-   "name": {
-    "en": "trail of Lairiardhon",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Meadow-paths through the flowery turf — orchids and harebells underfoot, skylarks hanging over the dunes.",
-      "Gentle walking; the sea keeps pace beside you."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Soft rain blows in off the bays; the flower-meadow darkens, the dunes stream, and the wildflowers bow under the weight of the sky."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lairiardhon",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:31:forest",
-   "kind": "depiction",
-   "region_ids": [
-    31
-   ],
-   "name": {
-    "en": "forest of Lildardhon",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Birch and willow scrub in the wet hollows between the moors, silver-barked and thin.",
-      "On the dry ridges small pines stand old and dark.",
-      "The wood hugs the sheltered ground and leaves the heights to the heather."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The wet hollows stream; the birch and willow stand dripping over water that was paths, and the bog-cotton bends under the weather."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lildardhon",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:31:road",
-   "kind": "depiction",
-   "region_ids": [
-    31
-   ],
-   "name": {
-    "en": "road of Lildardhon",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The moor-road runs on its causeways over the peat, dark pools to either side and the hills' shoulders beyond.",
-      "Stone-set and enduring — the Elves' work outlasting the bog it crosses."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lildardhon",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:31:trail",
-   "kind": "depiction",
-   "region_ids": [
-    31
-   ],
-   "name": {
-    "en": "trail of Lildardhon",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Peat-bank paths between the heather, bog-cotton blowing white in season, the ground speaking underfoot.",
-      "Follow the high ground or follow a guide; the pools do not forgive wandering feet."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain comes down soft and long on the moors; the peat-pools rise, the causeways shine, and the heather is black with wet."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The moors lie dun and dark under the winter sky; the peat is soft and the pools are cold and the wind does the rest."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Lildardhon",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:32:forest",
    "kind": "depiction",
    "region_ids": [
     32
    ],
    "name": {
-    "en": "forest of South Harlindon",
+    "en": "forest of Harlindon",
     "es": null
    },
    "type": {
@@ -3318,7 +2947,7 @@
     32
    ],
    "name": {
-    "en": "road of South Harlindon",
+    "en": "road of Harlindon",
     "es": null
    },
    "type": {
@@ -3351,7 +2980,7 @@
     32
    ],
    "name": {
-    "en": "trail of South Harlindon",
+    "en": "trail of Harlindon",
     "es": null
    },
    "type": {
@@ -3383,123 +3012,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "South Harlindon",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:33:forest",
-   "kind": "depiction",
-   "region_ids": [
-    33
-   ],
-   "name": {
-    "en": "forest of Ardquetto",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Pine and juniper on the rocky ridges above the sea-lochs, resin-sharp, rooted in stone.",
-      "Below them the grey water fills the channels between the skerries."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "The pine and juniper drip cold resin-smelling rain; below them the loch-channels run grey and loud between the rocks."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardquetto",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:33:road",
-   "kind": "depiction",
-   "region_ids": [
-    33
-   ],
-   "name": {
-    "en": "road of Ardquetto",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The shore-road winds between the skerries, grey stone on the land side, greyer water on the sea.",
-      "Seal-heads rise in the channels to watch the wayfarer pass."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardquetto",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:33:trail",
-   "kind": "depiction",
-   "region_ids": [
-    33
-   ],
-   "name": {
-    "en": "trail of Ardquetto",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Fisherman's paths down to the boat-sounds and the mussel-shores, slick with wrack and salt.",
-      "Where they end, small boats lie hauled above the tide."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain hisses on the sea-lochs and beads the juniper; the skerries vanish into grey, and the boat-shores are wet and empty."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ardquetto",
     "category": "trail"
    }
   },
@@ -5384,103 +4896,6 @@
    }
   },
   {
-   "id": "dep:biome:49:forest",
-   "kind": "depiction",
-   "region_ids": [
-    49
-   ],
-   "name": {
-    "en": "forest of Ascahiriand",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Dark pine and wind-bent oak packed into the ravines that cut the headlands — ancient wood that the gales cannot reach, grey-green and still.",
-      "The sea is never more than a short walk away."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ascahiriand",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:49:road",
-   "kind": "depiction",
-   "region_ids": [
-    49
-   ],
-   "name": {
-    "en": "road of Ascahiriand",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The headland road climbs and drops between the capes, grey Elf-stone on the steeps, the sea always filling the western eye."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ascahiriand",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:49:trail",
-   "kind": "depiction",
-   "region_ids": [
-    49
-   ],
-   "name": {
-    "en": "trail of Ascahiriand",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Paths thread the ravine-woods to the headland tops; from each cape the next stands out dark against the water."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Ascahiriand",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:4:forest",
    "kind": "depiction",
    "region_ids": [
@@ -5613,103 +5028,6 @@
    }
   },
   {
-   "id": "dep:biome:51:forest",
-   "kind": "depiction",
-   "region_ids": [
-    51
-   ],
-   "name": {
-    "en": "forest of Mänoriand",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Open moorwood of scattered pine and rowan over deep heather — trees spaced by the wind, more sky than canopy.",
-      "Grouse rise underfoot; the quiet here is wide rather than deep."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mänoriand",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:51:road",
-   "kind": "depiction",
-   "region_ids": [
-    51
-   ],
-   "name": {
-    "en": "road of Mänoriand",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A high moor-road inland of the cliffs, cairned where the ground is soft, running between the dark pools and the standing stones."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mänoriand",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:51:trail",
-   "kind": "depiction",
-   "region_ids": [
-    51
-   ],
-   "name": {
-    "en": "trail of Mänoriand",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Heather-paths between the pools and the tors; in August the moor goes purple and the bees cloud the walking."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Mänoriand",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:52:forest",
    "kind": "depiction",
    "region_ids": [
@@ -5813,7 +5131,7 @@
     53
    ],
    "name": {
-    "en": "forest of Sandariand",
+    "en": "forest of Forlindon",
     "es": null
    },
    "type": {
@@ -5846,7 +5164,7 @@
     53
    ],
    "name": {
-    "en": "road of Sandariand",
+    "en": "road of Forlindon",
     "es": null
    },
    "type": {
@@ -5878,7 +5196,7 @@
     53
    ],
    "name": {
-    "en": "trail of Sandariand",
+    "en": "trail of Forlindon",
     "es": null
    },
    "type": {
@@ -7615,200 +6933,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Rohan",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:64:forest",
-   "kind": "depiction",
-   "region_ids": [
-    64
-   ],
-   "name": {
-    "en": "forest of Apariach",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Sheltered haven-woods of oak and hazel behind the still bays — the gentlest wood in Forlindon, where the sea comes in quiet and green.",
-      "Swan and heron work the shallows below the trees."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Apariach",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:64:road",
-   "kind": "depiction",
-   "region_ids": [
-    64
-   ],
-   "name": {
-    "en": "road of Apariach",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The haven road runs from landing to landing, past the grey quays where the Elven boats still come and go."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Apariach",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:64:trail",
-   "kind": "depiction",
-   "region_ids": [
-    64
-   ],
-   "name": {
-    "en": "trail of Apariach",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Paths along the sheltered strand and through the wood to the quays; on still evenings the water holds the light long after the hills go dark."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Apariach",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:65:forest",
-   "kind": "depiction",
-   "region_ids": [
-    65
-   ],
-   "name": {
-    "en": "forest of Vinyalas",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Young birch and rowan over the old burnt fell — pale pioneer wood reclaiming land that stood bare for an age.",
-      "Bright-leaved and thin, green against the grey stone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Vinyalas",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:65:road",
-   "kind": "depiction",
-   "region_ids": [
-    65
-   ],
-   "name": {
-    "en": "road of Vinyalas",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "An open road across the young wood and the bare fell, the Gulf of Lhun always visible to the south, white under the sky."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Vinyalas",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:65:trail",
-   "kind": "depiction",
-   "region_ids": [
-    65
-   ],
-   "name": {
-    "en": "trail of Vinyalas",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Paths through the pale birch-stands, airy and quick to walk; in autumn the whole country goes gold at once."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Vinyalas",
     "category": "trail"
    }
   },
@@ -13334,7 +12458,7 @@
    "id": "dep:loc:1074",
    "kind": "depiction",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": "Amon Ereb",
@@ -13364,7 +12488,7 @@
    "id": "dep:loc:1075",
    "kind": "depiction",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": "Rhomros",
@@ -13424,7 +12548,7 @@
    "id": "dep:loc:1077",
    "kind": "depiction",
    "region_ids": [
-    51
+    53
    ],
    "name": {
     "en": "Amon Draug",
@@ -13454,7 +12578,7 @@
    "id": "dep:loc:1078",
    "kind": "depiction",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": "Talanobel",
@@ -18878,7 +18002,7 @@
    "id": "dep:loc:464",
    "kind": "depiction",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": "Harlond",
@@ -20480,7 +19604,7 @@
    "id": "dep:loc:527",
    "kind": "depiction",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": "Forlond",
@@ -21674,7 +20798,7 @@
    "id": "dep:loc:570",
    "kind": "depiction",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": "Tir Lawen",
@@ -22252,7 +21376,7 @@
    "id": "dep:loc:593",
    "kind": "depiction",
    "region_ids": [
-    28
+    32
    ],
    "name": {
     "en": "Lond-in-Telerrim",
@@ -22432,7 +21556,7 @@
    "id": "dep:loc:601",
    "kind": "depiction",
    "region_ids": [
-    30
+    32
    ],
    "name": {
     "en": "Anhamar",
@@ -22522,7 +21646,7 @@
    "id": "dep:loc:605",
    "kind": "depiction",
    "region_ids": [
-    64
+    53
    ],
    "name": {
     "en": "Vinyathrad",
@@ -22702,7 +21826,7 @@
    "id": "dep:loc:616",
    "kind": "depiction",
    "region_ids": [
-    49
+    53
    ],
    "name": {
     "en": "Lond Thalos",
@@ -24432,7 +23556,7 @@
    "id": "dep:loc:951",
    "kind": "depiction",
    "region_ids": [
-    31
+    32
    ],
    "name": {
     "en": "Lildamar",
@@ -26475,87 +25599,6 @@
    }
   },
   {
-   "id": "dep:reg:28",
-   "kind": "depiction",
-   "region_ids": [
-    28
-   ],
-   "name": {
-    "en": "Ardolyalinya",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     28
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Inner northern hills of Harlindon where old oaks and birches reach gold in autumn and the Sindar Elves live in quiet contemplation. The sea is heard but not seen here, lending this land its gentle melancholy.",
-    "Inner hills of northern Harlindon with old oaks turning gold in autumn. The Sindar here live in quiet contemplation of a sea heard but not seen; the rolling of the water reaches them as sound without sight.",
-    "Oak and birch on the inner hillsides, with bracken in autumn and spring wildflowers in the clearings. The Elvish settlements are built low and integrated into the slope so that they read as landscape rather than architecture.",
-    "Rounded hills with the Ered Luin visible to the east and the Gulf of Lhûn to the west as a line of light between the hills. The distance from the sea is the defining quality here — present but not immediate.",
-    "Cooler and wetter than the southern Harlindon coast, with autumn arriving early enough to make the gold leaves genuinely dramatic. The Sindar who chose this location chose well.",
-    "Noldor and Sindar Elves who came here after the War of Wrath and have been here since, which means they've had time to become the landscape rather than just inhabiting it."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:29",
    "kind": "depiction",
    "region_ids": [
@@ -26780,175 +25823,13 @@
    }
   },
   {
-   "id": "dep:reg:30",
-   "kind": "depiction",
-   "region_ids": [
-    30
-   ],
-   "name": {
-    "en": "Lairiardhon",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     30
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Gentle hills in the heart of Harlindon, known for the Elvish tradition of singing at dawn from hilltops facing the sea. Ancient oaks in open meadows and river-pebble paths between the mountains and the coast.",
-    "Gentle hills in central Harlindon with river-pebble paths between the mountains and the coast. The Elvish tradition of singing at dawn from hilltops facing the sea started here; the acoustics of the valley invite it.",
-    "Ancient oaks in open meadows, the understorey kept clear enough to walk through. The sense of an intentional landscape — not garden exactly, but managed, tended, thought about over long centuries.",
-    "A valley oriented directly toward the sea that catches the dawn light. In summer the mornings are quiet and mist-free enough to hear the water from the hilltops; in winter it takes longer for the light to reach the valley floor.",
-    "Mild and damp, with the Atlantic influence keeping the temperatures even year-round. A place of pleasant weather by the standards of northern Middle-earth, which is probably why the Elves chose it.",
-    "Sindar who live here because they chose this specific valley for specific reasons that have to do with sound and light and orientation to the sea. The choice is still visible in how they've arranged themselves in it."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:31",
-   "kind": "depiction",
-   "region_ids": [
-    31
-   ],
-   "name": {
-    "en": "Lildardhon",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     31
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Open plain of Harlindon swept by the gulf wind. Grass that bends in silver waves, heather in spring bloom and Elvish bonfires dotting the dark on gathering nights. Bright and open with a gentle underlying melancholy.",
-    "Open Harlindon plain where the gulf wind runs without obstruction. Grass that bends silver in the breeze, heather in full bloom by spring and Elvish bonfires on the headlands on gathering nights.",
-    "The most exposed part of Lindon — flat enough that the weather arrives visibly from the west. The Elves who live here have learned to read the cloud-shapes on the horizon and they are rarely caught by surprise.",
-    "Low ground between the Ered Luin and the coast, with no feature to break the wind or the sight-lines. In this flatness there is a particular quality of openness that some find liberating and others find lonely.",
-    "Relentless mild Atlantic weather — rarely extreme, rarely calm. The Elves who chose this landscape chose the wind as much as they chose the grass, and their architecture acknowledges both.",
-    "Gatherings under open sky when the season permits. A less-cloistered community than the wooded sub-regions; they chose the plain deliberately and live accordingly."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:32",
    "kind": "depiction",
    "region_ids": [
     32
    ],
    "name": {
-    "en": "South Harlindon",
+    "en": "Harlindon",
     "es": null
    },
    "type": null,
@@ -26961,16 +25842,35 @@
     ]
    },
    "aspect": {
-    "en": "South Harlindon is a green, quiet coastal and forest region south of the Gulf of Lhûn. Historically a fief under Celeborn, Harlindon is characterized by lowlands cloaked in rich deciduous and coniferous forests and a long-term peaceful rural atmosphere. The eastern foothills are used by Dwarves for active coal and iron mines. Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
+    "en": "Harlindon is the green southern half of Lindon below the Gulf of Lhûn — oak forests reaching rocky tidal shorelines, sheltered valleys oriented toward the dawn over the sea, open plains silvered by the gulf wind, and narrow salmon rivers running fast down from the Ered Luin. Milder than the north behind the shelter of the mountains; the last piece of Beleriand that the sea did not take, kept by Sindar who chose the end of the road and have had three ages to learn what it means.",
     "es": null
    },
    "rotation": [
     "Southernmost fringe of Lindon, where oak and conifer forests reach a rocky shoreline of tidal inlets. Dwarven mining roads in the eastern foothills and a small Sindar Elvish community living quietly by the sea.",
-    "Southernmost Lindon coast where oak forest reaches rocky sea-inlets and tidal pools. A small Sindar community lives quietly here at the edge of both land and Elvish presence, closest to the wider world.",
+    "Inner northern hills of Harlindon where old oaks and birches reach gold in autumn and the Sindar Elves live in quiet contemplation. The sea is heard but not seen here, lending this land its gentle melancholy.",
+    "Gentle hills in the heart of Harlindon, known for the Elvish tradition of singing at dawn from hilltops facing the sea. Ancient oaks in open meadows and river-pebble paths between the mountains and the coast.",
+    "Open plain of Harlindon swept by the gulf wind. Grass that bends in silver waves, heather in spring bloom and Elvish bonfires dotting the dark on gathering nights. Bright and open with a gentle underlying melancholy.",
+    "Narrow valleys in Harlindon's northern foothills where short rivers run down from the Ered Luin to the Gulf. Alders and willows along salmon-rich streams; a place tied by tradition to the Nandor women who first settled Lindon.",
     "Dense temperate forest with an aromatic understorey — bay and broom and something that has no name in Westron. The Dwarven mining roads from the eastern Ered Luin reach this coast and stop at the sea.",
+    "Oak and birch on the inner hillsides, with bracken in autumn and spring wildflowers in the clearings. The Elvish settlements are built low and integrated into the slope so that they read as landscape rather than architecture.",
+    "Ancient oaks in open meadows, the understorey kept clear enough to walk through. The sense of an intentional landscape — not garden exactly, but managed, tended, thought about over long centuries.",
+    "The most exposed part of Lindon — flat enough that the weather arrives visibly from the west. The Elves who live here have learned to read the cloud-shapes on the horizon and they are rarely caught by surprise.",
+    "The valleys are small and the rivers loud; the water is cold even in summer and the salmon runs in autumn are dense enough to attract bears from the mountains. The Elves fish with the patience of those who have time.",
     "Tidal inlets and rock shelves along the coast, with the forest right to the edge in places. The transition from solid land to sea is abrupt here in a way it isn't further north on the Gulf.",
+    "Rounded hills with the Ered Luin visible to the east and the Gulf of Lhûn to the west as a line of light between the hills. The distance from the sea is the defining quality here — present but not immediate.",
+    "A valley oriented directly toward the sea that catches the dawn light. In summer the mornings are quiet and mist-free enough to hear the water from the hilltops; in winter it takes longer for the light to reach the valley floor.",
+    "Low ground between the Ered Luin and the coast, with no feature to break the wind or the sight-lines. In this flatness there is a particular quality of openness that some find liberating and others find lonely.",
+    "Rushing water and narrow light — the valleys orient north-south and catch the morning and evening sun but miss the midday. The effect is a landscape in which shadow and light alternate through the day.",
     "Sheltered from the worst of the Atlantic weather by the Ered Luin to the northeast; milder than northern Lindon and wetter than the Gulf shore. A comfortable climate that doesn't announce itself.",
-    "Sindar who chose the end of the road — literally the last coastal settlement before Belegaer — and who have the quiet manner of people who have thought about the sea for a very long time."
+    "Cooler and wetter than the southern Harlindon coast, with autumn arriving early enough to make the gold leaves genuinely dramatic. The Sindar who chose this location chose well.",
+    "Mild and damp, with the Atlantic influence keeping the temperatures even year-round. A place of pleasant weather by the standards of northern Middle-earth, which is probably why the Elves chose it.",
+    "Relentless mild Atlantic weather — rarely extreme, rarely calm. The Elves who chose this landscape chose the wind as much as they chose the grass, and their architecture acknowledges both.",
+    "Cool summers in the shadow of the mountains; cold winters when the snow fills the valley-floors. The streams keep running through winter because the gradient is steep enough to prevent complete freezing.",
+    "Sindar who chose the end of the road — literally the last coastal settlement before Belegaer — and who have the quiet manner of people who have thought about the sea for a very long time.",
+    "Noldor and Sindar Elves who came here after the War of Wrath and have been here since, which means they've had time to become the landscape rather than just inhabiting it.",
+    "Sindar who live here because they chose this specific valley for specific reasons that have to do with sound and light and orientation to the sea. The choice is still visible in how they've arranged themselves in it.",
+    "Gatherings under open sky when the season permits. A less-cloistered community than the wooded sub-regions; they chose the plain deliberately and live accordingly.",
+    "Nandor Elves with long roots in this specific landscape. The memory of the first settlement is alive here in a way it isn't in the more recently-built communities further south."
    ],
    "facts": {
     "land": [
@@ -26987,87 +25887,6 @@
      "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
      "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
      "description": "Inhabitants are primarily Sindar and Laiquendi Elves who prefer a woodland life, along with some Dwarven coal miners in the east."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:33",
-   "kind": "depiction",
-   "region_ids": [
-    33
-   ],
-   "name": {
-    "en": "Ardquetto",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     33
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Narrow valleys in Harlindon's northern foothills where short rivers run down from the Ered Luin to the Gulf. Alders and willows along salmon-rich streams; a place tied by tradition to the Nandor women who first settled Lindon.",
-    "Narrow valleys in northern Harlindon where short rivers run fast down from the Ered Luin to the Gulf. Alders and willows along salmon-rich streams, and the tradition that the Nandor women who first settled Lindon camped here.",
-    "The valleys are small and the rivers loud; the water is cold even in summer and the salmon runs in autumn are dense enough to attract bears from the mountains. The Elves fish with the patience of those who have time.",
-    "Rushing water and narrow light — the valleys orient north-south and catch the morning and evening sun but miss the midday. The effect is a landscape in which shadow and light alternate through the day.",
-    "Cool summers in the shadow of the mountains; cold winters when the snow fills the valley-floors. The streams keep running through winter because the gradient is steep enough to prevent complete freezing.",
-    "Nandor Elves with long roots in this specific landscape. The memory of the first settlement is alive here in a way it isn't in the more recently-built communities further south."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
     },
     "source": {
      "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
@@ -28298,87 +27117,6 @@
    }
   },
   {
-   "id": "dep:reg:49",
-   "kind": "depiction",
-   "region_ids": [
-    49
-   ],
-   "name": {
-    "en": "Ascahiriand",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     49
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Northernmost sub-region of Forlindon, the most rain-swept and mist-prone part of Lindon. Moss-bogs, heath and silver birches in sheltered valleys; rounded hills of intense green grass and a watchful silence facing the wild north.",
-    "Northern Forlindon, the most rain-swept part of Lindon. Moss-bogs and silver birch in sheltered valleys; rounded green hills of intense colour that come from permanent moisture and the particular quality of northern light.",
-    "Heath and sedge-bog on the exposed ground; birch and alder in the valley-bottoms where the drainage improves. The constant drizzle keeps everything intensely green in a way the southern Lindon regions don't quite achieve.",
-    "The northernmost inhabited part of Lindon, with the coast immediately to the west and the Ered Luin to the east. The hills are rounded and old, their harshness smoothed by a geological time that precedes the Elves.",
-    "Cold, wet and grey for most of the year, with the Atlantic feeding moisture into the coast from the west and the mountains catching the clouds from the east. Summer is real but brief and mild.",
-    "The quietest part of a quiet land. Elves who live here chose the rain and the silence and have made something of both."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
    "id": "dep:reg:5",
    "intensity": 1,
    "kind": "depiction",
@@ -28458,87 +27196,6 @@
      ]
     }
    ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:51",
-   "kind": "depiction",
-   "region_ids": [
-    51
-   ],
-   "name": {
-    "en": "Mänoriand",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     51
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Inner Forlindon along the Linduin, a land of constant drizzle and moss-green on every surface. Damp heather hills, pool-fed waterfalls in side valleys and Elvish homes built to face the sound of water. The quiet, rainy heart of Lindon.",
-    "Inner Forlindon along the Linduin river, where moss covers every surface and the constant drizzle is simply the weather. Damp heather hills, pool-fed waterfalls in side valleys and Elvish homes oriented toward the sound of water.",
-    "The Linduin runs through the centre of it, small but persistent. Its tributaries feed the bog-pools and the bog-pools feed the atmosphere. Everything here is damp to the touch; the moss is measured in inches rather than millimetres.",
-    "The valley opens east-west and the rain comes in from the Atlantic and stays. The hills funnel it down; the bog holds it. The result is a permanent dampness that the Elves here have made central to their aesthetic.",
-    "Mild winters, cool summers, persistent drizzle. No extremes; just the slow accumulation of moisture through every season. The plants that thrive here are the plants that have made peace with never being dry.",
-    "Sindar who chose this valley for its particular quality of sound — rain on moss, water on stone, the Linduin on its gravel-bed. They've lived inside that sound long enough to find silence uncomfortable."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
    "payload": {
     "origin": "backfill:regions"
    }
@@ -28631,7 +27288,7 @@
     53
    ],
    "name": {
-    "en": "Sandariand",
+    "en": "Forlindon",
     "es": null
    },
    "type": null,
@@ -28644,16 +27301,35 @@
     ]
    },
    "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
+    "en": "Forlindon is the northern half of Lindon — a land of weather rather than events: constant drizzle on the moss-green valley of the Linduin, rain-swept moss-bogs and silver birch in the north, the mildest clover meadows around Forlond's port in the south, and at the end of the land a promontory of fractured basalt dropping into heavy seas, where seabirds colony the cliffs and the occasional Elf comes to watch Tol Fuin on the horizon. Cold, wet, grey and quiet; the Elves who live here chose the rain and the silence.",
     "es": null
    },
    "rotation": [
     "The most settled sub-region of Forlindon, mild and green thanks to the Gulf of Lhûn. Oak forests and clover meadows, the oldest and best-preserved Elvish settlements in northern Lindon and the road to the port of Forlond.",
-    "Southernmost Forlindon, mild and green thanks to the Gulf. The oldest Elvish settlements in northern Lindon sit among oak forest and clover meadow; the road to Forlond passes through here and the port gives it a connection the other sub-regions lack.",
+    "Northernmost sub-region of Forlindon, the most rain-swept and mist-prone part of Lindon. Moss-bogs, heath and silver birches in sheltered valleys; rounded hills of intense green grass and a watchful silence facing the wild north.",
+    "Inner Forlindon along the Linduin, a land of constant drizzle and moss-green on every surface. Damp heather hills, pool-fed waterfalls in side valleys and Elvish homes built to face the sound of water. The quiet, rainy heart of Lindon.",
+    "Northern promontory of Forlindon pointing into Belegaer. Dark fractured cliffs battered by the sea, tall heather and peat bog inland, and seabird colonies on every ledge. On clear days Tol Fuin is visible to the northwest.",
+    "Southern Forlindon along the lower Linduin, the last sub-region to be named by the Elves. Dense alders, spring-flooded meadows with frogs and storks and the wide slow green river that speaks only of time, not history.",
     "Oak forest with a relatively open understorey; clover in the meadows between the trees. The most cultivated part of Lindon outside the immediate surrounds of Mithlond itself.",
+    "Heath and sedge-bog on the exposed ground; birch and alder in the valley-bottoms where the drainage improves. The constant drizzle keeps everything intensely green in a way the southern Lindon regions don't quite achieve.",
+    "The Linduin runs through the centre of it, small but persistent. Its tributaries feed the bog-pools and the bog-pools feed the atmosphere. Everything here is damp to the touch; the moss is measured in inches rather than millimetres.",
+    "Tall heather and peat bog inland; the exposed rock supports nothing larger. The clifftops are genuinely dangerous in high wind; the seabirds breed here because nothing else can reach the nesting-ledges.",
+    "Alder and willow on the flood-margin; tall reeds in the backwaters; frogs and storks and the particular kind of silence that comes from a slow river in warm air. The last named sub-region of Lindon.",
     "The Gulf of Lhûn buffers the worst of the Atlantic weather; the Ered Luin to the east blocks the continental cold. The result is a climate that is genuinely mild rather than merely not-extreme.",
+    "The northernmost inhabited part of Lindon, with the coast immediately to the west and the Ered Luin to the east. The hills are rounded and old, their harshness smoothed by a geological time that precedes the Elves.",
+    "The valley opens east-west and the rain comes in from the Atlantic and stays. The hills funnel it down; the bog holds it. The result is a permanent dampness that the Elves here have made central to their aesthetic.",
+    "The northernmost point of Lindon juts into Belegaer. The sea here is cold and often rough; the cape breaks the Atlantic swell into something more immediate and violent. It is the weather-edge of a weather-prone coast.",
+    "The Linduin broadens and slows here as it approaches the Gulf; the floodplain spreads accordingly. In spring it floods silently and completely; in summer it is a green waterway between meadows of exceptional richness.",
     "The longest growing season in Lindon. Mild winters that rarely freeze; summers warm enough to be pleasant. The Elves here have had time to establish an aesthetic and they've done so.",
-    "The oldest Elvish community in northern Lindon, connected to the wider world through Forlond's port. They have watched ships come and go for a long time; it has not made them incurious."
+    "Cold, wet and grey for most of the year, with the Atlantic feeding moisture into the coast from the west and the mountains catching the clouds from the east. Summer is real but brief and mild.",
+    "Mild winters, cool summers, persistent drizzle. No extremes; just the slow accumulation of moisture through every season. The plants that thrive here are the plants that have made peace with never being dry.",
+    "Cold, wet and wind-battered year-round. The brief northern summer is pleasant on the inland heath; the clifftops are never quite not dangerous.",
+    "The mildest climate in northern Lindon, sheltered from the Atlantic by the hills to the north and warmed by the Gulf of Lhûn to the south. Spring arrives earliest here and summer stays longest.",
+    "The oldest Elvish community in northern Lindon, connected to the wider world through Forlond's port. They have watched ships come and go for a long time; it has not made them incurious.",
+    "The quietest part of a quiet land. Elves who live here chose the rain and the silence and have made something of both.",
+    "Sindar who chose this valley for its particular quality of sound — rain on moss, water on stone, the Linduin on its gravel-bed. They've lived inside that sound long enough to find silence uncomfortable.",
+    "Seabirds, seals in the coves, and the occasional Elvish lookout who comes to watch Tol Fuin. The cape does not encourage settlement.",
+    "Sindar Elves who chose the river over the sea or the forest. Their settlements are low and riparian, built for proximity to the Linduin; the sound of moving water defines the place as much as the Elves do."
    ],
    "facts": {
     "land": [
@@ -29338,168 +28014,6 @@
      ]
     }
    ],
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:64",
-   "kind": "depiction",
-   "region_ids": [
-    64
-   ],
-   "name": {
-    "en": "Apariach",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     64
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Northern promontory of Forlindon pointing into Belegaer. Dark fractured cliffs battered by the sea, tall heather and peat bog inland, and seabird colonies on every ledge. On clear days Tol Fuin is visible to the northwest.",
-    "Northern Forlindon's cliff promontory, with fractured basalt dropping into heavy seas and seabird colonies on every ledge. On clear days Tol Fuin is visible to the northwest as a dark smear on the horizon.",
-    "Tall heather and peat bog inland; the exposed rock supports nothing larger. The clifftops are genuinely dangerous in high wind; the seabirds breed here because nothing else can reach the nesting-ledges.",
-    "The northernmost point of Lindon juts into Belegaer. The sea here is cold and often rough; the cape breaks the Atlantic swell into something more immediate and violent. It is the weather-edge of a weather-prone coast.",
-    "Cold, wet and wind-battered year-round. The brief northern summer is pleasant on the inland heath; the clifftops are never quite not dangerous.",
-    "Seabirds, seals in the coves, and the occasional Elvish lookout who comes to watch Tol Fuin. The cape does not encourage settlement."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:65",
-   "kind": "depiction",
-   "region_ids": [
-    65
-   ],
-   "name": {
-    "en": "Vinyalas",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     65
-    ]
-   },
-   "aspect": {
-    "en": "Lindon is the westernmost Elvish realm of Middle-earth, the remnant of Ossiriand that survived the War of Wrath. After the breaking and flooding of Beleriand, the Great Sea breached the Blue Mountains to form the Gulf of Lhûn, dividing Lindon into Forlindon (North Lindon) and Harlindon (South Lindon), with the River Lhûn as the eastern border against Arnor. Throughout the Second and early Third Age it is the principal Elven coastal realm and home of the Grey Havens (Mithlond). Geology consists of folded sedimentary rock (slate and sandstone) with rich iron lodes and abundant coal deposits in forlindon.",
-    "es": null
-   },
-   "rotation": [
-    "Southern Forlindon along the lower Linduin, the last sub-region to be named by the Elves. Dense alders, spring-flooded meadows with frogs and storks and the wide slow green river that speaks only of time, not history.",
-    "Southern Forlindon along the lower Linduin, where the river grows slow and green before meeting the Gulf. Dense alder groves, spring floods leaving stork-haunted meadows and a wide quiet water that speaks of time rather than history.",
-    "Alder and willow on the flood-margin; tall reeds in the backwaters; frogs and storks and the particular kind of silence that comes from a slow river in warm air. The last named sub-region of Lindon.",
-    "The Linduin broadens and slows here as it approaches the Gulf; the floodplain spreads accordingly. In spring it floods silently and completely; in summer it is a green waterway between meadows of exceptional richness.",
-    "The mildest climate in northern Lindon, sheltered from the Atlantic by the hills to the north and warmed by the Gulf of Lhûn to the south. Spring arrives earliest here and summer stays longest.",
-    "Sindar Elves who chose the river over the sea or the forest. Their settlements are low and riparian, built for proximity to the Linduin; the sound of moving water defines the place as much as the Elves do."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Forlindon (North Lindon)",
-      "category": "coastal-realm",
-      "biome_hint": "cool-temperate coastal and lowland zone with maritime influence transitioning to colder mountain foothills",
-      "description": "The northern part of Lindon west of the Gulf of Lhûn, including coastal plains and the northern Blue Mountain foothills. Historically the primary home of the Noldor (Godhellim) in the realm, it contains harbors and settlements connected to Mithlond and is treated in the government section as a distinct administrative region.[file:99]"
-     },
-     {
-      "name": "Harlindon (South Lindon)",
-      "category": "coastal-woodland",
-      "biome_hint": "mild, wet coastal strip with forests and rural Elven settlements around secondary harbors",
-      "description": "The southern part of Lindon west of the Gulf of Lhûn, associated with Sindar and Laiquendi (Iathrim, Laegrim). It combines coastal stretches and forested lowlands, was once a fief under Celeborn, and is portrayed as more rural and woodland-oriented than Forlindon.[file:99]"
-     },
-     {
-      "name": "Rhûnlindon (east-of-Lhûn / Blue Mountains)",
-      "category": "mountain-region",
-      "biome_hint": "cool to cold mountain zone with conifer forests, winter snow and extensive mining",
-      "description": "The part of Lindon’s sphere east of the River Lhûn, including the eastern Blue Mountains with Dwarven halls and some Elven refuges. Population tables assign Rhûnlindon about 10% of Lindon’s population, with climate corresponding to the Ered Luin band (colder winters, moderate summers, 30–40 inches of precipitation).[^file99]"
-     },
-     {
-      "name": "Mithlond (Grey Havens)",
-      "category": "harbor-city",
-      "biome_hint": "maritime urban enclave with sheltered harbor, mild wet climate and intensive shipbuilding",
-      "description": "The principal harbor city at the head of the Gulf of Lhûn, seat of Círdan in the Third Age and the main port for Elves and Ring-bearers departing to Valinor. Population tables show Mithlond comprising 20–25% of Lindon’s inhabitants in the Third Age (and 9–10% in the Second Age), emphasizing its central role in Lindon’s demography and economy.[file:99]"
-     },
-     {
-      "name": "Taeg Lindon routes and refuges",
-      "category": "route-corridor",
-      "biome_hint": "mixed grassland, forest and hill country between the Misty Mountains and the Ered Luin, with hidden Elven refuges",
-      "description": "The 'Bounds of Lindon' section describes the Wandering Companies’ preferred route from Imladris to Mithlond: across Eregion, the Mitheithel ford south of Fennas Drúnin, the South Downs and Barrow-downs (with stops near Tom Bombadil’s house), then either through the Old Forest and Green Hills or along the Brandywine’s eastern shore before turning west to the Ered Luin. Along roughly 600 miles they maintain rustic camps and more elaborate permanent refuges (glades, caves, small houses) 20–30 miles apart, some shared with Rangers after the fall of Arthedain.[file:99]"
-     }
-    ],
-    "notes": "This Lindon work is an unlicensed, non-commercial fan-made Realm (version 3.2, 2023) rather than an original ICE product, but it is structured like a MERP Realm and synthesizes Tolkien canon with MERP-style material. For your Middle-earth-on-Europe map, Lindon should be treated as one macro-region with internal subregions (Forlindon, Harlindon, Rhûnlindon) sharing a maritime temperate climate, and Mithlond explicitly marked as a major harbor node. Climate numbers (temperature ranges and precipitation) from the Traveller’s Guide can be mapped directly onto your climate system for coastal vs mountain bands, while the Wandering Companies’ route description provides a canonical overland corridor from Imladris to the Grey Havens for your path and distance calculations.[file:99] Eerily beautiful remnants of Beleriand, characterized by rugged coastal hills, fertile valleys, and evergreen forests. A light rain, drizzle, or ethereal fog falls on most days of the year, allowing mosses, ferns, firs, and spruce to thrive.",
-    "people": {
-     "symbol": "Círdan's Device: A White Pelannun on a Blue Field",
-     "military": "2,000 Warriors and Sailors (Forlindon: 800 Warriors/Sailors, 800 Levy. Harlindon: 1,200 Sailors/Warriors, 800 Militia).",
-     "population": "14,800 Elves (Forlindon: 6,300 Elves, Harlindon: 8,500 Elves).",
-     "description": "Lindon’s population is overwhelmingly Elvish, composed of multiple lineages (Noldor, Sindar, Laiquendi, Nandor, Falathrim) under Gil-galad and later Círdan, with a significant Dwarven presence in the Blue Mountains and peripheral contact with Men and Hobbits via routes and harbors. The Traveller’s Guide provides detailed population tables showing long-term decline through the Third Age."
-    },
-    "source": {
-     "supplement": "Lindon: The Kingdom of the Elves (fan-made Realm #3003)",
-     "supplement_code": "3003 (fan-made)"
-    },
-    "products": "Ships, fish, rope, textiles, herbs."
-   },
    "payload": {
     "origin": "backfill:regions"
    }

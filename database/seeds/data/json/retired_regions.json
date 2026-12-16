@@ -102,6 +102,54 @@
       "name": "Esgaroth",
       "surviving_name": "Dale",
       "merge": "batch-2"
+    },
+    "28": {
+      "surviving": 32,
+      "name": "Ardolyalinya",
+      "surviving_name": "Harlindon",
+      "merge": "batch-2"
+    },
+    "30": {
+      "surviving": 32,
+      "name": "Lairiardhon",
+      "surviving_name": "Harlindon",
+      "merge": "batch-2"
+    },
+    "31": {
+      "surviving": 32,
+      "name": "Lildardhon",
+      "surviving_name": "Harlindon",
+      "merge": "batch-2"
+    },
+    "33": {
+      "surviving": 32,
+      "name": "Ardquetto",
+      "surviving_name": "Harlindon",
+      "merge": "batch-2"
+    },
+    "49": {
+      "surviving": 53,
+      "name": "Ascahiriand",
+      "surviving_name": "Forlindon",
+      "merge": "batch-2"
+    },
+    "51": {
+      "surviving": 53,
+      "name": "M\u00e4noriand",
+      "surviving_name": "Forlindon",
+      "merge": "batch-2"
+    },
+    "64": {
+      "surviving": 53,
+      "name": "Apariach",
+      "surviving_name": "Forlindon",
+      "merge": "batch-2"
+    },
+    "65": {
+      "surviving": 53,
+      "name": "Vinyalas",
+      "surviving_name": "Forlindon",
+      "merge": "batch-2"
     }
   },
   "renamed": {
@@ -111,6 +159,8 @@
     "Ered Luin": [
       "Northern Ered Luin",
       "Southern Ered Luin"
-    ]
+    ],
+    "South Harlindon": "Harlindon",
+    "Sandariand": "Forlindon"
   }
 }
