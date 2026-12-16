@@ -150,6 +150,18 @@
       "name": "Vinyalas",
       "surviving_name": "Forlindon",
       "merge": "batch-2"
+    },
+    "20": {
+      "surviving": 11,
+      "name": "Dor-en-Emyl",
+      "surviving_name": "Lebennin",
+      "merge": "batch-2"
+    },
+    "68": {
+      "surviving": 39,
+      "name": "North Misty Mountains",
+      "surviving_name": "Misty Mountains",
+      "merge": "batch-2"
     }
   },
   "renamed": {
@@ -161,6 +173,7 @@
       "Southern Ered Luin"
     ],
     "South Harlindon": "Harlindon",
-    "Sandariand": "Forlindon"
+    "Sandariand": "Forlindon",
+    "Central Misty Mountains": "Misty Mountains"
   }
 }

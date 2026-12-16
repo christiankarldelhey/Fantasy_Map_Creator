@@ -40,7 +40,7 @@
   "36": "Ronen-in-Anduin",
   "37": "Woodmen",
   "38": "Nan Anduin",
-  "39": "Central Misty Mountains",
+  "39": "Misty Mountains",
   "40": "Tower Hills",
   "41": "West Rhudaur",
   "42": "En Egladil",
@@ -24213,8 +24213,7 @@
    "kind": "ambient",
    "region_ids": [
     11,
-    13,
-    20
+    13
    ],
    "name": {
     "en": "The sea is there",
@@ -24258,8 +24257,7 @@
    "kind": "ambient",
    "region_ids": [
     11,
-    13,
-    20
+    13
    ],
    "name": {
     "en": "The Corsairs",
@@ -24303,8 +24301,7 @@
    "kind": "ambient",
    "region_ids": [
     11,
-    13,
-    20
+    13
    ],
    "name": {
     "en": "Two peoples",
@@ -24348,7 +24345,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The coast tower",
@@ -24401,7 +24398,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Dol Amroth",
@@ -24499,7 +24496,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The Prince's castle",
@@ -24548,7 +24545,7 @@
    "id": "DE-05",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The smugglers' cove",
@@ -24598,7 +24595,7 @@
    "id": "DE-13",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The paved pass",
@@ -24670,7 +24667,7 @@
    "id": "DE-15",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The coastal orchard",
@@ -24731,7 +24728,7 @@
    "id": "DE-16",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The lighthouse",
@@ -24799,7 +24796,7 @@
    "id": "DE-18",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The white quarry",
@@ -24842,7 +24839,7 @@
    "id": "DE-19",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "The boats' cove",
@@ -25403,7 +25400,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Linhir",
@@ -46976,7 +46973,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47037,7 +47034,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47098,7 +47095,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47159,7 +47156,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47218,7 +47215,7 @@
    "id": "DE-28",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47274,7 +47271,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47334,7 +47331,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47390,7 +47387,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47450,7 +47447,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47510,7 +47507,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -47570,7 +47567,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -60359,7 +60356,7 @@
    "id": "DE-35",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -60415,7 +60412,7 @@
    "intensity": 2,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -60471,7 +60468,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,
@@ -60525,7 +60522,7 @@
    "id": "DE-38",
    "kind": "place",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": null,

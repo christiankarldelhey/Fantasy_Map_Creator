@@ -35,11 +35,16 @@ export const REGION_IMAGE_VARIANTS: Record<string, string[]> = {
     "ithilien_forithilien.jpg"
   ],
   "lebennin": [
+    "lebennin_dor_en_emyl.jpg",
     "lebennin_tolfalas.jpg"
   ],
   "lone_lands": [
     "lone_lands_en_egladil.jpg",
     "lone_lands_south_downs.jpg"
+  ],
+  "misty_mountains": [
+    "misty_mountains_moria.jpg",
+    "misty_mountains_north_misty_mountains.jpg"
   ],
   "northern_anduin": [
     "northern_anduin_ronen_in_anduin.jpg"
