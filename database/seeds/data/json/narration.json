@@ -1559,235 +1559,6 @@
    }
   },
   {
-   "id": "dep:biome:20:forest",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "forest of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "forest",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Cultivated, Mediterranean woodland: groves of holm-oak, chestnut and cypress give way to olive and almond on the warmer slopes, with orchards and flowering vales.",
-      "The undergrowth is aromatic with broom, thyme and rockrose; tended, sunlit, prosperous woods."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "forest"
-   }
-  },
-  {
-   "id": "dep:biome:20:hills",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "hills of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "hills",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Fertile foothills of the White Mountains, terraced with vine and olive and laced with clear streams.",
-      "Warm and sunlit, the green skirts where mountain meets tilled land."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "hills"
-   }
-  },
-  {
-   "id": "dep:biome:20:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "mountains_high of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The high White Mountains, the Ered Nimrais, crowned with perpetual snow and glacier above the treeline.",
-      "Knife-edged ridges and sheer pale walls blaze in the sun; the cold is absolute, the silence broken only by wind and distant ice."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:20:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "mountains_low of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The green foothills of the White Mountains, terraced with olive and vine where they meet the lowlands, laced with shepherd-paths and tumbling brooks.",
-      "Warm, fertile and sunlit, the gentlest face of the great range."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:20:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "mountains_med of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The middle slopes of the Ered Nimrais, where forest yields to alpine meadow and grey crag.",
-      "Cloud snags on the ridges, streams fall in white threads, and the air thins and chills as the green runs out into stone."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:20:road",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "road of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A well-kept Gondorian road of fitted stone, straight and sure, with drainage and standing waymarks; the traffic of trade and soldiery keeps it busy and its verges clear."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:20:trail",
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "trail of Dor-en-Emyl",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "A trodden countryside path between orchards and terraces, sun-warm and clear, worn smooth by shepherds and farmhands."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "Dor-en-Emyl",
-    "category": "trail"
-   }
-  },
-  {
    "id": "dep:biome:21:forest",
    "kind": "depiction",
    "region_ids": [
@@ -3559,20 +3330,24 @@
      ],
      "phrases": [
       "Snow and storm rule the heights; ice falls like rain and the peaks vanish in a white fury that no traveller outfaces.",
-      "The mountain itself seems to breathe malice."
+      "The mountain itself seems to breathe malice.",
+      "The northern peaks stand deep in winter long after the vales are green; avalanches growl in the gullies, and the passes are a white silence."
      ]
     },
     {
      "id": "cold",
      "phrases": [
-      "Above the cloud-line the cold is absolute — fierce sunlight on a hard summit beneath a turning sky, thin air, and the slow groan of burdened stones."
+      "Above the cloud-line the cold is absolute — fierce sunlight on a hard summit beneath a turning sky, thin air, and the slow groan of burdened stones.",
+      "Cold rules the heights; even the eagles keep their eyries close, and the wind off the ice-fields numbs the air it touches."
      ]
     },
     {
      "id": "base",
      "phrases": [
       "The high peaks stand above a world of cloud — cruel Caradhras, Celebdil's bare horn, and Fanuidhol's grey head.",
-      "Thunder and lightning break over them when the mountains are angry, and ice falls like rain."
+      "Thunder and lightning break over them when the mountains are angry, and ice falls like rain.",
+      "The great peaks of the north — bare stone and permanent snow, cleft by the passes where the paths go in and do not all come out.",
+      "The goblins' doors are hidden in the rocks."
      ]
     }
    ],
@@ -3607,14 +3382,16 @@
       "weather:rain"
      ],
      "phrases": [
-      "Rain drives across the slopes and turns every ledge to a waterfall; the pines bend and hiss under the weight of it, and the paths are running mud."
+      "Rain drives across the slopes and turns every ledge to a waterfall; the pines bend and hiss under the weight of it, and the paths are running mud.",
+      "Rain brings the hillsides down in wet cascades; the paths to the pass are running streams, and the shelters of the rocks are black with damp."
      ]
     },
     {
      "id": "base",
      "phrases": [
       "Steep, deceptive slopes of pine and bare rock where the high country begins.",
-      "Wind, falling water, and cracking stone break the mountain silence, and the paths lie as often as they lead."
+      "Wind, falling water, and cracking stone break the mountain silence, and the paths lie as often as they lead.",
+      "The forest edge climbs into broken foothills of pine and scree; above them the bare rock rises in walls and chimneys toward the passes."
      ]
     }
    ],
@@ -3649,7 +3426,8 @@
       "weather:rain"
      ],
      "phrases": [
-      "Mountain storms fill the night with sudden flashes and thunder rolling through the hollows; the ledges stream with water and the valleys below are lost in murk."
+      "Mountain storms fill the night with sudden flashes and thunder rolling through the hollows; the ledges stream with water and the valleys below are lost in murk.",
+      "Storms rake the high slopes; water pours off the crags in silver threads, and the caves of the pass drip and echo."
      ]
     },
     {
@@ -3664,7 +3442,8 @@
     {
      "id": "base",
      "phrases": [
-      "Grey shoulders and hanging valleys between the snow-line and the woods; waterfalls leap from the cliffs and vanish into mist below, and the passes are ledges of cold stone."
+      "Grey shoulders and hanging valleys between the snow-line and the woods; waterfalls leap from the cliffs and vanish into mist below, and the passes are ledges of cold stone.",
+      "High grey slopes where the great eagles have their eyries, looking down over oak and elm woods and the River winding far below."
      ]
     }
    ],
@@ -3696,7 +3475,8 @@
     {
      "id": "base",
      "phrases": [
-      "The high passes climb by exposed ledges and false paths; at the crest the way narrows to a knife of stone between storms, and the Redhorn Gate keeps its own grim weather."
+      "The high passes climb by exposed ledges and false paths; at the crest the way narrows to a knife of stone between storms, and the Redhorn Gate keeps its own grim weather.",
+      "The High Pass climbs by caves and rock-gates; a dry shelter in a storm may be a doorway to the dark, and the goblin-gate opens where the path seems safest."
      ]
     }
    ],
@@ -3731,13 +3511,15 @@
       "season:winter"
      ],
      "phrases": [
-      "Winter locks the passes: the trails are deep in drifted snow, the ice on the stones is glass-hard and deadly, and the way is memory and guesswork."
+      "Winter locks the passes: the trails are deep in drifted snow, the ice on the stones is glass-hard and deadly, and the way is memory and guesswork.",
+      "The winter paths are buried; the way is marked only by the line of the crags, and wolves follow what the snow conceals."
      ]
     },
     {
      "id": "base",
      "phrases": [
-      "Goat-paths thread the crags; below them the valleys open in glimpses of green between the pines, and the mountains cast long shadows at sunset across the hidden dales."
+      "Goat-paths thread the crags; below them the valleys open in glimpses of green between the pines, and the mountains cast long shadows at sunset across the hidden dales.",
+      "Narrow paths climb from the woods to the wolf-haunted heights; the eagles' road is the wind, and it is not for walking."
      ]
     }
    ],
@@ -7158,209 +6940,6 @@
    "payload": {
     "origin": "backfill:region_biome_descriptions",
     "region_name": "Talath Uichel",
-    "category": "trail"
-   }
-  },
-  {
-   "id": "dep:biome:68:mountains_high",
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "mountains_high of North Misty Mountains",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_high",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The great peaks of the north — bare stone and permanent snow, cleft by the passes where the paths go in and do not all come out.",
-      "The goblins' doors are hidden in the rocks."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "The northern peaks stand deep in winter long after the vales are green; avalanches growl in the gullies, and the passes are a white silence."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "Cold rules the heights; even the eagles keep their eyries close, and the wind off the ice-fields numbs the air it touches."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "North Misty Mountains",
-    "category": "mountains_high"
-   }
-  },
-  {
-   "id": "dep:biome:68:mountains_low",
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "mountains_low of North Misty Mountains",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_low",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The forest edge climbs into broken foothills of pine and scree; above them the bare rock rises in walls and chimneys toward the passes."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Rain brings the hillsides down in wet cascades; the paths to the pass are running streams, and the shelters of the rocks are black with damp."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "North Misty Mountains",
-    "category": "mountains_low"
-   }
-  },
-  {
-   "id": "dep:biome:68:mountains_med",
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "mountains_med of North Misty Mountains",
-    "es": null
-   },
-   "type": {
-    "en": "mountains_med",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "High grey slopes where the great eagles have their eyries, looking down over oak and elm woods and the River winding far below."
-     ]
-    },
-    {
-     "id": "rain",
-     "tags": [
-      "weather:rain"
-     ],
-     "phrases": [
-      "Storms rake the high slopes; water pours off the crags in silver threads, and the caves of the pass drip and echo."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "North Misty Mountains",
-    "category": "mountains_med"
-   }
-  },
-  {
-   "id": "dep:biome:68:road",
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "road of North Misty Mountains",
-    "es": null
-   },
-   "type": {
-    "en": "road",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "The High Pass climbs by caves and rock-gates; a dry shelter in a storm may be a doorway to the dark, and the goblin-gate opens where the path seems safest."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "North Misty Mountains",
-    "category": "road"
-   }
-  },
-  {
-   "id": "dep:biome:68:trail",
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "trail of North Misty Mountains",
-    "es": null
-   },
-   "type": {
-    "en": "trail",
-    "es": null
-   },
-   "cultural_family": null,
-   "priority": 50,
-   "tags": [],
-   "aspect": null,
-   "variants": [
-    {
-     "id": "base",
-     "phrases": [
-      "Narrow paths climb from the woods to the wolf-haunted heights; the eagles' road is the wind, and it is not for walking."
-     ]
-    },
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "The winter paths are buried; the way is marked only by the line of the crags, and wolves follow what the snow conceals."
-     ]
-    }
-   ],
-   "payload": {
-    "origin": "backfill:region_biome_descriptions",
-    "region_name": "North Misty Mountains",
     "category": "trail"
    }
   },
@@ -11684,7 +11263,7 @@
    "id": "dep:loc:1046",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Ostara",
@@ -11714,7 +11293,7 @@
    "id": "dep:loc:1047",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Eregost",
@@ -11744,7 +11323,7 @@
    "id": "dep:loc:1048",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Sarlond",
@@ -11774,7 +11353,7 @@
    "id": "dep:loc:1049",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Thonfalas",
@@ -11804,7 +11383,7 @@
    "id": "dep:loc:1050",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Nargond",
@@ -11834,7 +11413,7 @@
    "id": "dep:loc:1051",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Rama",
@@ -11864,7 +11443,7 @@
    "id": "dep:loc:1052",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Bar Algund",
@@ -11894,7 +11473,7 @@
    "id": "dep:loc:1053",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Galibur",
@@ -13516,7 +13095,7 @@
    "id": "dep:loc:1121",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Dim Lamedon",
@@ -13546,7 +13125,7 @@
    "id": "dep:loc:1122",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Tumladen",
@@ -13576,7 +13155,7 @@
    "id": "dep:loc:1123",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Bar-Lymen",
@@ -13636,7 +13215,7 @@
    "id": "dep:loc:1125",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Diniath",
@@ -18546,7 +18125,7 @@
    "id": "dep:loc:483",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Linhir",
@@ -18966,7 +18545,7 @@
    "id": "dep:loc:500",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Methrast",
@@ -19540,7 +19119,7 @@
    "id": "dep:loc:525",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Cirith Dudhrandir",
@@ -20486,7 +20065,7 @@
    "id": "dep:loc:558",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Endil",
@@ -21316,7 +20895,7 @@
    "id": "dep:loc:591",
    "kind": "depiction",
    "region_ids": [
-    20
+    11
    ],
    "name": {
     "en": "Dol Amroth",
@@ -24184,22 +23763,28 @@
     ]
    },
    "aspect": {
-    "en": "Lebennin, the Place of Five Waters, is the rich, river-laced heartland of Gondor between the White Mountains and the Anduin, a fertile province of rolling fields, busy ports and Sea-lords whose fleets fight Corsairs and smugglers across the Bay of Belfalas. Off its coast lies Tolfalas, the volcanic island of the oiolair trees — Gondor's strangest possession, visited by scholars and fishermen but never settled.",
+    "en": "Lebennin, the Place of Five Waters, is the rich southern heartland of Gondor between the White Mountains and the sea — rolling fields laced by five rivers, orchards and wetlands, busy ports and Sea-lords whose fleets fight Corsairs and smugglers across the Bay of Belfalas. Off its coast lies Tolfalas, the volcanic island of the oiolair trees — Gondor's strangest possession. West along the same shore the land becomes the Prince's own: the peninsula of Dol Amroth with its white towers above the sea, the silver-veined Ered Torthonion behind it, the sacred kirinki birds, and the swan-knights of an Elven-tinged house that has held this coast against Umbar since the ships first came.",
     "es": null
    },
    "rotation": [
     "Agricultural heartland of southern Gondor, laced by five rivers that fertilise its plains and wetlands. Grey-stone villages, busy river-ports and the densest population in all Gondor make this a prosperous and vital land.",
     "Volcanic island in the Bay of Belfalas with peaks, fumaroles and hot springs. The sacred oiolair trees grow only here; sea turtles nest on its dark beaches. Dramatic beauty and geological instability in equal measure.",
+    "Southern Gondor's princely peninsula governed from Dol Amroth, city of white towers above the sea. Silver-rich mountains, rugged cliffs, Elvish-blooded nobility and the sacred kirinki birds make this the most singular land in Gondor.",
     "Five rivers threading a fertile plain, the most productive land in southern Gondor. Grey-stone villages on every ford, busy river-ports and a population dense enough to make a real city feel natural here.",
     "Volcanic island in the Bay of Belfalas, with hot springs, fumaroles and the dark oiolair trees that grow nowhere else in the world. The geology is unstable; the beauty is extreme.",
+    "The Dol Amroth peninsula, white towers above the sea and the silver-veined Ered Torthonion behind. The Prince of Belfalas rules from the most singular city in Gondor; the Elvish blood of the Swan Knights shows in their bearing.",
     "Silver-green meadows of niphredil and simbelmynë in the wet margins; orchards on the river-terraces; fields of grain in the flat centre. The land has been worked for so long it barely remembers being wild.",
     "The oiolair trees rise thirty feet from their own heat, flowering year-round from the warmth of the volcanic ground. Sea turtles nest on the black beaches each summer without fail; the combination makes this island unlike any other place.",
+    "Silver-rich mountains descend to a rocky coast of sea-caves and natural harbors. The kirinki birds nest in the sea-cliffs and their calls carry at dawn for a mile or more; there is no sound more particular to this land.",
     "The Gilnduin, Celos, Serni, Erui — the five rivers give the province its name and its wealth. Each has its mills, its tolls and its garrison. Each floods in spring and runs slow and green in summer.",
     "Peaks visible from the Gondorian coast on clear days, with steam rising from the flanks. The beaches are black volcanic sand that burns the foot in summer; the sea around them turns turquoise in shallow water.",
+    "The headland juts into Belegaer with cliffs on three sides and the mountains closing the fourth. Dol Amroth sits at the exact point where the land and sea have decided they will share it equally.",
     "A mild maritime climate with rainy winters and warm summers, rarely extreme in either direction. The one thing Lebennin has never had to worry about is drought; the five rivers see to that.",
     "The volcanic interior keeps the island warmer than the surrounding sea; the coastal strip is almost tropical by Gondorian standards. The centre is unpredictable — fumaroles vent without warning.",
+    "Mediterranean in character: warm and dry in summer, mild and wet in winter. The White Mountains keep the worst of the north winds off; the sea moderates everything else.",
     "Dense settlement by Gondorian standards: farmsteads visible from each other's chimneys, roads maintained by local guilds, river traffic day and night. If Gondor has a heartland, this is it.",
-    "No permanent population, and Gondor has never quite decided what to do with it. Scholars visit for the oiolair trees; fishermen use the sheltered coves; the island has its own agenda."
+    "No permanent population, and Gondor has never quite decided what to do with it. Scholars visit for the oiolair trees; fishermen use the sheltered coves; the island has its own agenda.",
+    "The Swan Knights of Dol Amroth and the merchants who supply them. Elvish blood that shows in the height and the pale eyes; a dignity that is not arrogance but comes close enough to annoy the rest of Gondor."
    ],
    "facts": {
     "land": [
@@ -24954,88 +24539,6 @@
      "supplement_code": "Rhûn Notes"
     },
     "products": "Grain, horses, mercenaries."
-   },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:20",
-   "intensity": 1,
-   "kind": "depiction",
-   "region_ids": [
-    20
-   ],
-   "name": {
-    "en": "Dor-en-Emyl",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     20
-    ]
-   },
-   "aspect": {
-    "en": "Dor‑en‑Ernil, the Land of the Prince, is a princely fief in south‑central Gondor encompassing Belfalas and neighboring lowlands and highlands; ruled from the coastal city of Dol Amroth, it is famed for its White‑ships, Elven‑tinged nobility, and constant tension with Umbar and the Eredrim highlanders.",
-    "es": null
-   },
-   "rotation": [
-    "Southern Gondor's princely peninsula governed from Dol Amroth, city of white towers above the sea. Silver-rich mountains, rugged cliffs, Elvish-blooded nobility and the sacred kirinki birds make this the most singular land in Gondor.",
-    "The Dol Amroth peninsula, white towers above the sea and the silver-veined Ered Torthonion behind. The Prince of Belfalas rules from the most singular city in Gondor; the Elvish blood of the Swan Knights shows in their bearing.",
-    "Silver-rich mountains descend to a rocky coast of sea-caves and natural harbors. The kirinki birds nest in the sea-cliffs and their calls carry at dawn for a mile or more; there is no sound more particular to this land.",
-    "The headland juts into Belegaer with cliffs on three sides and the mountains closing the fourth. Dol Amroth sits at the exact point where the land and sea have decided they will share it equally.",
-    "Mediterranean in character: warm and dry in summer, mild and wet in winter. The White Mountains keep the worst of the north winds off; the sea moderates everything else.",
-    "The Swan Knights of Dol Amroth and the merchants who supply them. Elvish blood that shows in the height and the pale eyes; a dignity that is not arrogance but comes close enough to annoy the rest of Gondor."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Dor-en-Ernil",
-      "category": "region",
-      "biome_hint": "coastal hills and peninsulas with river valleys, deltas, and mountain spurs",
-      "description": "Princely fief in south‑central Gondor between the Gilrain/Serni and Morthond/Ringló rivers, including Belfalas peninsula, coastal towns, inland river vales, and Ered Tarthonion highlands."
-     },
-     {
-      "name": "Belfalas",
-      "category": "subregion",
-      "biome_hint": "rugged coastal hills with cliffs, coves, and sea‑exposed slopes",
-      "description": "Great, hilly peninsula in southern Gondor jutting into the Bay of Belfalas; sometimes used as an alternative name for the southern half of Dor‑en‑Ernil."
-     },
-     {
-      "name": "Bay of Belfalas",
-      "category": "sea",
-      "biome_hint": "temperate open bay with strong winds, currents, and rich marine life",
-      "description": "Broad bay south of Gondor whose waters carry White‑ships, Elven swan‑ships, and Corsair warships; filled with islets, shoals, tides, and storms that shape the region’s seafaring life."
-     },
-     {
-      "name": "Ered Tarthonion",
-      "category": "mountain-range",
-      "biome_hint": "steep pine‑covered mountains and high valleys",
-      "description": "Highlands of Dor‑en‑Ernil, forming a transverse section of the White Mountain range that rises in central Belfalas; a rugged country of pine‑clad peaks and Eredrim villages."
-     },
-     {
-      "name": "Morthond and Edhellond",
-      "category": "river-and-delta",
-      "biome_hint": "cool river and marshy delta emptying into a temperate bay",
-      "description": "The Morthond, or Black‑root, rises by the Paths of the Dead in the White Mountains, flows past Erech, and enters the Bay of Belfalas; its delta hosts the Elf‑haven of Edhellond with tunnel‑harbors and swan‑ships."
-     }
-    ],
-    "notes": "This object treats Dor‑en‑Ernil as the broader Land of the Prince; sites like Dol Amroth, Linhir, Edhellond, and Castle Amrûnaur can be represented as separate site objects referencing this region.",
-    "people": {
-     "symbol": null,
-     "military": null,
-     "population": null,
-     "description": "Dor‑en‑Ernil’s population mixes Dúnedain princes and lowland commoners with Eredrim highlanders descended from the Daen Coentis, independent Elves of Edhellond, and sailors, merchants, privateers, smugglers, and Corsair enemies across the bay."
-    },
-    "source": {
-     "supplement": "Havens of Gondor: Land of Belfalas",
-     "supplement_code": null
-    },
-    "products": null
    },
    "payload": {
     "origin": "backfill:regions"
@@ -26241,7 +25744,7 @@
     39
    ],
    "name": {
-    "en": "Central Misty Mountains",
+    "en": "Misty Mountains",
     "es": null
    },
    "type": null,
@@ -26254,22 +25757,28 @@
     ]
    },
    "aspect": {
-    "en": "The high spine of the world at its widest — three great peaks over the Dimrill Dale, the Redhorn Gate and the deceptive high passes where the weather is a will and not a climate. And beneath the feet of the mountains run the deep ways of Khazad-dûm: the stone is old and hollow, the silence below is not empty, and the land about the gates is the shell of a kingdom — barren red foothills, the last hollies, and the still black water of Mirrormere.",
+    "en": "The high spine of the world, from the passes of the north to the Redhorn Gate — the grey wall between Eriador and the vales of Anduin. In the north the High Pass climbs past the caves of Goblin-gate and the eyries of the Great Eagles; in the centre the three great peaks tower over the Dimrill Dale, and the weather is a will and not a climate. And beneath the feet of the mountains run the deep ways of Khazad-dûm: the stone is old and hollow, the silence below is not empty, and the land about the gates is the shell of a kingdom.",
     "es": null
    },
    "rotation": [
     "The high spine of the world — three great peaks over the Dimrill Dale, Caradhras cruel and tallest, with snow above the cloud-line and storm for a gatekeeper.",
     "The land about Moria's gates — barren foothills of red stone where the hollies stand last and the dry watercourse of the Sirannon runs down to a dark and watchful mere.",
+    "The northern Misty Mountains — the high grey wall between Eriador and the vales of Anduin, where the High Pass climbs by hidden doors and the goblins hold the dark ways.",
     "Pine and bare rock on the lower slopes; above the tree-line are grey shoulders, hanging valleys, and ledge-paths where a storm can fill the night with thunder and falling ice.",
     "Above the hidden doors the three peaks tower — Caradhras, Celebdil, Fanuidhol. The Dimrill Dale below them is silent around the still black water of Mirrormere.",
+    "Pine and scree below, bare rock and permanent snow above; the eagles keep their eyries on the high shoulders and see all that moves below.",
     "The passes are the gates between east and west — the Redhorn Gate and the high, deceptive ways where the paths lie and the mountain decides who may cross.",
     "The old road climbs to cliffs and shut doors; the Stair beside the falls is worn by feet that vanished an age ago. The country is the shell of a kingdom.",
+    "The High Pass is the way over — a path of ledges and caves where a dry shelter in a storm may be a door into the goblin-dark.",
     "Beneath the feet of the mountains run the deep ways of Moria; the stone is old and hollow, and the silence below is not empty.",
     "Beneath the hills the deep halls go down past light and knowledge — vast pillared dark where drums sound and the water is cold enough to freeze the heart.",
+    "From the heights the view is a map of the world — oak and elm woods, broad grasslands, and the River winding below around a great standing stone.",
     "At sunset the ridges cast long shadows down onto the lowlands; between the trees open glimpses of green plains that seem far below and far away.",
     "A high cold land; snow lies long in the Dale, and the peaks keep their storms like a grudge. The wind off Caradhras has malice in it.",
+    "Wolves and worse hold the passes by night; the eagles come to them by day, and the wind off the heights carries cries that are not all birds.",
     "The weather here is a will, not a climate — it closes the passes in snow, sends lightning through the hollows, and lets none pass unconsidered.",
-    "Nothing is here that is not stone, silence, or shadow; yet the stars in Mirrormere are the fairest sight in a land of ruins, and the Dale is holy ground to the dwarves."
+    "Nothing is here that is not stone, silence, or shadow; yet the stars in Mirrormere are the fairest sight in a land of ruins, and the Dale is holy ground to the dwarves.",
+    "A range of storms and shut winters — the passes close under snow from autumn to spring, and the caves in the rocks are never empty for long."
    ],
    "facts": {
     "land": [
@@ -26328,21 +25837,24 @@
      "id": "winter",
      "phrases": [
       "The Misty Mountains in winter are a white rampart across the world; the passes are sealed, and the peaks hold their storms like a grudge.",
-      "Moria's gates in winter face a white and hollow land; the Dimrill Dale is drifted deep, and the old road is a rumour under the snow."
+      "Moria's gates in winter face a white and hollow land; the Dimrill Dale is drifted deep, and the old road is a rumour under the snow.",
+      "Winter in the northern mountains is a season of white walls and shut passes; the goblins come and go under the snow, and the eagles watch."
      ]
     },
     {
      "id": "snow",
      "phrases": [
       "On the high passes the snow is a living thing — it drifts, it blinds, it buries; the mountains shut their gates and the wind walks abroad.",
-      "Snow falls on Moria's hidden doors as it fell when the doors were open; the mountain keeps its secrets equally under white or stone."
+      "Snow falls on Moria's hidden doors as it fell when the doors were open; the mountain keeps its secrets equally under white or stone.",
+      "Snow lies on the northern Misty Mountains from autumn to spring; the peaks are ramparts of it, and the high paths are trenches through it."
      ]
     },
     {
      "id": "cold",
      "phrases": [
       "The cold of the high passes is thin, bright, and murderous; it numbs the hands on the rock and turns the breath to ice.",
-      "The cold about the West-gate is the cold of deep places — it seeps up out of the earth as much as it blows down from the peaks."
+      "The cold about the West-gate is the cold of deep places — it seeps up out of the earth as much as it blows down from the peaks.",
+      "The cold in these heights is of the old, hard kind — it lives in the stone of the passes and waits for the traveller at every cave-mouth."
      ]
     }
    ],
@@ -28207,120 +27719,6 @@
     },
     "products": null
    },
-   "payload": {
-    "origin": "backfill:regions"
-   }
-  },
-  {
-   "id": "dep:reg:68",
-   "intensity": 2,
-   "kind": "depiction",
-   "region_ids": [
-    68
-   ],
-   "name": {
-    "en": "North Misty Mountains",
-    "es": null
-   },
-   "type": null,
-   "cultural_family": null,
-   "priority": 0,
-   "tags": [],
-   "refs": {
-    "region": [
-     68
-    ]
-   },
-   "aspect": {
-    "en": "The High Pass (Cirith Forn en Andrath, S. 'High-climbing Pass of the North') cuts through the central Misty Mountains connecting Rivendell and Eriador in the west to the upper Anduin Vales and Rhovanion in the east. It encompasses the Orcish stronghold of Goblin-gate, the eyrie of the Great Eagles, the Northman market-town of Maethelburg, the western foothills of Rhudaur, and the broad river plain of the Anduin. Geology consists of limestone and granite with massive igneous basalt intrusions. western foothills consist of red sandstone, while eastern valleys contain oily black shale; rich in copper, iron, silver, gold, and mithril.",
-    "es": null
-   },
-   "rotation": [
-    "The northern Misty Mountains — the high grey wall between Eriador and the vales of Anduin, where the High Pass climbs by hidden doors and the goblins hold the dark ways.",
-    "Pine and scree below, bare rock and permanent snow above; the eagles keep their eyries on the high shoulders and see all that moves below.",
-    "The High Pass is the way over — a path of ledges and caves where a dry shelter in a storm may be a door into the goblin-dark.",
-    "From the heights the view is a map of the world — oak and elm woods, broad grasslands, and the River winding below around a great standing stone.",
-    "Wolves and worse hold the passes by night; the eagles come to them by day, and the wind off the heights carries cries that are not all birds.",
-    "A range of storms and shut winters — the passes close under snow from autumn to spring, and the caves in the rocks are never empty for long."
-   ],
-   "facts": {
-    "land": [
-     {
-      "name": "Anduin Vales (eastern lowlands)",
-      "category": "river-plain",
-      "biome_hint": "temperate river valley with lush meadows, broadleaf groves, wetland margins and open farmland",
-      "description": "The broad valley plain east of the Misty Mountains, gently sloping eastward and southward; easily traversed open terrain with grassy meadows, river marshes, elm and oak groves, and scattered Northman homesteads and trading towns. Maethelburg is the main settlement, a fortified hill-town at the confluence of the Anduin and Sirros (Foamflood). The Great River here is the main highway, plied by Northman cnearras (shallow-draught clinker-built craft) trading between Maethelburg and Gondor.[file:88]"
-     },
-     {
-      "name": "Western Foothills of Rhudaur",
-      "category": "highland-moorland",
-      "biome_hint": "cold Atlantic-type rugged moorland and forested ravines with bog, heather and ancient conifer cover",
-      "description": "The rugged, forested foothills and moorland west of the Misty Mountains in the territory of Rhudaur; grim stony heights, deep ravines, ancient pine-shrouded valleys and heather-covered moorland, cut by treacherous bogs. Home to Hillmen clans and prowled by Stone-trolls and Orcs at night; nearly impassable without a guide except along the Great East Road (which ends at the Ford of Bruinen).[file:88]"
-     },
-     {
-      "name": "High Pass (Cirith Forn en Andrath)",
-      "category": "mountain-pass",
-      "biome_hint": "subarctic alpine pass with permanent snowcaps, glaciers, scree slopes and fierce storm exposure",
-      "description": "A double-branched pass through the Misty Mountains connecting Rivendell to the Anduin: the lower branch (Pass of Imladris, c.3,500 ft) permits horses and wagons but is controlled by Goblin-gate at its summit; the upper mountain-path (over 5,000 ft) is passable only on foot or by mule/pony, steep and exposed to storms but less Orc-infested. Both branches are snow-blocked from Hithui to Gwirith. The pass is riddled with scree, avalanche risk, tumbling boulders and the constant threat of Giants above and Orcs below.[file:88]"
-     },
-     {
-      "name": "Goblin-Gate (Goblin-town underground)",
-      "category": "underground-complex",
-      "biome_hint": "karst limestone cave system with ice caves (upper), inhabited city levels, fungi caves, and deep mine shafts",
-      "description": "A vast network of natural limestone caverns expanded and connected by Orcish mining over millennia, stretching up to 40 miles between the Wolf Gate (main western entrance at the pass summit) and the Back Door (eastern exit to the Anduin slopes), with further passages to the Fungi Caves, Mine levels, and reputed deep shafts connecting to the Underdeeps of Moria. At T.A. 1640: the Great Goblin rules from the City Level; Gollum has not yet arrived (that happens c.T.A. 2470). Underground lakes, underground rivers, stalactites, ice caves (upper levels), massive fungi forests (lower levels) and deep mine shafts all present in the complex.[file:88]"
-     },
-     {
-      "name": "Eagles' Eyrie (Amon Thyrir pinnacle)",
-      "category": "mountain-peak",
-      "biome_hint": "bare alpine rock pinnacle above the tree line, surrounded by high-altitude thermals and glaciated peaks",
-      "description": "A solitary rock pinnacle rising above the mountain crags east of the High Pass, inaccessible except by flight; crowned by the vast bowl-shaped nest (up to 40 ft diameter, several tons) of the Lord of the Eagles. The surrounding high peaks and thermal columns of warm rising air are the domain of a small population of Great Eagles, each controlling a territory of 200+ sq miles of mountain terrain.[file:88]"
-     },
-     {
-      "name": "Giants' Isle (mountain vale)",
-      "category": "mountain-vale",
-      "biome_hint": "remote high-altitude vale with rock, scree, glacial streams and no human habitation",
-      "description": "A secluded area of high mountain vales where Stone Giants are concentrated; largely avoided by all other peoples. The Giants hurl boulders during thunderstorms and have occupied these heights since the First Age. No settlement is possible here.[file:88]"
-     }
-    ],
-    "notes": "This module is centered on T.A. 1640 (primary time period), with additional adventures set in T.A. 2940 (time of The Hobbit, when Gollum is already in the caves and Thorin's company passes through) and F.A. 1. The fauna and flora data reflect the T.A. 1640 baseline. Goblin-gate's internal geography is partially procedurally generated (Random Features Table in the module) and not fully fixed on maps—only key route passages are mapped. The region connects westward to Rivendell/Eriador and eastward to northern Mirkwood via Maethelburg and the Old Ford, making it a critical chokepoint on the Misty Mountains.[file:88] The longest and highest mountain chain in the west, serving as a formidable glacial barrier between Eriador and Rhovanion. Heavy snows and glaciers cover peaks above 11,500 feet year-round. It is riddled with Orc-holds, Dwarven caverns, and the under-deeps.",
-    "people": {
-     "symbol": "None",
-     "military": "100 Beornings. 60 Burgwards of Maethelburg. 900 Militia (3-4 weeks to raise, organized by clan). 135 Eagles (allies).",
-     "population": "7,000 Northmen plus 150 Stoor Hobbits.",
-     "description": "The region is sparsely populated by several distinct peoples: Northmen (Nenedain) in the Anduin Vales, Beornings on the eastern bank, Hillmen in the rough hills of Rhudaur, and Orcs in the mountain strongholds, alongside rarer presences of Elves, Dwarves, Giants and Eagles."
-    },
-    "source": {
-     "supplement": "Goblin-Gate and Eagles' Eyrie",
-     "supplement_code": "MERP 8070"
-    },
-    "products": "Grain, hides, cattle, honey, amber, tin."
-   },
-   "variants": [
-    {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Winter in the northern mountains is a season of white walls and shut passes; the goblins come and go under the snow, and the eagles watch."
-     ]
-    },
-    {
-     "id": "snow",
-     "tags": [
-      "weather:snow"
-     ],
-     "phrases": [
-      "Snow lies on the northern Misty Mountains from autumn to spring; the peaks are ramparts of it, and the high paths are trenches through it."
-     ]
-    },
-    {
-     "id": "cold",
-     "phrases": [
-      "The cold in these heights is of the old, hard kind — it lives in the stone of the passes and waits for the traveller at every cave-mouth."
-     ]
-    }
-   ],
    "payload": {
     "origin": "backfill:regions"
    }

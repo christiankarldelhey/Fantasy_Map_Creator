@@ -1,7 +1,7 @@
-# Central Misty Mountains — la oscuridad profunda — Perfil narrativo regional (en construcción)
+# Misty Mountains — la oscuridad profunda — Perfil narrativo regional (en construcción)
 `region: 39 · depiction: dep:reg:39`
 
-> **Nota de lectura.** Documento en construcción: sólo la **apertura editorial** está escrita — la definición de mood acordada tras la fusión (la región absorbió Moria). Las secciones II–V se generarán en la pasada completa de perfil.
+> **Nota de lectura.** Documento en construcción: sólo la **apertura editorial** está escrita — la definición de mood acordada tras la fusión (la región absorbió Moria y luego las Montañas Nubladas del norte, quedando como la única región de la cordillera bajo el nombre Misty Mountains). Las secciones II–V se generarán en la pasada completa de perfil.
 >
 > **Reading note.** Work in progress: only the **editorial opening** is written — the mood definition agreed after the merger with Moria. Sections II–V will be generated in the full profiling pass.
 
@@ -9,7 +9,7 @@
 
 ### I. Apertura editorial
 
-**Mood: la oscuridad profunda — la montaña por dentro, lo peor del mundo.**
+**Mood: la oscuridad profunda — la columna del mundo entera, del Puerto Alto al Redhorn: la montaña por dentro y por fuera, lo peor del mundo.**
 
 Las Montañas Nubladas centrales son la región más peligrosa del mundo y no por margen pequeño: nueve clases de orcos en la tabla de encuentros, dracos y drakes, los observadores del agua, caídas de roca y trampas, y en el fondo de todo — raro, casi nunca, pero presente — el nombre que los enanos no pronuncian. La fusión con Moria no añadió un territorio: añadió un corazón. Khazad-dûm es el centro de gravedad maligno de esta región, y todo en la tabla apunta hacia él como las vetas apuntan a la raíz.
 
@@ -25,7 +25,7 @@ Pendiente la pasada completa: inventario de rotaciones, lugares, encuentros y di
 
 ### I. Editorial opening
 
-**Mood: the deep dark — the mountain from inside, the worst of the world.**
+**Mood: the deep dark — the whole spine of the world, from the High Pass to the Redhorn: the mountain inside and out, the worst of the world.**
 
 The central Misty Mountains are the most dangerous region in the world, and not by a small margin: nine kinds of orcs in the encounter table, drakes of several breeds, the watchers in the water, rockfalls and traps, and beneath everything — rare, almost never, but present — the name the dwarves do not speak. The merger with Moria did not add territory: it added a heart. Khazad-dûm is the malign centre of gravity of this region, and everything in the table points toward it as veins point to a root.
 

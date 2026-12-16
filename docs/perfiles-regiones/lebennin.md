@@ -9,6 +9,8 @@
 
 ### I. Apertura editorial
 
+> **Nota post-fusión (segunda).** Después de escrita esta apertura, la región absorbió también **Dor-en-Emyl**, la península del Príncipe: las torres blancas de Dol Amroth, los caballeros del cisne, las montañas venadas de plata y los kirinki sagrados. El mood de abajo no cambia de alma — la abundancia vigilada es exactamente la misma — pero gana un registro nuevo: el marcial. Lebennin ya no es sólo la despensa que mira al mar con cuidado; es también la costa que lo defiende con caballería. La mesa de encuentros combinada lo refleja sola: corsarios en ambas mitades, como debe ser.
+
 **Mood: la desembocadura opulenta — abundancia civilizada, contrabando y corsarios en el horizonte marino.**
 
 Lebennin es la región más rica del sur: cinco ríos bajando de las Montañas Blancas hacia el mar, praderas altas, ciénagas de aves, pueblos que viven del agua dulce y del agua salada a la vez. Si Minas Tirith es la piedra de Gondor, Lebennin es su despensa y su puerto — y se siente así: una tierra usada, transitada, fértil, donde el peligro no está en la tierra sino en el horizonte.
@@ -24,6 +26,8 @@ Pendiente la pasada completa: inventario de rotaciones, lugares, encuentros y di
 ## English
 
 ### I. Editorial opening
+
+> **Post-merge note (second).** After this opening was written, the region also absorbed **Dor-en-Emyl**, the Prince's peninsula: the white towers of Dol Amroth, the swan-knights, the silver-veined mountains and the sacred kirinki. The mood below does not change its soul — watched abundance is exactly the same — but it gains a new register: the martial. Lebennin is no longer only the larder watching the sea warily; it is also the coast that defends it with cavalry. The combined encounter table reflects it on its own: corsairs on both halves, as it should be.
 
 **Mood: the lush river-mouth — civilized abundance, smuggling, and corsairs on the sea horizon.**
 
