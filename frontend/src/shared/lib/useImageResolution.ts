@@ -1,3 +1,4 @@
+import { REGION_IMAGE_VARIANTS } from './regionImages.generated'
 
 export type ImageType = 'location' | 'region' | 'entity'
 
@@ -59,9 +60,21 @@ export function generateImageUrls(type: ImageType, data: LocationImageData | Reg
   } else if (type === 'region') {
     // Use name (without ID suffix) for folder path since folders were created with region names
     const regionSlug = data.name ? slugify(data.name) : slug
-    
-    // Try: {url_path}/{region_slug}/default/placeholder.jpg
-    if (regionSlug) {
+
+    // Regions that absorbed smaller regions keep the retired artwork as
+    // variants (see regionImages.generated.ts). Rotate them: a random variant
+    // leads the chain each time, so the region's picture changes between views
+    // and the absorbed art stays in use. Order is stable within one call.
+    if (regionSlug && REGION_IMAGE_VARIANTS[regionSlug]?.length) {
+      const pool = [...REGION_IMAGE_VARIANTS[regionSlug], 'placeholder.jpg']
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[pool[i], pool[j]] = [pool[j], pool[i]]
+      }
+      for (const file of pool) {
+        urls.push(`/${urlPath}/${regionSlug}/default/${file}`)
+      }
+    } else if (regionSlug) {
       urls.push(`/${urlPath}/${regionSlug}/default/placeholder.jpg`)
     }
 
