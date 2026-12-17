@@ -34480,7 +34480,7 @@
       "en": "A circle of wagons, eighty or a hundred, shafts inward and wheels chocked, forming a closed yard. (authored encounter `ET-05`)"
     },
     "lore": {
-      "en": "A circle of wagons, eighty or a hundred, shafts inward and wheels chocked, forming a closed yard. Inside, the livestock. And around the circle, outside, the felt tents and the fires."
+      "en": "Most of the Éothraim do not live in burghs: they live following the herds, and what they have for a house is a wagon. When they halt, the wagons come together into a town that exists for three weeks and then ceases to exist — a ring of eighty or a hundred, shafts inward and wheels chocked, forming a closed yard. Inside, the livestock. Around the ring, outside, the felt tents and the fires. The wagons are big, four-wheeled, with leather tilts over hoops, and the family sleeps inside. When they leave, no mark remains: only cropped grass and wheel-ruts, and within a season not even those. These people own the land by moving across it."
     },
     "tags": [],
     "payload": {
@@ -34496,11 +34496,97 @@
       "en": "Dust first, for hours. (authored encounter `DR-03`)"
     },
     "lore": {
-      "en": "Dust first, for hours. Then, a column: wagons, riders, livestock, people on foot, moving in order, miles long. They cross the steppe fast, water calculated to the last skin, and do not stop except where stopping is needed."
+      "en": "Tribes move across this steppe — Variags, Nuriags, Asdriags and others — belonging to no kingdom, their allegiances shifting with the wind and with whoever makes the better offer; the shadow to the southwest has shaped all their politics. Dust first, for hours. Then a column: wagons, riders, livestock, people on foot, moving in order, miles long. They cross the steppe fast, water calculated to the last skin, and do not stop except where stopping is needed."
     },
     "tags": [],
     "payload": {
       "source": "entities"
+    },
+    "secret": {
+      "when": {
+        "en": "If the traveller sees several columns over the course of a season.",
+        "es": "Si el viajero ve varias columnas a lo largo de una temporada."
+      },
+      "text": {
+        "en": "They are all going in the same direction. And it is not the direction of the pastures.",
+        "es": "Todas van en la misma dirección. Y no es la dirección de los pastos."
+      }
+    }
+  },
+  {
+    "id": "cnt:wagon_village:et05",
+    "kind": "contact",
+    "entity_id": "2e5ba412-a008-5830-8dfe-e58b053eed15",
+    "entity_type": "humans",
+    "region_id": null,
+    "cultural_family": "northman",
+    "form": "aid_or_trade",
+    "tags": [
+      "felt:content"
+    ],
+    "disposition": {
+      "en": "Hospitable by law and by habit — but hospitality here is a seating plan: before they can feed the stranger properly they must know what he is worth."
+    },
+    "presence": {
+      "en": "A ring of wagons on the open grass, spears turned inward, smoke rising from the felt tents outside it. They saw him long before he saw the ring: two riders come out at a walk, look him over, and turn their horses so that he can follow. Inside a tent a bowl is put in his hands — and then, quite naturally, someone asks him what he is worth."
+    },
+    "channel": {
+      "en": "The question of worth is not a threat but etiquette: the answer decides where he sits, who serves him and who may speak to him first."
+    },
+    "facts": {
+      "topic": "food_and_comfort"
+    },
+    "situations": [
+      {
+        "id": "cnt:wagon_village:et05:sit",
+        "tags": [],
+        "situation": {
+          "en": "They need to know where to seat him. Any honest answer serves; having none is the only discourtesy."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "origin": "master:lugares-tierra-media ET-05",
+      "note": "Restores the master's scene that the entity record had lost — Éothraim profile pass."
+    }
+  },
+  {
+    "id": "cnt:rhunen_columns:dr03",
+    "kind": "contact",
+    "entity_id": "ea6ecfbd-cb09-5424-b8cf-843a38926bad",
+    "entity_type": "humans",
+    "region_id": null,
+    "cultural_family": null,
+    "form": "glimpsed_far",
+    "tags": [
+      "felt:uneasy"
+    ],
+    "disposition": {
+      "en": "Indifferent by default and dangerous by calculation: a lone man is not worth the detour — unless he carries something that is."
+    },
+    "presence": {
+      "en": "Dust first, for hours, on the edge of sight — and no way to tell until the second hour whether it is coming toward him. Then the column: wagons, riders, livestock, people on foot, moving in order, miles long, crossing the steppe fast with their water counted to the last skin."
+    },
+    "channel": {
+      "en": "They do not talk to strangers unless they have decided to; when they do, it is three riders and one question, asked about his load rather than about him."
+    },
+    "facts": {
+      "topic": "suspicion_of_strangers"
+    },
+    "situations": [
+      {
+        "id": "cnt:rhunen_columns:dr03:sit",
+        "tags": [],
+        "situation": {
+          "en": "It depends on the year and on whose column it is. Most likely they ignore him. Second most likely they send three to see what he has."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "origin": "master:lugares-tierra-media DR-03",
+      "note": "Restores the master's scene that the entity record had lost — Éothraim profile pass."
     }
   },
   {

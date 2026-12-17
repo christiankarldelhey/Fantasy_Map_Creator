@@ -1,5 +1,5 @@
 # Éothraim — Perfil narrativo regional
-`region: 1 · depiction: dep:reg:1`
+`region: 1 · depiction: dep:reg:1 · absorbió: Dor Rhunen (6)`
 
 > **Nota de lectura.** Este documento junta en una sola lectura la interpretación editorial, el inventario narrativo cargado en seeds/DB y el diagnóstico crítico. Los IDs se muestran porque son la costura de trazabilidad; no se muestran JSON ni etiquetas mecánicas. Cuando un registro existe sólo en inglés, la versión española es una traducción editorial y el original literal aparece en la mitad inglesa. Las probabilidades de encuentro se expresan sólo en lenguaje relativo y horario, sin números. Los originales literales conservan incluso el lenguaje mecánico heredado cuando existe, porque una de las funciones de este documento es hacer visible esa contaminación.
 >
@@ -9,26 +9,44 @@
 
 ### I. Apertura editorial
 
-> **Nota post-fusión.** Este perfil fue escrito antes de la consolidación de regiones. Desde entonces la región absorbió **Dor Rhunen**, la estepa semi-árida que desciende hacia Dagorlad, y el mood quedó formalizado así: **la frontera de la estepa — caravanas, jinetes, y la llanura que no termina nunca hacia el este**. La apertura de abajo describe el corazón de los prados; el territorio absorbido añade el registro más seco y más oscuro del sur — polvo en vez de hierba dulce, los Variags y Asdriags como vecinos en vez de excepción, y el campo de batalla muerto en el horizonte. La pasada completa de revisión deberá integrar las rotaciones fusionadas con esa dualidad. Lo mismo aplica a la tabla de encuentros, ya saneada en la pasada de limpieza (los Dúnedain quedaron como presencia rara, no habitual).
+**Mood: lo que perdieron — un pueblo de caballos viviendo en la tierra que se le va.**
 
-Éothraim es una región de horizonte antes que de monumentos. Su alma no está en una capital, ni siquiera en un trono estable: está en la hierba alta, en el viento que no cesa, en el olor a cuero y en la certeza de que una persona vale exactamente lo que su comunidad está dispuesta a pagar por su cabeza. Es el mundo antes de Rohan, pero no una versión incompleta de Rohan: es una civilización ecuestre todavía móvil, todavía contable en caballos, todavía capaz de desaparecer de un lugar sin dejar más que rodadas y pasto comido.
+Éothraim es una región de horizonte antes que de monumentos, y su gente es un resto. Cuando los reinos de Rhovanion cayeron bajo los carros de guerra del este, hace más de mil años, la mayoría de los Hombres del Norte huyó, murió o fue vendida: los que cruzaron el bosque y el río llegaron a ser los Éothéod y después los Rohirrim; los que subieron al norte llegaron a ser los Bardings del lago. **Los Éothraim son los que no se fueron nunca**: los clanes que se replegaron a los pastos pobres donde nadie quería vivir, que aprendieron a agacharse bajo la ocupación y a abrir los corrales cuando colapsó, y que siguen acá mil años después, menos de lo que fueron, sin reyes desde Vidugavia, más viejos y más rústicos que todos sus primos. Rohan es lo que pudo haber sido este pueblo con cinco siglos de ciudades y juramentos de Gondor encima; Éothraim es lo que era: la casa larga en vez del salón dorado, el clan en vez del rey, el precio de cabeza en vez de la ley escrita. Son menos refinados que los Rohirrim y lo saben, y no se les ocurre que sea una desventaja.
 
-El máster literario no asigna autores explícitos para esta región; define en cambio un registro cultural y estético: **vikingo, anglosajón y magiar mezclados**. Como propuesta editorial —no como canon ya decidido— la lente más productiva sería triangular entre la poesía heroica anglosajona de *Beowulf* y las elegías del salón, el *Taras Bulba* de Gógol para la ética violenta de la estepa, y el mundo cosaco de Sholójov para el honor, la sangre, el caballo y la vida comunal al aire libre. Willa Cather puede servir como lente auxiliar para lo estrictamente físico: la llanura como fuerza psicológica, el clima como destino.
+Son unas ocho mil almas en siete clanes —la misma cuenta que las tribus de la antigua estepa magiar— repartidos en pastos de verano que se mueven con las manadas. Al oeste, contra el bosque, viven los Gramuz, leñadores y criadores de caballos más sedentarios, que gobernaron Buhr Widu después de la Peste: una frontera que es más vecindad que guerra. Los Éothraim viven de dos cosas por encima de todas, **el grano y el caballo**, y el viajero lo va a ver antes que cualquier otra cosa: campos de centeno robados a la pradera y tropas de yeguas que son riqueza, moneda y medida de todo. Comen carne de vaca y de caza, pescado de los dos ríos y miel de las abejas silvestres; toman leche de yegua; pagan las afrentas en caballos a dos por cabeza y en vacas a seis por una. Casi no usan moneda: la riqueza **se lleva puesta**, en broches de plata y rubíes del este cosidos al uso diario. Cuando se mueven, la aldea entera cabe en carros y no deja más marca que la hierba comida; cuando paran, construyen siempre lo mismo de un extremo al otro de su mundo: empalizada sobre terraplén, casas largas de madera y el fuego en el medio. Es lo mismo que construyen sus primos de Rohan, porque era la casa de su pueblo desde antes de que existiera Rohan.
 
-La firma sensorial es horizontalidad, viento, humo, leche de yegua, hierba dulce, cuero trabajado, pólvora ausente, metal escaso pero precioso. El paisaje emocional es de libertad orgullosa y vulnerabilidad constante: una gente que no se arrodilla, pero que vive mirando el este; una riqueza visible que no cabe en cofres; una memoria real de reyes perdidos y una sospecha creciente de que el cielo ya no amanece como antes.
+La tierra es dos tierras que son una sola historia. Al norte, la pradera de hierba alta del Aguascálidas y el Surubeki: hierba más alta que la cruz de un caballo, sauces y álamos en rodales donde el agua sube, los pastos de verano de los clanes. Es lo que todavía tienen. Al sur, la meseta cae sin transición hacia la sombra de Dagorlad: hierba pluma y juncia, lagos salados, el suelo que se adelgaza hasta la roca, el agua como única razón para parar en cualquier parte. Es lo que se les va. Y en el este no hay frontera: hay **un gradiente de guerra**. Cuanto más al este, más columnas de polvo de las tribus —variags, nuriags, asdriags— y menos aldeas de carros; cuanto más al oeste, al revés. En el medio se cruzan las razias en las dos direcciones: el ganado robado de noche, la aldea quemada que el año pasado era de los unos y este año de los otros, el precio de cabeza cobrado entre enemigos tanto como entre clanes. Los orientales no son un ejército: son confederaciones vendibles, compradas y recompradas por la sombra del sudoeste, que les dio forma a toda su política, y algunos ya cabalgan bajo los estandartes del Enemigo. Por eso la pérdida acá no es metáfora ni pasado: es **la dirección del viento**. Los Beorill, el clan más al este, llevan generaciones en el punto más expuesto de su pueblo, en un burgo con la empalizada doble del lado de oriente y un pozo adentro, que es la diferencia entre aguantar un asedio y no aguantarlo. Y no se han movido. Ser Beorill es el destino del pueblo entero en miniatura.
 
-Las historias que esta región invita a escribir no son historias de corte, sino de precio, deuda, hospitalidad y movimiento: una afrenta pagada en caballos; un matrimonio cerrado durante la asamblea de verano; un robo de una yegua excepcional; un espía oriental que pregunta quién manda en un camino; un viajero que cuelga el cabestro correcto en el bosquecillo sagrado; una aldea permanente mirada con envidia por los que todavía se mueven; un salón demasiado grande para un pueblo demasiado pequeño.
+Encima de todo esto, el cielo miente. Una hora antes del amanecer el este se enciende en un rojo violáceo sucio que no es el sol: es la luz atravesando el humo que sube del sur. Al atardecer, la luz tarda una eternidad antinatural en irse. La gente dice que siempre fue así. Los viejos dicen que no, que antes no. Y los kurganes de la llanura —más viejos que los Éothraim, levantados por un pueblo anterior que también se fue, con sus figuras de piedra mirando al este— dicen quién ganó esa discusión.
+
+El máster no asigna autores; define un registro: **vikingo, anglosajón y magiar mezclados**. Como propuesta editorial —no como canon— la lente se triangula con cuatro autores, cada uno por una razón:
+
+**Las elegías anglosajonas —*The Wanderer*, *The Ruin*, el *Beowulf* de los funerales— son la voz de la memoria de esta tierra**: la literatura exacta de un pueblo contando lo que fue. *Dónde quedó el caballo, dónde el jinete, dónde el tesoro del salón* es una pregunta que los Éothraim pueden hacerse mirando cualquier kurgán, y la respuesta —se lo llevó el este— es la historia entera de su pueblo.
+
+**Sholójov es la espina dramática**: *El Don apacible* no trata de la vida cosaca sino de un pueblo viendo cómo su mundo se termina y negándose a creerlo: la negación cotidiana, el honor funcionando como moneda mientras el suelo se mueve, la gente bruta y buena sin palabras para lo que le pasa. Es la textura exacta de una noche al fuego con los Anthar: nadie explica la pérdida, pero está en cómo se sirve la leche.
+
+**Taras Bulba da la ética violenta**: el wuirprik, la razia, la aldea quemada y vengada necesitan la crueldad leal de la estepa de Gógol, un mundo donde la violencia no es el fracaso del orden sino su forma, y donde la hospitalidad y la venganza son el mismo músculo.
+
+**Y Willa Cather escribe la supervivencia**: nadie escribió mejor la frontera de viabilidad de la llanura, la sequía como destino, las familias que aguantan por pura tozudez, la casa como acto de obstinación contra el horizonte. Es el registro de Burh Beorills y de cada carro que vuelve a los pastos del sur un año más.
+
+La firma sensorial es horizontalidad, viento, humo, leche de yegua, hierba dulce, cuero trabajado, metal escaso y precioso; y hacia el este, polvo, sal, el rojo violáceo del falso amanecer y el crepúsculo que no termina. El paisaje emocional es libertad orgullosa y vulnerabilidad constante: un pueblo que no se arrodilla, viviendo en la tierra que se le va, y que responde como responde su casa: cerrando mejor la empalizada del lado del este.
+
+Las historias que esta región invita a escribir: una razia recuperada o perdida, y el precio de cabeza que cuelga de ella; un matrimonio cerrado en la asamblea de verano que rearregla los pastos de dos clanes; un joven de los Anthar que vuelve del este con la barba recién ganada y una historia que no cuenta entera; una columna de polvo en el horizonte y dos horas para decidir; un anciano de Burh Beorills que sabe distinguir los estandartes de las tribus y vende caro ese saber; el bosquecillo sagrado donde cuelgan los cabestros de los caballos buenos, y lo que significa llevar uno.
 
 ### II. La tierra tal como está escrita
 
 #### Aspecto general
 `dep:reg:1`
 
-El territorio de los Éothraim comprende las vastas y fértiles llanuras meridionales y las praderas onduladas del sur de Dor Rhunen, al sudoeste de las colinas de Eorstan y extendiéndose hacia el oeste hasta Greenwood the Great. Regado por el Aguascálidas y el Surubeki, este ambiente exuberante es el hogar de los Éothraim: maestros de caballos fieros, honestos y valerosos que viven como pastores y cazadores seminómadas.
+*Traducción editorial; el original de la seed está sólo en inglés.*
+
+La hierba ancha al este del bosque, que corre desde la pradera de hierba alta del Aguascálidas y el Surubeki en el norte —donde un pueblo seminómada de caballos posee la tierra moviéndose sobre ella— hasta la estepa semiárida de hierba corta hacia la sombra de Dagorlad, cruzada por tribus orientales en columnas que levantan polvo. El viento lo gobierna todo; el horizonte está siempre a la misma distancia.
 
 Las llanuras del sur de Rhûn son praderas fértiles y onduladas, regadas por el turbio Aguascálidas y por el claro Surubeki de piedras rodadas. La ficha factual habla de unos ocho mil Éothraim y tres mil Gramuz, con la fuerza de ochocientos jinetes éothraim, mil doscientos jinetes de leva, setenta y cinco guerreros gramuz y ciento cincuenta de leva; los productos son grano, caballos y mercenarios. El signo éothraim es un caballo blanco sobre campo verde; el gramuz, una gavilla dorada sobre campo pardo.
 
 #### Descripciones rotativas
+
+Las doce rotaciones alternan por construcción: las impares son la pradera de hierba alta del norte (el Éothraim original) y las pares la estepa seca del sur (el Dor Rhunen absorbido). Leídas en secuencia, oscilan entre hierba dulce y polvo: el mood convertido en ritmo. *Traducción editorial; los originales están en la mitad inglesa.*
 
 **`dep:reg:1 · rotación 1`**
 
@@ -36,25 +54,51 @@ Grandes llanuras de hierba alta donde el Aguascálidas y el Surubeki alimentan l
 
 **`dep:reg:1 · rotación 2`**
 
-Hierba más alta que la cruz de un caballo, doblada toda en una misma dirección por el viento del este. Los Éothraim leen la tierra por su movimiento —hacia dónde se fueron las manadas, de dónde viene la lluvia— y rara vez se equivocan.
+Vastas estepas semiáridas al sur del mar de Rhûn, barridas por tribus nómadas orientales de fama brutal. Dagorlad cierra el sur y la sombra de Mordor ronda el horizonte del sudoeste. Una tierra sin ley ni piedad.
 
 **`dep:reg:1 · rotación 3`**
 
-El centeno silvestre y la hierba dulce corren sin interrupción hasta el horizonte, con sauces marcando los cursos escondidos del Aguascálidas y el Surubeki. Se dice que las Entesas caminaron alguna vez por acá, y la riqueza del suelo todavía lo confirma.
+Hierba más alta que la cruz de un caballo, doblada toda en una misma dirección por el viento del este. Los Éothraim leen la tierra por su movimiento —hacia dónde se fueron las manadas, de dónde viene la lluvia— y rara vez se equivocan.
 
 **`dep:reg:1 · rotación 4`**
 
-La llanura se aplana tan completamente que un jinete en la loma puede ver llegar el clima de mañana desde dos días de distancia. Ninguna colina interrumpe; el único abrigo es el valle del río, donde se juntan los álamos y el agua se vuelve lenta.
+Estepa de hierba corta y desierto de matorral que corre hacia el sur, a la sombra de Dagorlad. Las tribus orientales la cruzan en columnas que levantan polvo visible a un día de camino; nadie se queda acá si no tiene que hacerlo.
 
 **`dep:reg:1 · rotación 5`**
 
-Los veranos son cálidos y bastante largos para engordar ganado; los inviernos, bastante fríos para matar al descuidado. Entre ambos, una primavera breve y furiosa en la que la llanura florece dorada y blanca antes de que la hierba lo reclame todo.
+El centeno silvestre y la hierba dulce corren sin interrupción hasta el horizonte, con sauces marcando los cursos escondidos del Aguascálidas y el Surubeki. Se dice que las Entesas caminaron alguna vez por acá, y la riqueza del suelo todavía lo confirma.
 
 **`dep:reg:1 · rotación 6`**
 
+Hierba pluma y juncia áspera agachadas por el viento del este, la única vegetación del llano donde el suelo se adelgaza y asoma la roca. El agua es la única razón por la que alguien se detiene en cualquier punto de este paisaje.
+
+**`dep:reg:1 · rotación 7`**
+
+La llanura se aplana tan completamente que un jinete en la loma puede ver llegar el clima de mañana desde dos días de distancia. Ninguna colina interrumpe; el único abrigo es el valle del río, donde se juntan los álamos y el agua se vuelve lenta.
+
+**`dep:reg:1 · rotación 8`**
+
+El horizonte está siempre a la misma distancia. La meseta cae hacia Dagorlad en el sur sin transición visible: la tierra simplemente se vuelve más dura, más vacía y más hostil sin explicación.
+
+**`dep:reg:1 · rotación 9`**
+
+Los veranos son cálidos y bastante largos para engordar ganado; los inviernos, bastante fríos para matar al descuidado. Entre ambos, una primavera breve y furiosa en la que la llanura florece dorada y blanca antes de que la hierba lo reclame todo.
+
+**`dep:reg:1 · rotación 10`**
+
+Los veranos son ardientes y secos; los inviernos, bastante cortos para ser crueles. Los orientales que cruzan esta tierra en cualquier estación lo hacen deprisa, con el agua calculada hasta el último odre.
+
+**`dep:reg:1 · rotación 11`**
+
 Un pueblo seminómada de caballos que posee la tierra moviéndose sobre ella. Sus campamentos no dejan marca; sólo la hierba comida y las rodadas de los carros dicen que alguien pasó.
 
+**`dep:reg:1 · rotación 12`**
+
+Saqueadores y comerciantes nómadas que no pertenecen a ningún reino. Sus lealtades cambian con el viento y con quien haga la mejor oferta. La sombra de Mordor en el horizonte del sudoeste les dio forma a toda su política.
+
 #### Terreno y modos de paso
+
+*Traducción editorial; los originales están en la mitad inglesa.*
 
 ##### Llanura
 `dep:biome:1:plain`
@@ -62,6 +106,21 @@ Un pueblo seminómada de caballos que posee la tierra moviéndose sobre ella. Su
 **`dep:biome:1:plain · frase 1`**
 
 Amplias praderas del norte extendidas, planas, hasta el cielo; pasto rico en verano y barro en el deshielo de primavera, siempre sonoras de viento sobre la hierba.
+
+**`dep:biome:1:plain · frase 2`**
+
+Hierba pluma y juncia áspera dobladas bajo el viento del este, con el suelo adelgazándose hacia la roca desnuda: la estepa seca del sur, donde el agua decide cada alto.
+
+##### Colinas
+`dep:biome:1:hills`
+
+**`dep:biome:1:hills · frase 1`**
+
+Cordones bajos y pelados que se levantan de la estepa, la única altura en un día de cabalgata: hierba rala sobre roca, barrida por el viento, con la llanura extendida abajo como un mapa.
+
+**`dep:biome:1:hills · frase 2`**
+
+Colinas de pasto seco y afloramiento donde los rebaños de los clanes se abrigan en invierno; desde arriba un jinete lee la estepa entera, incluido cualquier polvo que se mueva sobre ella.
 
 ##### Bosque
 `dep:biome:1:forest`
@@ -104,7 +163,7 @@ A la noche, lejos, se ven fuegos que no están en el mapa de nadie: la gente de 
 
 #### Patrimonio ambiental común de los Hombres del Norte
 
-Estas piezas no pertenecen sólo a Éothraim: atraviesan el patrimonio compartido de Rohan, Wold, Éothraim y Dor Rhunen. Se incluyen completas porque forman el aire social que respira el viajero en esta región.
+Estas piezas no pertenecen sólo a Éothraim: atraviesan el patrimonio compartido con Rohan. Se incluyen completas porque forman el aire social que respira el viajero en esta región.
 
 ##### El wuirprik
 `ET-A1`
@@ -190,23 +249,7 @@ Eso significa que **al viajero a pie lo van a mirar raro**, y no con desprecio: 
 - Le preguntan dónde dejó el caballo, dos veces, en el mismo día.
 - Alguien se ofrece a llevarlo, sinceramente preocupado, y le cuesta explicar que va bien.
 
-##### Lo que estaba antes
-`RO-A3`
-
-
-Esta tierra fue de Gondor durante dos mil años y tuvo pueblos, mercados y fueros.
-
-Después vino la Peste y se vació.
-
-Y los Rohirrim llegaron cinco siglos más tarde y se instalaron encima, **sin preguntar mucho**.
-
-*La convivencia puede producir escenas como éstas:*
-
-- En medio del pasto hay un tramo de calzada, de losa, de veinte pasos, y después nada.
-- Una casa rohírrica con el zócalo de sillar labrado, que no es de su época ni de su mano.
-- Pregunta qué había acá antes y le contestan que nada.
-
-#### Lugares propios
+#### La pradera del norte: lo que todavía tienen
 
 ##### Buhr Waldmarh
 `ET-01`
@@ -254,9 +297,11 @@ Lo fundaron por un motivo militar: **frenar lo que venía del este**.
 
 Y además es centro de comercio, porque está donde se cruzan los que van y los que vienen.
 
-*La descripción de la location conserva otra versión:*
+Los mapas del oeste y las crónicas de Gondor lo llaman Eolburg; acá nadie.
 
-Buhr Ailgra es una de las pocas colonias permanentes de los Eothraim, que siguen los movimientos migratorios de sus rebaños por las llanuras de Rhovanion. La aldea es una comunidad sencilla, de casas hechas de paja y turba, rodeada por una recia cerca de tierra.
+*La descripción de la location conserva otra versión (sólo en inglés en la seed; acá, traducción editorial):*
+
+Buhr Ailgra es una de las pocas colonias permanentes de los Éothraim, que siguen los movimientos migratorios de sus rebaños por las llanuras de Rhovanion. El pueblo es una comunidad sencilla de casas de paja y turba, rodeada por un cerco de tierra sólido.
 
 **Lo que hacen.** Mirar al este.
 Hay dos hombres en la torre a todas horas, y los relevos son cortos porque el aburrimiento es el enemigo.
@@ -322,9 +367,11 @@ Conservaba algo del esplendor real de los días de Vidugavia.
 
 Después vino la Peste, y los príncipes que lo gobernaron no tuvieron fuerza para devolverle la gloria anterior.
 
-*La descripción de la location conserva otra versión:*
+En las crónicas es Vidusbaurg, el burgo del rey; los Éothraim sólo dicen Buhr Widu.
 
-Buhr Widu, situada cerca del pequeño Lago del Bosque, conservaba algo del esplendor real de los días de Vidugavia. Los príncipes Grammuz que la gobernaron después de la Plaga no tuvieron fuerza para devolverle su gloria anterior. Como la mayoría de las aldeas de los Hombres del Norte en las llanuras, consistía en casas largas de madera y techo de paja, defendidas por un muro de tierra y recias torres de madera.
+*La descripción de la location conserva otra versión (sólo en inglés en la seed; acá, traducción editorial):*
+
+Buhr Widu, junto al pequeño Lago del Bosque, conservó algo del esplendor real de los días de Vidugavia. Los príncipes gramuz que la gobernaron después de la Peste no tuvieron fuerza para devolverle su gloria anterior. Como la mayoría de los pueblos de los Hombres del Norte en las llanuras, consistía en casas largas de madera y techo de paja defendidas por un muro de tierra y sólidas torres de madera.
 
 **Lo que hay adentro del salón.** Bancos para doscientas personas y comen cuarenta.
 Las paredes tienen soportes para escudos, en fila, y faltan la mitad.
@@ -488,9 +535,124 @@ Y en el centro, gente discutiendo durante días con una formalidad extrema.
 **Lo que el viajero debería hacer.** Ir.
 Es el único sitio donde va a ver a esta gente entera y a la vez, y donde se decide todo lo que va a pasar durante el año siguiente.
 
+#### La estepa del sur: lo que se les va
+
+##### La estepa
+`DR-01`
+
+
+Una llanura donde el horizonte está siempre a la misma distancia.
+
+Hierba pluma y juncia áspera, agachadas por el viento del este, que es la única vegetación en un suelo que se va adelgazando hasta que asoma la roca.
+
+Y la meseta cae hacia Dagorlad en el sur **sin transición visible**: la tierra simplemente se vuelve más dura, más vacía y más hostil sin explicación.
+
+**Dónde:** las llanuras semiáridas al sur del mar de Rhûn, bajando hacia Dagorlad.
+
+Estepa de hierba corta y matorral, que baja hacia el sur hasta la sombra de Dagorlad.
+
+Tierra sin ley y sin piedad: la cruzan tribus nómadas del este, en columnas que levantan polvo visible a un día de camino.
+
+**Nadie se queda acá si no tiene que hacerlo.**
+
+**Lo que decide todo.** El agua.
+Es el único motivo por el que alguien para en cualquier punto de este paisaje.
+El que sepa dónde está, cruza. El que no, no.
+
+**Lo que el viajero va a ver.** Polvo. Columnas de polvo en el horizonte, de las que no sabrá si vienen hacia él hasta pasadas dos horas.
+
+##### Burh Beorills
+`DR-02 · dep:loc:1140`
+
+
+Un recinto empalizado en una loma, con salones y casas largas de madera, exactamente iguales a las de las llanuras del norte.
+
+Pero todo está más apretado, más alto y mejor cerrado.
+
+La empalizada es doble en el lado este.
+
+Y hay un pozo adentro, que es la diferencia entre aguantar un asedio y no aguantarlo.
+
+**Dónde:** el asiento del clan Berilas, sobre el Men Rómen, en las colinas de Duil Rewinion. En rohírrico, Berilabaurg, **Pueblo de los Ositos**.
+
+El asentamiento de los Hombres del Norte más adelantado hacia el este, y el único de esta región.
+
+Está en unas colinas, que es lo único que lo hace defendible en una tierra llana.
+
+Y el nombre es un diminutivo cariñoso, que en un sitio como éste resulta desconcertante.
+
+*La descripción de la location conserva otra versión (sólo en inglés en la seed; acá, traducción editorial):*
+
+El asiento del clan Berilas junto al Men Rómen, en las colinas de Duil Rewinion: el asentamiento de los Hombres del Norte más adelantado hacia el este.
+
+**La gente.** Los Beorill son los tozudos, y estar acá es la prueba.
+Llevan generaciones en el punto más expuesto que tiene su pueblo, rodeados, y no se han movido.
+Al viajero lo reciben con hospitalidad franca y con una pregunta muy concreta: **de qué lado viene**.
+
+**Lo que se consigue.** Información del este que no se consigue en ningún otro sitio del mundo conocido.
+Esta gente ve pasar a los del este todos los años y sabe reconocer las tribus, los estandartes y los números.
+
+##### El último balbal
+`DR-04`
+
+
+Una figura de la altura de un hombre, de piedra gris, muy tosca.
+
+Cara plana con los ojos y la boca marcados a golpe de cincel. Bigotes largos tallados. Un cinturón con el detalle de la hebilla.
+
+Y las dos manos juntas sobre el vientre, sosteniendo **una copa**.
+
+En las lomas de la estepa, junto a los caminos de las columnas, hay figuras de piedra mirando al este. Ésta es la más meridional: está sola en un alto, a la vista de Dagorlad, y no mira al este como las otras. Mira al sudoeste.
+
+**Lo que hay al pie.** Cosas puestas.
+Huesos de cordero limpios. Un cuenco de madera roto. Monedas de un cuño que el viajero no conoce.
+Y trozos de tela, podridos, atados a la base.
+Lo dejan los que pasan.
+
+**Lo que significa.** Que ahí murió alguien que importaba, o que por ahí se pasa y hay que pagar el paso.
+Y la gente del norte, cuando cruza esta estepa, **también deja algo**.
+No por respeto: por costumbre, y porque no cuesta nada.
+
+**Lo secreto.**
+
+*Si el viajero cuenta las figuras a lo largo de un camino.*
+
+No están a intervalos iguales.
+
+Están más juntas cuanto más al sur, y la última, la más meridional, está a la vista de Dagorlad.
+
+Y ésa no mira al este.
+
+**Mira al sudoeste.**
+
+##### La salina de las cuadrículas
+`DR-05`
+
+
+Una llanura blanca, deslumbrante, en el fondo de una cubeta.
+
+En verano está seca y la costra cruje bajo la bota, y de lejos parece nieve.
+
+En primavera hay un dedo de agua encima, rosada, en la que no vive nada salvo unas tiras rojas que flotan.
+
+El aire quema los ojos. La sal se mete en las heridas.
+
+En una depresión de la estepa donde el agua no tiene salida, el fondo es una costra de sal. Una tribu la trabaja en cuadrículas marcadas con montones de piedra, y las otras respetan la marca mientras no tengan motivo para no hacerlo.
+
+**Lo que vale.** Sal, y mucha.
+Es el único recurso de toda esta tierra y por eso es la única razón por la que alguien construye algo acá.
+Hay zonas de extracción: cuadrículas marcadas con montones de piedra, trabajadas por gente que viene en temporada, y pilas de sal tapadas con caña.
+
+**De quién es.** De nadie, y de quien llegue primero.
+Cada tribu reclama unos lagos y todas respetan la reclamación de las otras **mientras no tengan motivo para no hacerlo**.
+
+**Lo que el viajero tiene que saber.** Que alrededor de un lago salado no hay agua dulce.
+Que lo que parece una ruta fácil por la costra es una trampa cuando hay un dedo de agua debajo.
+Y que de noche, en invierno, no hay en toda la Tierra Media un sitio más frío y más expuesto.
+
 ### IV. Encuentros y habitantes
 
-La matriz de encuentros dibuja bien la primera verdad de la región: lo más probable no es un monstruo ni una maravilla, sino **campo sembrado, caballos y gente de caballo**. Después vienen los carnívoros de la hierba y la frontera este. Sin embargo, también hay ruido heredado de listas genéricas y material de otras geografías. La lectura siguiente usa la frecuencia relativa dentro de Éothraim y su ritmo horario; no reproduce porcentajes ni niveles. Casi todas las entidades pueden aparecer en grados distintos —rastro, humo, huellas, figuras lejanas, actividad observada o contacto directo—; esas formas no se repiten una por una salvo cuando cambian el sentido del encuentro.
+La matriz dibuja la primera verdad de la región sin que nadie se lo pida: lo más probable no es un monstruo ni una maravilla, sino **campo sembrado y manadas de caballos**. Inmediatamente después, a la par, la gente de la tierra y la gente del este: los Éothraim y los Éothraim errantes en el mismo escalón que los Asdriags. Es la frontera hecha número. Detrás vienen los orientales genéricos, las columnas, los soldados de la sombra y, raros y duros, los Variags. La lectura siguiente usa la frecuencia relativa dentro de Éothraim y su ritmo horario; no reproduce porcentajes ni niveles. Casi todas las entidades pueden aparecer en grados distintos —rastro, humo, huellas, figuras lejanas, actividad observada o contacto directo—; esas formas no se repiten una por una salvo cuando cambian el sentido del encuentro.
 
 #### Grupo narrativo: La riqueza visible de la llanura
 
@@ -508,7 +670,7 @@ Campos labrados de trigo, cebada, centeno y avena; en estación forman un damero
 
 Manadas criadas y pastoreadas en la hierba abierta, valiosas para monta, guerra y comercio, y vigiladas por pastores montados. Acercarse sin permiso a los mejores animales despierta sospecha inmediata.
 
-#### Grupo narrativo: La gente que define la región
+#### Grupo narrativo: La gente de la tierra: el oeste del gradiente
 
 ##### Éothraim
 `ent:eothraim`
@@ -519,30 +681,119 @@ Gente de caballo seminómada: jinetes soberbios, pastores y cazadores que siguen
 
 Un contacto cargado muestra el tono exacto de la hospitalidad: una familia junto a una línea de caballos pone un cuenco en la mano del viajero antes de saber su nombre. “Sentate, comé; contanos cómo está la hierba.” Están por mover la manada y quieren saber, río por río, el estado del pasto y del agua en el camino por el que vino.
 
+##### Éothraim errantes
+`ent:wandering_eothraim`
+
+*Parte del fondo ordinario del viaje, posible a cualquier hora.*
+
+Pastores seminómadas y maestros de caballos que recorren los pastos y chocan con las tribus orientales por la tierra de pastoreo. Gente de caballo orgullosa: recelosa pero hospitalaria con quien la respeta, y dura con el que invade.
+
+Es la entidad que le pone nombre al gradiente: su ficha dice, sin adornos, que estos pastores *chocan con las tribus orientales por la tierra de pastoreo*. La paridad con los Asdriags en la tabla es la frontera hecha número.
+
+##### La Aldea de los Carros
+`ent:wagon_village`
+
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
+
+Un círculo de carros, de ochenta o cien, con las lanzas hacia adentro y las ruedas calzadas, formando un recinto cerrado. Adentro, el ganado. Y alrededor del círculo, por fuera, las tiendas de fieltro y los fuegos.
+
+Es la pieza `ET-05` del máster, cargada como encuentro y no como lugar: la decisión correcta, porque la aldea se mueve. Pero la ficha conserva sólo el primer cuadro; la mitad que define a esta gente —la hospitalidad, la pregunta por cuánto vale el viajero— quedó afuera (ver diagnóstico).
+
+#### Grupo narrativo: El este que avanza
+
+##### Asdriags
+`ent:asdriags`
+
+*Parte del fondo ordinario del viaje, posible a cualquier hora.*
+
+Un pueblo oriental salvaje que viaja en carros y recorre las praderas en busca de botín. Para el viajero son saqueadores y depredadores: caen sobre el desprevenido antes que parlamentar.
+
 ##### Hombres del Este
 `ent:easterlings`
 
-*Parte del fondo ordinario del viaje, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Pueblos nómadas del este del mar de Rhûn, confederaciones inquietas que buscan tierra y botín y a menudo presionan o invaden a sus vecinos. Para el viajero son gente de guerra: peligrosa en su propio terreno, más aún en campaña.
 
 Los contactos cargados incluyen dos presiones muy distintas: una columna disciplinada cuyo oficial traduce preguntas y escribe las respuestas en un registro desconocido —lo escrito resulta peor que cualquier grito—; y un grupo pequeño oculto tras unos abedules, cuya única pregunta organizadora es quién controla el camino, quién lo patrulla y a qué autoridad responde.
 
-#### Grupo narrativo: Forasteros, potencias y error de escala
+##### Las columnas
+`ent:rhunen_columns`
+
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
+
+Polvo primero, durante horas. Después, una columna: carros, jinetes, ganado, gente a pie, moviéndose en orden, kilómetros de larga. Cruzan la estepa deprisa, con el agua calculada hasta el último odre, y no paran salvo donde hay que parar.
+
+Es la pieza `DR-03` del máster, también cargada como encuentro. Le falta lo que la vuelve trama: qué hacen si ven al viajero —lo más probable es que lo ignoren, lo segundo es que manden a tres a ver qué tiene— y el secreto de la temporada: todas van en la misma dirección, y no es la dirección de los pastos.
+
+##### Soldados asdriags y sagath
+`ent:asdriags_and_sagath_soldiers`
+
+*Un encuentro ocasional, posible a cualquier hora.*
+
+Guerreros orientales de las tierras más allá del Rhûn que cabalgan bajo los estandartes de Sauron como auxiliares: a caballo, con armas ligeras, peleando por botín y por las promesas de señores oscuros. Para los pueblos libres son saqueadores hostiles de las marcas del este.
+
+##### Variags
+`ent:variags`
+
+*Una posibilidad rara pero real, posible a cualquier hora.*
+
+Un pueblo brutal y seminómada de Khand, al sudeste de Mordor: jinetes incansables, curtidos por la guerra constante y largamente inclinados hacia Mordor. Hostiles y belicosos, aliados del Enemigo.
+
+Dos de sus contactos son exactos para esta estepa: gente de carros pintados que cobra peaje en el vado con la fórmula de un escribano —un arma, una bestia o un día de trabajo—, y dos variags junto al fuego de una posada que mencionan, sin que nadie pregunte, que el camino del este está cerrado a tres días. El tercero describe un troll acorazado plantado en el camino: buen texto, entidad equivocada.
+
+##### Orcos comunes
+`ent:common_orcs`
+
+*Una posibilidad rara pero real, posible a cualquier hora.*
+
+El orco de tropa común: bajo, pesado, de piel gruesa, piernas cortas, brazos largos y cara colmilluda. Incansable, cruel y servil a la vez, peligroso en grupo y sobre todo cuando actúa bajo mando.
+
+El contacto cargado los presenta como una chusma que sale al camino, grita amenazas para cubrir su vacilación y ya empieza a discutir por las botas del viajero antes de haberlo vencido. En esta estepa sólo tienen sentido como bandas que se mueven entre las tribus al servicio de la sombra.
+
+#### Grupo narrativo: Los que pasan: vecinos, comerciantes y extraños
+
+##### La caravana
+`ent:gramuz_caravan`
+
+*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, sobre todo de día y mucho menos de noche.*
+
+Polvo primero. Después el ruido, de ruedas y animales, distinto de cualquier otro de la región. Si el viajero pide viajar con ellos, el maestro lo va a mirar de arriba abajo y va a decidir en diez segundos.
+
+##### El carro de Dale
+`ent:dale_cart`
+
+*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, sobre todo de día y mucho menos de noche.*
+
+Un carro bien hecho, pintado, con toldo, tirado por dos buenos animales, con dos personas adelante conversando. Llevan cosas increíbles: herramientas enanas, campanas, juguetes mecánicos, telas teñidas. Y van solos, por el camino, con eso a bordo, hacia el sudeste.
+
+##### Los que no son de nadie
+`ent:landless_men`
+
+*Una posibilidad rara pero real, posible a cualquier hora.*
+
+Un campamento mal hecho en un rodal: sin corral, sin orden, basura alrededor. Son cinco o seis, mal armados y peor comidos. Y lo primero que el viajero nota es que no hablan la misma lengua entre ellos, y que el que manda no manda del todo.
+
+##### Los errantes
+`ent:errant_elves`
+
+*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, sobre todo de noche.*
+
+Hay alguien sentado junto al fuego cuando el viajero llega, o alguien llega cuando él ya está ahí. Comparten lo que tienen sin discutirlo. Hablan de lo que hay alrededor: el estado del camino, un árbol, la lluvia, un pájaro que pasó.
 
 ##### Dúnedain
 `ent:dunedain`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Una posibilidad rara pero real, posible a cualquier hora.*
 
 Los descendientes altos y longevos de los hombres de Númenor, herederos de reinos perdidos y de una dignidad antigua. En esta región aparecen como extraños lejanos, no como parte natural del paisaje social.
 
-Entre los contactos cargados aparece, significativamente, un ranger en las Weather Hills, con patrullas, referencias a Minhiriath y formas de trato hacia una dama élfica. Son escenas fuertes, pero pertenecen visiblemente a Eriador y no a estas llanuras; el problema no es la calidad de la escritura sino su anclaje geográfico.
+Entre los contactos cargados aparece un ranger en las Weather Hills, con patrullas, referencias a Minhiriath y formas de trato hacia una dama élfica. Son escenas fuertes, pero pertenecen a Eriador; la limpieza ya los dejó como presencia rara, y el anclaje de esos contactos sigue siendo ajeno.
 
 ##### Gente rural
 `ent:rural_men`
 
-*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, posible a cualquier hora.*
+*Una posibilidad rara pero real, posible a cualquier hora.*
 
 Etiqueta amplia para la gente campesina de Eriador y Gondor: sangre mezclada, ropa sencilla, trabajo de granja, pastura y trueque. Su acogida del extraño oscila entre amabilidad y recelo según los tiempos.
 
@@ -567,35 +818,26 @@ Un encuentro fortuito con Enanos de viaje: normalmente una partida pequeña entr
 
 Un solo Enano lejos de cualquier fortaleza: errante, exiliado, artesano en busca de trabajo o portador de una misión o afrenta privada. Callado y receloso, pero firme y valioso cuando se gana su confianza.
 
-##### Orcos comunes
-`ent:common_orcs`
-
-*Una presencia infrecuente, posible a cualquier hora.*
-
-El orco de tropa común: bajo, pesado, de piel gruesa, piernas cortas, brazos largos y cara colmilluda. Incansable, cruel y servil a la vez, peligroso en grupo y sobre todo cuando actúa bajo mando.
-
-El contacto cargado los presenta como una chusma que sale al camino, grita amenazas para cubrir su vacilación y ya empieza a discutir por las botas del viajero antes de haberlo vencido.
-
 #### Grupo narrativo: Ganado, presas y animales de pastoreo
 
 ##### Ciervos
 `ent:deer`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Ciervos de bosque, borde arbolado y pradera: veloces, recelosos, siempre listos para huir. Son pieza central de cazadores y depredadores, y una señal de tierra verde y viva.
 
 ##### Animales de pastoreo
 `ent:grazing_animals`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Manadas mixtas de herbívoros —ciervos, ganado salvaje, antílopes y afines— que se mueven juntas por pradera y vega. Recelosas y difíciles de acercar, forman el fondo animal del país abierto.
 
 ##### Caballos salvajes
 `ent:wild_horses`
 
-*Una posibilidad rara pero real, posible a cualquier hora.*
+*Una presencia infrecuente, posible a cualquier hora.*
 
 Caballos salvajes de las llanuras: buenas monturas, difíciles de domar, usados por los Hombres del Este y también aprovechados en Rohan. Algunos viven cerca de los pantanos sin temer el agua.
 
@@ -609,37 +851,44 @@ Ganado domesticado de Wilderland, de cuerpo castaño oscuro, patas y frente más
 ##### Vacunos de Araw
 `ent:kine_of_araw`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Los mayores bovinos de la Tierra Media: grandes bueyes blancos que la tradición atribuye al don de Oromë, propios del mar de Rhûn y las llanuras orientales. Venerados por algunos pueblos y codiciados como carne, cuero y prestigio.
 
 ##### Ovejas
 `ent:sheep`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Ovejas domésticas o asilvestradas, criadas por lana, leche y carne en tierras asentadas. Inofensivas y gregarias, marcan pastoreo estable y también son una presa fácil para lobos y salteadores.
 
 ##### Cabras
 `ent:goats`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Cabras salvajes o semisalvajes, duras y seguras de pie, que ramonean colinas, riscos y matorral donde el buen pasto falta. La gente de las alturas las cría por leche, pelo y carne.
 
 ##### Cabras monteses
 `ent:wild_goats`
 
-*Una posibilidad rara pero real, posible a cualquier hora.*
+*Una presencia infrecuente, posible a cualquier hora.*
 
 Cabras negras y lanudas descendidas de animales domésticos escapados, extendidas por buena parte de la Tierra Media. Trepan bien y nadan fuerte, aunque sufren en suelos encharcados.
 
 ##### Fintónarki
 `ent:fintonarki`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Cabras salvajes extrañas de las llanuras del sur de Mirkwood, casi imposibles de domar; a veces pastan mezcladas con caballos salvajes. Su resistencia a venenos naturales les permite comer plantas que matarían a otros animales.
+
+##### Rárorassi
+`ent:rarorassi`
+
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
+
+La mayor y más poderosa de las ovejas: una bestia robusta, negra y plateada, de metro y medio a la cruz, con el pelo plateado de la cabeza trepándole por los cuernos curvos que apuntan hacia adelante y que usa sin dudar. Difícil de domar; inofensiva si se la deja en paz, letal si se la acorrala.
 
 ##### Caru
 `ent:caru`
@@ -651,21 +900,21 @@ Un gran ciervo marrón del norte, una de las pocas especies en las que ambos sex
 ##### Culcarnix
 `ent:culcarnix`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Un roedor grande, sin cola y de hocico romo, propio de las llanuras del sur de Mirkwood. Inofensivo aunque capaz de arruinar un campo, vive en madrigueras y a veces se yergue sobre el montículo olfateando el aire: una visión cautelosa y casi cómica de la estepa.
 
 ##### Conejos
 `ent:rabbit`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Conejos y liebres de campo y borde de bosque: rápidos, abundantes y siempre alerta. Para el viajero son inofensivos y valen sobre todo como presa menor.
 
 ##### Liebres
 `ent:hares`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Liebres de campo abierto y altura, más rápidas y recelosas que los conejos. Pasan el día echadas en formas someras, comen al atardecer y huyen en grandes saltos cuando son levantadas.
 
@@ -681,7 +930,7 @@ Lobos que cazan en manada por bosques fríos, colinas y campo abierto, tras cier
 ##### Lobos grises
 `ent:grey_wolves`
 
-*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, posible a cualquier hora.*
+*Una posibilidad rara pero real, posible a cualquier hora.*
 
 El lobo común de la Tierra Media, casi negro en tierras cálidas y casi blanco en el norte. Vive en familias o manadas que cazan cooperativamente; evita a los armados, pero es peligroso para quien anda solo o débil.
 
@@ -695,7 +944,7 @@ Perros salvajes de las vegas y páramos orientales, en pequeñas manadas que pes
 ##### Undarlaif
 `ent:undarlaif`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Grandes chacales negros de orejas rojizas y ojos azules inquietantes, de aspecto inocente y costumbres crueles. Cazan de noche en manadas coordinadas que cercan a la presa y la desgarran.
 
@@ -709,35 +958,42 @@ Zorros solitarios y astutos de bosque, colina y campo, cazadores de conejos, ave
 ##### Zorros blancos
 `ent:white_foxes`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Zorro de altura codiciado como pieza de caza: gris plateado durante la mayor parte del año y blanco sólo en invierno. Vive en madrigueras someras y en campo abierto quebrado.
+
+##### Gatos pescadores
+`ent:fishing_cats`
+
+*Parte del fondo ordinario del viaje, posible a cualquier hora.*
+
+Gatos amantes del agua de las ciénagas orientales, de patas semipalmeadas: nadan bien, sacan peces del agua de un manotazo y también cazan aves, moluscos y ranas, escondidos entre los juncos con su pelaje moteado. Las crías se pueden domesticar, pero sólo se apegan a una persona. Tímidos y atados al agua, no amenazan a nadie.
 
 ##### Osos
 `ent:bears`
 
-*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, posible a cualquier hora.*
+*Una posibilidad rara pero real, posible a cualquier hora.*
 
 Osos grandes de bosque y montaña, solitarios y normalmente lentos para la ira, pero inmensamente fuertes cuando se los provoca. Evitan a la gente; sorprendidos, acorralados o con crías son catastróficos.
 
 ##### Jabalíes
 `ent:boars`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Cerdos salvajes, fieros y fuertes, ancestros de los cerdos domésticos, propios de bosques y campos templados. Principalmente nocturnos y muy peligrosos cuando se los alarma: el jabalí cargado no elige mucho.
 
 ##### Mastines de las ciénagas
 `ent:marsh_mastiffs`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Perros altos y de patas largas asociados a tierras dunedain, de pelaje rojizo áspero, buenos nadadores, de nariz fina y lealtad feroz. Sirven a pastores, guardias y cazadores.
 
 ##### Peligros naturales
 `ent:natural_hazards`
 
-*Una posibilidad rara pero real, posible a cualquier hora.*
+*Una presencia infrecuente, posible a cualquier hora.*
 
 Los peligros cotidianos del campo salvaje: suelo traidor, caídas ocultas, hielo podrido, ramas muertas y accidentes sin intención. Amenazan al descuidado tan seguramente como cualquier bestia.
 
@@ -760,42 +1016,42 @@ Patos, gansos, cisnes y otras aves de río, lago y orilla, reunidas en bandadas 
 ##### Cuervos
 `ent:crows`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Aves negras de carroña que se juntan donde hay muerte y batalla; inteligentes, vigilantes y a veces al servicio de poderes oscuros. Su círculo sobre la llanura se lee como mal signo.
 
 ##### Cuervos grandes
 `ent:ravens`
 
-*Una posibilidad rara pero real, sobre todo de día y mucho menos de noche.*
+*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
 
 Aves grandes, inteligentes y longevas, tradicionalmente aliadas del bien y asociadas con mensajes, destino y previsión. En algunos lugares han aconsejado durante generaciones a pueblos y reyes.
 
 ##### Zorzales
 `ent:thrushes`
 
-*Una posibilidad rara pero real, sobre todo de día y mucho menos de noche.*
+*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
 
 Zorzales grandes y astutos, casi tan sabios como los cuervos grandes; curiosos, observadores y usados como mensajeros por gente sabia, especialmente en torno a Erebor y Dale.
 
 ##### Gorcrows
 `ent:gorcrows`
 
-*Una posibilidad rara pero real, sobre todo de día y mucho menos de noche.*
+*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
 
 Primos torpes de los malvados crebain: no exactamente malignos, sólo indiferentes y siempre hambrientos, con gusto de urraca por los objetos brillantes. Sus nidos comunales son sucios y ruidosos.
 
-##### Crebain
-`ent:crebain`
+##### Águilas rojas
+`ent:red_eagles`
 
-*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
-Grandes cuervos negros de inclinación maligna, a menudo servidores de poderes oscuros. Comen carroña, hostigan a los heridos y pueden cazar a un viajero solitario por orden de un amo cruel.
+Águilas audaces de plumaje dorado con las puntas rojas que dominan los cielos del este: parientes menores de las Grandes Águilas, pero numerosas. Suelen cazar cabras, ovejas y caballos salvajes, y en sus montañas pueden lanzarse sobre el viajero.
 
 ##### Cisnes negros
 `ent:black_swans`
 
-*Una excepción, más propia del asombro o de la mala fortuna que de la rutina, sobre todo de día y mucho menos de noche.*
+*Una posibilidad rara pero real, sobre todo de día y mucho menos de noche.*
 
 Grandes cisnes negros de valles fluviales entre Wilderland y el borde de Mordor, comunes a lo largo del Anduin. Defienden sus nidos en masa y pueden incluso volcar embarcaciones que se acercan demasiado.
 
@@ -813,47 +1069,54 @@ Búhos de bosque, ruina y granero que cazan en silencio ratones y aves pequeñas
 
 Murciélagos de cueva, ruina y árbol hueco que salen al atardecer a cazar insectos sobre agua y bosque. Solos no amenazan; en colonias profundas forman techos vivos e inquietantes.
 
+##### Zorros voladores
+`ent:flying_foxes`
+
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
+
+Un murciélago grande que vuela de día por humedales y ciénagas del este, de buena vista y hocico largo, cazador de roedores y comedor de bayas. Mucha gente lo tiene por presagio de magia maligna: inofensivo en sí, pero temido y mal mirado dondequiera que aparece.
+
 #### Grupo narrativo: Vida menor, reptiles e insectos
 
 ##### Peces
 `ent:fish_large_fish`
 
-*Un encuentro ocasional, posible a cualquier hora.*
+*Un encuentro habitual sin llegar a dominar la jornada, posible a cualquier hora.*
 
 Peces de río, lago y mar, desde pequeños a grandes lucios y salmones: alimento confiable para personas y bestias. Para el viajero son una fuente segura de comida donde haya agua.
 
 ##### Víboras egil
 `ent:egils_vipers`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Una víbora predadora enorme de las llanuras del sur de Mirkwood, amarillo-parda como el suelo. Caza al atardecer roedores, crías de animales y, en los ejemplares mayores, incluso personas y ganado.
 
 ##### Áspides verdes
 `ent:green_asps`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Serpiente venenosa verde apagada de Rohan y las Montañas Blancas del norte, inusualmente sociable: se refugia por docenas en viejas madrigueras y toma el sol en grupo. Gorda, lenta y peligrosa si se la molesta.
 
 ##### Nethairin
 `ent:nethairin`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Serpiente de llanura de unos dos metros, cabeza triangular y dibujo oscuro de diamantes sobre crema. Caza roedores y aves al acecho en la hierba alta; irascible, se yergue cuando se la acorrala.
 
 ##### Abejas silvestres
 `ent:wild_bees`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Abejas melíferas y abejorros de pradera, brezal y bosque, anidando en huecos de árboles y ribazos. Sus nidos prometen miel y cera al audaz, pero defenderlos cuesta aguijones.
 
 ##### Avispones
 `ent:hornet`
 
-*Una presencia infrecuente, sobre todo de día y mucho menos de noche.*
+*Un encuentro ocasional, sobre todo de día y mucho menos de noche.*
 
 Insectos grandes y aguijoneadores que construyen nidos de papel en árboles y aleros y los defienden con furia. Un nido disturbado puede espantar un caballo o hacer retroceder incluso a un oso.
 
@@ -876,14 +1139,14 @@ Los muertos inquietos en muchas formas —espectros, fantasmas, criaturas de tum
 ##### Dracos terrestres
 `ent:land_drakes`
 
-*Una presencia infrecuente, posible a cualquier hora.*
+*Un encuentro ocasional, posible a cualquier hora.*
 
 Dragones terrestres sin alas, criaturas de tierra fría que se mantienen en altiplanos y llanuras del norte. Para el viajero son monstruos acorazados de una escala distinta: un encuentro casi siempre mortal.
 
 ##### Bestias aladas caídas
 `ent:fell_beasts`
 
-*Una posibilidad rara pero real, posible a cualquier hora.*
+*Una presencia infrecuente, posible a cualquier hora.*
 
 Monstruos alados criados a partir de linajes de dragones para servir como monturas del terror. Para el viajero no son fauna sino catástrofe en el cielo: su sombra significa guerra, persecución o muerte.
 
@@ -891,76 +1154,106 @@ Monstruos alados criados a partir de linajes de dragones para servir como montur
 
 #### Lo que encaja
 
-Encaja con fuerza el núcleo formado por campos de grano, manadas de caballos, Éothraim, Hombres del Este, lobos, perros salvajes, ciervos, cabras, vacunos orientales y fauna de llanura. Es coherente que el paisaje primero sea alimento y riqueza —grano y caballos— antes que población humana: esta es una tierra donde la economía se ve antes que la sociedad. También encaja la alternancia entre burgos fijos y movimiento pastoral, aunque esa segunda mitad todavía está subrepresentada.
+La fusión con Dor Rhunen es la más coherente de toda la consolidación, porque el máster ya la había hecho antes que nosotros: trata a Rohan, Wold, Éothraim y Dor Rhunen como *la misma gente en cuatro momentos*, y define a Dor Rhunen como *lo que perdieron*. El aspecto reescrito y las doce rotaciones alternadas cuentan la región como dos tierras y una sola historia, y la apertura le da la causa que faltaba: la presión viene del sudeste, de Mordor a través de sus clientes orientales.
 
-Los lugares escritos a medida tienen una voz más clara que la mayoría de las entidades: los burgos, el bosquecillo sagrado, el kurgán y el poste de asamblea sostienen un sistema completo de honor, memoria, culto y arqueología de la estepa. Esa capa es lo mejor de la región.
+La matriz cuenta la guerra del gradiente sola. Éothraim y Éothraim errantes quedan arriba, a la par de los Asdriags; detrás, los orientales genéricos, las columnas en marcha, los auxiliares asdriags y sagath bajo los estandartes de Sauron y, como excepción dura, los Variags de Khand. Grano y caballos dominan todo, que es como debe ser en una tierra donde la economía se ve antes que la sociedad.
+
+Los lugares escritos sostienen un sistema completo de honor, memoria, culto y arqueología de la estepa: los burgos, el bosquecillo de los cabestros, el kurgán de la figura, el poste de los clavos, Burh Beorills con su doble empalizada, el último balbal que mira al sudoeste, la salina de las cuadrículas. Es lo mejor de la región, y con la fusión ganó su mitad oscura.
+
+La Aldea de los Carros y Las columnas son encuentros (`ent:wagon_village`, `ent:rhunen_columns`), no lugares —la decisión correcta: son gente que se mueve— y en esta pasada sus fichas recuperaron el material completo del máster que se había perdido al cargar: que la mayoría de los Éothraim no vive en burgos, la hospitalidad de la tienda con su pregunta por cuánto vale el viajero *porque necesitan saber dónde sentarlo*, el cálculo de una columna cuando ve a un hombre solo, y el secreto de la temporada: *todas van en la misma dirección, y no es la dirección de los pastos*.
+
+Los no-muertos nocturnos, que en otra estepa serían ruido, acá tienen domicilio: a pocas jornadas de Dagorlad, el campo de la Última Alianza respira. Conviene atarlos a Dagorlad y a la regla de los kurganes —nadie toca lo enterrado— y no usarlos como aparición genérica.
 
 #### Tensiones productivas
 
-Los no-muertos pueden funcionar si se los amarra a los kurganes y a la regla de que nadie toca lo enterrado; usados como aparición genérica de noche, en cambio, banalizarían el misterio del montículo. Los orcos comunes podrían ser incursores excepcionales ligados a la presión del sur, pero no deberían formar parte del fondo cotidiano. Los dracos terrestres y las bestias aladas caídas sólo tienen sentido como catástrofe legendaria, borde de mapa o noticia lejana, jamás como fauna normal.
+El gradiente oeste/este existe sólo en la prosa. La matriz da la misma probabilidad de cruzar Asdriags junto a Buhr Widu que junto a Burh Beorills. La rebaja de niveles es la mitigación acordada; el arreglo de verdad es espacial (issue #251, y la retícula de hexágonos que quedó pensada para después de los perfiles).
 
-Los osos, cisnes negros, aves acuáticas y peces pueden tener lugar en los corredores de ríos y lagos, pero el documento actual no distingue microterritorios: todo parece igualmente posible en cualquier punto de la llanura.
+La fusión trajo vecinos de borde en niveles mínimos: la caravana, los que no son de nadie y el carro de Dale vienen de las piezas de los Gramuz, y los errantes del fuego vienen de un paquete élfico. Como excepciones de frontera funcionan; si subieran, diluirían la identidad.
+
+La fauna oriental nueva amplía el registro con gatos pescadores, zorros voladores, águilas rojas y rárorassi. Los gatos pescadores tienen sentido en las orillas del Men Rómen, no en la pradera del norte; las águilas rojas son de las Montañas Rojas y del Viento, y acá sólo pueden ser cazadoras que bajan de lejos. Los dracos terrestres y las bestias aladas sólo tienen sentido como catástrofe, borde de mapa o noticia, jamás como fauna.
 
 #### Posibles desajustes
 
-Los contactos de los Dúnedain son el desajuste más evidente: hablan de Weather Hills, Minhiriath, rangers de Eriador y una dama élfica. La escritura es buena, pero pertenece a otra geografía. Si los Dúnedain existen acá, deben ser noticia, exilio, linaje mercenario o rumor oriental, no una patrulla trasplantada.
+`DR-06 · Los vados del norte` era en realidad la pieza `WO-03` del Wold cargada con el prefijo equivocado —la familia WO del máster tenía el hueco exacto en WO-03— y con la location georreferenciada junto al Anduin en vez de en el cruce de la ruta 3045 con el Onodlo, donde el máster la ubica. En esta pasada volvió a Rohan con su nombre correcto: la location 171 quedó en el vado real (norte del Wold) y la pieza es `WO-03`, region 62. Esperaba en la frontera equivocada; ahora espera en la correcta.
 
-“Gente rural” y “gente urbana” son categorías genéricas de Eriador/Gondor que no deberían competir con los Éothraim como identidad dominante. “Mastines de las ciénagas” está anclado a tierras dunedain; si se quieren perros de pastoreo del norte, convendría reescribirlos como perros de los Hombres del Norte. Los angusaiweli traen un registro de bestiario pulp y mecánica de juego que choca con la sobriedad etnográfica del resto. Varias fichas largas están contaminadas por estadísticas de juego —bonos, pies, libras, niveles de veneno, tiradas de resistencia— y necesitan una pasada literaria si se quiere que la DB hable en la misma voz que los lugares.
+`RO-A1` y `RO-A2` siguen asignadas a Éothraim. Lo verdaderamente común —el viento, que todo el mundo monte— sirve; las menciones al Entaguas y a las Montañas Blancas son de Rohan. `RO-A3`, que hablaba de fueros gondorianos y de la Peste en Calenardhon, ya fue sacada de la región en esta pasada.
 
-También hay duplicaciones conceptuales que convendría resolver: “Lobos” y “Lobos grises”; “Cabras” y “Cabras monteses”; “Manadas de caballos” y “Caballos salvajes”; “Aves” como categoría paraguas junto a cuervos, zorzales, búhos, crebain y demás; “Ciervos”, “Animales de pastoreo”, “Aurych”, “Caru” y “Vacunos de Araw” se solapan ecológicamente. No hace falta eliminar toda superposición, pero sí decidir qué entidad representa señal ambiental, cuál recurso y cuál evento.
+Uno de los contactos de los Variags describe un troll acorazado plantado en el camino: buen texto, entidad equivocada. Los contactos de los Dúnedain siguen anclados en las Weather Hills y Minhiriath; la limpieza los dejó raros, pero el anclaje sigue siendo ajeno.
+
+“Gente rural” y “gente urbana” son categorías genéricas de Eriador/Gondor. Los “mastines de las ciénagas” están anclados a tierras dunedain; si se quieren perros de pastoreo, deberían ser perros de los Hombres del Norte. Los angusaiweli traen un registro de bestiario pulp. Varias fichas largas siguen contaminadas por estadísticas de juego (la de los Variags conserva pesos promedio y “carácter físico”) y necesitan una pasada literaria.
+
+Hay duplicaciones conceptuales que decidir: “Lobos” y “Lobos grises”; “Cabras” y “Cabras monteses”; “Manadas de caballos” y “Caballos salvajes”; “Éothraim” y “Éothraim errantes”, dos entidades para un mismo pueblo, que sólo se justifican si una es el pueblo en su tierra y la otra el pueblo en movimiento y en disputa; “Asdriags” y “Soldados asdriags y sagath”, que sí se justifican: la tribu y su brazo vendido a la sombra.
 
 #### Material literario no cargado, movido o transformado
 
-**`ET-05 · La Aldea de los Carros` no está cargada como place.** Su ficha legacy dice que no es un sitio fijo, sino tres o cuatro puntos conocidos de la llanura según la estación. La mayoría de los Éothraim no vive en burgos: vive siguiendo a los rebaños y tiene por casa un carro. Cuando paran, los carros se juntan y forman un pueblo que existe durante tres semanas y después deja de existir. Cuando se van no queda marca, sólo hierba comida y rodadas; poseen la tierra moviéndose por ella. Si el viajero llega, lo ven desde lejos, mandan a dos y, si lo dejan entrar, lo meten en una tienda y le dan de comer; le preguntarán cuánto vale con naturalidad, porque necesitan saber dónde sentarlo.
+**Correcciones aplicadas en esta pasada.** `RO-A3` fue sacada de la región. El bioma de colinas, que describía estribaciones de las Montañas Blancas con vid y olivo, se reescribió como los cordones pelados de la estepa. El bioma de llanura ganó la frase seca del sur. Las locations `442` y `513` pasaron de Eolburg y Vidusbaurg a **Buhr Ailgra** y **Buhr Widu**, y los nombres viejos quedaron en el lore de cada lugar como la forma de los mapas del oeste y de las crónicas. En la matriz se conectaron los soldados asdriags y sagath y los Variags, se rebajaron los orientales genéricos y los orcos comunes, y se sacaron los crebain, que son los cuervos espías de Dunland e Isengard.
 
-La entidad cargada `ent:wagon_village` conserva una versión más corta del mismo hecho: un círculo de ochenta o cien carros, con las lanzas hacia adentro y las ruedas calzadas, formando un corral cerrado; adentro queda el ganado, y alrededor, afuera, las tiendas de fieltro y los fuegos. Está configurada para Éothraim, pero **no aparece en el snapshot `backend/region-encounters.csv` usado para este inventario**. Es una divergencia real: o la seed no llegó a la DB/reporte, o el snapshot quedó viejo. En cualquiera de los dos casos, el lugar más típico de la vida éothraim está hoy en una zona gris de carga.
+**`ET-05` y `DR-03` fueron transformados en encuentros**, no perdidos. La versión anterior de este perfil hablaba de una “zona gris de carga”; era un snapshot desactualizado del mundo de 87 regiones. Lo que sí falta es el resto de sus fichas (ver *Tensiones productivas*).
 
-**`ctx_los_hombres_del_norte_paquete_de_cuatro` no es un registro cargado**, pero explica la arquitectura cultural del paquete: Rohan, Wold, Éothraim y Dor Rhunen son el mismo pueblo en cuatro momentos. Su material sí sobrevive parcialmente en `ET-A1`, `ET-A2`, `ET-A3`, `RO-A1`, `RO-A2` y `RO-A3`.
+**`ctx_los_hombres_del_norte_paquete_de_cuatro`** no es un registro cargado, pero su idea —el mismo pueblo en cuatro momentos— es ahora la columna de la apertura.
 
-**`et08_grove` fue transformado correctamente**: ya no existe como oferta separada, pero sus posibilidades viven en las interacciones del bosquecillo —entrar y mirar, colgar algo, cortar una rama, preguntar por el primer caballo—. Esta es una transformación sana.
+**`et08_grove` fue transformado correctamente**: sus posibilidades viven en las interacciones del bosquecillo.
 
-**`ET-00 · Entering the Eothraim country` existe en la carga actual pero no en el paquete legacy extraído**; parece una pieza nueva de entrada y funciona bien como primera impresión.
+**`DR-04` y `DR-05` se enriquecieron al cargarse.** El balbal del máster pasó a ser *el último balbal*, el más meridional, el que mira al sudoeste; los lagos salados pasaron a ser una salina con economía, cuadrículas y reclamos tribales respetados *mientras no haya motivo para no hacerlo*. Las versiones cargadas son mejores que el máster.
 
 #### Inconsistencias internas detectadas
 
-La ficha factual habla de seis tribus; `ET-06` habla de siete clanes. Además, `ET-06` llama a los Anthar “los cinco clanes del oeste”, lo que sugiere una agrupación más compleja de la que el texto explica. Hay que decidir si Anthar es un clan, una confederación de cinco clanes, o una fracción política.
+La ficha factual habla de seis tribus; `ET-06` habla de siete clanes, y llama a los Anthar “los cinco clanes del oeste”. Hay que decidir si Anthar es un clan, una confederación o una fracción política.
 
-También hay una inconsistencia de nomenclatura fluvial: la región y las rotations dicen *Warwater*, las fichas de lugares dicen *Running Water*, y la traducción usa *Aguascálidas*. No queda claro si son dos nombres de un mismo río, dos ríos distintos o una herencia de traducciones cruzadas.
+El río se llama *Warwater* en la región y las rotaciones, *Running Water* en las fichas de lugares y *Aguascálidas* en la traducción.
 
-Las piezas `RO-A1`, `RO-A2` y `RO-A3` están asignadas también a Éothraim, pero su contenido menciona explícitamente Entwash, Montañas Blancas, Gondor, la Peste y la ocupación rohirrica de Calenardhon. Pertenecen a la memoria de Rohan, no a la experiencia éothraim. Si se quiere una ambientación compartida, hay que separar lo verdaderamente común —viento, montar, longhouses— de lo histórico-geográfico específico.
+El clan del este aparece como Beorill, Berilas y Berilabaurg. La regla adoptada es que la forma nativa es **Beorill** y las otras son formas rohírricas o de crónica; pero el lore de `DR-02` todavía dice “clan Berilas” en su voz principal.
 
-`Buhr Ailgra / Eolburg` y `Buhr Widu / Vidusbaurg` están correctamente fusionados en la narración, pero hay duplicados de locations sin geometría. Buhr Waldmarh y Buhr Mahrling también existen como locations sin geometría, lo que limita su uso real en el mapa.
+Persisten duplicados de locations sin geometría (1188, 1173, 1195), y Buhr Waldmarh y Buhr Mahrling no tienen geometría, lo que limita su uso real en el mapa.
 
-No hay variantes estacionales o climáticas para las descripciones de la región. Esto es una pérdida importante: la propia prosa ya habla de primavera furiosa, veranos largos, inviernos mortales, barro de deshielo y luz contaminada del sur. Éothraim debería ser una candidata prioritaria para variantes.
+No hay variantes estacionales o climáticas, y esta región las pide más que ninguna: la prosa ya habla de primavera furiosa, veranos ardientes en el sur, inviernos mortales, barro de deshielo y luz contaminada.
 
 #### Qué falta
 
-Falta una representación plena de la vida móvil: campamentos que aparecen y desaparecen, rutas de pastoreo, pastos de verano por clan, marcas de humo nocturno, matrimonios y disputas que se arrastran hasta la asamblea. Falta también una capa de frontera este más rica: cambio de señales, puestos de observación, trueques con Dorwinion, rumores de caravanas, espías y traductores. Y falta una microgeografía narrativa de agua: el Aguascálidas turbio, el Surubeki claro, el Lago del Bosque, los arroyos escondidos que explican los rodales.
+Falta la ficha completa de la vida móvil y de las columnas: la pieza existe, pero su mitad narrativa no. Falta la frontera este como trama: puestos de observación, señales, la información que Burh Beorills vende cara, trueque con Dorwinion. Y falta la microgeografía del agua: el Aguascálidas turbio, el Surubeki claro, el Lago del Bosque, los arroyos escondidos de los rodales, los pozos que deciden la estepa.
 
-La región ya tiene un perfil fuerte, pero todavía está escrita en dos voces: una voz de autoría, concreta y culturalmente precisa; y una voz de bestiario genérico heredado. El trabajo editorial no debería añadir más cosas: debería reconciliar esas dos voces.
+La fusión resolvió la primera división de la región: ya no está escrita en dos geografías, porque Éothraim y Dor Rhunen son una sola historia. Sigue escrita en dos registros: la voz de autoría, concreta y culturalmente precisa, y la voz de bestiario genérico heredado. El trabajo pendiente no es agregar cosas, sino reconciliar esas dos voces.
 
 ## English
 
 ### I. Editorial opening
 
-Éothraim is a region of horizon before monuments. Its soul is not in a capital, nor even in a stable throne: it is in tall grass, unceasing wind, the smell of leather, and the certainty that a person is worth exactly what their community is prepared to pay for their head. It is the world before Rohan, but not an incomplete version of Rohan: it is an equestrian civilisation still mobile, still counted in horses, still able to vanish from a place leaving nothing but wheel-ruts and cropped grass.
+**Mood: what they lost — a horse-people living on the land that is slipping away from them.**
 
-The literary master does not assign explicit authors to this region; it defines instead a cultural and aesthetic register: **Viking, Anglo-Saxon and Magyar mixed**. As an editorial proposal — not as settled canon — the most productive lens would triangulate the heroic Anglo-Saxon poetry of *Beowulf* and the hall-elegies, Gogol’s *Taras Bulba* for the violent ethics of the steppe, and Sholokhov’s Cossack world for honour, blood, horses and communal life in the open air. Willa Cather may serve as an auxiliary lens for the strictly physical dimension: plain as psychological force, weather as destiny.
+Éothraim is a region of horizon before monuments, and its people are a remnant. When the kingdoms of Rhovanion fell beneath the war-wains of the east, more than a thousand years ago, most of the Northmen fled, died or were sold: those who crossed the forest and the river became the Éothéod and then the Rohirrim; those who went north became the Bardings of the lake. **The Éothraim are the ones who never left**: the clans that fell back to the poor pastures where nobody wanted to live, that learned to stoop under the occupation and to open the corrals when it collapsed, and that are still here a thousand years later, fewer than they were, without kings since Vidugavia, older and rougher than all their cousins. Rohan is what this people might have become with five centuries of Gondor’s cities and oaths on top of it; Éothraim is what it was: the longhouse instead of the golden hall, the clan instead of the king, the head-price instead of written law. They are less refined than the Rohirrim and they know it, and it does not occur to them that this is a disadvantage.
 
-The sensory signature is horizontality, wind, smoke, mare’s milk, sweet grass, worked leather, absent gunpowder, scarce but precious metal. The emotional landscape is proud freedom joined to constant vulnerability: a people that does not kneel but lives watching the east; visible wealth that cannot be locked in chests; a real memory of lost kings; and a growing suspicion that the sky no longer dawns as it once did.
+They are some eight thousand souls in seven clans — the same count as the tribes of the old Magyar steppe — spread over summer pastures that move with the herds. To the west, against the forest, live the Gramuz, more settled foresters and horse-breeders who ruled Buhr Widu after the Plague: a border that is more neighbourhood than war. The Éothraim live on two things above all, **grain and the horse**, and the traveller will see it before anything else: rye fields stolen from the prairie and droves of mares that are wealth, currency and the measure of everything. They eat beef and game, fish from the two rivers, honey from the wild bees; they drink mare’s milk; they pay for insults in horses at two to a head and in cows at six to one. They hardly use coin: wealth **is worn**, in silver brooches and eastern rubies sewn onto everyday things. When they move, the whole village fits in wagons and leaves no mark but cropped grass; when they halt, they always build the same thing from one end of their world to the other: palisade on earthwork, wooden longhouses, the fire in the middle. It is what their Rohan cousins build, because it was their people’s house before Rohan existed.
 
-The stories this region invites are not court stories but stories of price, debt, hospitality and movement: an insult paid in horses; a marriage closed at the summer assembly; the theft of an exceptional mare; an eastern spy asking who commands a road; a traveller hanging the right halter in the sacred copse; a permanent village watched with envy by those who still move; a hall too large for the diminished people who inherit it.
+The land is two lands that are one story. To the north, the tall-grass prairie of the Warwater and the Surubeki: grass taller than a horse’s withers, willows and poplars in stands where the water rises, the clans’ summer pastures. It is what they still have. To the south, the plateau drops without transition toward the shadow of Dagorlad: feathergrass and sedge, salt lakes, soil thinning to rock, water as the only reason to stop anywhere. It is what they are losing. And in the east there is no border: there is **a gradient of war**. The farther east, the more dust-columns of the tribes — Variags, Nuriags, Asdriags — and the fewer wagon villages; the farther west, the reverse. In between, raids cross in both directions: cattle stolen at night, the burned village that belonged to one side last year and to the other this year, the head-price collected between enemies as much as between clans. The Easterlings are not an army: they are saleable confederations, bought and rebought by the shadow to the southwest, which has shaped all their politics, and some already ride under the Enemy’s banners. That is why loss here is neither metaphor nor past: it is **the direction of the wind**. The Beorill, the easternmost clan, have spent generations at their people’s most exposed point, in a burgh with a double palisade on the eastern side and a well inside, which is the difference between withstanding a siege and not. And they have not moved. To be Beorill is the whole people’s fate in miniature.
+
+Above all this, the sky lies. An hour before dawn the east kindles in a dirty violet-red that is not the sun: it is light passing through the smoke rising from the south. At dusk, the light takes an unnatural age to leave. People say it was always so. The old say no, not before. And the kurgans of the plain — older than the Éothraim, raised by an earlier people who also left, their stone figures looking east — say who won that argument.
+
+The master assigns no authors; it defines a register: **Viking, Anglo-Saxon and Magyar mixed**. As an editorial proposal — not as canon — the lens is triangulated with four authors, each for a reason:
+
+**The Anglo-Saxon elegies — *The Wanderer*, *The Ruin*, the funerals of *Beowulf* — are the voice of this land’s memory**: the exact literature of a people telling what it was. *Where has the horse gone, where the rider, where the hall’s treasure* is a question the Éothraim can ask looking at any kurgan, and the answer — the east took it — is the whole history of their people.
+
+**Sholokhov is the dramatic spine**: *And Quiet Flows the Don* is not about Cossack life but about a people watching its world end and refusing to believe it: everyday denial, honour working as currency while the ground shifts, rough good people without words for what is happening to them. It is the exact texture of a night at the fire with the Anthar: nobody explains the loss, but it is in how the milk is served.
+
+***Taras Bulba* gives the violent ethic**: the wuirprik, the raid, the burned and avenged village need the loyal cruelty of Gogol’s steppe, a world where violence is not the failure of order but its form, and where hospitality and vengeance are the same muscle.
+
+**And Willa Cather writes survival**: nobody wrote better the viability frontier of the plain, drought as destiny, families holding on out of sheer stubbornness, the house as an act of obstinacy against the horizon. It is the register of Burh Beorills and of every wagon that goes back to the southern pastures one more year.
+
+The sensory signature is horizontality, wind, smoke, mare’s milk, sweet grass, worked leather, scarce and precious metal; and toward the east, dust, salt, the violet-red of the false dawn and the dusk that never ends. The emotional landscape is proud freedom and constant vulnerability: a people that does not kneel, living on the land that is slipping away from it, and answering the way its house answers: by closing the eastern palisade better.
+
+The stories this region invites: a raid recovered or lost, and the head-price hanging from it; a marriage closed at the summer assembly that rearranges two clans’ pastures; a young Anthar back from the east with a newly earned beard and a story he does not tell in full; a dust-column on the horizon and two hours to decide; an old man in Burh Beorills who can tell the tribes’ banners apart and sells that knowledge dear; the sacred copse where the halters of good horses hang, and what it means to bring one.
 
 ### II. The land as written
 
 #### General aspect
 `dep:reg:1`
 
-The territory of the Eothraim comprises the vast, fertile southern plains and rolling grasslands of southern Dor Rhunen, southwest of the Eorstan Hills and extending west toward Greenwood the Great. Watered by the Warwater and Surubeki rivers, this lush environment is home to the Eothraim—fierce, honest, and courageous horse-masters who live as semi-nomadic herders and hunters.
+The wide grass east of the forest, running from the tall-grass prairie of the Warwater and Surubeki in the north — where a semi-nomadic horse-people own the land by moving across it — down to the semi-arid short-grass steppe toward the shadow of Dagorlad, crossed by Easterling tribes in dust-raising columns. The wind rules all of it; the horizon is always the same distance away.
 
 The Southern Rhûn plains are fertile rolling grasslands watered by the turbid Warwater and the clear, pebble-strewn Surubeki. The factual record speaks of about eight thousand Éothraim and three thousand Gramuz, with eight hundred Éothraim cavalry, twelve hundred levy cavalry, seventy-five Gramuz warriors and one hundred and fifty levy warriors; its products are grain, horses and mercenaries. The Éothraim sign is a white horse on a green field; the Gramuz sign, a golden sheaf of grain on an umber field.
 
 #### Rotating descriptions
+
+The twelve rotations alternate by construction: odd ones are the northern tall-grass prairie (the original Éothraim), even ones the dry southern steppe (the absorbed Dor Rhunen). Read in sequence they swing between sweet grass and dust: the mood turned into rhythm.
 
 **`dep:reg:1 · rotation 1`**
 
@@ -968,23 +1261,47 @@ Great tall-grass plains where the Warwater and Surubeki feed the pastures of a s
 
 **`dep:reg:1 · rotation 2`**
 
-Grass taller than a horse's shoulder, bending all one direction in the east wind. The Eothraim read the land by its moving — which way the herds have gone, which way the rain is coming — and they are rarely wrong.
+Vast semi-arid steppes south of the Sea of Rhûn, swept by Easterling nomadic tribes of brutal reputation. The Dagorlad closes the south and the shadow of Mordor haunts the southwest horizon. A land without law or mercy.
 
 **`dep:reg:1 · rotation 3`**
 
-Wild rye and sweet grass run unbroken to the horizon, with willows marking the hidden courses of the Warwater and Surubeki. The Entwives are said to have walked here once, and the richness of the soil still answers for it.
+Grass taller than a horse's shoulder, bending all one direction in the east wind. The Eothraim read the land by its moving — which way the herds have gone, which way the rain is coming — and they are rarely wrong.
 
 **`dep:reg:1 · rotation 4`**
 
-The plains flatten so completely that a rider on the ridge can see tomorrow's weather arriving from two days away. No hills interrupt; the only shelter is the river-valley, where poplars cluster and the water slows.
+Short-grass steppe and scrub desert running south toward the shadow of Dagorlad. Easterling tribes cross it in columns that raise dust visible for a day's ride; no one lingers here who doesn't have to.
 
 **`dep:reg:1 · rotation 5`**
 
-Summers here are warm and long enough to fatten cattle, winters cold enough to kill the careless. Between them a brief furious spring when the plains flower gold and white before the grass reclaims everything.
+Wild rye and sweet grass run unbroken to the horizon, with willows marking the hidden courses of the Warwater and Surubeki. The Entwives are said to have walked here once, and the richness of the soil still answers for it.
 
 **`dep:reg:1 · rotation 6`**
 
+Feathergrass and rough sedge bend low in the east wind, the only vegetation on the flat where the soil grows thin and the rock shows through. Water is the only reason anyone stops anywhere in this landscape.
+
+**`dep:reg:1 · rotation 7`**
+
+The plains flatten so completely that a rider on the ridge can see tomorrow's weather arriving from two days away. No hills interrupt; the only shelter is the river-valley, where poplars cluster and the water slows.
+
+**`dep:reg:1 · rotation 8`**
+
+The horizon is always the same distance away. The plateau drops toward the Dagorlad in the south with no visible transition — the land simply gets harder and emptier and more hostile without explanation.
+
+**`dep:reg:1 · rotation 9`**
+
+Summers here are warm and long enough to fatten cattle, winters cold enough to kill the careless. Between them a brief furious spring when the plains flower gold and white before the grass reclaims everything.
+
+**`dep:reg:1 · rotation 10`**
+
+Summers are burning and dry; winters short enough to be cruel. The Easterlings who cross this land in any season do so fast, with enough water calculated to the last skin.
+
+**`dep:reg:1 · rotation 11`**
+
 A semi-nomadic horse-people who own the land by moving across it. Their camps leave no mark; only the cropped grass and the wheel-ruts of the wagons say anyone passed at all.
+
+**`dep:reg:1 · rotation 12`**
+
+Nomadic raiders and traders who belong to no kingdom. Their allegiances shift with the wind and whoever can make the better offer. Mordor's shadow on the southwest horizon has shaped their entire politics.
 
 #### Terrain and modes of passage
 
@@ -994,6 +1311,21 @@ A semi-nomadic horse-people who own the land by moving across it. Their camps le
 **`dep:biome:1:plain · phrase 1`**
 
 Broad northern grasslands stretching flat to the sky, rich pasture in summer and mire in the spring thaw, loud always with wind over grass.
+
+**`dep:biome:1:plain · phrase 2`**
+
+Feathergrass and rough sedge bent low under the east wind, the soil thinning toward bare rock — the dry southern steppe where water decides every halt.
+
+##### Hills
+`dep:biome:1:hills`
+
+**`dep:biome:1:hills · phrase 1`**
+
+Low bare ridges rising out of the steppe, the only high ground in a day of riding — thin grass over rock, wind-scoured, with the plain spread below like a map.
+
+**`dep:biome:1:hills · phrase 2`**
+
+Hills of dry pasture and outcrop where the clan herds shelter in winter; from the top a rider can read the whole steppe, including any dust that moves on it.
 
 ##### Forest
 `dep:biome:1:forest`
@@ -1036,7 +1368,7 @@ At night, far off, fires show that are on nobody's map: the people here move, an
 
 #### Shared ambient heritage of the Northmen
 
-These pieces do not belong only to Éothraim: they cross the shared heritage of Rohan, Wold, Éothraim and Dor Rhunen. They are included in full because they form the social air the traveller breathes in this region.
+These pieces do not belong only to Éothraim: they cross the heritage shared with Rohan. They are included in full because they form the social air the traveller breathes in this region.
 
 ##### The wuirprik
 `ET-A1`
@@ -1122,23 +1454,7 @@ That means **the traveller on foot will be looked at oddly**, and not with conte
 - They ask him where he left his horse, twice, in the same day.
 - Somebody sincerely worried offers to carry him, and it is hard to explain he is doing fine.
 
-##### What was here before
-`RO-A3`
-
-
-This land was Gondor's for two thousand years and had villages, markets and charters.
-
-Then came the Plague and it emptied.
-
-And the Rohirrim arrived five centuries later and settled on top, **without asking much**.
-
-*Life among them can produce scenes such as these:*
-
-- In the middle of the grass there is a stretch of causeway, paved, twenty paces, and then nothing.
-- A rohirric house with a worked ashlar socle, which is neither of its age nor of its hand.
-- He asks what was here before and they answer: nothing.
-
-#### Places of its own
+#### The northern prairie: what they still have
 
 ##### Buhr Waldmarh
 `ET-01`
@@ -1185,6 +1501,8 @@ One of the very few permanent Éothraim settlements, and the most exposed.
 It was founded for a military reason: **checking what came from the east**.
 
 And it is also a trade centre, because it stands where those coming and those going cross.
+
+The maps of the west and the chronicles of Gondor call it Eolburg; nobody here does.
 
 *The location description preserves another version:*
 
@@ -1253,6 +1571,8 @@ A king founded it, and that is why it is different from the others.
 It kept some of the royal splendour of Vidugavia's days.
 
 Then came the Plague, and the princes who ruled it did not have the strength to return its former glory.
+
+In the chronicles it is Vidusbaurg, the king's burgh; the Éothraim only ever say Buhr Widu.
 
 *The location description preserves another version:*
 
@@ -1420,9 +1740,124 @@ And at the centre, people debating for days with extreme formality.
 **What the traveller should do.** Go.
 It is the only place where he will see this whole people at once, and where everything that will happen the next year is decided.
 
+#### The southern steppe: what they are losing
+
+##### The steppe
+`DR-01`
+
+
+A plain where the horizon is always at the same distance.
+
+Feather grass and rough sedge, bent by the eastern wind, the only vegetation on soil thinning until rock shows.
+
+And the plateau falls toward Dagorlad in the south **with no visible transition**: the land simply turns harder, emptier and more hostile without explanation.
+
+**Where:** the semi-arid plains south of the Sea of Rhûn, sloping down toward Dagorlad.
+
+Steppe of short grass and scrub, descending south into Dagorlad's shadow.
+
+Lawless merciless land: eastern nomad tribes cross it in columns raising dust visible a day's walk away.
+
+**Nobody stays here who does not have to.**
+
+**What decides everything.** Water.
+It is the only reason anyone stops anywhere in this landscape.
+Whoever knows where it is, crosses. Whoever does not, does not.
+
+**What the traveller will see.** Dust. Columns of dust on the horizon, and he will not know whether they are coming his way until two hours have passed.
+
+##### Burh Beorills
+`DR-02 · dep:loc:1140`
+
+
+A palisaded ward on a hill, halls and long wooden houses, exactly like those of the northern plains.
+
+But everything is tighter, taller and better closed.
+
+The palisade is double on the east side.
+
+And there is a well inside, which is the difference between holding a siege and not.
+
+**Where:** the seat of the Berilas clan, on the Men Rómen, in the Duil Rewinion hills. In rohirric, Berilabaurg, **Town of the Little Bears**.
+
+The easternmost Northmen settlement, and the only one in this region.
+
+It stands on hills, the only thing making it defensible in flat country.
+
+And the name is an affectionate diminutive, which in a place like this is disconcerting.
+
+*The location description preserves another version:*
+
+The seat of the Berilas clan along the Men Rómen in the hills of Duil Rewinion, known in Rohirric as Berilabaurg or 'Little-bears' Town'. A stockaded Northman settlement of timber halls and longhouses; its cattle-pens and storehouses sit behind a wooden palisade. The Berilas are tough hill-folk; their hall is hung with bear-skins and old weapons.
+
+**The people.** The Beorill are the stubborn ones, and being here is the proof.
+They have been at the most exposed point their people hold for generations, surrounded, and they have not moved.
+They receive the traveller with open hospitality and one very concrete question: **which side he comes from**.
+
+**What can be got.** News from the east unobtainable anywhere else in the known world.
+These people watch the easterners pass every year and can read the tribes, the standards and the numbers.
+
+##### The last balbal
+`DR-04`
+
+
+A figure a man's height, grey stone, very crude.
+
+Flat face with eyes and mouth chisel-marked. Long carved moustaches. A belt with the buckle's detail.
+
+And both hands joined on the belly, holding **a cup**.
+
+On the rises of the steppe, beside the columns' roads, there are stone figures looking east. This is the southernmost: alone on a height, in sight of Dagorlad, and it does not look east like the others. It looks southwest.
+
+**What lies at its foot.** Things placed.
+Clean lamb bones. A broken wooden bowl. Coins of a mint the traveller does not know.
+And scraps of cloth, rotted, tied to the base.
+Those who pass leave them.
+
+**What it means.** That somebody who mattered died there, or that this is a crossing and the crossing must be paid for.
+And the northmen, when they cross this steppe, **also leave something**.
+Not out of respect: out of habit, and because it costs nothing.
+
+**The hidden thing.**
+
+*If the traveller counts the figures along a road.*
+
+They are not at equal intervals.
+
+They stand closer together the farther south, and the last, southernmost one is within sight of Dagorlad.
+
+And that one does not look east.
+
+**It looks southwest.**
+
+##### The gridded salt pan
+`DR-05`
+
+
+A white dazzling plain at the bottom of a basin.
+
+In summer it is dry and the crust crackles under the boot, and from afar it looks like snow.
+
+In spring there is a finger of water on top, pink, in which nothing lives but some floating red threads.
+
+The air burns the eyes. The salt gets into wounds.
+
+In a hollow of the steppe where water has no outlet, the floor is a crust of salt. One tribe works it in squares marked with cairns, and the others respect the mark as long as they have no reason not to.
+
+**What it is worth.** Salt, and plenty of it.
+It is the only resource in this whole land and so the only reason anyone builds anything here.
+There are extraction zones: grids marked with stone cairns, worked by people who come in season, and piles of salt covered with reed.
+
+**Whose it is.** Nobody's, and whoever gets there first.
+Each tribe claims some lakes and all respect the others' claims **as long as they have no reason not to**.
+
+**What the traveller has to know.** That around a salt lake there is no fresh water.
+That what looks like an easy route across the crust is a trap when there is a finger of water beneath.
+And that at night, in winter, there is no colder and more exposed place in all Middle-earth.
+
 ### IV. Encounters and inhabitants
 
-The encounter matrix draws the region’s first truth well: the likeliest thing is neither monster nor marvel, but **cultivated field, horses, and horse-people**. After them come the grassland predators and the pressure of the eastern frontier. Yet there is also noise inherited from generic lists and material belonging to other geographies. The reading below uses frequency relative to Éothraim itself and its time-of-day rhythm; it does not reproduce percentages or levels. Almost every entity can appear in different degrees — sign, smoke, tracks, distant figures, observed activity or direct contact —; those forms are not repeated one by one unless they change the meaning of the encounter.
+The matrix draws the region’s first truth unprompted: the likeliest thing is neither monster nor marvel, but **sown field and horse herds**. Right after, on the same step, the people of the land and the people of the east: the Éothraim and the wandering Éothraim level with the Asdriags. It is the frontier turned into a number. Behind them come the generic Easterlings, the columns, the soldiers of the shadow and, rare and hard, the Variags. The reading below uses frequency relative to Éothraim itself and its time-of-day rhythm; it does not reproduce percentages or levels. Almost every entity can appear in different degrees — sign, smoke, tracks, distant figures, observed activity or direct contact —; those forms are not repeated one by one unless they change the meaning of the encounter.
 
 #### Narrative grouping: The visible wealth of the plain
 
@@ -1448,7 +1883,7 @@ Herds of horses grazed on open grassland, prized for riding, war and trade and w
 
 Herds of horses bred and grazed on the open grasslands, prized for riding, war and trade. Watched by mounted herders, the finest stock is jealously guarded and ranks among the region's most valued exports.
 
-#### Narrative grouping: The people who define the region
+#### Narrative grouping: The people of the land: the western side of the gradient
 
 ##### Eothraim
 `ent:eothraim`
@@ -1463,10 +1898,49 @@ Superb equestrian warriors, semi-nomadic herders, and hunters who move between s
 
 One loaded contact gives the exact tone of the hospitality: horse-folk at a picket-line put a bowl in the traveller’s hand before they have his name. “Sit, eat — tell us the grass.” They are moving the herd within the week and want the state of grazing and water on the road he came by, exact, river by river.
 
+##### Wandering Eothraim
+`ent:wandering_eothraim`
+
+*Part of the ordinary background of travel, possible at any hour.*
+
+Semi-nomadic herders and horse-masters who roam the pastures, clashing with Easterling tribes over grazing-land. Toward travellers: proud horse-folk, wary but hospitable to those who respect them, and hard on trespassers.
+
+*The longer lore record says:*
+
+Semi-nomadic herders and horse-masters who clash with the Easterling tribes over pasture lands.
+
+This is the entity that names the gradient: its record says plainly that these herders *clash with the Easterling tribes over pasture lands*. Its parity with the Asdriags in the table is the frontier turned into a number.
+
+##### The Wagon Village
+`ent:wagon_village`
+
+*An occasional encounter, chiefly by day and much less after dark.*
+
+A circle of wagons, eighty or a hundred, shafts inward and wheels chocked, forming a closed yard. (authored encounter `ET-05`)
+
+*The longer lore record says:*
+
+A circle of wagons, eighty or a hundred, shafts inward and wheels chocked, forming a closed yard. Inside, the livestock. And around the circle, outside, the felt tents and the fires.
+
+This is the master’s `ET-05`, loaded as an encounter rather than a place: the right call, because the village moves. But the record keeps only the first picture; the half that defines these people — the hospitality, the question of what the traveller is worth — was left out (see diagnosis).
+
+#### Narrative grouping: The advancing east
+
+##### Asdriags
+`ent:asdriags`
+
+*Part of the ordinary background of travel, possible at any hour.*
+
+A savage, wain-riding Easterling people who roam the grasslands in search of plunder. Toward travellers: hostile and predatory — raiders who fall upon the unwary rather than parley.
+
+*The longer lore record says:*
+
+A savage, wain-riding Easterling people who wander the grasslands in search of plunder.
+
 ##### Easterlings
 `ent:easterlings`
 
-*Part of the ordinary background of travel, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 A collection of swarthy, compact nomad-peoples east of the Sea of Rhûn — restless confederations ever seeking land and plunder and apt to invade their neighbours, often in the Enemy's service. Toward travellers: warlike and frequently hostile, raiders and invaders dangerous on their own ground or at war.
 
@@ -1476,12 +1950,106 @@ This term refers to a collection of peoples who live in north-central Middle-ear
 
 The loaded contacts include two very different pressures: a disciplined column whose officer asks through a translator and writes the answers in an unknown ledger — the writing is worse than shouting would be — and a small hidden group behind birch trees whose whole camp is organized around one question: who holds this road, who patrols it, whose authority does it answer to?
 
-#### Narrative grouping: Outsiders, powers, and problems of scale
+##### The columns
+`ent:rhunen_columns`
+
+*An occasional encounter, chiefly by day and much less after dark.*
+
+Dust first, for hours. (authored encounter `DR-03`)
+
+*The longer lore record says:*
+
+Dust first, for hours. Then, a column: wagons, riders, livestock, people on foot, moving in order, miles long. They cross the steppe fast, water calculated to the last skin, and do not stop except where stopping is needed.
+
+This is the master’s `DR-03`, also loaded as an encounter. It lacks what turns it into plot: what they do if they see the traveller — most likely ignore him, second most likely send three men to see what he has — and the secret of the season: they all go in the same direction, and it is not the direction of the pastures.
+
+##### Asdriag & Sagath Soldiers
+`ent:asdriags_and_sagath_soldiers`
+
+*An occasional encounter, possible at any hour.*
+
+Easterling warriors of the lands beyond Rhûn who ride under Sauron's banners as auxiliaries — horse-borne, lightly armed, fighting for plunder and dark lords' promises. Toward travellers: hostile raiders of the eastern marches, a danger to any of the free peoples they meet.
+
+*The longer lore record says:*
+
+Warriors of the Asdriag and Sagath, Easterling tribes of the lands beyond Rhûn who serve Sauron's banners as auxiliaries. Horse-borne and lightly armed, they fight for plunder and the promises of dark lords, and trouble the eastern bounds of the free realms.
+
+##### Variags
+`ent:variags`
+
+*A rare but real possibility, possible at any hour.*
+
+A brutal, semi-nomadic people of Khand, southeast of Mordor — very dark-skinned, black-haired and red-eyed, tireless horsemen long swayed by Mordor and hardened by constant war. Toward travellers: hostile and warlike, allies of the Enemy — dangerous to meet on their lands or in war.
+
+*The longer lore record says:*
+
+The Variags live in the region of Khand, a semi-arid plateau which lies southeast of Mordor. They are a distinct race, but are occasionally confused with the Haradrim of Far Harad. In reality, they have as many ties to the Easterlings. Brutal and semi-nomadic, they have long been influenced by Mordor and the constant wars with their neighbors. Physical Character: Medium; men average 160 pounds, women 125 pounds. Extremely dark grey or black skin, straight black hair, and red or reddish brown eyes. Variags can travel for extreme periods on horseback with little or no rest. Medium; men average 5'9", women 5'3". Lifespan: Short, about 50-70 years. Variags are superb riders and handle both horses and camels well. +10 bonus to Offensive Bonuses when fighting from horseback. Variags favor black and red clothing and wear richly adorned garb. Their armor is designed around hideous, frightening beast designs. They carry gold or gilded weapons. Always at war, Variags live a brutal and exciting life. Most are herders and raid the stocks of their enemies.
+
+Two of its contacts are exact for this steppe: chariot-folk taking road-tribute at the ford with a clerk’s formula — a weapon, a beast, or a day of labour — and two Variags at a wayhouse fire who mention, unprompted, that the eastern road is closed three days out. The third describes an armoured troll standing in the road: good writing, wrong entity.
+
+##### Common Orcs
+`ent:common_orcs`
+
+*A rare but real possibility, possible at any hour.*
+
+The rank-and-file orc — squat and heavy with thick hides, short legs, long arms and grotesque fanged faces, descended from Elves twisted by Morgoth; tireless, cruel and culturally bent toward darkness. Toward travellers: hostile and dangerous, especially in numbers and after dark — they hunt, rob and kill.
+
+*The longer lore record says:*
+
+These hideous creatures are members of a race descended from Elves who were twisted and perverted by Morgoth during the First Age. Although they are not inherently evil, they are culturally and mentally predisposed toward Darkness. Physical Character: Heavy, with thick hides, short legs, and long, thin arms. They have grotesque, fanged faces and random hair growth. Black or grey hair, black or reddish-brown eyes, and deep grey or black hides. Tremendous endurance. Ores can travel for 2 days without rest. Alternatively, they can run for up to 12 hours without stopping. 3-5 feet. Indefinite lifespan; certainly hundreds of years, but the nature of their warlike life permits few to live past the age of 50. +30 bonus versus heat/fire attacks. Orcs sleep during daylight hours, although they need rest only once every 3 days. In most darkness Orcs can see like Elves, and in absolute darkness they can see 10'. Bred as laborers and warriors, Orcs respect power and terror above all things. They join and cooperate in substantial groups only when led by a "focused will", some overwhelmingly strong individual. Across the lands they are met in different masters' service: as Sauron's soldiery in Mordor and Dol Guldur, as the goblins of the Misty Mountains and Gundabad under their own chiefs, and as the war-bands of Angmar and the cold North.
+
+The loaded contact presents them as a rabble spilling onto the road, shouting threats to cover its hesitation and already arguing over the traveller’s boots before it has beaten him. On this steppe they only make sense as bands moving among the tribes in the service of the shadow.
+
+#### Narrative grouping: Those who pass: neighbours, traders and strangers
+
+##### The caravan
+`ent:gramuz_caravan`
+
+*An exception, belonging more to wonder or ill luck than to routine, chiefly by day and much less after dark.*
+
+Dust first. (authored encounter `GZ-01`)
+
+*The longer lore record says:*
+
+Dust first. Then the noise, of wheels and animals, unlike anything else in the region. If he asks to travel with them, the master will look him up and down and decide in ten seconds.
+
+##### The Dale cart
+`ent:dale_cart`
+
+*An exception, belonging more to wonder or ill luck than to routine, chiefly by day and much less after dark.*
+
+A well-made cart, painted, with awning, drawn by two good animals, two people up front talking. (authored encounter `GZ-08`)
+
+*The longer lore record says:*
+
+A well-made cart, painted, with awning, drawn by two good animals, two people up front talking. They carry incredible things: dwarven tools, bells, mechanical toys, dyed cloth. And they go alone, on the road, with that on board, southeastward.
+
+##### Those who belong to nobody
+`ent:landless_men`
+
+*A rare but real possibility, possible at any hour.*
+
+A badly made camp in a copse: no pen, no order, rubbish about. (authored encounter `GZ-06`)
+
+*The longer lore record says:*
+
+A badly made camp in a copse: no pen, no order, rubbish about. There are five or six, badly armed and worse fed. And the first thing he notices is that they do not speak the same tongue among themselves, and that the one in charge is not fully in charge.
+
+##### The wanderers
+`ent:errant_elves`
+
+*An exception, belonging more to wonder or ill luck than to routine, chiefly by night.*
+
+There is somebody sitting by the fire when he arrives, or somebody arrives when he is already there. (authored encounter `GL-01`)
+
+*The longer lore record says:*
+
+There is somebody sitting by the fire when he arrives, or somebody arrives when he is already there. They share whatever they have without discussing it. They talk of what is around: the state of the road, a tree, the rain, a bird that passed.
 
 ##### Dúnedain
 `ent:dunedain`
 
-*An occasional encounter, possible at any hour.*
+*A rare but real possibility, possible at any hour.*
 
 The tall, fair, long-lived descendants of the Men of Númenor — heirs of a great lost kingdom, noble in bearing and with traces of Elven blood — who founded Arnor and Gondor in exile. Toward travellers: proud, grave and honourable; just and protective toward the free, stern toward the Enemy's servants.
 
@@ -1489,12 +2057,12 @@ The tall, fair, long-lived descendants of the Men of Númenor — heirs of a gre
 
 The Dúnedain are descendants of the Edain who settled on the island kingdom of Númenor during the Second Age. It was their Númenorean forefathers who colonized and conquered much of Middle-earth. When the Isle of the West sank into the sea during the Downfall of S.A. 3319, two groups survived: the Black Númenoreans and the Faithful Dúnedain. The latter settled Arnor and Gondor, the Realms in Exile. Like all their brethren, they have traces of Elven and Maia blood. Physical Character: Tall and strong. Men average 225 pounds, women 150 pounds. Fair skin and black or dark brown hair. They have grey, hazel, blue, or green eyes. Considerable endurance. Men average 6'5", women 5'10". Lifespan: 100-300 years. Rich and well made, with elaborate collars. The Dúnedain of lowland Gondor wear light tunics and often go without leggings. Those of colder areas wear more. They favor feathers and white symbols on dark fields. Comfortable and centered around cosmopolitan cities and towns. The Dúnedain hate the Corsairs, for they blame them for the Kin-strife, Gondor's civil war. They also despise the Black Númenoreans.
 
-Among the loaded contacts there appears, significantly, a ranger in the Weather Hills, with patrols, references to Minhiriath and forms of address toward an elven lady. They are strong scenes, but they visibly belong to Eriador and not to these plains; the problem is not the quality of the writing but its geographical anchoring.
+Among the loaded contacts appears a ranger in the Weather Hills, with patrols, references to Minhiriath and forms of address toward an elven lady. They are strong scenes, but they belong to Eriador; the cleanup already made them a rare presence, and the anchoring of those contacts remains foreign.
 
 ##### Rural Men
 `ent:rural_men`
 
-*An exception, belonging more to wonder or ill luck than to routine, possible at any hour.*
+*A rare but real possibility, possible at any hour.*
 
 A broad label for the common country folk of Eriador and Gondor — of mixed blood, plainly dressed, working farm, pasture and trade. Toward travellers: ordinary working people whose welcome to strangers ranges from kindly to wary with the times.
 
@@ -1535,25 +2103,12 @@ A single Dwarf met far from any hold — a wanderer, exile, craftsman seeking wo
 
 A single Dwarf met far from any hold — a wanderer, exile, craftsman seeking work, or one bent on a private errand or grudge. Gruff with strangers but steadfast to those who earn it, such travellers turn up almost anywhere in the wide lands.
 
-##### Common Orcs
-`ent:common_orcs`
-
-*An infrequent presence, possible at any hour.*
-
-The rank-and-file orc — squat and heavy with thick hides, short legs, long arms and grotesque fanged faces, descended from Elves twisted by Morgoth; tireless, cruel and culturally bent toward darkness. Toward travellers: hostile and dangerous, especially in numbers and after dark — they hunt, rob and kill.
-
-*The longer lore record says:*
-
-These hideous creatures are members of a race descended from Elves who were twisted and perverted by Morgoth during the First Age. Although they are not inherently evil, they are culturally and mentally predisposed toward Darkness. Physical Character: Heavy, with thick hides, short legs, and long, thin arms. They have grotesque, fanged faces and random hair growth. Black or grey hair, black or reddish-brown eyes, and deep grey or black hides. Tremendous endurance. Ores can travel for 2 days without rest. Alternatively, they can run for up to 12 hours without stopping. 3-5 feet. Indefinite lifespan; certainly hundreds of years, but the nature of their warlike life permits few to live past the age of 50. +30 bonus versus heat/fire attacks. Orcs sleep during daylight hours, although they need rest only once every 3 days. In most darkness Orcs can see like Elves, and in absolute darkness they can see 10'. Bred as laborers and warriors, Orcs respect power and terror above all things. They join and cooperate in substantial groups only when led by a "focused will", some overwhelmingly strong individual. Across the lands they are met in different masters' service: as Sauron's soldiery in Mordor and Dol Guldur, as the goblins of the Misty Mountains and Gundabad under their own chiefs, and as the war-bands of Angmar and the cold North.
-
-The loaded contact presents them as a rabble spilling onto the road, shouting threats to cover its hesitation and already arguing over the traveller’s boots before it has beaten him.
-
 #### Narrative grouping: Herd-beasts, prey, and grazing animals
 
 ##### Deer
 `ent:deer`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Wild deer of forest, woodland edge and grassland — swift, wary grazers that bolt at the first hint of danger. Toward travellers: harmless and shy; a mainstay of hunters and a sign of green, living country.
 
@@ -1564,7 +2119,7 @@ Wild deer of the forests, woodland edges and grasslands — swift, wary grazers 
 ##### Grazing Animals
 `ent:grazing_animals`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 Mixed herds of grazing beasts — deer, wild cattle, antelope and the like — moving together across plain and meadow, ever-wary and hard to approach. Toward travellers: harmless, but where they gather, predators follow.
 
@@ -1575,7 +2130,7 @@ Mixed herds of grazing beasts — deer, wild cattle, antelope and the like — m
 ##### Wild Horses
 `ent:wild_horses`
 
-*A rare but real possibility, possible at any hour.*
+*An infrequent presence, possible at any hour.*
 
 The wild horses of the plains — good mounts but hard to break, much used by Easterlings and now herded in Rohan; some live in the marshes, untroubled by swimming. Toward travellers: skittish free-roaming horses, harmless, and prized if one can catch and tame them.
 
@@ -1597,7 +2152,7 @@ The Auroch (pl. "Aurych") is a domesticated breed of the wild cattle or Kine tha
 ##### Kine Of Araw
 `ent:kine_of_araw`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 The largest cattle in Middle-earth — great white oxen said to be a gift of the Vala Oromë, found by the Sea of Rhûn and the eastern plains. Revered by some peoples and used by the Easterlings as powerful draught-beasts to haul their great wains. Toward travellers: placid and imposing; a wonder to see, and sacred to many who herd them.
 
@@ -1608,7 +2163,7 @@ The Kine of Araw are the largest of Middle-earth's bovids, that is creatures wit
 ##### Sheep
 `ent:sheep`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 Domestic and feral sheep raised across the settled lands for wool, milk and meat — timid and herd-bound. Toward travellers: harmless; a mark of settled pasture, and easy prey that draws wolves and rustlers.
 
@@ -1619,7 +2174,7 @@ Domestic and feral sheep, raised across the settled lands for wool, milk and mea
 ##### Goats
 `ent:goats`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 Hardy wild and half-wild goats browsing rough hills, crags and scrub where better pasture fails — sure-footed and tough, kept by hill-folk for milk, hair and meat. Toward travellers: harmless; a sign of high, rough country and the folk who work it.
 
@@ -1630,7 +2185,7 @@ Hardy goats, wild and half-wild, browsing the rough hills, crags and scrub where
 ##### Wild Goats
 `ent:wild_goats`
 
-*A rare but real possibility, possible at any hour.*
+*An infrequent presence, possible at any hour.*
 
 Shaggy, black-horned goats descended from escaped domestic stock, ranging all over Middle-earth — nimble climbers and strong swimmers, though slowed in boggy ground. Toward travellers: harmless; a sign of rough, broken country.
 
@@ -1641,13 +2196,24 @@ Essentially descendants of various escaped domestic varieties, the Wild Goats ha
 ##### Fintónarki
 `ent:fintonarki`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Odd wild goats of the plains south of Mirkwood — near-untamable, sometimes grazing in mixed herds with wild horses, and immune to all natural ingested poisons so they can feed on almost anything. Toward travellers: harmless and intractable, a curiosity of the eastern plains.
 
 *The longer lore record says:*
 
 The Fintónarki, or Wild Goats, are odd beasts found on the plains south of Mirkwood. They have several characteristics that set them apart from the other Goats of Middle-earth. For one thing, they are sometimes found in mixed herds with the Wild Horses of the area, an arrangement found nowhere else. Second, they are almost untamable, although it is reported that Elves may have some success at this task. Third, they are immune to all naturally occuring ingestible poisons and hence can live on almost anything that contains nourishment. Finally, these strange creatures have an unquenchable desire to be scratched on the head, between their long, dangerous horns. It is rumored among various denizens of the Talath Harroch region (particularly those with small, naïve children) that if one should do one of these hoofed hedonists the favor of scratching it in the proper spot, it will become ever loyal to the person who scratches it. This tale has caused numerous injuries to youngsters seeking an unusual pet.
+
+##### Rárorassi
+`ent:rarorassi`
+
+*A habitual encounter without dominating the day, possible at any hour.*
+
+The largest and most powerful of sheep — a stout black-and-silver beast standing four to five feet at the shoulder, its silvery head-fur running up its curved, forward-facing horns, which it is quick to use and which make it hard to tame. Toward travellers: a wild herd-beast, harmless if left alone but dangerous with those lethal horns if pressed.
+
+*The longer lore record says:*
+
+The largest and most powerful of Endor's Sheep, the Rútorasse (Q. "Eastern Woolhorns"; pl. "Rútorassi") is a stout, black and silver beast that stands about 4-5 feet at the shoulder. It is aptly named, for its silvery head fur grows up the sides of its curved horns. These two forward-facing weapons can be lethal, and the Woolhorn is quick to employ them for defense; thus, this beast is difficult to domesticate. Native to the lands of Dalpygis, Chey, and the Kargagis Ahar in central Middle-earth, Woolhorns roam at night in small, segregated herds. Males run apart from the females except during the mating season, which lasts from late summer until early fall. When united, the mixed herd is relatively stationary for about a month, the first half of which is devoted to courting rituals, including brutal duels between males seeking dominance (and their choice of mates).
 
 ##### Caru
 `ent:caru`
@@ -1663,7 +2229,7 @@ The Caru (Du. "Elk") is a large brown Deer commonly found in northern Eriador, b
 ##### Culcarnix
 `ent:culcarnix`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 A large, tailless, blunt-nosed burrowing rodent of the plains south of Mirkwood — wholly harmless and unaggressive, though it can strip a farm field, often seen sniffing the air atop its burrow-mound. Toward travellers: utterly harmless, a wary, almost comical sight on the open plain.
 
@@ -1674,7 +2240,7 @@ This large, ground-dwelling rodent is found on the Talath Harroch, the plain sou
 ##### Rabbits
 `ent:rabbit`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Wild rabbits and hares of field and woodland edge — quick, plentiful and always watchful, bolting for cover at the least alarm. Toward travellers: harmless; chiefly of interest as game for the pot.
 
@@ -1685,7 +2251,7 @@ Wild rabbits and hares of field, down and woodland edge — quick, prolific and 
 ##### Hares
 `ent:hares`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Long-legged hares of open down and upland — swifter and warier than rabbits, lying up in shallow forms by day and feeding at dusk, bolting in great bounds when flushed. Toward travellers: harmless; prized game for hawk, fox and hunter.
 
@@ -1709,7 +2275,7 @@ Wild wolves that hunt in packs across the colder forests, hills and open country
 ##### Grey Wolves
 `ent:grey_wolves`
 
-*An exception, belonging more to wonder or ill luck than to routine, possible at any hour.*
+*A rare but real possibility, possible at any hour.*
 
 The common wild wolf, found across Middle-earth — near-black in warm lands, near-white in the North — thickly furred and deeply social, hunting deer and sheep in cooperative family packs; mated pairs stay together for life. Toward travellers: wary of armed folk, but a pack is dangerous to the lone or weak, especially in hard times.
 
@@ -1731,7 +2297,7 @@ Wild dog (pl. Merisc Tyka) found throughout Rhovanion, Rhun and the lands of the
 ##### Undarlaif
 `ent:undarlaif`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Large black jackals with reddish ears and eerie blue eyes that give an innocent look hiding sly, pitiless ways — night-hunters in coordinated packs that encircle prey, decoy its defenders and pick off the choicest victims, scavenging in lean times. Toward travellers: a cunning, dangerous pack-predator of the night, best met with fire and numbers.
 
@@ -1753,7 +2319,7 @@ Wild foxes of wood, hill and field — sharp-witted solitary hunters of rabbits,
 ##### White Foxes
 `ent:white_foxes`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 A highland fox prized as quarry — silvery-grey most of the year and white only in winter (its summer coat even tinges faint green from grass pollen). Dens in shallow burrows, hunting small mammals, ground-birds, eggs and large insects. Toward travellers: harmless and elusive, a hunting foe more than any danger.
 
@@ -1761,10 +2327,21 @@ A highland fox prized as quarry — silvery-grey most of the year and white only
 
 Found throughout the temperate highlands and northern plains of Middle-earth, the White Fox is especially famous in Calenardhon (Rohan), where it is rare and prized as a hunting foe by Gondorian frontiersmen and Rohir lords. It is only white in winter; its dense pelt is normally bright silvery grey and, like the Grass Cat, picks up grass pollen to look oddly light green, while black-tipped guard hairs keep even the winter coat from being truly white. It dens in shallow burrows and eats small mammals, ground birds and their eggs, and large insects such as grasshoppers.
 
+##### Fishing Cats
+`ent:fishing_cats`
+
+*Part of the ordinary background of travel, possible at any hour.*
+
+Water-loving cats of the eastern marshes, with semi-webbed paws — strong swimmers that flip fish from the water and also take birds, shellfish and frogs, hiding mottled among the reeds; kittens can be tamed as one-person pets. Toward travellers: shy and water-bound, no real threat to people.
+
+*The longer lore record says:*
+
+Aquatic cats most common in the marshes along the eastern shores of the Sea of Rhûn and in the Wetwang (Nindalf) in Ithilien. With no dislike of water and semi-webbed paws, they swim well and flip fish from the water, supplementing their diet with birds, shellfish and amphibians. Mottled grey-brown fur hides them among reeds; kittens can be tamed but stay one-person pets.
+
 ##### Bears
 `ent:bears`
 
-*An exception, belonging more to wonder or ill luck than to routine, possible at any hour.*
+*A rare but real possibility, possible at any hour.*
 
 Large forest and mountain bears, mostly solitary and slow to anger but immensely strong when roused — omnivores that fish, dig and raid for food, a great old one standing taller than a Man and shrugging off all but the heaviest blows. Toward travellers: avoid people, but catastrophic if surprised, cornered, or near cubs.
 
@@ -1775,7 +2352,7 @@ Large forest and mountain bears, mostly solitary and slow to anger but immensely
 ##### Boars
 `ent:boars`
 
-*An infrequent presence, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 Fierce wild pigs, ancestors of farm swine, ranging temperate woods and fields. Largely nocturnal and exceptionally dangerous when roused: an alarmed boar charges anything, trampling and slashing with its tusks, and barely slows from wounds. Hunted with stout cross-barred spears, because a speared boar runs up the shaft at the hunter. Toward travellers: avoids people, but a startled or cornered boar is a deadly charge.
 
@@ -1786,7 +2363,7 @@ Fierce wild pigs, ancestors of all domesticated breeds, found throughout the tem
 ##### Marsh Mastiffs
 `ent:marsh_mastiffs`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 Tall, long-legged domestic dogs of Dúnedain lands, with short wiry russet coats — sure-footed, strong swimmers, keen-nosed, fearless and loyal, favoured by shepherds, herders and hunters. Toward travellers: loyal working dogs, friendly with their folk but staunch guardians against intruders.
 
@@ -1797,7 +2374,7 @@ Tall, domesticated dogs found wherever the Dunedain have resided or held extensi
 ##### Natural Hazards
 `ent:natural_hazards`
 
-*A rare but real possibility, possible at any hour.*
+*An infrequent presence, possible at any hour.*
 
 The everyday perils of wild country — treacherous ground, hidden drops, rotten ice, deadfalls and the like — that threaten the careless as surely as any beast. Toward travellers: the land itself is often the deadliest thing in it; watch your footing and the weather.
 
@@ -1832,7 +2409,7 @@ Ducks, geese, swans and other water-birds of river, lake, marsh and shore, gathe
 ##### Crows
 `ent:crows`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 Black carrion-birds that gather wherever death and battle lie, clever and watchful; flocks of them serve darker powers as spies, and their wheeling overhead is read as an ill omen. Toward travellers: harmless in themselves, but their presence may mean watching eyes.
 
@@ -1843,7 +2420,7 @@ Black carrion-birds that gather wherever death and battle are found, clever and 
 ##### Ravens
 `ent:ravens`
 
-*A rare but real possibility, chiefly by day and much less after dark.*
+*An infrequent presence, chiefly by day and much less after dark.*
 
 Highly intelligent, long-lived birds aligned with good — said to be messengers of the keeper of the dead and linked to fate and foresight; the Ravens of Erebor long counselled Durin's Dwarves, and most can speak the tongues of the Free Peoples. Toward travellers: wise and watchful, a possible ally and bearer of news to the worthy.
 
@@ -1854,7 +2431,7 @@ Ravens are among the more intelligent birds to be found in Middle-earth. Not as 
 ##### Thrushes
 `ent:thrushes`
 
-*A rare but real possibility, chiefly by day and much less after dark.*
+*An infrequent presence, chiefly by day and much less after dark.*
 
 Large, clever songbirds, nearly as wise as ravens — keen-eyed, curious, and used as messengers and scouts by Radagast and by wise folk, especially around Erebor and Dale. They speak too high and fast for Dwarves to follow. Toward travellers: harmless and inquisitive; a friend to the well-meaning and a sharp watcher of all who pass.
 
@@ -1865,7 +2442,7 @@ Thrushes are large songbirds. Nearly as intelligent and gifted as ravens, they a
 ##### Gorcrows
 `ent:gorcrows`
 
-*A rare but real possibility, chiefly by day and much less after dark.*
+*An infrequent presence, chiefly by day and much less after dark.*
 
 Dull-witted cousins of the evil Crebain — not malicious, just indifferent and endlessly hungry, with a magpie's lust for shiny things; their messy communal nests are often littered with hoarded coins and trinkets. Toward travellers: harmless singly, but they band together fiercely to defend a nest, so plundering their trove is risky.
 
@@ -1873,21 +2450,21 @@ Dull-witted cousins of the evil Crebain — not malicious, just indifferent and 
 
 Smaller cousins of the evil Crebain, Gorcrows are not so much evil as indifferent to suffering. Not nearly as bright as their larger cousins, Gorcrows live to eat (although, if asked, they would probably insist that they merely eat to live). They are attracted to shiny things, and Gorcrows have picked up unbelievable numbers of shiny trinkets and small coins. Their untidy, communal nesting sites are often littered with minor yet still significant amounts of wealth. However, since Gorcrows will cooperate in protecting their nest sites, would-be plunderers are well-advised to be very cautious and to wear helmets with small eyeslits: Gorcrows are notoriously fond of eyeballs!
 
-##### Crebain
-`ent:crebain`
+##### Red Eagles
+`ent:red_eagles`
 
-*An exception, belonging more to wonder or ill luck than to routine, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
-Large black crows of evil bent, often servants of dark powers — carrion-eaters that mob the injured, or hunt lone and lost travellers on an evil master's command; keen-eyed and drawn to bright things, they make excellent spies. Toward travellers: an ill sign — their wheeling flocks may be the Enemy's eyes, and they harry the helpless.
+Bold red-tipped, gold-plumed eagles that rule the eastern skies — smaller kin of the Great Eagles but numerous, usually hunting goats, sheep and wild horses, and a real threat to travellers in their mountains. Toward travellers: aggressive for an eagle; they may stoop on people crossing their high ranges.
 
 *The longer lore record says:*
 
-Large black crows with evil natures, Crebain (sing. "Craban") have often been servants of evil. They are primarily carrion eaters, and they are not picky about how long their meals have been dead or even about whether they are truly dead yet. They will also mob injured creatures and, if under instructions from some evil intelligence, uninjured individuals travelling alone or lost. Keen-sighted and attracted by shining or brightly-colored objects, they make excellent spies. They are most common on south-central Middle-earth, including Fangorn and Dunland, but may be found elsewhere, especially near centers of evil.
+The Red Eagle dominates the skies of the East. Smaller relatives of the Great Eagles, who are rare in eastern Endor, these magnificent predators are relatively numerous and pose a threat to travellers in the Red Mountains and Mountains of the Wind. Fortunately, though, they usually prefer to hunt goats, sheep, or wild horses. Red Eagles are known for the deep red hue that accents the tips of their gold-colored plumage. They have scarlet beaks.
 
 ##### Black Swans
 `ent:black_swans`
 
-*An exception, belonging more to wonder or ill luck than to routine, chiefly by day and much less after dark.*
+*A rare but real possibility, chiefly by day and much less after dark.*
 
 Large black swans of river valleys from Wilderland south to Mordor's edge, common along the Anduin; they will mob and even capsize boats that stray too near their huge nests. Toward travellers: usually peaceable, but aggressively territorial around their nests on the water.
 
@@ -1917,12 +2494,23 @@ Bats of cave, ruin and hollow tree that pour out at dusk to hunt insects over wa
 
 Bats of cave, ruin and hollow tree, emerging at dusk to hunt insects over water and woodland. Harmless singly, though great colonies haunt the darker caverns and some far-eastern kinds grow large and bold.
 
+##### Flying Foxes
+`ent:flying_foxes`
+
+*An occasional encounter, chiefly by day and much less after dark.*
+
+A large daylight-flying bat of coastal wetlands and eastern marshes — keen-eyed and long-snouted, hunting rodents and biting wild berries. Widely held to be an omen of evil magic. Toward travellers: harmless in itself, though feared and ill-regarded wherever it appears.
+
+*The longer lore record says:*
+
+A variety of large bat, the Flying Fox makes its home amid brambles or in the tops of dense, partially-submerged trees of the coastal wetlands. They are most common in the marshes and scrublands of the East, although a few smaller varieties make their homes in Rhun and one group lives in southern Eriador. Unlike most bats, the Flying Fox thrives in daylight, having good eyesight and a refined sense of smell. Using its long snout, it hunts rodents in the scrub and bites wild berries which might elude its more flatfaced cousins. The Flying Fox is considered synonymous with evil magic in many areas of eastern Middle-earth.
+
 #### Narrative grouping: Small life, reptiles, and insects
 
 ##### Fish
 `ent:fish_large_fish`
 
-*An occasional encounter, possible at any hour.*
+*A habitual encounter without dominating the day, possible at any hour.*
 
 The fish of river, lake and sea — from minnows to great pike, salmon and sea-fish — a staple food for folk and beasts alike. Toward travellers: a dependable food source; only the great predators of deep water are any danger.
 
@@ -1933,7 +2521,7 @@ The fish of river, lake and sea — from small fry to great pike, salmon and sea
 ##### Egils Vipers
 `ent:egils_vipers`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 A huge predatory viper of the plains south of Mirkwood, yellow-brown to match the soil, hunting in the evening for rodents, young beasts and (the largest) even Men and cattle — and able to spit its venom. Toward travellers: a serious danger on the open plain, striking or spitting poison from hiding.
 
@@ -1944,18 +2532,18 @@ A huge, poisonous, predatory serpent, Egil's Viper is one of the strangest hazar
 ##### Green Asps
 `ent:green_asps`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 A dull-green venomous snake of Rohan and the northern White Mountains — unusually sociable, denning by the dozens in old burrows and basking together on sunny slopes; fat, sluggish and foul-smelling. Toward travellers: venomous if trodden on or cornered, but torpid and easily avoided.
 
 *The longer lore record says:*
 
-The Green Asp is the only venomous serpent indigenous to Calenardhon (Rohan) and the northern White Mountains. It is a sociable creature (for a snake), making its home in as many as fifty of its fellows in empty Rabbit or Ground Squirrel burrows. On sunny days, the Asp community will come out to sun themselves en masse on the slopes near their subterranean home. Green Asps have dull green skin and are usually fat and torpid, with puffy poison glands below their eyes. They are considered unattractive even by those fond of serpents, and a fetid odor reminiscent of rotting strawberries does nothing to relieve this impression. The (5th lvl) bite is rarely fatal, but the area around the wound becomes necrotic, turning awful shades of violet and yellow-green before sloughing off, usually exposing the bone. In some cases (15% chance, modified by Co bonus) the injection may cause the entire limb to turn gangrenous and fall off; otherwise the victim will be incapacitated for 3-6 days with high fever and hallucinations.
+The Green Asp is the only venomous serpent indigenous to Calenardhon (Rohan) and the northern White Mountains. It is a sociable creature (for a snake), making its home in as many as fifty of its fellows in empty Rabbit or Ground Squirrel burrows. On sunny days, the Asp community will come out to sun themselves en masse on the slopes near their subterranean home. Green Asps have dull green skin and are usually fat and torpid, with puffy poison glands below their eyes. They are considered unattractive even by those fond of serpents, and a fetid odor reminiscent of rotting strawberries does nothing to relieve this impression. The bite is rarely fatal, but the area around the wound becomes necrotic, turning awful shades of violet and yellow-green before sloughing off, usually exposing the bone. In some cases the injection may cause the entire limb to turn gangrenous and fall off; otherwise the victim will be incapacitated for 3-6 days with high fever and hallucinations.
 
 ##### Nethairin
 `ent:nethairin`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 A six-foot plains snake with a thick triangular head and a dark diamond pattern on cream, hunting rodents and birds by stealth in the tall grass. Quick to anger, it stands and fights rather than flees, and its venom is highly toxic. Toward travellers: dangerous if disturbed in the grass — it defends itself fiercely rather than fleeing.
 
@@ -1966,7 +2554,7 @@ The Plains Snake (Si. "Nathair"; pl. "Nethairin") is roughly six feet long. It h
 ##### Wild Bees
 `ent:wild_bees`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 Wild honeybees and bumblebees of meadow, heath and woodland, nesting in hollow trees and banks. Toward travellers: their nests yield honey and wax to the bold, but a disturbed swarm can drive off a bear or a careless gatherer.
 
@@ -1977,7 +2565,7 @@ Wild honeybees and bumblebees of meadow, heath and woodland, nesting in hollow t
 ##### Hornets
 `ent:hornet`
 
-*An infrequent presence, chiefly by day and much less after dark.*
+*An occasional encounter, chiefly by day and much less after dark.*
 
 Large stinging insects that build papery nests in trees and eaves and defend them ferociously. A disturbed nest can drive off a bear or a horse, and a storm of stings is dangerous even to a grown man. Toward travellers: a real hazard if a nest is struck or camped beside unawares.
 
@@ -1994,7 +2582,7 @@ Large stinging insects of wood and eave that nest in papery combs and defend the
 
 *The longer lore record says:*
 
-Found virtually anywhere in Middle-earth, save in the coldest climes, the Angusaiwë (Q. "Iron Unbirds"; pl. "Angusaiwéli") is the most resilient, advanced, and common of the larger Rávatsar. This is due to the fact that they are, unlike any other reptile or amphibian, warm-blooded. The Angusaiwéli constitute a unique branch of the Rávatsar and are closely related to flightless birds; thus their name. There are nine species: those that run on four legs (three species), those that run on two legs (five species), and those that hop (one species). All are deep grey or black with bright red eyes. The two-legged species walk upright using their tails for balance and can travel over rugged terrain at speeds exceeding 35 miles an hour. Poisonous carnivores, Unbirds hunt lizards, frogs, birds, large insects, and small mammals, swallowing smaller prey whole. Against larger foes they bare hollow, needle-like fangs and inject a potent (3rd lvl) venom that immobilizes (1-100 rds with RR failure 01-65) or kills (1-10 rds with RR failure 66+). Aside from their speed, they rely on cunning and horny body armor, with a ridge of pointed scales and scales as tough as iron.
+Found virtually anywhere in Middle-earth, save in the coldest climes, the Angusaiwë (Q. "Iron Unbirds"; pl. "Angusaiwéli") is the most resilient, advanced, and common of the larger Rávatsar. This is due to the fact that they are, unlike any other reptile or amphibian, warm-blooded. The Angusaiwéli constitute a unique branch of the Rávatsar and are closely related to flightless birds; thus their name. There are nine species: those that run on four legs (three species), those that run on two legs (five species), and those that hop (one species). All are deep grey or black with bright red eyes. The two-legged species walk upright using their tails for balance and can travel over rugged terrain at speeds exceeding 35 miles an hour. Poisonous carnivores, Unbirds hunt lizards, frogs, birds, large insects, and small mammals, swallowing smaller prey whole. Against larger foes they bare hollow, needle-like fangs and inject a potent venom that immobilizes or kills. Aside from their speed, they rely on cunning and horny body armor, with a ridge of pointed scales and scales as tough as iron.
 
 #### Narrative grouping: Extraordinary presences
 
@@ -2012,7 +2600,7 @@ The restless dead in their many forms — wights, ghosts, ghouls, skeletons and 
 ##### Land Drakes
 `ent:land_drakes`
 
-*An infrequent presence, possible at any hour.*
+*An occasional encounter, possible at any hour.*
 
 Wingless cold-drakes of the earth, keeping to the northern highlands and plains. Toward travellers: a huge, armoured ground-dragon, deadly if met in its cold country.
 
@@ -2023,7 +2611,7 @@ Land-drakes are one of the three wingless varieties of Cold-drake (Earth element
 ##### Fell Beasts
 `ent:fell_beasts`
 
-*A rare but real possibility, possible at any hour.*
+*An infrequent presence, possible at any hour.*
 
 Small dragon-kin — horrible winged monsters bred up from winged-drakes by Sauron to serve as flying steeds for the Nazgûl. Toward travellers: a terror of the sky; their shadow and shriek alone bring dread, and they hunt at their riders' command.
 
@@ -2035,50 +2623,62 @@ Small, Dragon-related monsters, Fell Beasts are horrible and terrifying creature
 
 #### What fits
 
-The core formed by grain fields, horse herds, Éothraim, Easterlings, wolves, wild dogs, deer, goats, eastern cattle and plains fauna fits strongly. It is coherent that the landscape should first be food and wealth — grain and horses — before human population: this is a land where economy is seen before society. The alternation between fixed burghs and pastoral movement also fits, though the second half is still underrepresented.
+The merge with Dor Rhunen is the most coherent of the whole consolidation, because the master had made it before we did: it treats Rohan, Wold, Éothraim and Dor Rhunen as *the same people at four moments*, and defines Dor Rhunen as *what they lost*. The rewritten aspect and the twelve alternating rotations tell the region as two lands and one story, and the opening supplies the missing cause: the pressure comes from the southeast, from Mordor through its eastern clients.
 
-The authored places have a clearer voice than most entities: the burghs, the sacred copse, the kurgan and the assembly post sustain a complete system of honour, memory, worship and steppe archaeology. That layer is the region’s strongest material.
+The matrix tells the war of the gradient on its own. The Éothraim and wandering Éothraim stand at the top, level with the Asdriags; behind them, the generic Easterlings, the moving columns, the Asdriag and Sagath auxiliaries under Sauron’s banners and, as a hard exception, the Variags of Khand. Grain and horses dominate everything, as they should in a land where economy is seen before society.
+
+The authored places sustain a complete system of honour, memory, worship and steppe archaeology: the burghs, the copse of halters, the kurgan of the figure, the post of nails, Burh Beorills with its double palisade, the last balbal looking southwest, the gridded salt pan. It is the region’s best material, and the merge gave it its dark half.
+
+The Wagon Village and The columns are encounters (`ent:wagon_village`, `ent:rhunen_columns`), not places — the right call: they are people who move — and in this pass their records recovered the master material that had been lost in loading: that most Éothraim do not live in burghs, the hospitality of the tent with its question of what the traveller is worth *because they need to know where to seat him*, a column’s calculation when it sees a lone man, and the secret of the season: *they all go in the same direction, and it is not the direction of the pastures*.
+
+Nocturnal undead, which would be noise on another steppe, have an address here: a few days from Dagorlad, the field of the Last Alliance breathes. They should be tied to Dagorlad and to the rule of the kurgans — nobody touches what is buried — and not used as a generic apparition.
 
 #### Productive tensions
 
-Undead can work if tied to the kurgans and to the rule that nobody touches what is buried; used as a generic night apparition, however, they would trivialise the mound’s mystery. Common orcs could be exceptional incursors linked to pressure from the south, but they should not become part of the everyday background. Land drakes and fell beasts only make sense as legendary catastrophe, map-edge or distant news, never as normal fauna.
+The west/east gradient exists only in prose. The matrix gives the same probability of meeting Asdriags beside Buhr Widu as beside Burh Beorills. Lowered levels are the agreed mitigation; the real fix is spatial (issue #251, and the hex grid left for after the profiles).
 
-Bears, black swans, waterfowl and fish can belong in river and lake corridors, but the current document does not distinguish microterritories: everything seems equally possible anywhere on the plain.
+The merge brought border neighbours at minimal levels: the caravan, those who belong to nobody and the Dale cart come from the Gramuz pieces, and the fireside wanderers from an elven package. As frontier exceptions they work; if raised, they would dilute the identity.
+
+The new eastern fauna widens the register with fishing cats, flying foxes, red eagles and rárorassi. Fishing cats make sense on the shores of the Men Rómen, not on the northern prairie; red eagles belong to the Red Mountains and the Mountains of the Wind, and here can only be hunters coming down from afar. Land drakes and fell beasts only make sense as catastrophe, map-edge or news, never as fauna.
 
 #### Possible mismatches
 
-The Dúnedain contacts are the clearest mismatch: they speak of the Weather Hills, Minhiriath, Eriador rangers and an elven lady. The writing is good, but it belongs to another geography. If Dúnedain exist here, they should be news, exile, mercenary lineage or eastern rumour, not a transplanted patrol.
+`DR-06 · The northern fords` was actually the Wold piece `WO-03` loaded under the wrong prefix — the master's WO family had its exact gap at WO-03 — and with its location georeferenced beside the Anduin instead of at the road 3045 crossing of the Onodlo, where the master places it. In this pass it went back to Rohan under its correct name: location 171 now stands at the real ford (northern Wold) and the piece is `WO-03`, region 62. It used to wait at the wrong border; now it waits at the right one.
 
-“Rural Men” and “Urban Men” are generic Eriador/Gondor categories that should not compete with the Éothraim as the region’s dominant identity. “Marsh Mastiffs” are anchored in Dúnedain lands; if northern herding dogs are wanted, they should be rewritten as dogs of the Northmen. The angusaiweli bring a pulp-bestiary and game-mechanical register that clashes with the ethnographic sobriety of the rest. Several long entries are contaminated by game statistics — bonuses, feet, pounds, poison levels, resistance rolls — and need a literary pass if the DB is to speak in the same voice as the places.
+`RO-A1` and `RO-A2` remain assigned to Éothraim. What is truly common — the wind, everyone riding — serves; the mentions of the Entwash and the White Mountains are Rohan’s. `RO-A3`, which spoke of Gondorian charters and the Plague in Calenardhon, was removed from the region in this pass.
 
-There are also conceptual duplications to resolve: “Wolves” and “Grey Wolves”; “Goats” and “Wild Goats”; “Horse Herds” and “Wild Horses”; “Birds” as an umbrella category beside crows, thrushes, owls, crebain and others; “Deer”, “Grazing Animals”, “Aurych”, “Caru” and “Kine of Araw” overlap ecologically. Not all overlap needs removal, but the system should decide which entity is ambient sign, which resource, and which event.
+One of the Variags’ contacts describes an armoured troll standing in the road: good writing, wrong entity. The Dúnedain contacts are still anchored in the Weather Hills and Minhiriath; the cleanup made them rare, but the anchoring remains foreign.
+
+“Rural Men” and “Urban Men” are generic Eriador/Gondor categories. “Marsh Mastiffs” are anchored in Dúnedain lands; if herding dogs are wanted, they should be dogs of the Northmen. The angusaiweli bring a pulp-bestiary register. Several long records are still contaminated by game statistics (the Variags’ keeps average weights and “physical character”) and need a literary pass.
+
+There are conceptual duplications to decide: “Wolves” and “Grey Wolves”; “Goats” and “Wild Goats”; “Horse Herds” and “Wild Horses”; “Eothraim” and “Wandering Eothraim”, two entities for one people, justified only if one is the people on its land and the other the people in motion and in dispute; “Asdriags” and “Asdriag & Sagath Soldiers”, which are justified: the tribe and its arm sold to the shadow.
 
 #### Literary material not loaded, moved, or transformed
 
-**`ET-05 · The Wagon Village` is not loaded as a place.** Its legacy entry says it is not a fixed site but three or four known points on the plains according to season. Most Éothraim do not live in burghs: they live following the herds, and what they have for a house is a wagon. When they stop, the wagons join and form a village that exists for three weeks and then stops existing. When they leave, no mark remains but eaten grass and wheel-ruts; they own the land by moving through it. When the traveller arrives, they see him from afar, send two riders and, if they let him in, put him in a tent and feed him; they will ask how much he is worth quite naturally, because they need to know where to seat him.
+**Corrections applied in this pass.** `RO-A3` was removed from the region. The hills biome, which described White Mountains foothills with vine and olive, was rewritten as the bare ridges of the steppe. The plain biome gained the dry southern phrase. Locations `442` and `513` went from Eolburg and Vidusbaurg to **Buhr Ailgra** and **Buhr Widu**, with the old names kept in each place’s lore as the form used by western maps and chronicles. In the matrix, the Asdriag and Sagath soldiers and the Variags were connected, generic Easterlings and common orcs were lowered, and the crebain — the spy-crows of Dunland and Isengard — were removed.
 
-The loaded entity `ent:wagon_village` preserves a shorter version of the same fact: a circle of eighty or a hundred wagons, shafts inward and wheels chocked, forming a closed yard; inside, the livestock, and around the circle outside, the felt tents and the fires. It is configured for Éothraim, but **it does not appear in the `backend/region-encounters.csv` snapshot used for this inventory**. This is a real divergence: either the seed never reached the DB/report, or the snapshot is stale. Either way, the most typical form of Éothraim life is presently in a loading grey zone.
+**`ET-05` and `DR-03` were transformed into encounters**, not lost. The previous version of this profile spoke of a “loading grey zone”; it was a stale snapshot from the 87-region world. What is missing is the rest of their records (see *Productive tensions*).
 
-**`ctx_los_hombres_del_norte_paquete_de_cuatro` is not a loaded record**, but it explains the cultural architecture of the package: Rohan, Wold, Éothraim and Dor Rhunen are the same people at four moments. Its material partially survives in `ET-A1`, `ET-A2`, `ET-A3`, `RO-A1`, `RO-A2` and `RO-A3`.
+**`ctx_los_hombres_del_norte_paquete_de_cuatro`** is not a loaded record, but its idea — the same people at four moments — is now the backbone of the opening.
 
-**`et08_grove` was transformed correctly**: it no longer exists as a separate offer, but its possibilities live in the copse interactions — entering and looking, hanging something, cutting a branch, asking about the first horse. This is a healthy transformation.
+**`et08_grove` was transformed correctly**: its possibilities live in the copse interactions.
 
-**`ET-00 · Entering the Eothraim country` exists in the current load but not in the extracted legacy package**; it appears to be a new entrance piece and works well as a first impression.
+**`DR-04` and `DR-05` were enriched when loaded.** The master’s balbal became *the last balbal*, the southernmost, the one looking southwest; the salt lakes became a salt pan with an economy, grids and tribal claims respected *as long as there is no reason not to*. The loaded versions are better than the master.
 
 #### Internal inconsistencies detected
 
-The factual record speaks of six tribes; `ET-06` speaks of seven clans. Moreover, `ET-06` calls the Anthar “the five western clans”, suggesting a more complex grouping than the text explains. It must be decided whether Anthar is a clan, a confederation of five clans, or a political faction.
+The factual record speaks of six tribes; `ET-06` speaks of seven clans, and calls the Anthar “the five western clans”. It must be decided whether Anthar is a clan, a confederation or a political faction.
 
-There is also a river-naming inconsistency: the region and rotations say *Warwater*, the place entries say *Running Water*, and the Spanish translation uses *Aguascálidas*. It is not clear whether these are two names for the same river, two distinct rivers, or an inheritance of crossed translations.
+The river is *Warwater* in the region and rotations, *Running Water* in the place records and *Aguascálidas* in the Spanish translation.
 
-The pieces `RO-A1`, `RO-A2` and `RO-A3` are also assigned to Éothraim, but their content explicitly mentions the Entwash, the White Mountains, Gondor, the Plague and the Rohirric occupation of Calenardhon. They belong to Rohan’s memory, not to the Éothraim experience. If shared ambience is wanted, what is truly common — wind, riding, longhouses — must be separated from specific history and geography.
+The eastern clan appears as Beorill, Berilas and Berilabaurg. The adopted rule is that the native form is **Beorill** and the others are Rohirric or chronicle forms; but the lore of `DR-02` still says “Berilas clan” in its main voice.
 
-`Buhr Ailgra / Eolburg` and `Buhr Widu / Vidusbaurg` are correctly merged in the narration, but there are geometry-less duplicate locations. Buhr Waldmarh and Buhr Mahrling also exist as geometry-less locations, limiting their real use on the map.
+Geometry-less duplicate locations persist (1188, 1173, 1195), and Buhr Waldmarh and Buhr Mahrling have no geometry, which limits their real use on the map.
 
-There are no seasonal or weather variants for the region descriptions. This is a significant loss: the prose itself already speaks of furious spring, long summers, deadly winters, thaw-mire and light contaminated by the south. Éothraim should be a priority candidate for variants.
+There are no seasonal or weather variants, and this region asks for them more than any: its prose already speaks of furious spring, burning southern summers, deadly winters, thaw-mire and tainted light.
 
 #### What is missing
 
-A full representation of mobile life is missing: camps appearing and disappearing, grazing routes, clan summer pastures, night-smoke marks, marriages and disputes carried all the way to the assembly. A richer eastern frontier layer is also missing: changing signals, watch posts, trade with Dorwinion, caravan rumours, spies and translators. Finally, the narrative microgeography of water is missing: the turbid Warwater, the clear Surubeki, the Forest Lake, and the hidden streams that explain the tree stands.
+The full record of mobile life and of the columns is missing: the piece exists, its narrative half does not. The eastern frontier as plot is missing: watch posts, signals, the information Burh Beorills sells dear, trade with Dorwinion. And the microgeography of water is missing: the turbid Warwater, the clear Surubeki, the Forest Lake, the hidden streams of the tree stands, the wells that decide the steppe.
 
-The region already has a strong profile, but it is still written in two voices: an authored voice, concrete and culturally precise; and an inherited generic-bestiary voice. The editorial work should not add more things: it should reconcile those two voices.
+The merge resolved the region’s first division: it is no longer written in two geographies, because Éothraim and Dor Rhunen are one story. It is still written in two registers: the authored voice, concrete and culturally precise, and the inherited generic-bestiary voice. The work ahead is not to add things but to reconcile those two voices.

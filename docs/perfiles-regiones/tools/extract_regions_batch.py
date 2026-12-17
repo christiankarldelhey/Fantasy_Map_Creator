@@ -2,7 +2,7 @@ import json,csv,re,collections
 from pathlib import Path
 BASE=Path('/Users/christiankarldelhey/Documents/Middle Earth Map')
 DL=Path('/Users/christiankarldelhey/Downloads')
-REGIONS=[(15,'South Arthedain','15_south_arthedain.json'),(16,'Minhiriath','16_minhiriath.json'),(41,'West Rhudaur','41_west_rhudaur.json')]
+REGIONS=[(1,'Eothraim','01_eothraim.json')]
 
 def load_json(p): return json.load(open(p))
 def txt(v,lang='en'):
