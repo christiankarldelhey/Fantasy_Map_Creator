@@ -1484,7 +1484,8 @@
     {
      "id": "base",
      "phrases": [
-      "Broad northern grasslands stretching flat to the sky, rich pasture in summer and mire in the spring thaw, loud always with wind over grass."
+      "Broad northern grasslands stretching flat to the sky, rich pasture in summer and mire in the spring thaw, loud always with wind over grass.",
+      "Feathergrass and rough sedge bent low under the east wind, the soil thinning toward bare rock — the dry southern steppe where water decides every halt."
      ]
     }
    ],
@@ -6965,8 +6966,8 @@
     {
      "id": "base",
      "phrases": [
-      "Fertile foothills of the White Mountains, terraced with vine and olive and laced with clear streams.",
-      "Warm and sunlit, the green skirts where mountain meets tilled land."
+      "Low bare ridges rising out of the steppe, the only high ground in a day of riding — thin grass over rock, wind-scoured, with the plain spread below like a map.",
+      "Hills of dry pasture and outcrop where the clan herds shelter in winter; from the top a rider can read the whole steppe, including any dust that moves on it."
      ]
     }
    ],
@@ -16950,7 +16951,7 @@
     1
    ],
    "name": {
-    "en": "Eolburg",
+    "en": "Buhr Ailgra",
     "es": null
    },
    "type": {
@@ -18882,7 +18883,7 @@
     1
    ],
    "name": {
-    "en": "Vidusbaurg",
+    "en": "Buhr Widu",
     "es": null
    },
    "type": {

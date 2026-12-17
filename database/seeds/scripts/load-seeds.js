@@ -690,6 +690,13 @@ const LOCATION_TYPE_RADII = {
   'bridge':            [0.3, 20],
   'ruins':             [0.2, 10],
   'point of interest': [1.0, 15],
+  // the live type vocabulary uses underscores — without the aliases these
+  // rows never matched and every such anchor silently took the default
+  'point_of_interest': [1.0, 15],
+  'fortified_town':    [0.8, 40],
+  'fortified_city':    [2.5, 60],
+  'fortified_manor':   [0.3, 25],
+  'dwarven_mine':      [0.4, 30],
 };
 
 // Ficha `type` → radii via ordered keyword rules (first match wins).
@@ -1187,8 +1194,11 @@ async function seedPlaces() {
     await upsertNarrationRecord(r, {
       locationId,
       regionId,
-      sizeRadius: radii[0] ?? r.size_radius_km,
-      inflRadius: radii[1] ?? r.influence_radius_km,
+      // Explicit seed radii win over type defaults: the georef export writes
+      // the tuned values back into places.json, and losing them to a generic
+      // type table on every fresh rebuild made positioning non-durable.
+      sizeRadius: r.size_radius_km ?? radii[0],
+      inflRadius: r.influence_radius_km ?? radii[1],
       preserveSpatial: true,
     });
   }

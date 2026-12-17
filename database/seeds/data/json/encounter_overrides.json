@@ -1,5 +1,5 @@
 {
- "comment": "Editorial encounter-matrix overrides, applied by load-seeds.js after retireRegions(). The matrix is keyed by region NAME and lives in the DB (the CSV seed is sparse), so editorial curation must be reproducible data applied at every seed-load \u2014 never hand-edits in one environment. Actions: 'remove' deletes the entity's entry for the region; 'set_level' sets the probability (adding the entry when missing \u2014 that is how existing entities are connected to regions that obviously should have them). Idempotent by construction. Rule of thumb (agreed 2025): cut what is evidently absurd, reduce what is improbable-but-explicable, keep what has a plausible story. Each entry carries its reason so future curators can re-litigate with context. MAINTENANCE: overrides are keyed by CURRENT region name \u2014 when a survivor region is renamed, update the keys here in the same commit (the rename fold runs before overrides, so stale keys would re-create dead entries).",
+ "comment": "Editorial encounter-matrix overrides, applied by load-seeds.js after retireRegions(). The matrix is keyed by region NAME and lives in the DB (the CSV seed is sparse), so editorial curation must be reproducible data applied at every seed-load — never hand-edits in one environment. Actions: 'remove' deletes the entity's entry for the region; 'set_level' sets the probability (adding the entry when missing — that is how existing entities are connected to regions that obviously should have them). Idempotent by construction. Rule of thumb (agreed 2025): cut what is evidently absurd, reduce what is improbable-but-explicable, keep what has a plausible story. Each entry carries its reason so future curators can re-litigate with context. MAINTENANCE: overrides are keyed by CURRENT region name — when a survivor region is renamed, update the keys here in the same commit (the rename fold runs before overrides, so stale keys would re-create dead entries).",
  "overrides": [
   {
    "entity": "Dragons",
@@ -11,19 +11,19 @@
    "entity": "Gondorian settlers",
    "region": "Trollshaws",
    "action": "remove",
-   "reason": "Gondor never colonised Eriador \u2014 merge artifact, visibly wrong at level 6."
+   "reason": "Gondor never colonised Eriador — merge artifact, visibly wrong at level 6."
   },
   {
    "entity": "Gondorian settlers",
    "region": "Lone-lands",
    "action": "remove",
-   "reason": "Gondor never colonised Eriador \u2014 merge artifact, visibly wrong at level 6."
+   "reason": "Gondor never colonised Eriador — merge artifact, visibly wrong at level 6."
   },
   {
    "entity": "Lossoth",
    "region": "Lone-lands",
    "action": "remove",
-   "reason": "The Lossoth are the snow-folk of Forochel \u2014 no plausible story in central Eriador."
+   "reason": "The Lossoth are the snow-folk of Forochel — no plausible story in central Eriador."
   },
   {
    "entity": "Lossoth",
@@ -35,14 +35,14 @@
    "entity": "Ancient mountain pines of Rhudaur",
    "region": "Northern Anduin",
    "action": "remove",
-   "reason": "The name is wrong east of the Misty Mountains \u2014 vegetation keyed for Rhudaur that migrated with the merge."
+   "reason": "The name is wrong east of the Misty Mountains — vegetation keyed for Rhudaur that migrated with the merge."
   },
   {
    "entity": "Eothraim",
    "region": "Rohan",
    "action": "set_level",
    "level": 3,
-   "reason": "The Eothraim are the northern kin the Rohirrim descended from \u2014 occasional visitors, not a common presence at 6."
+   "reason": "The Eothraim are the northern kin the Rohirrim descended from — occasional visitors, not a common presence at 6."
   },
   {
    "entity": "Woses",
@@ -56,7 +56,7 @@
    "region": "Enedhwaith",
    "action": "set_level",
    "level": 2,
-   "reason": "Rhovanion people west of the mountains \u2014 a wandering clan is explicable, level 6 was Westmarch merge noise."
+   "reason": "Rhovanion people west of the mountains — a wandering clan is explicable, level 6 was Westmarch merge noise."
   },
   {
    "entity": "Rohirrim",
@@ -70,10 +70,10 @@
    "region": "Enedhwaith",
    "action": "set_level",
    "level": 3,
-   "reason": "Strays and traded horses, occasional \u2014 not a common sight in the empty land."
+   "reason": "Strays and traded horses, occasional — not a common sight in the empty land."
   },
   {
-   "entity": "Horsefolk \u00c9ored",
+   "entity": "Horsefolk Éored",
    "region": "Enedhwaith",
    "action": "set_level",
    "level": 2,
@@ -84,17 +84,17 @@
    "region": "Enedhwaith",
    "action": "set_level",
    "level": 3,
-   "reason": "Westmarch merge noise \u2014 travellers yes, common presence no."
+   "reason": "Westmarch merge noise — travellers yes, common presence no."
   },
   {
    "entity": "Undead",
    "region": "Anfalas",
    "action": "set_level",
    "level": 3,
-   "reason": "The Dead belong to the Dimholt and the mountain passes; region-wide at 6 put them on the sea-marshes. Spatial scoping is future work \u2014 levels are the agreed mitigation."
+   "reason": "The Dead belong to the Dimholt and the mountain passes; region-wide at 6 put them on the sea-marshes. Spatial scoping is future work — levels are the agreed mitigation."
   },
   {
-   "entity": "D\u00fanedain",
+   "entity": "Dúnedain",
    "region": "Eothraim",
    "action": "set_level",
    "level": 2,
@@ -112,7 +112,7 @@
    "region": "Lone-lands",
    "action": "set_level",
    "level": 2,
-   "reason": "Same as Minhiriath \u2014 rare tale, not common fauna."
+   "reason": "Same as Minhiriath — rare tale, not common fauna."
   },
   {
    "entity": "Snow-trolls",
@@ -122,7 +122,7 @@
    "reason": "Far-north breed; only credible as wanderers down from the Coldfells/Rammas Formen side."
   },
   {
-   "entity": "Horsefolk \u00c9ored",
+   "entity": "Horsefolk Éored",
    "region": "Northern Anduin",
    "action": "set_level",
    "level": 1,
@@ -133,7 +133,7 @@
    "region": "Northern Anduin",
    "action": "set_level",
    "level": 3,
-   "reason": "Rhudaur is west of the mountains, but hillmen crossing the passes to raid is a legitimate frontier story \u2014 rare, not common."
+   "reason": "Rhudaur is west of the mountains, but hillmen crossing the passes to raid is a legitimate frontier story — rare, not common."
   },
   {
    "entity": "Grain Fields",
@@ -147,7 +147,7 @@
    "region": "Misty Mountains",
    "action": "set_level",
    "level": 4,
-   "reason": "Beornings keep bees on the eastern foothills \u2014 present but not dominant. (key updated when the region was renamed Misty Mountains)"
+   "reason": "Beornings keep bees on the eastern foothills — present but not dominant. (key updated when the region was renamed Misty Mountains)"
   },
   {
    "entity": "Cattle Herds",
@@ -168,7 +168,7 @@
    "region": "Harlindon",
    "action": "set_level",
    "level": 2,
-   "reason": "Hobbits do not live in Lindon in TA 3018 \u2014 Hobbit Wanderer already carries the rare-version story at 4."
+   "reason": "Hobbits do not live in Lindon in TA 3018 — Hobbit Wanderer already carries the rare-version story at 4."
   },
   {
    "entity": "Harfoots (Common Hobbits)",
@@ -189,21 +189,55 @@
    "region": "Ithilien",
    "action": "set_level",
    "level": 4,
-   "reason": "Scouts slipping past the Rangers \u2014 the everyday texture of the war."
+   "reason": "Scouts slipping past the Rangers — the everyday texture of the war."
   },
   {
    "entity": "Orc Caravan",
    "region": "Ithilien",
    "action": "set_level",
    "level": 2,
-   "reason": "Supply movement through the contested land \u2014 occasional."
+   "reason": "Supply movement through the contested land — occasional."
   },
   {
    "entity": "Fell Beasts",
    "region": "Ithilien",
    "action": "set_level",
    "level": 2,
-   "reason": "The winged shadows over the garden \u2014 rare and terrible, never common."
+   "reason": "The winged shadows over the garden — rare and terrible, never common."
+  },
+  {
+   "entity": "Asdriag & Sagath Soldiers",
+   "region": "Eothraim",
+   "action": "set_level",
+   "level": 4,
+   "reason": "The named tribes the master builds the whole east on — Sauron's auxiliaries crossing the steppe. Existing entity, obvious connection; the war-gradient needs them in encounters, not only in prose."
+  },
+  {
+   "entity": "Variags",
+   "region": "Eothraim",
+   "action": "set_level",
+   "level": 2,
+   "reason": "From Khand, farther off — the rare hard column that makes the Burh Beorills scout read the banner twice."
+  },
+  {
+   "entity": "Easterlings",
+   "region": "Eothraim",
+   "action": "set_level",
+   "level": 5,
+   "reason": "Stays the main face of the east but makes room for the named tribes; parity with Eothraim-at-6 tilts slightly toward the people of the land west of the gradient."
+  },
+  {
+   "entity": "Common Orcs",
+   "region": "Eothraim",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Orc bands in the open steppe only make sense as shadow-aligned movers between tribes — rare, not a level-4 commonplace."
+  },
+  {
+   "entity": "Crebain",
+   "region": "Eothraim",
+   "action": "remove",
+   "reason": "Crebain are the crows of Dunland/Isengard with Saruman's espionage charge — no story east of Mirkwood. Gorcrows/crows/ravens already cover the carrion-bird niche."
   }
  ]
 }

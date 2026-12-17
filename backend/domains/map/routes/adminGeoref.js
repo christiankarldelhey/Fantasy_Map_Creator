@@ -213,20 +213,25 @@ router.patch('/places/:id', async (req, res, next) => {
     const params = [req.params.id];
     const add = (expr, value) => { params.push(value); sets.push(expr.replace('?', `$${params.length}`)); };
 
-    let lonIdx, latIdx;
-    if (lon !== undefined && lat !== undefined) {
+    // lon/lat stay OUT of params until something references them: PG requires
+    // every bound parameter to appear in the final SQL — an orphaned bind
+    // fails with "could not determine data type of parameter $N". That happens
+    // here when the user picks a region explicitly: the spatial derivation is
+    // the only consumer of lon/lat in this UPDATE, and it is skipped.
+    const hasPoint = lon !== undefined && lat !== undefined;
+    let lonF, latF;
+    if (hasPoint) {
       if (Number.isNaN(parseFloat(lon)) || Number.isNaN(parseFloat(lat))) {
         return res.status(400).json({ error: 'lon and lat must be numbers' });
       }
-      params.push(parseFloat(lon), parseFloat(lat));
-      lonIdx = params.length - 1;
-      latIdx = params.length;
+      lonF = parseFloat(lon);
+      latF = parseFloat(lat);
     }
 
     // Anchor write path. anchorId is undefined when untouched, null on
     // explicit unlink, or the anchor to write/link.
     let anchorId = location_id;
-    if (lonIdx !== undefined) {
+    if (hasPoint) {
       if (anchorId === undefined) {
         const { rows: [cur] } = await pool.query(
           'SELECT location_id FROM places_narration WHERE id = $1', [req.params.id]
@@ -237,7 +242,7 @@ router.patch('/places/:id', async (req, res, next) => {
       if (anchorId != null) {
         const moved = await pool.query(
           'UPDATE locations SET geom = ST_SetSRID(ST_MakePoint($1, $2), 4326) WHERE id = $3 RETURNING id',
-          [lon, lat, anchorId]
+          [lonF, latF, anchorId]
         );
         if (moved.rowCount === 0) {
           return res.status(404).json({ error: `location ${anchorId} not found` });
@@ -256,7 +261,7 @@ router.patch('/places/:id', async (req, res, next) => {
                WHERE ST_Contains(rr.geom, ST_SetSRID(ST_MakePoint($2, $3), 4326)) LIMIT 1),
              ST_SetSRID(ST_MakePoint($2, $3), 4326), 'georef')
            RETURNING id`,
-          [pl.name, lon, lat]
+          [pl.name, lonF, latF]
         );
         anchorId = loc.id;
       }
@@ -272,9 +277,12 @@ router.patch('/places/:id', async (req, res, next) => {
       // "could not determine data type of parameter $N".
       params.push(region_id);
       regionExpr = `($${params.length})::int`;
-    } else if (region_id === null && lonIdx === undefined) {
+    } else if (region_id === null && !hasPoint) {
       sets.push('region_ids = NULL');
-    } else if (lonIdx !== undefined) {
+    } else if (hasPoint) {
+      params.push(lonF, latF);
+      const lonIdx = params.length - 1;
+      const latIdx = params.length;
       regionExpr = `(SELECT rr.id FROM regions rr WHERE ST_Contains(rr.geom, ST_SetSRID(ST_MakePoint($${lonIdx}, $${latIdx}), 4326)) LIMIT 1)`;
     }
     if (regionExpr) {

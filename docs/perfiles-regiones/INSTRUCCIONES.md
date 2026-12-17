@@ -52,8 +52,11 @@ Las ediciones de contenido se hacen en las seeds y luego se regenera.
    va a la subsección de diagnóstico "Piezas del material literario que no
    llegaron al inventario", explicando qué era y dónde quedó (si quedó).
 8. **Encounters**: la fuente de lectura es el snapshot `backend/region-encounters.csv`
-   (informe derivado, no seed editable). Contact/forms de
-   `entities_narration.json` solo cuando aportan diferencia narrativa real.
+   (informe derivado, no seed editable). **Regenerarlo antes de extraer**:
+   `cd database/seeds/scripts && node export-region-encounters.mjs` (lee la DB
+   local ya recargada). Un snapshot viejo esconde entidades y produce
+   diagnósticos falsos. Contact/forms de `entities_narration.json` solo cuando
+   aportan diferencia narrativa real.
 9. **Tono del diagnóstico**: narrativo, en tres tonos — encaja / tensión
    productiva / posible desajuste. Nunca tabla de correcciones.
 10. **No inventar canon**: si el máster no asigna autor literario, se puede
@@ -133,18 +136,65 @@ manual del .md se pierde al regenerar** — corregir siempre en el generate scri
 - Grupos de encounters completos: toda entidad de la matriz aparece en algún
   grupo, sin categoría residual automática.
 
-## Estado actual (10 regiones hechas)
+## Regiones fusionadas (pasada post-consolidación, 60 regiones)
 
-eothraim (piloto), bree, andrast, angmar, south-arthedain, minhiriath,
+Las regiones que absorbieron otras se trabajan **de a una**, con grilling
+pregunta por pregunta: qué mood sobrevive a la fusión, quién vive realmente
+ahí (canon de fines de la Tercera Edad frente al material MERP), cuál es la
+causa de la tensión, y qué corrige la limpieza de seeds. Orden de trabajo:
+
+1. Recargar la DB y regenerar el snapshot de encuentros (regla 8).
+2. Re-extraer la región con su legacy y el de cada región absorbida.
+3. Acordar la apertura (mood, autores con su porqué, gente, economía, causa).
+4. Revisar sección por sección; las correcciones de datos van a las seeds
+   (overrides de encuentros en `encounter_overrides.json`, texto en
+   `narration.json`/`places.json`) y se recarga.
+5. Regenerar el perfil y correr la batería de verificación.
+
+**Antes de cargar material del máster como `place`**, buscar si ya existe
+como entidad (`ficha:<ID>` en `entities.csv`). La gente que se mueve (aldeas de
+carros, columnas, caravanas) son encuentros, no lugares: ver el glosario de
+`backend/CONTEXT.md`. Si la ficha de la entidad quedó recortada, lo que hay
+que restituir es la entidad.
+
+## Posicionar places (georef) — ciclo durable
+
+El panel georef del frontend (admin, toggle violeta) escribe en la DB viva;
+para que el posicionamiento sobreviva una recarga desde cero hay que volcarlo
+a las seeds en el mismo paso:
+
+1. Posicionar en el panel (backend+frontend locales corriendo).
+2. `node database/seeds/scripts/export-locations-sql.mjs` — puntos, nombres,
+   tipos y visibilidad → `locations.sql`. El nombre de la location debe ser
+   exactamente el `name.en` de la ficha (el re-ancla es por nombre).
+3. `node database/seeds/scripts/export-place-anchors.mjs` — escribe
+   `payload.location_ref` y los radios tuneados en `places.json` con edición
+   quirúrgica (el loader prefiere radios explícitos del seed desde esta
+   pasada; `location_ref` gana sobre el match por nombre).
+4. Si se escribieron descriptions en el panel:
+   `node database/seeds/scripts/export-narration.js`.
+
+Ojo: `export-current-data.js` está roto (busca `entities.description`, columna
+que ya no existe) y regenerar `entities.csv` desde la DB perdería la columna
+`description` que leen los extractores — no usarlo hasta decidir qué se hace
+con esa columna.
+
+## Estado actual
+
+Completos: eothraim (rehecho post-fusión con Dor Rhunen), bree, andrast,
+angmar, south-arthedain, minhiriath (pre-fusión: falta integrar Mintyrnath),
 west-rhudaur, evendim-hills, fornost, weather-hills.
 
-**Próximo batch sugerido**: Talath Muil y Rammas Formen (regiones 54/55 — así
-se completa el paquete de las tres Marcas del Norte cuyo contraste quedó
-pendiente en weather-hills, ver `ctx_las_marcas_del_norte`) más una tercera de
-contraste.
+Con sólo mood y apertura (pendientes II–V): rohan, lebennin, anfalas,
+trollshaws, dale, ithilien, misty-mountains, enedhwaith, rammas-formen,
+lone-lands, northern-anduin, coldfells, northern-ered-luin,
+southern-ered-luin, harlindon, forlindon.
 
-Quedan ~77 regiones de las 87. Las que no tienen perfil curado ni paquete en
-el máster requieren derivar el mood editorialmente y marcarlo como propuesta.
+Sin perfil: las 34 regiones restantes de las 60. Las que no tienen perfil
+curado ni paquete en el máster requieren derivar el mood editorialmente y
+marcarlo como propuesta. El contraste de las tres Marcas del Norte que quedó
+pendiente en weather-hills (`ctx_las_marcas_del_norte`) se completa con Talath
+Muil y Rammas Formen (esta última ya fusionada con En Udanoriath).
 
 ## Trampas conocidas
 
@@ -155,8 +205,17 @@ el máster requieren derivar el mood editorialmente y marcarlo como propuesta.
   autor/mood en seeds.
 - `entities.csv` no contiene todas las probabilidades (COALESCE preserva DB);
   por eso se usa `region-encounters.csv` como snapshot.
-- Algunas entidades existen en seeds pero no en el snapshot (ej.
-  `ent:wagon_village` en Eothraim): zona gris, diagnosticarla.
+- Algunas entidades existen en seeds pero no en el snapshot si éste es
+  pre-fusión: por eso la regla 8 (regenerar `region-encounters.csv` antes de
+  extraer). Con el snapshot fresco no hay zona gris.
+- **Renombrar el id de un place deja una fila huérfana en `places_narration`**:
+  el loader poda sólo places sin anchor (`location_id IS NULL`); los huérfanos
+  anclados hay que borrarlos a mano después de la recarga (pasó con
+  DR-06 → WO-03).
+- La georreferencia de una location puede estar simplemente equivocada (la 171
+  estaba junto al Anduin cuando el máster la ubica en el Onodlo): cruzar el
+  `approx_point` del payload con la región que contiene el punto antes de
+  decidir scope.
 - Las interacciones de piezas ambientales (`TM-A1`…) se renderizan con la pieza;
   las de places van dentro de cada lugar.
 - El máster a veces cubre varias regiones en un solo paquete (Mirkwood,

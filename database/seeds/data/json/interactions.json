@@ -85579,5 +85579,185 @@
       "felt": "afraid",
       "adr": "0022"
     }
+  },
+  {
+    "id": "cnt:wagon_village:et05:sit:stay",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:wagon_village:et05",
+    "act": "rest",
+    "label": {
+      "en": "Take the tent and the bowl",
+      "es": "Aceptar la tienda y el cuenco"
+    },
+    "need_tags": [
+      "need:exhaustion",
+      "need:hunger",
+      "need:unrest"
+    ],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He answers the question as plainly as he can — a traveller, no clan, no herd, a name and a road — and they seat him low and near the door, which is no insult: it is where a man with no price yet belongs. The meat is good, the mare's milk sour, and by the time the fires sink an old woman has moved him two places up the bench, for reasons nobody explains.",
+          "es": "Contesta la pregunta lo más llano que puede —un viajero, sin clan, sin manada, un nombre y un camino— y lo sientan abajo y cerca de la puerta, lo que no es un desaire: es el lugar de un hombre que todavía no tiene precio. La carne es buena, la leche de yegua agria, y para cuando los fuegos bajan una vieja lo ha subido dos lugares en el banco, por razones que nadie explica."
+        },
+        "effects": [
+          {
+            "type": "meal",
+            "food": "meat and sour mare's milk"
+          },
+          {
+            "type": "rest",
+            "quality": 3
+          }
+        ]
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:wagon_village:et05:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
+  },
+  {
+    "id": "cnt:wagon_village:et05:sit:worth",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:wagon_village:et05",
+    "act": "talk",
+    "label": {
+      "en": "Ask what he should answer",
+      "es": "Preguntar qué tiene que contestar"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He asks, honestly, what a man should say. The rider who brought him in laughs and explains it the only way they know: a warrior is six, a freedman one, a chief a hundred and twenty; a stranger is whatever his own people would pay to have him back. 'So — who would come for you?' It is the hardest question he has been asked on the road, and they wait for the answer without hurry.",
+          "es": "Pregunta, con honestidad, qué tiene que decir un hombre. El jinete que lo trajo se ríe y se lo explica de la única manera que conocen: un guerrero vale seis, un liberto uno, un jefe ciento veinte; un extraño vale lo que su propia gente pagaría por recuperarlo. «Entonces, ¿quién vendría por vos?» Es la pregunta más difícil que le hicieron en el camino, y esperan la respuesta sin apuro."
+        }
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:wagon_village:et05:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
+  },
+  {
+    "id": "cnt:wagon_village:et05:sit:pass",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:wagon_village:et05",
+    "act": "avoid",
+    "label": {
+      "en": "Raise a hand from afar and ride on",
+      "es": "Saludar de lejos y seguir"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He raises a hand and keeps his line. The two riders watch him past the ring and then turn back without hurry. Three weeks from now there will be nothing here but cropped grass and wheel-ruts, and in a season not even those.",
+          "es": "Levanta una mano y sigue su línea. Los dos jinetes lo miran pasar el círculo y después vuelven sin apuro. Dentro de tres semanas no va a quedar acá más que hierba comida y rodadas, y en una temporada ni eso."
+        }
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:wagon_village:et05:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
+  },
+  {
+    "id": "cnt:rhunen_columns:dr03:sit:aside",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:rhunen_columns:dr03",
+    "act": "avoid",
+    "label": {
+      "en": "Get off the line and let the column pass",
+      "es": "Salirse de la línea y dejar pasar la columna"
+    },
+    "need_tags": [
+      "risk:cautious"
+    ],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He takes the horse down into a fold of ground and waits. The column takes the whole afternoon to go by — wheels, hooves, children walking beside the wagons, a herd driven at the tail — and nobody turns a head toward him. A lone man is not worth the detour. When the dust settles there is a wide trampled road where there was no road.",
+          "es": "Baja el caballo a un pliegue del terreno y espera. La columna tarda la tarde entera en pasar —ruedas, cascos, chicos caminando junto a los carros, una manada arreada al final— y nadie gira la cabeza hacia él. Un hombre solo no vale el desvío. Cuando el polvo se asienta hay un camino ancho y pisoteado donde no había camino."
+        }
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:rhunen_columns:dr03:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
+  },
+  {
+    "id": "cnt:rhunen_columns:dr03:sit:three",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:rhunen_columns:dr03",
+    "act": "talk",
+    "label": {
+      "en": "Hold his ground and wait for the three",
+      "es": "Quedarse quieto y esperar a los tres"
+    },
+    "need_tags": [
+      "risk:bold"
+    ],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "Three riders peel off and come at a trot. They do not ask his name; they look at the load, lift a flap with a spear-point, weigh what they see against the time it would cost. This year it is not worth it. One of them says something in a tongue he half has — it sounds like a price — and they ride back into the dust.",
+          "es": "Tres jinetes se desprenden y vienen al trote. No le preguntan el nombre; miran la carga, levantan una lona con la punta de una lanza, pesan lo que ven contra el tiempo que les costaría. Este año no vale la pena. Uno dice algo en una lengua que él entiende a medias —suena a un precio— y vuelven al polvo."
+        }
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:rhunen_columns:dr03:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
+  },
+  {
+    "id": "cnt:rhunen_columns:dr03:sit:watch",
+    "intensity": 2,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:rhunen_columns:dr03",
+    "act": "talk",
+    "label": {
+      "en": "Watch which way it is heading",
+      "es": "Mirar hacia dónde va"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He marks the column's line against the hills before it is gone: south and west, steady, not drifting the way herds drift toward water. One column tells him nothing. He keeps the bearing anyway.",
+          "es": "Marca la línea de la columna contra las lomas antes de que desaparezca: sur y oeste, sostenida, sin la deriva con que las manadas buscan el agua. Una columna sola no le dice nada. Igual se guarda el rumbo."
+        }
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:rhunen_columns:dr03:sit",
+      "source": "master:lugares-tierra-media",
+      "note": "Éothraim profile pass — restored master scene."
+    }
   }
 ]
