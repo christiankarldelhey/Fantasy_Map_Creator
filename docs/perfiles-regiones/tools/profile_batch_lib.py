@@ -19,7 +19,7 @@ def _literal_assignments(path, names):
     return found
 
 
-_base = _literal_assignments('/tmp/generate_eothraim_profile.py', {'entity_es', 'entity_es_title'})
+_base = _literal_assignments(ROOT / 'docs/perfiles-regiones/tools/generate_eothraim_profile.py', {'entity_es', 'entity_es_title'})
 entity_es = dict(_base.get('entity_es', {}))
 entity_es.update(extra_entity_es)
 entity_es_title = dict(_base.get('entity_es_title', {}))
@@ -96,6 +96,25 @@ def clean_lore_en(text):
         'Its potent venom causes massive internal hemorrhage, tremendous shock and often death.')
     text = text.replace('A 25 gp bounty sits on their heads; Dunlanders buy live ones for fights against Bears or Wolves.',
         'A bounty sits on their heads; Dunlanders buy live ones for fights against bears or wolves.')
+    text = text.replace('The (5th lvl) bite is rarely fatal,', 'The bite is rarely fatal,')
+    text = text.replace('In some cases (15% chance, modified by Co bonus) the injection may cause the entire limb to turn gangrenous and fall off; otherwise the victim will be incapacitated for 3-6 days with high fever and hallucinations.',
+        'In severe cases the injection may cause the entire limb to turn gangrenous; otherwise the victim may be incapacitated for days with high fever and hallucinations.')
+    text = text.replace('hard (-20) to spot', 'hard to spot')
+    text = text.replace(' Note: Once bitten, a victim will not be attacked again, but they must roll an additional attack to knock the fish loose, with no subtractions for DB, armor etc.',
+        ' Once bitten, the victim may have to wrench the fish loose; pike rarely attack a swimmer twice.')
+    text = text.replace('a potent (3rd lvl) venom that immobilizes (1-100 rds with RR failure 01-65) or kills (1-10 rds with RR failure 66+)',
+        'a potent venom that can immobilize or kill')
+    text = text.replace('extremely hard (-30) to detect', 'extremely hard to detect')
+    text = text.replace('Victims falling through the lid receive one to three +25 short sword attacks from the strong, knife-like silk tendrils.',
+        'Victims falling through the lid are torn by strong, knife-like silk tendrils.')
+    text = text.replace('The K i n g Spider', 'The King Spider')
+    text = text.replace('biles it', 'bites it')
+    text = text.replace('A RR f a i l u r e of 1-50 results in paralysis; a failure of 51+ results in death as the internal organs dissolve.',
+        'Its poison brings paralysis; in severe cases death follows as the internal organs dissolve.')
+    hummerhorn = "Surely one of Endor's most vicious insects"
+    if hummerhorn in text:
+        text = text[:text.index(hummerhorn)].rstrip()
+    text = text.replace(' +25 bonus to Tracking maneuvers; +15 bonus for Foraging.', '')
     return text
 
 
@@ -130,6 +149,43 @@ section_key_en = {
     'Lo que la hace útil': 'What makes it useful',
     'Lo que hay cada tanto': 'What appears every so often',
     'Lo que no hay que hacer': 'What not to do',
+    'El Comercio Negro': 'The Black Trade',
+    'El Maestro de Aduanas': 'The Customs Master',
+    'El canal bueno': 'The good channel',
+    'El porteo': 'The portage',
+    'En abril': 'In April',
+    'La forma heredada': 'The inherited form',
+    'La otra': 'The other one',
+    'La primera': 'The first one',
+    'Las dos orillas': 'The two shores',
+    'Lo que el viajero debería hacer': 'What the traveller should do',
+    'Lo que el viajero va a entender': 'What the traveller will understand',
+    'Lo que el viajero va a oír': 'What the traveller will hear',
+    'Lo que eso cuenta': 'What that tells',
+    'Lo que hacen los jinetes': 'What the riders do',
+    'Lo que hay abajo, al pie': 'What is below, at the foot',
+    'Lo que hay al fondo': 'What is at the far end',
+    'Lo que hay al norte del río': 'What is north of the river',
+    'Lo que hay al pie de la colina': 'What is at the foot of the hill',
+    'Lo que hay en cada orilla': 'What is on each bank',
+    'Lo que hay en el espino': 'What is in the thorn-tree',
+    'Lo que hay que decidir': 'What must be decided',
+    'Lo que la hace rara': 'What makes it strange',
+    'Lo que le van a decir': 'What they will tell him',
+    'Lo que le van a ofrecer al viajero': 'What they will offer the traveller',
+    'Lo que lo hace valioso': 'What makes it valuable',
+    'Lo que no se hace': 'What is not done',
+    'Lo que se jura acá': 'What is sworn here',
+    'Lo que se oye acá': 'What is heard here',
+    'Lo que se siente al pasar entre ellas': 'What passing between them feels like',
+    'Lo que se usa esto para': 'What this is used for',
+    'Lo que se ve al este': 'What is seen to the east',
+    'Lo que se ve desde abajo': 'What is seen from below',
+    'Lo que tiene de incómodo': 'What is uncomfortable about it',
+    'Lo que todos dicen': 'What everyone says',
+    'Lo que viven ahí': 'What live there',
+    'Los lobos': 'The wolves',
+    'Si funciona': 'If it works',
 }
 
 legacy_offer_display = {
@@ -429,8 +485,12 @@ class RegionRenderer:
     def legacy_block(self, lang):
         rows = []
         notes = self.cfg.get('legacy_notes') or {}
+        seen_legacy = set()
         for rec in self.extract.get('legacy_missing_from_current') or []:
             rid = rec['id']
+            if rid in seen_legacy:
+                continue
+            seen_legacy.add(rid)
             note = notes.get(rid, {})
             txt = note.get(lang) or note.get('es') or note.get('en') or ''
             name = plain_text(rec.get('name'), lang) or (legacy_offer_display.get(rid) or {}).get(lang) or rid
@@ -518,8 +578,9 @@ class RegionRenderer:
 
     def render(self):
         cfg = self.cfg
+        absorbed = f" · absorbió: {cfg['absorbed']}" if cfg.get('absorbed') else ''
         return f'''# {cfg['title_es']} — Perfil narrativo regional
-`region: {cfg['region_id']} · depiction: dep:reg:{cfg['region_id']}`
+`region: {cfg['region_id']} · depiction: dep:reg:{cfg['region_id']}{absorbed}`
 
 > **Nota de lectura.** Este documento junta en una sola lectura la interpretación editorial, el inventario narrativo cargado en seeds/DB y el diagnóstico crítico. Los IDs se muestran porque son la costura de trazabilidad; no se muestran JSON ni etiquetas mecánicas. Cuando un registro existe sólo en inglés, la versión española es una traducción editorial y el original literal aparece en la mitad inglesa; cuando un registro nuevo existe sólo en castellano, la versión inglesa es la traducción editorial inversa. Las probabilidades de encuentro se expresan sólo en lenguaje relativo y horario, sin números. Los fragmentos de estadísticas puras heredados pueden suavizarse en la versión inglesa; cuando el lenguaje mecánico persiste o revela un problema mayor, queda diagnosticado.
 >
@@ -543,7 +604,8 @@ def write_region(extract_path, cfg):
             extract_path = str(fallback)
     renderer = RegionRenderer(extract_path, cfg)
     doc = renderer.render()
-    out = ROOT / 'docs/perfiles-regiones' / f"{cfg['slug']}.md"
+    out = ROOT / 'docs/perfiles-regiones' / cfg.get('output_relpath', f"{cfg['slug']}.md")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     print(out)
     print('lines', len(doc.splitlines()), 'chars', len(doc))

@@ -12995,8 +12995,8 @@
     ]
    },
    "aspect": {
-    "en": "Settled by Gondorian Dúnedain in the early Third Age, granted charter by Atanatar II of Gondor in T.A. 1220.. An economic focus and market town for the province of Calenardhon; the seat of regional administration.. Calmirië is the largest and most cosmopolitan town of the Gondorian territory of Calenardhon.",
-    "es": "Poblada por dúnedain gondorianos a comienzos de la Tercera Edad; recibió fuero de Atanatar II de Gondor en la T.E. 1220.. Foco económico y pueblo de mercado de la provincia de Calenardhon; sede de la administración regional.. Calmirië es el pueblo más grande y más cosmopolita del territorio gondoriano de Calenardhon."
+    "en": "Settled by Gondorian Dúnedain in the early Third Age, granted charter by Atanatar II of Gondor in T.A. 1220. An economic focus and market town for the province of Calenardhon; the seat of regional administration. Calmirië is the largest and most cosmopolitan town of the Gondorian territory of Calenardhon.",
+    "es": "Poblada por dúnedain gondorianos a comienzos de la Tercera Edad; recibió fuero de Atanatar II de Gondor en la T.E. 1220. Foco económico y pueblo de mercado de la provincia de Calenardhon; sede de la administración regional. Calmirië es el pueblo más grande y más cosmopolita del territorio gondoriano de Calenardhon."
    },
    "payload": {
     "origin": "backfill:locations.description"
@@ -13006,7 +13006,7 @@
    "id": "dep:loc:1118",
    "kind": "depiction",
    "region_ids": [
-    62
+    7
    ],
    "name": {
     "en": "Calost",
@@ -21485,8 +21485,8 @@
     ]
    },
    "aspect": {
-    "en": "Built soon after the War of the Last Alliance at the end of the Second Age.. Quarters for a large portion of Gondor's army in Calenardhon; administration and protection of the lands from the Isen Fords to Calmirië.. 'Hornburg' is a Westron name; most Gondorians refer to the citadel as Ostiras.",
-    "es": "Construida poco después de la Guerra de la Última Alianza, al final de la Segunda Edad.. Acuartelamiento de buena parte del ejército de Gondor en Calenardhon; administración y protección de las tierras desde los Vados del Isen hasta Calmirië.. 'Cuernavilla' es un nombre en oestron; la mayoría de los gondorianos llama a la ciudadela Ostiras."
+    "en": "Built soon after the War of the Last Alliance at the end of the Second Age. Quarters for a large portion of Gondor's army in Calenardhon; administration and protection of the lands from the Isen Fords to Calmirië. 'Hornburg' is a Westron name; most Gondorians refer to the citadel as Ostiras.",
+    "es": "Construida poco después de la Guerra de la Última Alianza, al final de la Segunda Edad. Acuartelamiento de buena parte del ejército de Gondor en Calenardhon; administración y protección de las tierras desde los Vados del Isen hasta Calmirië. 'Cuernavilla' es un nombre en oestron; la mayoría de los gondorianos llama a la ciudadela Ostiras."
    },
    "payload": {
     "origin": "backfill:locations.description"
