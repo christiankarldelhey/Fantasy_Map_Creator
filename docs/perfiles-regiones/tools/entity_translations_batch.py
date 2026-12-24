@@ -187,3 +187,13 @@ extra_entity_es.update({
 'Dappled Deer':'Un ciervo pequeño y recio, parecido al corzo, que ramonea de noche entre arbustos y hojas anchas. Los machos son nerviosos y combativos en primavera, con cornamenta capaz de hacer daño; marcan territorio raspando la corteza. Para el viajero es más rastro y sobresalto que encuentro directo.',
 'Foreigners':'Hombres venidos de tierras distantes, reconocibles por vestimenta, habla y costumbres: comerciantes, enviados, mercenarios o errantes lejos de casa. Su intención no se conoce hasta que la muestran; para el viajero pueden ser ayuda, noticias o peligro según el camino que los trajo.'
 })
+
+extra_entity_es_title.update({
+'The half-heard singing':'El canto apenas oído','The watchers at the edge of sight':'Las presencias del rabillo del ojo','The memory underfoot':'La memoria bajo los pies'
+})
+
+extra_entity_es.update({
+'The half-heard singing':'Viento moviéndose entre acebos, pasto y cauces secos hasta resolverse casi en canto. Nunca se vuelve palabras. A veces se parece a voces élficas distantes; a veces a agua corriendo por un canal seco hace siglos. Para unos viajeros consuela y para otros vacía: una presión audible sobre la atención, nunca un hablante confirmado.',
+'The watchers at the edge of sight':'Figuras o atenciones vislumbradas por el rabillo del ojo entre acebos, túmulos y ruinas: nunca confirmadas, nunca hablan, nunca se acercan. Parecen menos apariciones que la memoria de una custodia; protectoras para unos, prohibitivas para otros. Son testigos silenciosos cuyo sentido depende del corazón que las nota.',
+'The memory underfoot':'Un cambio perceptivo en los umbrales del reino viejo: una hondonada se vuelve habitación, una calle aparece bajo el pasto, los sonidos cambian de dirección y por un instante la tierra presente queda superpuesta por la medida de lo construido. Ninguna visión se completa y nada habla: la tierra se lee a sí misma a través de los sentidos del viajero.'
+})

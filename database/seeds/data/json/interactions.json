@@ -85675,5 +85675,341 @@
       "source": "master:lugares-tierra-media",
       "note": "Éothraim profile pass — restored master scene."
     }
+  },
+  {
+    "id": "cnt:eregion_singing:sound:sit:listen",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_singing:sound",
+    "act": "rest",
+    "label": {
+      "en": "Stop and listen until the sound breaks",
+      "es": "Pararse a escuchar hasta que el sonido se corte"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He stops walking and lets the wind finish whatever it is trying to become. It never becomes words, but when it breaks he knows whether it has left him calmer or emptier. Either way, he understands the silence after it better.",
+          "es": "Deja de caminar y permite que el viento termine de convertirse en lo que está intentando ser. Nunca se vuelve palabras, pero cuando se corta él sabe si lo dejó más calmado o más vacío. De cualquiera de las dos maneras, entiende mejor el silencio que viene después."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_singing:sound:sit",
+      "felt": "melancholy",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_singing:sound:sit:walk_on",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_singing:sound",
+    "act": "avoid",
+    "label": {
+      "en": "Keep moving before it becomes words",
+      "es": "Seguir caminando antes de que se vuelva palabras"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He does not wait for the melody to resolve. The sound follows for a few dozen paces and then returns to ordinary wind, but the urge to look back remains longer than the sound itself.",
+          "es": "No espera a que la melodía se resuelva. El sonido lo acompaña unas decenas de pasos y después vuelve a ser viento común, pero las ganas de mirar atrás duran más que el sonido."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_singing:sound:sit",
+      "felt": "uneasy",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_singing:presence:sit:accept",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_singing:presence",
+    "act": "accept",
+    "label": {
+      "en": "Let the almost-song carry the march",
+      "es": "Dejar que el casi-canto lleve la marcha"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He lets the sound move beside him without asking what it is. For a while the walking becomes easier, as if the empty country had granted him company without ever promising any.",
+          "es": "Deja que el sonido camine a su lado sin preguntar qué es. Por un rato la marcha se hace más fácil, como si el país vacío le hubiera concedido compañía sin prometer nunca ninguna."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_singing:presence:sit",
+      "felt": "calm",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_singing:presence:sit:resist",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_singing:presence",
+    "act": "avoid",
+    "label": {
+      "en": "Close his attention against it",
+      "es": "Cerrarle la atención"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He fixes his eyes on the next ridge and counts his steps until the pressure at the edge of hearing fades. It does fade. That is almost worse: it means the thing never needed to pursue him.",
+          "es": "Clava la vista en la próxima loma y cuenta los pasos hasta que la presión en el borde del oído se apaga. Se apaga. Eso es casi peor: significa que la cosa nunca necesitó perseguirlo."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_singing:presence:sit",
+      "felt": "watchful",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:glimpse:sit:acknowledge",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_watchers:glimpse",
+    "act": "accept",
+    "label": {
+      "en": "Acknowledge it without turning",
+      "es": "Reconocerla sin darse vuelta"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He inclines his head once, as one does when passing a guard at a gate, and keeps walking. Nothing answers. Yet the presence neither presses nor follows, and for the rest of the day the empty land feels less ownerless.",
+          "es": "Inclina una vez la cabeza, como se hace al pasar junto a un guardia en una puerta, y sigue caminando. Nada contesta. Sin embargo la presencia no aprieta ni persigue, y por el resto del día la tierra vacía parece menos sin dueño."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_watchers:glimpse:sit",
+      "felt": "settled",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:glimpse:sit:do_not_look",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_watchers:glimpse",
+    "act": "avoid",
+    "label": {
+      "en": "Refuse to look for it",
+      "es": "Negarse a buscarla"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He keeps his eyes forward and gives the thing no confirmation. The edge-of-sight figure withdraws by degrees, but refusing it costs attention: every holly and stone now has to be checked without being checked.",
+          "es": "Mantiene la vista al frente y no le da a la cosa ninguna confirmación. La figura del rabillo se retira de a poco, pero rechazarla cuesta atención: ahora hay que revisar cada acebo y cada piedra sin revisarlos."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_watchers:glimpse:sit",
+      "felt": "watchful",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:leaves:sit:pace",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_watchers:leaves",
+    "act": "accept",
+    "label": {
+      "en": "Match pace and accept the escort",
+      "es": "Llevar el paso y aceptar la escolta"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He keeps walking at the same pace and lets the parallel whisper do the same. It never crosses into sight. When the hollies end, the sound ends cleanly, and the open grass feels suddenly more exposed.",
+          "es": "Sigue caminando al mismo paso y deja que el susurro paralelo haga lo mismo. Nunca cruza a la vista. Cuando terminan los acebos, el sonido termina limpio, y el pasto abierto se siente de golpe más expuesto."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_watchers:leaves:sit",
+      "felt": "watchful",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:leaves:sit:challenge",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_watchers:leaves",
+    "act": "defy",
+    "label": {
+      "en": "Step toward the whisper",
+      "es": "Dar un paso hacia el susurro"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He turns sharply toward the sound. The leaves answer only as leaves: a small shift, a dry settling, nothing more. Yet when he resumes the march, the parallel whisper does not return.",
+          "es": "Se vuelve bruscamente hacia el sonido. Las hojas responden sólo como hojas: un movimiento chico, un asentarse seco, nada más. Pero cuando retoma la marcha, el susurro paralelo no vuelve."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_watchers:leaves:sit",
+      "felt": "uneasy",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:threshold:sit:follow_measure",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_memory:threshold",
+    "act": "accept",
+    "label": {
+      "en": "Follow the measure the place offers",
+      "es": "Seguir la medida que ofrece el lugar"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He trusts the strange orientation for a few steps: turns where the unseen wall turns, avoids what would have been a hearth or a stair, and the ground underfoot answers with unexpected firmness. When the feeling fades, he has crossed the place without knowing how.",
+          "es": "Confía unos pasos en la orientación extraña: dobla donde dobla el muro invisible, evita lo que habría sido un hogar o una escalera, y el suelo responde con una firmeza inesperada. Cuando la sensación se apaga, cruzó el lugar sin saber cómo."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_memory:threshold:sit",
+      "felt": "curious",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:threshold:sit:step_out",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_memory:threshold",
+    "act": "avoid",
+    "label": {
+      "en": "Step outside the line and reorient by sky",
+      "es": "Salirse de la línea y orientarse por el cielo"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He steps out of the invisible alignment and looks at the sun until the false room loosens. The country becomes ordinary again, but he is left with the uncomfortable certainty that ordinary ground can still remember being architecture.",
+          "es": "Se sale de la alineación invisible y mira el sol hasta que la habitación falsa se afloja. El país vuelve a ser ordinario, pero le queda la certeza incómoda de que un suelo ordinario todavía puede recordar haber sido arquitectura."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_memory:threshold:sit",
+      "felt": "uneasy",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:echo:sit:test",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_memory:echo",
+    "act": "rest",
+    "label": {
+      "en": "Stop and test the echo",
+      "es": "Detenerse a probar el eco"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He claps once. The answer comes late and from a place where no wall stands. He does it again, slower, and the second answer is almost correct — close enough to map by, wrong enough that he does not try a third time.",
+          "es": "Pega una palmada. La respuesta llega tarde y desde un lugar donde no hay muro. Lo hace otra vez, más despacio, y la segunda respuesta es casi correcta — tan cerca como para orientarse, tan mal como para no intentar una tercera."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_memory:echo:sit",
+      "felt": "uneasy",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:echo:sit:ignore",
+    "intensity": 1,
+    "places_narration_id": null,
+    "entities_narration_id": "cnt:eregion_memory:echo",
+    "act": "avoid",
+    "label": {
+      "en": "Do not count the second footsteps",
+      "es": "No contar los segundos pasos"
+    },
+    "need_tags": [],
+    "skill": null,
+    "outcomes": {
+      "success": {
+        "text": {
+          "en": "He keeps walking and refuses to count which steps are his. After a while the doubling becomes ordinary noise, but the discipline of ignoring it follows him farther than the echo does.",
+          "es": "Sigue caminando y se niega a contar cuáles pasos son suyos. Al rato la duplicación se vuelve ruido común, pero la disciplina de ignorarla lo acompaña más lejos que el eco."
+        },
+        "effects": []
+      }
+    },
+    "payload": {
+      "origin": "seed:interactions",
+      "situation": "cnt:eregion_memory:echo:sit",
+      "felt": "watchful",
+      "batch": "eregion_phenomena"
+    }
   }
 ]
