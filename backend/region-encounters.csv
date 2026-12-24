@@ -3113,144 +3113,90 @@ Eothraim,province,night,49,Solitary Dwarf,dwarves,all-day,0,1,1,0.36,0.18
 Eothraim,province,night,49,The caravan,humans,day,0,1,1,0.36,0.18
 Eothraim,province,night,49,The Dale cart,humans,day,0,1,1,0.36,0.18
 Eothraim,province,night,49,Urban Men,humans,all-day,0,1,1,0.36,0.18
-Eregion,province,morning,46,Birds,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,morning,46,Brigands & Outlaws,humans,all-day,3,6,6,3.44,1.58
-Eregion,province,morning,46,Celebrimbor,elves,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Coireals,reptiles,day,1,5,6,3.44,1.58
-Eregion,province,morning,46,Common Folk,humans,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Dwarves of Khazad-dum,dwarves,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Foreigners,humans,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Foxes,carnivores,all-day,1,6,6,3.44,1.58
-Eregion,province,morning,46,Madratines,carnivores,all-day,1,6,6,3.44,1.58
-Eregion,province,morning,46,Merchants & Traders,humans,day,0,5,6,3.44,1.58
-Eregion,province,morning,46,Noldor (High Elves),elves,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Silvan Elves (Wood-elves),elves,all-day,0,6,6,3.44,1.58
-Eregion,province,morning,46,Squirrels,other_animals,day,0,5,6,3.44,1.58
-Eregion,province,morning,46,Vereut Eagles,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,morning,46,Waterfowl,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,morning,46,Wolves,carnivores,all-day,2,6,6,3.44,1.58
-Eregion,province,morning,46,Cliff Hornets,insects,day,1,4,5,2.15,0.99
-Eregion,province,morning,46,Crows,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,morning,46,Fish,water_animals,all-day,0,5,5,2.15,0.99
-Eregion,province,morning,46,Gelyngyl,giant_spiders,day,1,4,5,2.15,0.99
-Eregion,province,morning,46,Gorcrows,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,morning,46,Hares,herbivores,all-day,0,5,5,2.15,0.99
-Eregion,province,morning,46,Hornets,insects,day,1,4,5,2.15,0.99
-Eregion,province,morning,46,Rabbits,herbivores,all-day,0,5,5,2.15,0.99
-Eregion,province,morning,46,Ravens,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,morning,46,Red Wolves,carnivores,all-day,2,5,5,2.15,0.99
-Eregion,province,morning,46,Spotted Lions,carnivores,all-day,3,5,5,2.15,0.99
-Eregion,province,morning,46,Wild Bees,insects,day,1,4,5,2.15,0.99
-Eregion,province,morning,46,Boars,other_animals,all-day,2,4,4,1.34,0.62
-Eregion,province,morning,46,Deer,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Elk,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Goats,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Grazing Animals,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Rats,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Sheep,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Sindar (Grey-elves),elves,all-day,0,4,4,1.34,0.62
-Eregion,province,morning,46,Snakes,reptiles,day,2,3,4,1.34,0.62
-Eregion,province,morning,46,Bats,flying_animals,nocturnal,0,4,3,0.84,0.39
-Eregion,province,morning,46,Bears,carnivores,all-day,2,3,3,0.84,0.39
-Eregion,province,morning,46,Dappled Deer,herbivores,all-day,0,3,3,0.84,0.39
-Eregion,province,morning,46,Dwarves,dwarves,all-day,0,3,3,0.84,0.39
-Eregion,province,morning,46,Hill-trolls,trolls,all-day,4,3,3,0.84,0.39
-Eregion,province,morning,46,Owls,flying_animals,nocturnal,0,4,3,0.84,0.39
-Eregion,province,morning,46,Solitary Dwarf,dwarves,all-day,0,3,3,0.84,0.39
-Eregion,province,morning,46,Stone-trolls,trolls,all-day,4,3,3,0.84,0.39
-Eregion,province,morning,46,The wanderers,elves,nocturnal,0,1,1,0.33,0.15
-Eregion,province,afternoon,46,Birds,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,afternoon,46,Brigands & Outlaws,humans,all-day,3,6,6,3.44,1.58
-Eregion,province,afternoon,46,Celebrimbor,elves,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Coireals,reptiles,day,1,5,6,3.44,1.58
-Eregion,province,afternoon,46,Common Folk,humans,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Dwarves of Khazad-dum,dwarves,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Foreigners,humans,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Foxes,carnivores,all-day,1,6,6,3.44,1.58
-Eregion,province,afternoon,46,Madratines,carnivores,all-day,1,6,6,3.44,1.58
-Eregion,province,afternoon,46,Merchants & Traders,humans,day,0,5,6,3.44,1.58
-Eregion,province,afternoon,46,Noldor (High Elves),elves,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Silvan Elves (Wood-elves),elves,all-day,0,6,6,3.44,1.58
-Eregion,province,afternoon,46,Squirrels,other_animals,day,0,5,6,3.44,1.58
-Eregion,province,afternoon,46,Vereut Eagles,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,afternoon,46,Waterfowl,flying_animals,day,0,5,6,3.44,1.58
-Eregion,province,afternoon,46,Wolves,carnivores,all-day,2,6,6,3.44,1.58
-Eregion,province,afternoon,46,Cliff Hornets,insects,day,1,4,5,2.15,0.99
-Eregion,province,afternoon,46,Crows,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,afternoon,46,Fish,water_animals,all-day,0,5,5,2.15,0.99
-Eregion,province,afternoon,46,Gelyngyl,giant_spiders,day,1,4,5,2.15,0.99
-Eregion,province,afternoon,46,Gorcrows,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,afternoon,46,Hares,herbivores,all-day,0,5,5,2.15,0.99
-Eregion,province,afternoon,46,Hornets,insects,day,1,4,5,2.15,0.99
-Eregion,province,afternoon,46,Rabbits,herbivores,all-day,0,5,5,2.15,0.99
-Eregion,province,afternoon,46,Ravens,flying_animals,day,0,4,5,2.15,0.99
-Eregion,province,afternoon,46,Red Wolves,carnivores,all-day,2,5,5,2.15,0.99
-Eregion,province,afternoon,46,Spotted Lions,carnivores,all-day,3,5,5,2.15,0.99
-Eregion,province,afternoon,46,Wild Bees,insects,day,1,4,5,2.15,0.99
-Eregion,province,afternoon,46,Boars,other_animals,all-day,2,4,4,1.34,0.62
-Eregion,province,afternoon,46,Deer,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Elk,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Goats,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Grazing Animals,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Rats,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Sheep,herbivores,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Sindar (Grey-elves),elves,all-day,0,4,4,1.34,0.62
-Eregion,province,afternoon,46,Snakes,reptiles,day,2,3,4,1.34,0.62
-Eregion,province,afternoon,46,Bats,flying_animals,nocturnal,0,4,3,0.84,0.39
-Eregion,province,afternoon,46,Bears,carnivores,all-day,2,3,3,0.84,0.39
-Eregion,province,afternoon,46,Dappled Deer,herbivores,all-day,0,3,3,0.84,0.39
-Eregion,province,afternoon,46,Dwarves,dwarves,all-day,0,3,3,0.84,0.39
-Eregion,province,afternoon,46,Hill-trolls,trolls,all-day,4,3,3,0.84,0.39
-Eregion,province,afternoon,46,Owls,flying_animals,nocturnal,0,4,3,0.84,0.39
-Eregion,province,afternoon,46,Solitary Dwarf,dwarves,all-day,0,3,3,0.84,0.39
-Eregion,province,afternoon,46,Stone-trolls,trolls,all-day,4,3,3,0.84,0.39
-Eregion,province,afternoon,46,The wanderers,elves,nocturnal,0,1,1,0.33,0.15
-Eregion,province,night,46,Brigands & Outlaws,humans,all-day,3,6,6,4.29,1.97
-Eregion,province,night,46,Celebrimbor,elves,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Common Folk,humans,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Dwarves of Khazad-dum,dwarves,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Foreigners,humans,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Foxes,carnivores,all-day,1,6,6,4.29,1.97
-Eregion,province,night,46,Madratines,carnivores,all-day,1,6,6,4.29,1.97
-Eregion,province,night,46,Noldor (High Elves),elves,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Silvan Elves (Wood-elves),elves,all-day,0,6,6,4.29,1.97
-Eregion,province,night,46,Wolves,carnivores,all-day,2,6,6,4.29,1.97
-Eregion,province,night,46,Bats,flying_animals,nocturnal,0,4,5,2.68,1.23
-Eregion,province,night,46,Fish,water_animals,all-day,0,5,5,2.68,1.23
-Eregion,province,night,46,Hares,herbivores,all-day,0,5,5,2.68,1.23
-Eregion,province,night,46,Owls,flying_animals,nocturnal,0,4,5,2.68,1.23
-Eregion,province,night,46,Rabbits,herbivores,all-day,0,5,5,2.68,1.23
-Eregion,province,night,46,Red Wolves,carnivores,all-day,2,5,5,2.68,1.23
-Eregion,province,night,46,Spotted Lions,carnivores,all-day,3,5,5,2.68,1.23
-Eregion,province,night,46,Birds,flying_animals,day,0,5,4,1.67,0.77
-Eregion,province,night,46,Boars,other_animals,all-day,2,4,4,1.67,0.77
-Eregion,province,night,46,Coireals,reptiles,day,1,5,4,1.67,0.77
-Eregion,province,night,46,Deer,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Elk,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Goats,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Grazing Animals,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Merchants & Traders,humans,day,0,5,4,1.67,0.77
-Eregion,province,night,46,Rats,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Sheep,herbivores,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Sindar (Grey-elves),elves,all-day,0,4,4,1.67,0.77
-Eregion,province,night,46,Squirrels,other_animals,day,0,5,4,1.67,0.77
-Eregion,province,night,46,Vereut Eagles,flying_animals,day,0,5,4,1.67,0.77
-Eregion,province,night,46,Waterfowl,flying_animals,day,0,5,4,1.67,0.77
-Eregion,province,night,46,Bears,carnivores,all-day,2,3,3,1.05,0.48
-Eregion,province,night,46,Cliff Hornets,insects,day,1,4,3,1.05,0.48
-Eregion,province,night,46,Crows,flying_animals,day,0,4,3,1.05,0.48
-Eregion,province,night,46,Dappled Deer,herbivores,all-day,0,3,3,1.05,0.48
-Eregion,province,night,46,Dwarves,dwarves,all-day,0,3,3,1.05,0.48
-Eregion,province,night,46,Gelyngyl,giant_spiders,day,1,4,3,1.05,0.48
-Eregion,province,night,46,Gorcrows,flying_animals,day,0,4,3,1.05,0.48
-Eregion,province,night,46,Hill-trolls,trolls,all-day,4,3,3,1.05,0.48
-Eregion,province,night,46,Hornets,insects,day,1,4,3,1.05,0.48
-Eregion,province,night,46,Ravens,flying_animals,day,0,4,3,1.05,0.48
-Eregion,province,night,46,Solitary Dwarf,dwarves,all-day,0,3,3,1.05,0.48
-Eregion,province,night,46,Stone-trolls,trolls,all-day,4,3,3,1.05,0.48
-Eregion,province,night,46,Wild Bees,insects,day,1,4,3,1.05,0.48
-Eregion,province,night,46,Snakes,reptiles,day,2,3,2,0.65,0.30
-Eregion,province,night,46,The wanderers,elves,nocturnal,0,1,2,0.65,0.30
+Eregion,province,morning,15,The half-heard singing,phenomena,all-day,0,6,6,15.77,2.37
+Eregion,province,morning,15,The watchers at the edge of sight,phenomena,all-day,0,5,5,9.86,1.48
+Eregion,province,morning,15,Squirrels,other_animals,day,0,3,4,6.16,0.92
+Eregion,province,morning,15,The memory underfoot,phenomena,all-day,0,4,4,6.16,0.92
+Eregion,province,morning,15,Wild Bees,insects,day,1,3,4,6.16,0.92
+Eregion,province,morning,15,Cliff Hornets,insects,day,1,2,3,3.85,0.58
+Eregion,province,morning,15,Deer,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,morning,15,Hares,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,morning,15,Hornets,insects,day,1,2,3,3.85,0.58
+Eregion,province,morning,15,Rabbits,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,morning,15,Snakes,reptiles,day,2,2,3,3.85,0.58
+Eregion,province,morning,15,Boars,other_animals,all-day,2,2,2,2.41,0.36
+Eregion,province,morning,15,Brigands & Outlaws,humans,all-day,3,2,2,2.41,0.36
+Eregion,province,morning,15,Elk,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,morning,15,Fish,water_animals,all-day,0,2,2,2.41,0.36
+Eregion,province,morning,15,Goats,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,morning,15,Madratines,carnivores,all-day,1,2,2,2.41,0.36
+Eregion,province,morning,15,Rats,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,morning,15,Wolves,carnivores,all-day,2,2,2,2.41,0.36
+Eregion,province,morning,15,Bats,flying_animals,nocturnal,0,2,1,1.50,0.23
+Eregion,province,morning,15,Bears,carnivores,all-day,2,1,1,1.50,0.23
+Eregion,province,morning,15,Dappled Deer,herbivores,all-day,0,1,1,1.50,0.23
+Eregion,province,morning,15,Dwarves,dwarves,all-day,0,1,1,1.50,0.23
+Eregion,province,morning,15,Foreigners,humans,all-day,0,1,1,1.50,0.23
+Eregion,province,morning,15,Foxes,carnivores,all-day,1,1,1,1.50,0.23
+Eregion,province,morning,15,Red Wolves,carnivores,all-day,2,1,1,1.50,0.23
+Eregion,province,morning,15,Solitary Dwarf,dwarves,all-day,0,1,1,1.50,0.23
+Eregion,province,morning,15,The wanderers,elves,nocturnal,0,1,1,1.50,0.23
+Eregion,province,afternoon,15,The half-heard singing,phenomena,all-day,0,6,6,15.77,2.37
+Eregion,province,afternoon,15,The watchers at the edge of sight,phenomena,all-day,0,5,5,9.86,1.48
+Eregion,province,afternoon,15,Squirrels,other_animals,day,0,3,4,6.16,0.92
+Eregion,province,afternoon,15,The memory underfoot,phenomena,all-day,0,4,4,6.16,0.92
+Eregion,province,afternoon,15,Wild Bees,insects,day,1,3,4,6.16,0.92
+Eregion,province,afternoon,15,Cliff Hornets,insects,day,1,2,3,3.85,0.58
+Eregion,province,afternoon,15,Deer,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,afternoon,15,Hares,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,afternoon,15,Hornets,insects,day,1,2,3,3.85,0.58
+Eregion,province,afternoon,15,Rabbits,herbivores,all-day,0,3,3,3.85,0.58
+Eregion,province,afternoon,15,Snakes,reptiles,day,2,2,3,3.85,0.58
+Eregion,province,afternoon,15,Boars,other_animals,all-day,2,2,2,2.41,0.36
+Eregion,province,afternoon,15,Brigands & Outlaws,humans,all-day,3,2,2,2.41,0.36
+Eregion,province,afternoon,15,Elk,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,afternoon,15,Fish,water_animals,all-day,0,2,2,2.41,0.36
+Eregion,province,afternoon,15,Goats,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,afternoon,15,Madratines,carnivores,all-day,1,2,2,2.41,0.36
+Eregion,province,afternoon,15,Rats,herbivores,all-day,0,2,2,2.41,0.36
+Eregion,province,afternoon,15,Wolves,carnivores,all-day,2,2,2,2.41,0.36
+Eregion,province,afternoon,15,Bats,flying_animals,nocturnal,0,2,1,1.50,0.23
+Eregion,province,afternoon,15,Bears,carnivores,all-day,2,1,1,1.50,0.23
+Eregion,province,afternoon,15,Dappled Deer,herbivores,all-day,0,1,1,1.50,0.23
+Eregion,province,afternoon,15,Dwarves,dwarves,all-day,0,1,1,1.50,0.23
+Eregion,province,afternoon,15,Foreigners,humans,all-day,0,1,1,1.50,0.23
+Eregion,province,afternoon,15,Foxes,carnivores,all-day,1,1,1,1.50,0.23
+Eregion,province,afternoon,15,Red Wolves,carnivores,all-day,2,1,1,1.50,0.23
+Eregion,province,afternoon,15,Solitary Dwarf,dwarves,all-day,0,1,1,1.50,0.23
+Eregion,province,afternoon,15,The wanderers,elves,nocturnal,0,1,1,1.50,0.23
+Eregion,province,night,15,The half-heard singing,phenomena,all-day,0,6,6,17.78,2.67
+Eregion,province,night,15,The watchers at the edge of sight,phenomena,all-day,0,5,5,11.11,1.67
+Eregion,province,night,15,The memory underfoot,phenomena,all-day,0,4,4,6.95,1.04
+Eregion,province,night,15,Bats,flying_animals,nocturnal,0,2,3,4.34,0.65
+Eregion,province,night,15,Deer,herbivores,all-day,0,3,3,4.34,0.65
+Eregion,province,night,15,Hares,herbivores,all-day,0,3,3,4.34,0.65
+Eregion,province,night,15,Rabbits,herbivores,all-day,0,3,3,4.34,0.65
+Eregion,province,night,15,Boars,other_animals,all-day,2,2,2,2.71,0.41
+Eregion,province,night,15,Brigands & Outlaws,humans,all-day,3,2,2,2.71,0.41
+Eregion,province,night,15,Elk,herbivores,all-day,0,2,2,2.71,0.41
+Eregion,province,night,15,Fish,water_animals,all-day,0,2,2,2.71,0.41
+Eregion,province,night,15,Goats,herbivores,all-day,0,2,2,2.71,0.41
+Eregion,province,night,15,Madratines,carnivores,all-day,1,2,2,2.71,0.41
+Eregion,province,night,15,Rats,herbivores,all-day,0,2,2,2.71,0.41
+Eregion,province,night,15,Squirrels,other_animals,day,0,3,2,2.71,0.41
+Eregion,province,night,15,The wanderers,elves,nocturnal,0,1,2,2.71,0.41
+Eregion,province,night,15,Wild Bees,insects,day,1,3,2,2.71,0.41
+Eregion,province,night,15,Wolves,carnivores,all-day,2,2,2,2.71,0.41
+Eregion,province,night,15,Bears,carnivores,all-day,2,1,1,1.70,0.25
+Eregion,province,night,15,Cliff Hornets,insects,day,1,2,1,1.70,0.25
+Eregion,province,night,15,Dappled Deer,herbivores,all-day,0,1,1,1.70,0.25
+Eregion,province,night,15,Dwarves,dwarves,all-day,0,1,1,1.70,0.25
+Eregion,province,night,15,Foreigners,humans,all-day,0,1,1,1.70,0.25
+Eregion,province,night,15,Foxes,carnivores,all-day,1,1,1,1.70,0.25
+Eregion,province,night,15,Hornets,insects,day,1,2,1,1.70,0.25
+Eregion,province,night,15,Red Wolves,carnivores,all-day,2,1,1,1.70,0.25
+Eregion,province,night,15,Snakes,reptiles,day,2,2,1,1.70,0.25
+Eregion,province,night,15,Solitary Dwarf,dwarves,all-day,0,1,1,1.70,0.25
 Evendim Hills,province,morning,46,Birds,flying_animals,day,0,5,6,4.48,2.06
 Evendim Hills,province,morning,46,Common Folk,humans,all-day,0,6,6,4.48,2.06
 Evendim Hills,province,morning,46,Dúnedain,humans,all-day,0,6,6,4.48,2.06

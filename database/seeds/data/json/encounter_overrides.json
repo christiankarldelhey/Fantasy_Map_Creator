@@ -350,6 +350,307 @@
    "action": "set_level",
    "level": 2,
    "reason": "Rohan pass: their own lore says they are rare; level 6 inverted that."
+  },
+  {
+   "entity": "Birds",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Waterfowl",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Vereut Eagles",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Owls",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Crows",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Gorcrows",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Ravens",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: the canonical regional absence is birds; no avian encounter should appear in Hollin."
+  },
+  {
+   "entity": "Celebrimbor",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: Second-Age people and the living bond with Khazad-dûm are memory in TA 3018, not encounter-pool inhabitants."
+  },
+  {
+   "entity": "Noldor (High Elves)",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: Second-Age people and the living bond with Khazad-dûm are memory in TA 3018, not encounter-pool inhabitants."
+  },
+  {
+   "entity": "Silvan Elves (Wood-elves)",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: Second-Age people and the living bond with Khazad-dûm are memory in TA 3018, not encounter-pool inhabitants."
+  },
+  {
+   "entity": "Sindar (Grey-elves)",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: Second-Age people and the living bond with Khazad-dûm are memory in TA 3018, not encounter-pool inhabitants."
+  },
+  {
+   "entity": "Dwarves of Khazad-dum",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: Second-Age people and the living bond with Khazad-dûm are memory in TA 3018, not encounter-pool inhabitants."
+  },
+  {
+   "entity": "Common Folk",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: no settled society or regular market traffic remains in empty Hollin."
+  },
+  {
+   "entity": "Merchants & Traders",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: no settled society or regular market traffic remains in empty Hollin."
+  },
+  {
+   "entity": "Hill-trolls",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: trolls give the silence a monster-body and break the region's restrained uncanny register."
+  },
+  {
+   "entity": "Stone-trolls",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: trolls give the silence a monster-body and break the region's restrained uncanny register."
+  },
+  {
+   "entity": "Spotted Lions",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: exotic MERP fauna would turn the empty holly-country into a generic monster zoo."
+  },
+  {
+   "entity": "Gelyngyl",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: exotic MERP fauna would turn the empty holly-country into a generic monster zoo."
+  },
+  {
+   "entity": "Coireals",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: exotic MERP fauna would turn the empty holly-country into a generic monster zoo."
+  },
+  {
+   "entity": "Sheep",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: herd imagery implies shepherds/settled pasture or aggregates implausible stock; deer, elk and smaller game carry the plausible wild fauna."
+  },
+  {
+   "entity": "Grazing Animals",
+   "region": "Eregion",
+   "action": "remove",
+   "reason": "Eregion pass: herd imagery implies shepherds/settled pasture or aggregates implausible stock; deer, elk and smaller game carry the plausible wild fauna."
+  },
+  {
+   "entity": "Hares",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Eregion pass: ordinary quiet prey, part of the grassland background without dominating it."
+  },
+  {
+   "entity": "Rabbits",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Eregion pass: ordinary small game of the hollows and field-edges."
+  },
+  {
+   "entity": "Deer",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Eregion pass: the most legible larger herbivore of empty Hollin."
+  },
+  {
+   "entity": "Dappled Deer",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: colour-variant duplicate beside Deer; rare trace only."
+  },
+  {
+   "entity": "Elk",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: plausible large game but uncommon in this diminished country."
+  },
+  {
+   "entity": "Boars",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: plausible woodland/scrub omnivore, occasional rather than defining."
+  },
+  {
+   "entity": "Goats",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: hardy feral upland goats are explicable; no implication of active herding."
+  },
+  {
+   "entity": "Squirrels",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Eregion pass: small holly-grove life, visible but quiet."
+  },
+  {
+   "entity": "Fish",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: diminished streams still hold life where they run, but water is thin."
+  },
+  {
+   "entity": "Rats",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: ruins and cellars can keep them even after people are gone."
+  },
+  {
+   "entity": "Bats",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: mammals of dusk, not birds; one of the few wings left in the sky."
+  },
+  {
+   "entity": "Snakes",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: ordinary grass-and-rock reptiles, rare enough to preserve the quiet."
+  },
+  {
+   "entity": "Foxes",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: generic duplicate beside the local madratine; trace-level only."
+  },
+  {
+   "entity": "Madratines",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: shy local highland fox — fitting nocturnal texture, seldom seen directly."
+  },
+  {
+   "entity": "Wolves",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: real danger at the empty edges, but rare enough not to fill the silence."
+  },
+  {
+   "entity": "Red Wolves",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: aggressive predator kept as a bad-luck exception rather than regional texture."
+  },
+  {
+   "entity": "Bears",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: solitary mountain/forest edge animal, exceptional this far into the open ruin-country."
+  },
+  {
+   "entity": "Wild Bees",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Eregion pass: ordinary insect life remains; their occasional perceived absence is an ambiguity, not an ecological rule."
+  },
+  {
+   "entity": "Hornets",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: ordinary stinging insects as localized hazards."
+  },
+  {
+   "entity": "Cliff Hornets",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: fitting around broken stone and cliff-like ruin, but localized."
+  },
+  {
+   "entity": "Brigands & Outlaws",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Eregion pass: empty roads and ruins attract occasional human predators; rare, never a society."
+  },
+  {
+   "entity": "Foreigners",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: a distant traveller may cross the old road, but passage is exceptional."
+  },
+  {
+   "entity": "Dwarves",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: a small party passing through Eriador is possible; Khazad-dûm no longer explains traffic here."
+  },
+  {
+   "entity": "Solitary Dwarf",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: a lone exile, craftsman or errand-bearer is the most plausible dwarven encounter."
+  },
+  {
+   "entity": "The wanderers",
+   "region": "Eregion",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Eregion pass: the rare shared-fire encounter fits Hollin best as a near-miracle of company, not a pattern."
   }
  ]
 }
