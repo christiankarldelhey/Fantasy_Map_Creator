@@ -8489,237 +8489,237 @@ Rivendell,province,night,48,Hornets,insects,day,1,1,1,0.44,0.21
 Rivendell,province,night,48,Merchants,humans,day,0,1,1,0.44,0.21
 Rivendell,province,night,48,Pit Viper,reptiles,day,3,2,1,0.44,0.21
 Rivendell,province,night,48,Solitary Dwarf,dwarves,all-day,0,1,1,0.44,0.21
-Rohan,province,morning,51,Common Men,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,morning,51,Crebain,flying_animals,day,0,5,6,2.87,1.46
-Rohan,province,morning,51,Dunlendings,humans,all-day,1,6,6,2.87,1.46
-Rohan,province,morning,51,Foxes,carnivores,all-day,1,6,6,2.87,1.46
-Rohan,province,morning,51,Grass Cats,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,morning,51,Green Asps,reptiles,day,1,5,6,2.87,1.46
-Rohan,province,morning,51,Grey Wolves,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,morning,51,Horses of Rohan,riding_animals,all-day,1,6,6,2.87,1.46
-Rohan,province,morning,51,Hounds,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,morning,51,Red Foxes Of Calenardhon,carnivores,all-day,1,6,6,2.87,1.46
-Rohan,province,morning,51,Rohirrim,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,morning,51,Squirrels,other_animals,day,0,5,6,2.87,1.46
-Rohan,province,morning,51,Waterfowl,flying_animals,day,0,5,6,2.87,1.46
-Rohan,province,morning,51,Wolves,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,morning,51,Woses,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,morning,51,Boars,other_animals,all-day,2,5,5,1.79,0.91
-Rohan,province,morning,51,Crows,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Deer,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,morning,51,Fish,water_animals,all-day,0,5,5,1.79,0.91
-Rohan,province,morning,51,Gorcrows,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Grass Grouses,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Great Green Pheasants,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Ground Bees,insects,day,1,4,5,1.79,0.91
-Rohan,province,morning,51,Hares,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,morning,51,Rabbits,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,morning,51,Ravens,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Settlement Camp,sites,all-day,0,5,5,1.79,0.91
-Rohan,province,morning,51,Thrushes,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,morning,51,Wild Bees,insects,day,1,4,5,1.79,0.91
-Rohan,province,morning,51,Elk,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Foreigners,humans,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Goats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Grazing Animals,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Mearas,riding_animals,all-day,1,4,4,1.12,0.57
-Rohan,province,morning,51,Nimfiara,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Pike,water_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Rats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Sheep,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,White Foxes,other_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Wild Animals,other_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Wild Goats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,morning,51,Angusaiweli,other_animals,all-day,0,3,3,0.70,0.36
-Rohan,province,morning,51,Bats,flying_animals,nocturnal,0,4,3,0.70,0.36
-Rohan,province,morning,51,Birds,flying_animals,day,0,2,3,0.70,0.36
-Rohan,province,morning,51,Brigands & Outlaws,humans,all-day,3,3,3,0.70,0.36
-Rohan,province,morning,51,Cats,carnivores,all-day,2,3,3,0.70,0.36
-Rohan,province,morning,51,Ents,living_trees,all-day,0,3,3,0.70,0.36
-Rohan,province,morning,51,Eothraim,humans,all-day,0,3,3,0.70,0.36
-Rohan,province,morning,51,Grass Fire,hazards,all-day,3,3,3,0.70,0.36
-Rohan,province,morning,51,Hornets,insects,day,1,2,3,0.70,0.36
-Rohan,province,morning,51,Horsefolk Éored,humans,all-day,1,3,3,0.70,0.36
-Rohan,province,morning,51,Merchant Caravan,humans,day,0,2,3,0.70,0.36
-Rohan,province,morning,51,Owls,flying_animals,nocturnal,0,4,3,0.70,0.36
-Rohan,province,morning,51,Ruins,sites,all-day,1,3,3,0.70,0.36
-Rohan,province,morning,51,Wild Dogs,carnivores,all-day,2,3,3,0.70,0.36
-Rohan,province,morning,51,Wild Horses,riding_animals,all-day,1,3,3,0.70,0.36
-Rohan,province,morning,51,Bears,carnivores,all-day,2,2,2,0.44,0.22
-Rohan,province,morning,51,Common Folk,humans,all-day,0,2,2,0.44,0.22
-Rohan,province,morning,51,Flash Flood,hazards,all-day,3,2,2,0.44,0.22
-Rohan,province,morning,51,Giant Martens,carnivores,day,2,1,2,0.44,0.22
-Rohan,province,morning,51,Great Eagles,flying_animals,day,0,1,2,0.44,0.22
-Rohan,province,morning,51,King Spiders,giant_spiders,day,3,1,2,0.44,0.22
-Rohan,province,morning,51,Orc Patrol,orcs,all-day,3,2,2,0.44,0.22
-Rohan,province,morning,51,Orc Scouts,orcs,all-day,3,2,2,0.44,0.22
-Rohan,province,morning,51,Sheep Hounds,carnivores,all-day,2,2,2,0.44,0.22
-Rohan,province,morning,51,Short-Eared Owls,flying_animals,nocturnal,0,3,2,0.44,0.22
-Rohan,province,morning,51,Snakes,reptiles,day,2,1,2,0.44,0.22
-Rohan,province,morning,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.44,0.22
-Rohan,province,morning,51,Undead,undead,nocturnal,3,3,2,0.44,0.22
-Rohan,province,morning,51,Burial Sites,sites,all-day,2,1,1,0.27,0.14
-Rohan,province,morning,51,Cavern,sites,all-day,1,1,1,0.27,0.14
-Rohan,province,morning,51,Dwarves,dwarves,all-day,0,1,1,0.27,0.14
-Rohan,province,morning,51,Elves,elves,all-day,0,1,1,0.27,0.14
-Rohan,province,morning,51,General Trap,hazards,all-day,2,1,1,0.27,0.14
-Rohan,province,morning,51,Mine Quarry,sites,all-day,1,1,1,0.27,0.14
-Rohan,province,morning,51,Orc Warband,orcs,all-day,3,1,1,0.27,0.14
-Rohan,province,morning,51,The wanderers,elves,nocturnal,0,1,1,0.27,0.14
-Rohan,province,afternoon,51,Common Men,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,afternoon,51,Crebain,flying_animals,day,0,5,6,2.87,1.46
-Rohan,province,afternoon,51,Dunlendings,humans,all-day,1,6,6,2.87,1.46
-Rohan,province,afternoon,51,Foxes,carnivores,all-day,1,6,6,2.87,1.46
-Rohan,province,afternoon,51,Grass Cats,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,afternoon,51,Green Asps,reptiles,day,1,5,6,2.87,1.46
-Rohan,province,afternoon,51,Grey Wolves,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,afternoon,51,Horses of Rohan,riding_animals,all-day,1,6,6,2.87,1.46
-Rohan,province,afternoon,51,Hounds,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,afternoon,51,Red Foxes Of Calenardhon,carnivores,all-day,1,6,6,2.87,1.46
-Rohan,province,afternoon,51,Rohirrim,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,afternoon,51,Squirrels,other_animals,day,0,5,6,2.87,1.46
-Rohan,province,afternoon,51,Waterfowl,flying_animals,day,0,5,6,2.87,1.46
-Rohan,province,afternoon,51,Wolves,carnivores,all-day,2,6,6,2.87,1.46
-Rohan,province,afternoon,51,Woses,humans,all-day,0,6,6,2.87,1.46
-Rohan,province,afternoon,51,Boars,other_animals,all-day,2,5,5,1.79,0.91
-Rohan,province,afternoon,51,Crows,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Deer,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,afternoon,51,Fish,water_animals,all-day,0,5,5,1.79,0.91
-Rohan,province,afternoon,51,Gorcrows,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Grass Grouses,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Great Green Pheasants,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Ground Bees,insects,day,1,4,5,1.79,0.91
-Rohan,province,afternoon,51,Hares,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,afternoon,51,Rabbits,herbivores,all-day,0,5,5,1.79,0.91
-Rohan,province,afternoon,51,Ravens,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Settlement Camp,sites,all-day,0,5,5,1.79,0.91
-Rohan,province,afternoon,51,Thrushes,flying_animals,day,0,4,5,1.79,0.91
-Rohan,province,afternoon,51,Wild Bees,insects,day,1,4,5,1.79,0.91
-Rohan,province,afternoon,51,Elk,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Foreigners,humans,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Goats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Grazing Animals,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Mearas,riding_animals,all-day,1,4,4,1.12,0.57
-Rohan,province,afternoon,51,Nimfiara,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Pike,water_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Rats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Sheep,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,White Foxes,other_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Wild Animals,other_animals,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Wild Goats,herbivores,all-day,0,4,4,1.12,0.57
-Rohan,province,afternoon,51,Angusaiweli,other_animals,all-day,0,3,3,0.70,0.36
-Rohan,province,afternoon,51,Bats,flying_animals,nocturnal,0,4,3,0.70,0.36
-Rohan,province,afternoon,51,Birds,flying_animals,day,0,2,3,0.70,0.36
-Rohan,province,afternoon,51,Brigands & Outlaws,humans,all-day,3,3,3,0.70,0.36
-Rohan,province,afternoon,51,Cats,carnivores,all-day,2,3,3,0.70,0.36
-Rohan,province,afternoon,51,Ents,living_trees,all-day,0,3,3,0.70,0.36
-Rohan,province,afternoon,51,Eothraim,humans,all-day,0,3,3,0.70,0.36
-Rohan,province,afternoon,51,Grass Fire,hazards,all-day,3,3,3,0.70,0.36
-Rohan,province,afternoon,51,Hornets,insects,day,1,2,3,0.70,0.36
-Rohan,province,afternoon,51,Horsefolk Éored,humans,all-day,1,3,3,0.70,0.36
-Rohan,province,afternoon,51,Merchant Caravan,humans,day,0,2,3,0.70,0.36
-Rohan,province,afternoon,51,Owls,flying_animals,nocturnal,0,4,3,0.70,0.36
-Rohan,province,afternoon,51,Ruins,sites,all-day,1,3,3,0.70,0.36
-Rohan,province,afternoon,51,Wild Dogs,carnivores,all-day,2,3,3,0.70,0.36
-Rohan,province,afternoon,51,Wild Horses,riding_animals,all-day,1,3,3,0.70,0.36
-Rohan,province,afternoon,51,Bears,carnivores,all-day,2,2,2,0.44,0.22
-Rohan,province,afternoon,51,Common Folk,humans,all-day,0,2,2,0.44,0.22
-Rohan,province,afternoon,51,Flash Flood,hazards,all-day,3,2,2,0.44,0.22
-Rohan,province,afternoon,51,Giant Martens,carnivores,day,2,1,2,0.44,0.22
-Rohan,province,afternoon,51,Great Eagles,flying_animals,day,0,1,2,0.44,0.22
-Rohan,province,afternoon,51,King Spiders,giant_spiders,day,3,1,2,0.44,0.22
-Rohan,province,afternoon,51,Orc Patrol,orcs,all-day,3,2,2,0.44,0.22
-Rohan,province,afternoon,51,Orc Scouts,orcs,all-day,3,2,2,0.44,0.22
-Rohan,province,afternoon,51,Sheep Hounds,carnivores,all-day,2,2,2,0.44,0.22
-Rohan,province,afternoon,51,Short-Eared Owls,flying_animals,nocturnal,0,3,2,0.44,0.22
-Rohan,province,afternoon,51,Snakes,reptiles,day,2,1,2,0.44,0.22
-Rohan,province,afternoon,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.44,0.22
-Rohan,province,afternoon,51,Undead,undead,nocturnal,3,3,2,0.44,0.22
-Rohan,province,afternoon,51,Burial Sites,sites,all-day,2,1,1,0.27,0.14
-Rohan,province,afternoon,51,Cavern,sites,all-day,1,1,1,0.27,0.14
-Rohan,province,afternoon,51,Dwarves,dwarves,all-day,0,1,1,0.27,0.14
-Rohan,province,afternoon,51,Elves,elves,all-day,0,1,1,0.27,0.14
-Rohan,province,afternoon,51,General Trap,hazards,all-day,2,1,1,0.27,0.14
-Rohan,province,afternoon,51,Mine Quarry,sites,all-day,1,1,1,0.27,0.14
-Rohan,province,afternoon,51,Orc Warband,orcs,all-day,3,1,1,0.27,0.14
-Rohan,province,afternoon,51,The wanderers,elves,nocturnal,0,1,1,0.27,0.14
-Rohan,province,night,51,Common Men,humans,all-day,0,6,6,3.34,1.70
-Rohan,province,night,51,Dunlendings,humans,all-day,1,6,6,3.34,1.70
-Rohan,province,night,51,Foxes,carnivores,all-day,1,6,6,3.34,1.70
-Rohan,province,night,51,Grass Cats,carnivores,all-day,2,6,6,3.34,1.70
-Rohan,province,night,51,Grey Wolves,carnivores,all-day,2,6,6,3.34,1.70
-Rohan,province,night,51,Horses of Rohan,riding_animals,all-day,1,6,6,3.34,1.70
-Rohan,province,night,51,Hounds,carnivores,all-day,2,6,6,3.34,1.70
-Rohan,province,night,51,Red Foxes Of Calenardhon,carnivores,all-day,1,6,6,3.34,1.70
-Rohan,province,night,51,Rohirrim,humans,all-day,0,6,6,3.34,1.70
-Rohan,province,night,51,Wolves,carnivores,all-day,2,6,6,3.34,1.70
-Rohan,province,night,51,Woses,humans,all-day,0,6,6,3.34,1.70
-Rohan,province,night,51,Bats,flying_animals,nocturnal,0,4,5,2.08,1.06
-Rohan,province,night,51,Boars,other_animals,all-day,2,5,5,2.08,1.06
-Rohan,province,night,51,Deer,herbivores,all-day,0,5,5,2.08,1.06
-Rohan,province,night,51,Fish,water_animals,all-day,0,5,5,2.08,1.06
-Rohan,province,night,51,Hares,herbivores,all-day,0,5,5,2.08,1.06
-Rohan,province,night,51,Owls,flying_animals,nocturnal,0,4,5,2.08,1.06
-Rohan,province,night,51,Rabbits,herbivores,all-day,0,5,5,2.08,1.06
-Rohan,province,night,51,Settlement Camp,sites,all-day,0,5,5,2.08,1.06
-Rohan,province,night,51,Crebain,flying_animals,day,0,5,4,1.30,0.66
-Rohan,province,night,51,Elk,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Foreigners,humans,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Goats,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Grazing Animals,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Green Asps,reptiles,day,1,5,4,1.30,0.66
-Rohan,province,night,51,Mearas,riding_animals,all-day,1,4,4,1.30,0.66
-Rohan,province,night,51,Nimfiara,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Pike,water_animals,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Rats,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Sheep,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Short-Eared Owls,flying_animals,nocturnal,0,3,4,1.30,0.66
-Rohan,province,night,51,Squirrels,other_animals,day,0,5,4,1.30,0.66
-Rohan,province,night,51,Undead,undead,nocturnal,3,3,4,1.30,0.66
-Rohan,province,night,51,Waterfowl,flying_animals,day,0,5,4,1.30,0.66
-Rohan,province,night,51,White Foxes,other_animals,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Wild Animals,other_animals,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Wild Goats,herbivores,all-day,0,4,4,1.30,0.66
-Rohan,province,night,51,Angusaiweli,other_animals,all-day,0,3,3,0.81,0.42
-Rohan,province,night,51,Brigands & Outlaws,humans,all-day,3,3,3,0.81,0.42
-Rohan,province,night,51,Cats,carnivores,all-day,2,3,3,0.81,0.42
-Rohan,province,night,51,Crows,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Ents,living_trees,all-day,0,3,3,0.81,0.42
-Rohan,province,night,51,Eothraim,humans,all-day,0,3,3,0.81,0.42
-Rohan,province,night,51,Gorcrows,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Grass Fire,hazards,all-day,3,3,3,0.81,0.42
-Rohan,province,night,51,Grass Grouses,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Great Green Pheasants,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Ground Bees,insects,day,1,4,3,0.81,0.42
-Rohan,province,night,51,Horsefolk Éored,humans,all-day,1,3,3,0.81,0.42
-Rohan,province,night,51,Ravens,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Ruins,sites,all-day,1,3,3,0.81,0.42
-Rohan,province,night,51,Thrushes,flying_animals,day,0,4,3,0.81,0.42
-Rohan,province,night,51,Wild Bees,insects,day,1,4,3,0.81,0.42
-Rohan,province,night,51,Wild Dogs,carnivores,all-day,2,3,3,0.81,0.42
-Rohan,province,night,51,Wild Horses,riding_animals,all-day,1,3,3,0.81,0.42
-Rohan,province,night,51,Bears,carnivores,all-day,2,2,2,0.51,0.26
-Rohan,province,night,51,Common Folk,humans,all-day,0,2,2,0.51,0.26
-Rohan,province,night,51,Flash Flood,hazards,all-day,3,2,2,0.51,0.26
-Rohan,province,night,51,Orc Patrol,orcs,all-day,3,2,2,0.51,0.26
-Rohan,province,night,51,Orc Scouts,orcs,all-day,3,2,2,0.51,0.26
-Rohan,province,night,51,Sheep Hounds,carnivores,all-day,2,2,2,0.51,0.26
-Rohan,province,night,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.51,0.26
-Rohan,province,night,51,The wanderers,elves,nocturnal,0,1,2,0.51,0.26
-Rohan,province,night,51,Birds,flying_animals,day,0,2,1,0.32,0.16
-Rohan,province,night,51,Burial Sites,sites,all-day,2,1,1,0.32,0.16
-Rohan,province,night,51,Cavern,sites,all-day,1,1,1,0.32,0.16
-Rohan,province,night,51,Dwarves,dwarves,all-day,0,1,1,0.32,0.16
-Rohan,province,night,51,Elves,elves,all-day,0,1,1,0.32,0.16
-Rohan,province,night,51,General Trap,hazards,all-day,2,1,1,0.32,0.16
-Rohan,province,night,51,Giant Martens,carnivores,day,2,1,1,0.32,0.16
-Rohan,province,night,51,Great Eagles,flying_animals,day,0,1,1,0.32,0.16
-Rohan,province,night,51,Hornets,insects,day,1,2,1,0.32,0.16
-Rohan,province,night,51,King Spiders,giant_spiders,day,3,1,1,0.32,0.16
-Rohan,province,night,51,Merchant Caravan,humans,day,0,2,1,0.32,0.16
-Rohan,province,night,51,Mine Quarry,sites,all-day,1,1,1,0.32,0.16
-Rohan,province,night,51,Orc Warband,orcs,all-day,3,1,1,0.32,0.16
-Rohan,province,night,51,Snakes,reptiles,day,2,1,1,0.32,0.16
+Rohan,province,morning,51,Crebain,flying_animals,day,0,6,7,5.78,2.95
+Rohan,province,morning,51,Green Asps,reptiles,day,1,5,6,3.61,1.84
+Rohan,province,morning,51,Horses of Rohan,riding_animals,all-day,1,6,6,3.61,1.84
+Rohan,province,morning,51,Rohirrim,humans,all-day,0,6,6,3.61,1.84
+Rohan,province,morning,51,Squirrels,other_animals,day,0,5,6,3.61,1.84
+Rohan,province,morning,51,Waterfowl,flying_animals,day,0,5,6,3.61,1.84
+Rohan,province,morning,51,Boars,other_animals,all-day,2,5,5,2.26,1.15
+Rohan,province,morning,51,Crows,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Deer,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,morning,51,Fish,water_animals,all-day,0,5,5,2.26,1.15
+Rohan,province,morning,51,Gorcrows,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Grass Grouses,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Great Green Pheasants,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Ground Bees,insects,day,1,4,5,2.26,1.15
+Rohan,province,morning,51,Hares,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,morning,51,Rabbits,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,morning,51,Ravens,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Settlement Camp,sites,all-day,0,5,5,2.26,1.15
+Rohan,province,morning,51,Thrushes,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,morning,51,Wild Bees,insects,day,1,4,5,2.26,1.15
+Rohan,province,morning,51,Elk,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Goats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Grazing Animals,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Horsefolk Éored,humans,all-day,1,4,4,1.41,0.72
+Rohan,province,morning,51,Nimfiara,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Pike,water_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Rats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Sheep,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,White Foxes,other_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Wild Animals,other_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Wild Goats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,morning,51,Angusaiweli,other_animals,all-day,0,3,3,0.88,0.45
+Rohan,province,morning,51,Bats,flying_animals,nocturnal,0,4,3,0.88,0.45
+Rohan,province,morning,51,Birds,flying_animals,day,0,2,3,0.88,0.45
+Rohan,province,morning,51,Brigands & Outlaws,humans,all-day,3,3,3,0.88,0.45
+Rohan,province,morning,51,Cats,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,morning,51,Dunlendings,humans,all-day,1,3,3,0.88,0.45
+Rohan,province,morning,51,Eothraim,humans,all-day,0,3,3,0.88,0.45
+Rohan,province,morning,51,Grass Fire,hazards,all-day,3,3,3,0.88,0.45
+Rohan,province,morning,51,Grey Wolves,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,morning,51,Hornets,insects,day,1,2,3,0.88,0.45
+Rohan,province,morning,51,Hounds,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,morning,51,Merchant Caravan,humans,day,0,2,3,0.88,0.45
+Rohan,province,morning,51,Orc Scouts,orcs,all-day,3,3,3,0.88,0.45
+Rohan,province,morning,51,Owls,flying_animals,nocturnal,0,4,3,0.88,0.45
+Rohan,province,morning,51,Red Foxes Of Calenardhon,carnivores,all-day,1,3,3,0.88,0.45
+Rohan,province,morning,51,Ruins,sites,all-day,1,3,3,0.88,0.45
+Rohan,province,morning,51,Wild Dogs,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,morning,51,Wild Horses,riding_animals,all-day,1,3,3,0.88,0.45
+Rohan,province,morning,51,Bears,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,morning,51,Common Folk,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,morning,51,Common Men,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,morning,51,Ents,living_trees,all-day,0,2,2,0.55,0.28
+Rohan,province,morning,51,Flash Flood,hazards,all-day,3,2,2,0.55,0.28
+Rohan,province,morning,51,Foreigners,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,morning,51,Giant Martens,carnivores,day,2,1,2,0.55,0.28
+Rohan,province,morning,51,Grass Cats,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,morning,51,Great Eagles,flying_animals,day,0,1,2,0.55,0.28
+Rohan,province,morning,51,King Spiders,giant_spiders,day,3,1,2,0.55,0.28
+Rohan,province,morning,51,Mearas,riding_animals,all-day,1,2,2,0.55,0.28
+Rohan,province,morning,51,Orc Patrol,orcs,all-day,3,2,2,0.55,0.28
+Rohan,province,morning,51,Sheep Hounds,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,morning,51,Short-Eared Owls,flying_animals,nocturnal,0,3,2,0.55,0.28
+Rohan,province,morning,51,Snakes,reptiles,day,2,1,2,0.55,0.28
+Rohan,province,morning,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.55,0.28
+Rohan,province,morning,51,Wolves,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,morning,51,Burial Sites,sites,all-day,2,1,1,0.34,0.18
+Rohan,province,morning,51,Cavern,sites,all-day,1,1,1,0.34,0.18
+Rohan,province,morning,51,Dwarves,dwarves,all-day,0,1,1,0.34,0.18
+Rohan,province,morning,51,Elves,elves,all-day,0,1,1,0.34,0.18
+Rohan,province,morning,51,Foxes,carnivores,all-day,1,1,1,0.34,0.18
+Rohan,province,morning,51,General Trap,hazards,all-day,2,1,1,0.34,0.18
+Rohan,province,morning,51,Mine Quarry,sites,all-day,1,1,1,0.34,0.18
+Rohan,province,morning,51,Orc Warband,orcs,all-day,3,1,1,0.34,0.18
+Rohan,province,morning,51,The wanderers,elves,nocturnal,0,1,1,0.34,0.18
+Rohan,province,morning,51,Undead,undead,nocturnal,3,1,1,0.34,0.18
+Rohan,province,morning,51,Woses,humans,all-day,0,1,1,0.34,0.18
+Rohan,province,afternoon,51,Crebain,flying_animals,day,0,6,7,5.78,2.95
+Rohan,province,afternoon,51,Green Asps,reptiles,day,1,5,6,3.61,1.84
+Rohan,province,afternoon,51,Horses of Rohan,riding_animals,all-day,1,6,6,3.61,1.84
+Rohan,province,afternoon,51,Rohirrim,humans,all-day,0,6,6,3.61,1.84
+Rohan,province,afternoon,51,Squirrels,other_animals,day,0,5,6,3.61,1.84
+Rohan,province,afternoon,51,Waterfowl,flying_animals,day,0,5,6,3.61,1.84
+Rohan,province,afternoon,51,Boars,other_animals,all-day,2,5,5,2.26,1.15
+Rohan,province,afternoon,51,Crows,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Deer,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,afternoon,51,Fish,water_animals,all-day,0,5,5,2.26,1.15
+Rohan,province,afternoon,51,Gorcrows,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Grass Grouses,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Great Green Pheasants,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Ground Bees,insects,day,1,4,5,2.26,1.15
+Rohan,province,afternoon,51,Hares,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,afternoon,51,Rabbits,herbivores,all-day,0,5,5,2.26,1.15
+Rohan,province,afternoon,51,Ravens,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Settlement Camp,sites,all-day,0,5,5,2.26,1.15
+Rohan,province,afternoon,51,Thrushes,flying_animals,day,0,4,5,2.26,1.15
+Rohan,province,afternoon,51,Wild Bees,insects,day,1,4,5,2.26,1.15
+Rohan,province,afternoon,51,Elk,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Goats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Grazing Animals,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Horsefolk Éored,humans,all-day,1,4,4,1.41,0.72
+Rohan,province,afternoon,51,Nimfiara,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Pike,water_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Rats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Sheep,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,White Foxes,other_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Wild Animals,other_animals,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Wild Goats,herbivores,all-day,0,4,4,1.41,0.72
+Rohan,province,afternoon,51,Angusaiweli,other_animals,all-day,0,3,3,0.88,0.45
+Rohan,province,afternoon,51,Bats,flying_animals,nocturnal,0,4,3,0.88,0.45
+Rohan,province,afternoon,51,Birds,flying_animals,day,0,2,3,0.88,0.45
+Rohan,province,afternoon,51,Brigands & Outlaws,humans,all-day,3,3,3,0.88,0.45
+Rohan,province,afternoon,51,Cats,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,afternoon,51,Dunlendings,humans,all-day,1,3,3,0.88,0.45
+Rohan,province,afternoon,51,Eothraim,humans,all-day,0,3,3,0.88,0.45
+Rohan,province,afternoon,51,Grass Fire,hazards,all-day,3,3,3,0.88,0.45
+Rohan,province,afternoon,51,Grey Wolves,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,afternoon,51,Hornets,insects,day,1,2,3,0.88,0.45
+Rohan,province,afternoon,51,Hounds,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,afternoon,51,Merchant Caravan,humans,day,0,2,3,0.88,0.45
+Rohan,province,afternoon,51,Orc Scouts,orcs,all-day,3,3,3,0.88,0.45
+Rohan,province,afternoon,51,Owls,flying_animals,nocturnal,0,4,3,0.88,0.45
+Rohan,province,afternoon,51,Red Foxes Of Calenardhon,carnivores,all-day,1,3,3,0.88,0.45
+Rohan,province,afternoon,51,Ruins,sites,all-day,1,3,3,0.88,0.45
+Rohan,province,afternoon,51,Wild Dogs,carnivores,all-day,2,3,3,0.88,0.45
+Rohan,province,afternoon,51,Wild Horses,riding_animals,all-day,1,3,3,0.88,0.45
+Rohan,province,afternoon,51,Bears,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,afternoon,51,Common Folk,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,afternoon,51,Common Men,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,afternoon,51,Ents,living_trees,all-day,0,2,2,0.55,0.28
+Rohan,province,afternoon,51,Flash Flood,hazards,all-day,3,2,2,0.55,0.28
+Rohan,province,afternoon,51,Foreigners,humans,all-day,0,2,2,0.55,0.28
+Rohan,province,afternoon,51,Giant Martens,carnivores,day,2,1,2,0.55,0.28
+Rohan,province,afternoon,51,Grass Cats,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,afternoon,51,Great Eagles,flying_animals,day,0,1,2,0.55,0.28
+Rohan,province,afternoon,51,King Spiders,giant_spiders,day,3,1,2,0.55,0.28
+Rohan,province,afternoon,51,Mearas,riding_animals,all-day,1,2,2,0.55,0.28
+Rohan,province,afternoon,51,Orc Patrol,orcs,all-day,3,2,2,0.55,0.28
+Rohan,province,afternoon,51,Sheep Hounds,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,afternoon,51,Short-Eared Owls,flying_animals,nocturnal,0,3,2,0.55,0.28
+Rohan,province,afternoon,51,Snakes,reptiles,day,2,1,2,0.55,0.28
+Rohan,province,afternoon,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.55,0.28
+Rohan,province,afternoon,51,Wolves,carnivores,all-day,2,2,2,0.55,0.28
+Rohan,province,afternoon,51,Burial Sites,sites,all-day,2,1,1,0.34,0.18
+Rohan,province,afternoon,51,Cavern,sites,all-day,1,1,1,0.34,0.18
+Rohan,province,afternoon,51,Dwarves,dwarves,all-day,0,1,1,0.34,0.18
+Rohan,province,afternoon,51,Elves,elves,all-day,0,1,1,0.34,0.18
+Rohan,province,afternoon,51,Foxes,carnivores,all-day,1,1,1,0.34,0.18
+Rohan,province,afternoon,51,General Trap,hazards,all-day,2,1,1,0.34,0.18
+Rohan,province,afternoon,51,Mine Quarry,sites,all-day,1,1,1,0.34,0.18
+Rohan,province,afternoon,51,Orc Warband,orcs,all-day,3,1,1,0.34,0.18
+Rohan,province,afternoon,51,The wanderers,elves,nocturnal,0,1,1,0.34,0.18
+Rohan,province,afternoon,51,Undead,undead,nocturnal,3,1,1,0.34,0.18
+Rohan,province,afternoon,51,Woses,humans,all-day,0,1,1,0.34,0.18
+Rohan,province,night,51,Horses of Rohan,riding_animals,all-day,1,6,6,4.49,2.29
+Rohan,province,night,51,Rohirrim,humans,all-day,0,6,6,4.49,2.29
+Rohan,province,night,51,Bats,flying_animals,nocturnal,0,4,5,2.81,1.43
+Rohan,province,night,51,Boars,other_animals,all-day,2,5,5,2.81,1.43
+Rohan,province,night,51,Crebain,flying_animals,day,0,6,5,2.81,1.43
+Rohan,province,night,51,Deer,herbivores,all-day,0,5,5,2.81,1.43
+Rohan,province,night,51,Fish,water_animals,all-day,0,5,5,2.81,1.43
+Rohan,province,night,51,Hares,herbivores,all-day,0,5,5,2.81,1.43
+Rohan,province,night,51,Owls,flying_animals,nocturnal,0,4,5,2.81,1.43
+Rohan,province,night,51,Rabbits,herbivores,all-day,0,5,5,2.81,1.43
+Rohan,province,night,51,Settlement Camp,sites,all-day,0,5,5,2.81,1.43
+Rohan,province,night,51,Elk,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Goats,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Grazing Animals,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Green Asps,reptiles,day,1,5,4,1.75,0.89
+Rohan,province,night,51,Horsefolk Éored,humans,all-day,1,4,4,1.75,0.89
+Rohan,province,night,51,Nimfiara,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Pike,water_animals,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Rats,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Sheep,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Short-Eared Owls,flying_animals,nocturnal,0,3,4,1.75,0.89
+Rohan,province,night,51,Squirrels,other_animals,day,0,5,4,1.75,0.89
+Rohan,province,night,51,Waterfowl,flying_animals,day,0,5,4,1.75,0.89
+Rohan,province,night,51,White Foxes,other_animals,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Wild Animals,other_animals,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Wild Goats,herbivores,all-day,0,4,4,1.75,0.89
+Rohan,province,night,51,Angusaiweli,other_animals,all-day,0,3,3,1.10,0.56
+Rohan,province,night,51,Brigands & Outlaws,humans,all-day,3,3,3,1.10,0.56
+Rohan,province,night,51,Cats,carnivores,all-day,2,3,3,1.10,0.56
+Rohan,province,night,51,Crows,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Dunlendings,humans,all-day,1,3,3,1.10,0.56
+Rohan,province,night,51,Eothraim,humans,all-day,0,3,3,1.10,0.56
+Rohan,province,night,51,Gorcrows,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Grass Fire,hazards,all-day,3,3,3,1.10,0.56
+Rohan,province,night,51,Grass Grouses,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Great Green Pheasants,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Grey Wolves,carnivores,all-day,2,3,3,1.10,0.56
+Rohan,province,night,51,Ground Bees,insects,day,1,4,3,1.10,0.56
+Rohan,province,night,51,Hounds,carnivores,all-day,2,3,3,1.10,0.56
+Rohan,province,night,51,Orc Scouts,orcs,all-day,3,3,3,1.10,0.56
+Rohan,province,night,51,Ravens,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Red Foxes Of Calenardhon,carnivores,all-day,1,3,3,1.10,0.56
+Rohan,province,night,51,Ruins,sites,all-day,1,3,3,1.10,0.56
+Rohan,province,night,51,Thrushes,flying_animals,day,0,4,3,1.10,0.56
+Rohan,province,night,51,Wild Bees,insects,day,1,4,3,1.10,0.56
+Rohan,province,night,51,Wild Dogs,carnivores,all-day,2,3,3,1.10,0.56
+Rohan,province,night,51,Wild Horses,riding_animals,all-day,1,3,3,1.10,0.56
+Rohan,province,night,51,Bears,carnivores,all-day,2,2,2,0.69,0.35
+Rohan,province,night,51,Common Folk,humans,all-day,0,2,2,0.69,0.35
+Rohan,province,night,51,Common Men,humans,all-day,0,2,2,0.69,0.35
+Rohan,province,night,51,Ents,living_trees,all-day,0,2,2,0.69,0.35
+Rohan,province,night,51,Flash Flood,hazards,all-day,3,2,2,0.69,0.35
+Rohan,province,night,51,Foreigners,humans,all-day,0,2,2,0.69,0.35
+Rohan,province,night,51,Grass Cats,carnivores,all-day,2,2,2,0.69,0.35
+Rohan,province,night,51,Mearas,riding_animals,all-day,1,2,2,0.69,0.35
+Rohan,province,night,51,Orc Patrol,orcs,all-day,3,2,2,0.69,0.35
+Rohan,province,night,51,Sheep Hounds,carnivores,all-day,2,2,2,0.69,0.35
+Rohan,province,night,51,Solitary Dwarf,dwarves,all-day,0,2,2,0.69,0.35
+Rohan,province,night,51,The wanderers,elves,nocturnal,0,1,2,0.69,0.35
+Rohan,province,night,51,Undead,undead,nocturnal,3,1,2,0.69,0.35
+Rohan,province,night,51,Wolves,carnivores,all-day,2,2,2,0.69,0.35
+Rohan,province,night,51,Birds,flying_animals,day,0,2,1,0.43,0.22
+Rohan,province,night,51,Burial Sites,sites,all-day,2,1,1,0.43,0.22
+Rohan,province,night,51,Cavern,sites,all-day,1,1,1,0.43,0.22
+Rohan,province,night,51,Dwarves,dwarves,all-day,0,1,1,0.43,0.22
+Rohan,province,night,51,Elves,elves,all-day,0,1,1,0.43,0.22
+Rohan,province,night,51,Foxes,carnivores,all-day,1,1,1,0.43,0.22
+Rohan,province,night,51,General Trap,hazards,all-day,2,1,1,0.43,0.22
+Rohan,province,night,51,Giant Martens,carnivores,day,2,1,1,0.43,0.22
+Rohan,province,night,51,Great Eagles,flying_animals,day,0,1,1,0.43,0.22
+Rohan,province,night,51,Hornets,insects,day,1,2,1,0.43,0.22
+Rohan,province,night,51,King Spiders,giant_spiders,day,3,1,1,0.43,0.22
+Rohan,province,night,51,Merchant Caravan,humans,day,0,2,1,0.43,0.22
+Rohan,province,night,51,Mine Quarry,sites,all-day,1,1,1,0.43,0.22
+Rohan,province,night,51,Orc Warband,orcs,all-day,3,1,1,0.43,0.22
+Rohan,province,night,51,Snakes,reptiles,day,2,1,1,0.43,0.22
+Rohan,province,night,51,Woses,humans,all-day,0,1,1,0.43,0.22
 Ronalindon,province,morning,46,Fisheries,resources,day,0,7,8,12.50,5.75
 Ronalindon,province,morning,46,Herb-lands,resources,day,0,7,8,12.50,5.75
 Ronalindon,province,morning,46,Birds,flying_animals,day,0,5,6,4.88,2.25

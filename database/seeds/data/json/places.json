@@ -38697,8 +38697,7 @@
    "id": "ET-A1",
    "kind": "ambient",
    "region_ids": [
-    1,
-    62
+    1
    ],
    "name": {
     "en": "The wuirprik",
@@ -39061,19 +39060,19 @@
     "es": "Un pueblo de piedra en medio de una tierra de madera y paja, y eso se ve desde media legua.\nCalles en damero, casas de dos plantas con el zócalo de sillar, un mercado cubierto con pilares, y una sala de concejo con la carta del fuero labrada en la fachada.\nY la carta la mantienen. La retallaron hace poco."
    },
    "lore": {
-    "en": "**Where:** in the province's centre, on the road. Twelve hundred inhabitants, four in five Gondorians. Charter of Atanatar II, year 1220.\nThe economic focus and market town of what was the province of Calenardhon, and seat of regional administration.\nIt has been functioning eighteen hundred years and **it is not rohirric**.\nEight in ten inhabitants are Gondorians: descendants of those who survived the Plague and stayed.",
-    "es": "**Dónde:** en el centro de la provincia, sobre el camino. Mil doscientos habitantes, cuatro de cada cinco gondorianos. Fuero de Atanatar II, año 1220.\nEl foco económico y el pueblo de mercado de lo que fue la provincia de Calenardhon, y sede de la administración regional.\nLleva mil ochocientos años funcionando y **no es rohírrico**.\nOcho de cada diez habitantes son gondorianos: los descendientes de los que sobrevivieron a la Peste y se quedaron."
+    "en": "**Where:** in the province's centre, on the road. Twelve hundred inhabitants. Charter of Atanatar II, year 1220.\nThe economic focus and market town of what was the province of Calenardhon, and seat of regional administration.\nIt has been functioning eighteen hundred years, but the people living in it are Rohirrim.\nThe charter remains carved on the facade because it still orders market, fines and council; not because a Gondorian people remains to claim it.",
+    "es": "**Dónde:** en el centro de la provincia, sobre el camino. Mil doscientos habitantes. Fuero de Atanatar II, año 1220.\nEl foco económico y el pueblo de mercado de lo que fue la provincia de Calenardhon, y sede de la administración regional.\nLleva mil ochocientos años funcionando, pero la gente que lo habita es rohirrica.\nLa carta sigue labrada en la fachada porque todavía ordena el mercado, las multas y el concejo; no porque quede un pueblo gondoriano que la reivindique."
    },
    "sections": [
     {
-     "key": "La convivencia",
-     "es": "Esto es parte de Rohan y responde al rey de Rohan, y no hay discusión sobre eso.\nPero la gente de acá habla la lengua común en casa, lleva apellidos largos y se gobierna por un fuero que firmó un rey de Gondor hace mil ochocientos años.\nY los rohirrim, cuando vienen al mercado, **se comportan como visitas**.",
-     "en": "This is part of Rohan and answers to Rohan's king, and there is no debate about that.\nBut the people here speak the common tongue at home, bear long surnames and are governed by a charter signed by a Gondor king eighteen hundred years ago.\nAnd the Rohirrim, when they come to market, **behave like visitors**."
+     "key": "La forma heredada",
+     "es": "Esto es parte de Rohan y responde al rey de Rohan, y no hay discusión sobre eso.\nPero el pueblo se gobierna por un fuero que firmó un rey de Gondor hace mil ochocientos años: el mercado tiene medidas escritas, las multas se fijan en la sala del concejo y la carta se retalla cuando la piedra se gasta.\nNo es una isla de otro pueblo. Es gente de la Marca viviendo dentro de una forma más vieja y más escrita que la casa larga.",
+     "en": "This is part of Rohan and answers to Rohan's king, and there is no debate about that.\nBut the town is governed by a charter signed by a Gondor king eighteen hundred years ago: the market has written measures, fines are set in the council hall and the charter is recarved when the stone wears down.\nIt is not an island of another people. It is folk of the Mark living inside a form older and more written than the longhouse."
     },
     {
      "key": "Lo que el viajero va a notar",
-     "es": "Que este pueblo es más viejo que el país al que pertenece.\nY que a los dos lados les parece bien no hablar de eso.",
-     "en": "That this village is older than the country it belongs to.\nAnd that both sides are fine with not talking about it."
+     "es": "Que este pueblo es más viejo que el país al que pertenece.\nY que nadie necesita hablar de eso: la piedra lo dice sola.",
+     "en": "That this village is older than the country it belongs to.\nAnd that nobody needs to talk about it: the stone says it by itself."
     }
    ],
    "payload": {
@@ -39378,8 +39377,8 @@
      "basis": "Road 2533 al oeste de Edoras"
     },
     "anchor_hint": {
-     "es": "La doble hilera de túmulos de los reyes junto al camino que sale de Edoras hacia el oeste (road 2533).",
-     "en": "The twin rows of royal barrows beside the road west out of Edoras (road 2533)."
+     "es": "La doble hilera de túmulos de los reyes junto al camino que sale de Edoras hacia la llanura.",
+     "en": "The twin rows of royal barrows beside the road out of Edoras toward the plain."
     }
    }
   },
@@ -39505,8 +39504,8 @@
      "basis": "Snowbourn, media jornada al este de Edoras"
     },
     "anchor_hint": {
-     "es": "La nave solitaria en un prado junto al Snowbourn, en la llanura al este de Edoras.",
-     "en": "The lone nave in a meadow by the Snowbourn, on the plain east of Edoras."
+     "es": "La nave solitaria en un valle apartado al noroeste de Edoras.",
+     "en": "The lone nave in a secluded valley northwest of Edoras."
     }
    }
   },
@@ -39692,8 +39691,8 @@
      "basis": "Road 3514 × arroyo Mering, límite oriental"
     },
     "anchor_hint": {
-     "es": "El pueblo-puente del Mering: road 3514 cruza el arroyo en el límite oriental de la Marca.",
-     "en": "The bridge village on the Mering: road 3514 crosses the stream at the eastern boundary of the Mark."
+     "es": "El pueblo-puente sobre el curso bajo del Mering, ya dentro del delta del Entaguas.",
+     "en": "The bridge village on the lower course of the Mering, already inside the Entwash delta."
     }
    }
   },
@@ -39801,6 +39800,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
+    35,
     62
    ],
    "name": {
@@ -39863,6 +39863,7 @@
    "id": "RO-16",
    "kind": "place",
    "region_ids": [
+    35,
     62
    ],
    "name": {
@@ -39921,6 +39922,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
+    35,
     62
    ],
    "name": {
@@ -62739,7 +62741,7 @@
    "intensity": 1,
    "kind": "place",
    "region_ids": [
-    62
+    7
    ],
    "name": {
     "en": null,
@@ -62788,7 +62790,7 @@
     }
    ],
    "payload": {
-    "region": "Rohan",
+    "region": "Anorien",
     "region_confidence": "high",
     "location_ref": {
      "id": 1118

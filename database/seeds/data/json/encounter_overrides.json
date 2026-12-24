@@ -238,6 +238,118 @@
    "region": "Eothraim",
    "action": "remove",
    "reason": "Crebain are the crows of Dunland/Isengard with Saruman's espionage charge — no story east of Mirkwood. Gorcrows/crows/ravens already cover the carrion-bird niche."
+  },
+  {
+   "entity": "Horsefolk Éored",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 4,
+   "reason": "Rohan pass: mounted patrols are part of the inhabited grassland's visible order — not rare, not constant either."
+  },
+  {
+   "entity": "Crebain",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 6,
+   "reason": "Rohan pass: deliberately high as the recurring sign of surveillance from the west — the same birds that are noise in Eothraim are canon texture here."
+  },
+  {
+   "entity": "Woses",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Rohan pass: the Druedain belong to Druadan memory and deep forest margins; a rare living memory is honest, parity with the Rohirrim is a MERP artifact."
+  },
+  {
+   "entity": "Dunlendings",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Rohan pass: inherited western enmity and cross-border raiding, present but not equally common with the people of the land."
+  },
+  {
+   "entity": "Mearas",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: once-in-a-lifetime marvels cannot be a level-4 encounter; kept rare rather than removed."
+  },
+  {
+   "entity": "Common Men",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: generic road-and-market humanity is not a parallel population; the Rohirrim carry the region's human baseline."
+  },
+  {
+   "entity": "Foreigners",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: outsiders are marked and occasional in the Mark — a real encounter, not a routine one."
+  },
+  {
+   "entity": "Orc Scouts",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Rohan pass: the empty northern Wold is the hole through which probing bands enter — scouts should be the leading edge."
+  },
+  {
+   "entity": "Ents",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: plausible at Fangorn's hard edge, not wandering the open grass as a common presence."
+  },
+  {
+   "entity": "Undead",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Rohan pass: undead are site-bound exceptions in this region, not a regional texture."
+  },
+  {
+   "entity": "Wolves",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: generic duplicate of Grey Wolves; kept only as low background rather than top-tier fauna."
+  },
+  {
+   "entity": "Grey Wolves",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Rohan pass: real winter danger, especially in the Wold, but not a level-6 defining presence."
+  },
+  {
+   "entity": "Hounds",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Rohan pass: domestic and guard dogs belong near habitation; they should not dominate the open grass."
+  },
+  {
+   "entity": "Foxes",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 1,
+   "reason": "Rohan pass: generic fox entry is redundant beside the named Calenardhon fox; kept as a trace only."
+  },
+  {
+   "entity": "Red Foxes Of Calenardhon",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 3,
+   "reason": "Rohan pass: the local named fox can be visible texture, but not a top-tier encounter."
+  },
+  {
+   "entity": "Grass Cats",
+   "region": "Rohan",
+   "action": "set_level",
+   "level": 2,
+   "reason": "Rohan pass: their own lore says they are rare; level 6 inverted that."
   }
  ]
 }

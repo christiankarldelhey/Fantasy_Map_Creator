@@ -2,7 +2,7 @@ import json,csv,re,collections
 from pathlib import Path
 BASE=Path('/Users/christiankarldelhey/Documents/Middle Earth Map')
 DL=Path('/Users/christiankarldelhey/Downloads')
-REGIONS=[(1,'Eothraim','01_eothraim.json')]
+REGIONS=[(62,'Rohan',['62_rohan.json','63_wold.json'])]
 
 def load_json(p): return json.load(open(p))
 def txt(v,lang='en'):
@@ -34,16 +34,21 @@ for r in inter:
     if r.get('entities_narration_id'):
         inter_by_contact[r['entities_narration_id']].append(r)
 
-for RID,RNAME,legacy_file in REGIONS:
+for RID,RNAME,legacy_files in REGIONS:
     def ids_match(r):
         ids=r.get('region_ids') or ([] if r.get('region_id') is None else [r.get('region_id')])
         if isinstance(ids,int): ids=[ids]
         return RID in ids
-    legacy_path=DL/'lugares'/legacy_file
-    legacy=load_json(legacy_path)['records'] if legacy_path.exists() else []
+    # merged regions pass several legacy packages (survivor + absorbed); each
+    # per-region package is taken whole — the id/name filter is redundant and
+    # drops absorbed-region records (their ids/names are the retired ones)
+    legacy=[]
+    for legacy_file in legacy_files:
+        legacy_path=DL/'lugares'/legacy_file
+        if legacy_path.exists(): legacy.extend(load_json(legacy_path)['records'])
     narr_hits=[r for r in narr if ids_match(r)]
     place_hits=[r for r in places if ids_match(r)]
-    legacy_hits=[r for r in legacy if ids_match(r) or r.get('region')==RNAME]
+    legacy_hits=legacy
     place_ids={r['id'] for r in place_hits}
     place_inter_hits=[r for r in inter if r.get('places_narration_id') in place_ids]
 

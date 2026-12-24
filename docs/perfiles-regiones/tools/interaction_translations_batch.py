@@ -154,3 +154,15 @@ interaction_en.update({
 'ar17_shelter:hacer noche en el patio con pozo':'A well with water, walls that hold, grass for the horse. The best camp in the plain is inside a castle.',
 'ar18_look:subir a lo que queda de la torre':'Half a tower is enough to see the whole plain as far as the Forest. Nobody answers the signal; nobody sends one.'
 })
+
+interaction_es.update({
+'cnt:89ca1012-c9d9-42f9-8a7b-2116cea276f5:sit:sole':'Tiene tres opciones. Calcula el costo de cada una. Elige la que menos le cuesta al camino.',
+'cnt:ac9fb43b-0dcc-4bbf-8e3c-383c29a8bb6c:sit:sole':'No mira hacia arriba. No reduce el paso. Encuentra cobertura antes del cruce.',
+'cnt:cf222662-7ba1-4a68-b9ae-463a46849af4:sit:sole':'Camina la ruta al paso exacto que la vuelve poco interesante. No mira hacia la hondonada.',
+'cnt:0a1e0022-0000-4000-8000-0a1e00000022:sit:stay':'Toma la moneda. Hace la guardia trasera. No pierde la cuenta de los tres hombres.',
+'cnt:0a1e0022-0000-4000-8000-0a1e00000022:sit:move_on':'Registra a los tres hombres y acampa en otra parte.',
+'cnt:e286ab70-a47f-4a6e-bbf2-34ef73e93a8c:sit:sole':'Se mueve sin apuro. No rompe ramas. No se lleva nada.',
+'cnt:2bb0e1f9-6339-475b-83fe-acecf8f7d14e:sit:sole':'Devuelve la señal. Pregunta con las manos: hace cuánto. Él levanta tres dedos.',
+'cnt:5b6db599-4a0c-485f-9b62-4d0b787e4462:sit:sole':'Los cuenta. Identifica el estandarte. Se mueve.',
+'cnt:e496974b-c05c-4da6-a7f9-441322c5e94a:sit:sole':'No baja al camino. Mira hasta que la columna pasa. Después espera una hora más.'
+})
