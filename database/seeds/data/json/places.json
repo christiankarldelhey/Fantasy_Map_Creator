@@ -114,10 +114,13 @@
    },
    "variants": [
     {
-     "id": ["spring", "summer"],
+     "id": [
+      "spring",
+      "summer"
+     ],
      "text": {
-      "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows and no bees in them.",
-      "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas y no hay abejas en ellas."
+      "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
+      "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
      },
      "label": {
       "en": "spring and summer, grass up",
@@ -129,7 +132,10 @@
      ]
     },
     {
-     "id": ["autumn", "winter"],
+     "id": [
+      "autumn",
+      "winter"
+     ],
      "text": {
       "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
       "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
@@ -320,12 +326,12 @@
    "size_radius_km": null,
    "influence_radius_km": null,
    "presence": {
-    "en": "A field of low grassed-over mounds, four or five paces high, running further than the eye follows. They are too even and too close together to be natural, and between them run straight strips where the grass grows differently.\n\nFrom a distance it is ordinary country. From close up it is not, because the mounds have corners.\n\nThe traveller walks between two of them and it is a street. He does not say the word to himself, but he walks down the middle rather than over the top, and when he reaches the end he turns where he is meant to turn.\n\nThe wind does not come down there. Sitting against the south flank of a mound, his back against what turns out to be stone under a finger's depth of soil, he is more comfortable than anywhere else on the plain.",
-    "es": "Un campo de lomas bajas cubiertas de pasto, de unos cuatro o cinco pasos de alto, que se extiende más allá de lo que alcanza la vista. Están demasiado parejas y demasiado juntas para ser naturales, y entre ellas corren franjas rectas donde el pasto crece distinto.\n\nDe lejos es un paisaje común. De cerca no, porque las lomas tienen esquinas.\n\nEl viajero camina entre dos de ellas y es una calle. No se lo dice con esa palabra, pero camina por el medio y no por arriba, y cuando llega al final gira donde hay que girar.\n\nEl viento no entra ahí abajo. Sentado contra el flanco sur de un montículo, con la espalda apoyada en lo que resulta ser piedra bajo un dedo de tierra, está más cómodo que en cualquier otro sitio de la llanura."
+    "en": "A field of low grassed-over mounds, four or five paces high, gathered in a hollow between low ridges. They are too even and too close together to be natural, and between them run straight strips where the grass grows differently.\n\nFrom a distance it is ordinary country. From close up it is not, because the mounds have corners.\n\nThe traveller walks between two of them and it is a street. He does not say the word to himself, but he walks down the middle rather than over the top, and when he reaches the end he turns where he is meant to turn.\n\nThe wind does not come down there. Sitting against the south flank of a mound, his back against what turns out to be stone under a finger's depth of soil, he is more comfortable than anywhere else on the plain.",
+    "es": "Un campo de lomas bajas cubiertas de pasto, de unos cuatro o cinco pasos de alto, reunidas en una hondonada entre lomas. Están demasiado parejas y demasiado juntas para ser naturales, y entre ellas corren franjas rectas donde el pasto crece distinto.\n\nDe lejos es un paisaje común. De cerca no, porque las lomas tienen esquinas.\n\nEl viajero camina entre dos de ellas y es una calle. No se lo dice con esa palabra, pero camina por el medio y no por arriba, y cuando llega al final gira donde hay que girar.\n\nEl viento no entra ahí abajo. Sentado contra el flanco sur de un montículo, con la espalda apoyada en lo que resulta ser piedra bajo un dedo de tierra, está más cómodo que en cualquier otro sitio de la llanura."
    },
    "lore": {
-    "en": "A whole city under grass. It did not fall: it came apart along the joints over centuries, with nobody helping it, and earth climbed over the fallen walls until everything took the shape of a hill.\n\nWhat survives is the plan. The streets are still streets because the grass grows differently over paving, and the blocks are still blocks, and anyone who could read it could walk to the door of a particular house.\n\nUnder some of the mounds there are whole cellars, the vaults holding the weight of the earth as they once held the weight of the floors above. They are dry. Nobody has ever gone down into one.",
-    "es": "Una ciudad entera cubierta de pasto. No cayó: se desarmó por las juntas durante siglos, sin que nadie le ayudara, y la tierra fue subiendo encima de los muros caídos hasta que todo quedó con forma de colina.\n\nLo que sobrevive es el trazado. Las calles siguen siendo calles porque el pasto crece distinto sobre el empedrado, y las manzanas siguen siendo manzanas, y quien supiera leerlo podría caminar hasta la puerta de una casa.\n\nDebajo de algunos montículos hay bodegas enteras, con el techo abovedado aguantando el peso de la tierra como aguantó el de los pisos de arriba. Están secas. Nadie bajó nunca a ninguna."
+    "en": "A small settlement under grass — not the great city, but one of the inhabited places that once depended on it. It did not fall: it came apart along the joints over centuries, with nobody helping it, and earth climbed over the fallen walls until everything took the shape of a hill.\n\nWhat survives is the plan. The streets are still streets because the grass grows differently over paving, and the blocks are still blocks, and anyone who could read it could walk to the door of a particular house.\n\nUnder some of the mounds there are whole cellars, the vaults holding the weight of the earth as they once held the weight of the floors above. They are dry. Nobody has ever gone down into one.",
+    "es": "Un asentamiento pequeño cubierto de pasto — no la gran ciudad, sino uno de los lugares habitados que alguna vez dependieron de ella. No cayó: se desarmó por las juntas durante siglos, sin que nadie le ayudara, y la tierra fue subiendo encima de los muros caídos hasta que todo quedó con forma de colina.\n\nLo que sobrevive es el trazado. Las calles siguen siendo calles porque el pasto crece distinto sobre el empedrado, y las manzanas siguen siendo manzanas, y quien supiera leerlo podría caminar hasta la puerta de una casa.\n\nDebajo de algunos montículos hay bodegas enteras, con el techo abovedado aguantando el peso de la tierra como aguantó el de los pisos de arriba. Están secas. Nadie bajó nunca a ninguna."
    },
    "secret": {
     "when": {
@@ -343,7 +349,11 @@
    },
    "payload": {
     "region": "Eregion",
-    "region_confidence": "high"
+    "region_confidence": "high",
+    "location_ref": {
+     "id": 72,
+     "name": "The green mounds"
+    }
    }
   },
   {
@@ -663,7 +673,10 @@
    },
    "variants": [
     {
-     "id": ["rain", "spring"],
+     "id": [
+      "rain",
+      "spring"
+     ],
      "text": {
       "en": "The stone sweats harder and the smell of leaf rot and old water thickens. In the\nroofless rooms water runs down the carved walls and comes out where the carving\nis deepest.",
       "es": "La piedra transpira más y el olor a hoja podrida y agua vieja se vuelve espeso.\nEn las habitaciones sin techo el agua corre por las paredes labradas y sale por\ndonde la talla es más honda."
@@ -693,8 +706,8 @@
    ],
    "payload": {
     "location_ref": {
-     "id": 72,
-     "name": "The city"
+     "id": 1098,
+     "name": "Ost-in-edhil"
     },
     "region": "Eregion",
     "region_confidence": "high"
@@ -790,8 +803,8 @@
     "es": "El primer día el viajero no lo nota, porque viene de días de viento y el viento tapa.\n\nEl segundo día para a beber en un sitio quieto y se oye tragar, y el sonido es mucho más grande de lo que tendría que ser.\n\nDespués de eso escucha toda la tarde. Hay viento en el pasto y están sus propios pasos y no hay otra cosa, y sigue escuchando igual, y cuando arma el campamento se da cuenta de que estuvo escuchando desde el mediodía."
    },
    "lore": {
-    "en": "There is no fauna. It did not leave: it is absent, and has been absent so long that the land has got used to it.\n\nThe grass grows with nothing to eat it. Seeds fall at the foot of the tree because there is nothing to carry them. There are insects in summer, and that is all.",
-    "es": "No hay fauna. No se fue: no está, y hace tanto que no está que la tierra se acostumbró.\n\nEl pasto crece sin que nadie lo coma. Las semillas caen al pie del árbol porque no hay quien las lleve. Los insectos están, en verano, y es lo único."
+    "en": "No bird nests in the hollies. No bird crosses the open sky, sings from a branch, or drops whistling into the grass.\n\nThe land is not empty of life. Deer graze the long pasture, foxes hunt mice in the hollows, hares flatten their forms under the grass, and in summer insects work the flowers and fill the lower air with sound. What is missing is narrower and therefore harder to name: a whole order of voices and wings.\n\nBecause the rest remains, the absence takes time to notice. Once noticed, it never entirely recedes.",
+    "es": "Ningún pájaro anida en los acebos. Ningún pájaro cruza el cielo abierto, canta desde una rama ni baja silbando al pasto.\n\nLa tierra no está vacía de vida. Los ciervos pastan en la hierba larga, los zorros cazan ratones en las hondonadas, las liebres aplastan su rastro bajo el pasto y en verano los insectos trabajan las flores y llenan de sonido el aire bajo. Lo que falta es más acotado y por eso más difícil de nombrar: un orden entero de voces y alas.\n\nComo todo lo demás sigue ahí, la ausencia tarda en notarse. Una vez notada, nunca vuelve del todo a esconderse."
    },
    "notes": {
     "en": null,
@@ -6132,64 +6145,6 @@
     "region": "Anfalas",
     "region_confidence": "high"
    }
-  },
-  {
-   "id": "E-09",
-   "intensity": 1,
-   "kind": "place",
-   "region_ids": [
-    70
-   ],
-   "name": {
-    "en": "The hollow",
-    "es": "La hondonada"
-   },
-   "type": {
-    "en": "apparent refuge",
-    "es": "refugio aparente"
-   },
-   "priority": 0,
-   "tags": [
-    "felt:settled",
-    "rest",
-    "secret"
-   ],
-   "size_radius_km": 0.5,
-   "influence_radius_km": 15,
-   "presence": {
-    "en": "He goes down because it is windy up top and because he sees green.\nBelow the air is still and warm, there is thorn-tree shade, and a thread of water comes out of the slope and sinks into the grass at twenty paces without reaching anywhere.\nIt is the best campsite he has seen in two days. His body loosens the moment he sits.",
-    "es": "Baja porque hace viento arriba y porque ve verde.\nAbajo el aire está quieto y tibio, y hay sombra de espinos, y un hilo de agua que sale de la ladera y se mete en el pasto a veinte pasos sin llegar a ninguna parte.\nEs el mejor sitio para acampar que vio en dos días. Se le afloja el cuerpo apenas se sienta."
-   },
-   "lore": {
-    "en": "Between four hills there is a hollow with green grass, much greener than above, and a few old thorn trees giving shade.\nIt is sheltered from the wind, has a thread of water and is the only place in many leagues that is not exposed.\nThe grass is greener because there is more water below, and there is more water because the bottom of the hollow is sealed, and it is sealed because it is not a natural hollow.",
-    "es": "Entre cuatro lomas hay una hondonada con hierba verde, mucho más verde que la de arriba, y unos espinos viejos que dan sombra.\nEstá abrigada del viento, tiene un hilo de agua y es el único sitio en muchas leguas que no está expuesto.\nEl pasto es más verde porque abajo hay más agua, y hay más agua porque el fondo de la hondonada está cerrado, y está cerrado porque no es una hondonada natural."
-   },
-   "secret": {
-    "when": null,
-    "text": {
-     "en": "*If the traveller follows the thread of water to where it sinks into the grass.*\nThe water does not soak in: it enters. There is an opening flush with the ground, covered by grass, through which the water goes down, and from it comes air colder than the hollow's.\nIf he puts his face close, the air smells of turned earth, which is a fresh smell, and should not be.",
-     "es": "*Si el viajero sigue el hilo de agua hasta donde se mete en el pasto.*\nEl agua no se filtra: entra. Hay una abertura al ras del suelo, tapada de hierba, por donde el agua se va hacia abajo, y de ahí sale un aire que está más frío que el de la hondonada.\nSi acerca la cara, el aire huele a tierra removida, que es un olor fresco, y no debería serlo."
-    }
-   },
-   "traveller_use": {
-    "en": "the only low sheltered spot",
-    "es": "el único sitio bajo y abrigado"
-   },
-   "payload": {
-    "location_ref": {
-     "id": 70,
-     "name": "The hollow"
-    },
-    "region": "Eregion",
-    "region_confidence": "high"
-   },
-   "situations": [
-    {
-     "id": "bd04_camp_offer",
-     "when": null,
-     "situation": null
-    }
-   ]
   },
   {
    "id": "BD-05",
@@ -55905,7 +55860,7 @@
     70
    ],
    "name": {
-    "en": null,
+    "en": "The Pillars of Stone",
     "es": "Los Pilares de Piedra"
    },
    "type": {
@@ -55920,16 +55875,16 @@
    "size_radius_km": null,
    "influence_radius_km": null,
    "traveller_use": {
-    "en": null,
-    "es": "mojón de piedra en la tierra de los herreros"
+    "en": "a stone waymark in the land of the smiths",
+    "es": "un mojón de piedra en la tierra de los herreros"
    },
    "presence": {
-    "en": null,
-    "es": "Unos pilares de piedra en Eregion, la tierra que fue de los Gwaith-i-Mírdain.\nLo que queda en pie es poco comparado con lo que se construyó aquí.\nLos pilares siguen marcando algo que ya no se ve."
+    "en": "Two pillars stand beside the old western line, grey stone darkened by rain and patched with lichen. There is no gate between them and no wall left to either side. The grass grows undisturbed around their footings.\n\nThe traveller only understands them when he has passed through. Behind him the stones make a frame, and within the frame the road he has been following almost becomes visible: a straightness in the grass, a firmness underfoot, a direction held after everything built to serve it has gone.\n\nThe surviving work is still exact. Whoever set these stones meant them to be seen from far off and meant the traveller to know, before walls or roofs came into sight, that he had entered a made country.",
+    "es": "Dos pilares se alzan junto a la vieja línea del oeste, piedra gris oscurecida por la lluvia y manchada de liquen. No hay portón entre ellos ni muro a los costados. El pasto crece parejo alrededor de las bases.\n\nEl viajero los entiende recién después de pasar. A su espalda las piedras forman un marco, y dentro de ese marco el camino que venía siguiendo casi se vuelve visible: una rectitud en el pasto, una firmeza bajo los pies, una dirección sostenida después de que todo lo construido para servirla desapareciera.\n\nLa obra que queda sigue siendo exacta. Quien puso esas piedras quería que se vieran desde lejos y quería que el viajero supiera, antes de ver muros o techos, que había entrado en un país hecho por manos."
    },
    "lore": {
-    "en": null,
-    "es": "Eregion fue la tierra de los herreros élficos: lo que queda es la sombra de la mejor mano que hubo.\nLos pilares no son ruina cualquiera: son anuncio de lo que se perdió."
+    "en": "The western road once announced itself here. Twin pillar-obelisks marked the approach to the Fortress of the Eldar, standing far enough from the city that the first sign of Ost-in-Edhil was not stone walls but measure: the country itself had been taken in hand.\n\nIf letters or devices were cut into them, weather has taken them. What remains is older and plainer than inscription: two stones still holding a line across empty ground.",
+    "es": "El camino del oeste se anunciaba acá. Dos pilares obelisco marcaban la aproximación a la Fortaleza de los Eldar, lo bastante lejos de la ciudad como para que la primera señal de Ost-in-Edhil no fueran murallas sino medida: la tierra misma había sido tomada en mano.\n\nSi tuvieron letras o emblemas, el clima se los llevó. Lo que queda es más viejo y más simple que una inscripción: dos piedras que todavía sostienen una línea sobre la tierra vacía."
    },
    "situations": [
     {
@@ -55953,7 +55908,7 @@
     70
    ],
    "name": {
-    "en": null,
+    "en": "The Tower of Honey",
     "es": "La torre del miel"
    },
    "type": {
@@ -55968,16 +55923,16 @@
    "size_radius_km": null,
    "influence_radius_km": null,
    "traveller_use": {
-    "en": null,
-    "es": "el nombre que guarda la dulzura perdida"
+    "en": "a small height with a wide view; the name outlives its reason",
+    "es": "una altura chica con vista amplia; el nombre sobrevive a su razón"
    },
    "presence": {
-    "en": null,
-    "es": "Minas Melosse, cuyo nombre lleva la miel, es un punto de la Eregion que fue.\nLo que el nombre promete, el tiempo se lo llevó; lo que queda es la piedra y la idea.\nUn lugar para pasar mirando."
+    "en": "On a low rise stand the remains of a small tower: a broken ring of masonry, one rib of wall leaning against the sky, and stone enough to show that the whole was once slender and well made. Bees sometimes work the flowers below it. Sometimes, oddly, they do not.\n\nNothing there explains the name. There is no orchard, no row of hives, no sweetness in the air except the brief kind that grass and sun make for themselves. The traveller hears the name first and looks for the reason afterwards, which is the wrong order but the only one left.\n\nFrom the rise the country opens in every direction. Whoever built here wanted sight more than shelter.",
+    "es": "Sobre una loma baja quedan los restos de una torre chica: un anillo roto de mampostería, una costilla de muro inclinada contra el cielo y piedra suficiente para mostrar que el conjunto fue alguna vez esbelto y bien hecho. A veces las abejas trabajan las flores de abajo. A veces, raramente, no.\n\nNada ahí explica el nombre. No hay huerto, ni hilera de colmenas, ni dulzura en el aire salvo la breve que hacen el pasto y el sol. El viajero oye primero el nombre y después busca la razón, que es el orden equivocado pero el único que queda.\n\nDesde la loma el país se abre en todas direcciones. Quien construyó acá quería vista más que abrigo."
    },
    "lore": {
-    "en": null,
-    "es": "Los nombres dulces se ponen en los lugares que alguna vez fueron dulces."
+    "en": "Minas Melosse keeps the sweetness of its name after losing whatever made the name true. It may have been a watch-place above the western fields, or the tower of an estate whose bees and gardens fed a house of smiths; the surviving stone does not say.\n\nThe ruin is minor beside Ost-in-Edhil, and that is its use. Eregion was not only the great city. It was a country of small, exact works, and the small works are the ones the grass has almost finished hiding.",
+    "es": "Minas Melosse guarda la dulzura de su nombre después de perder aquello que hacía verdadero el nombre. Pudo ser un puesto de vigilancia sobre los campos del oeste, o la torre de una finca cuyas abejas y jardines alimentaban una casa de herreros; la piedra que queda no lo dice.\n\nLa ruina es menor al lado de Ost-in-Edhil, y esa es su utilidad. Eregion no era sólo la gran ciudad. Era un país de obras chicas y exactas, y las obras chicas son las que el pasto casi terminó de esconder."
    },
    "situations": [
     {

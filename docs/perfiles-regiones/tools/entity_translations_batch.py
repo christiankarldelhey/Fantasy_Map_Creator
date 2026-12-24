@@ -178,3 +178,12 @@ extra_entity_es.update({
 'Short-Eared Owls':'Un búho pequeño y raro que caza de día, inteligente y perceptivo. La tradición dice que los Elfos le enseñaron a hablar y que conserva una lengua propia; quien está cerca de la naturaleza puede aprender de él. Para el viajero no es peligro sino una posible fuente de conocimiento, si sabe escuchar.',
 'Orc Warband':'Una banda de guerra orca en marcha o incursión: docenas de combatientes con capitanes, a veces montados o arrastrando bagaje, destinados a saqueo, matanza o reunión. Es una amenaza seria para cualquier compañía pequeña, demasiado fuerte para combatirla; hay que evitarla o dejarla atrás.'
 })
+
+extra_entity_es_title.update({
+'Dappled Deer':'Ciervos moteados'
+})
+
+extra_entity_es.update({
+'Dappled Deer':'Un ciervo pequeño y recio, parecido al corzo, que ramonea de noche entre arbustos y hojas anchas. Los machos son nerviosos y combativos en primavera, con cornamenta capaz de hacer daño; marcan territorio raspando la corteza. Para el viajero es más rastro y sobresalto que encuentro directo.',
+'Foreigners':'Hombres venidos de tierras distantes, reconocibles por vestimenta, habla y costumbres: comerciantes, enviados, mercenarios o errantes lejos de casa. Su intención no se conoce hasta que la muestran; para el viajero pueden ser ayuda, noticias o peligro según el camino que los trajo.'
+})

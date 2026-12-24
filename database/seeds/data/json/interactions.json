@@ -157,8 +157,8 @@
     "outcomes": {
       "success": {
         "text": {
-          "en": "See `E-04 · Secret`.",
-          "es": "Ver `E-04 · Secreto`."
+          "en": "He finds the cutting in the rim and the round sockets of old roots. The hollow stops being only weather and chance.",
+          "es": "Encuentra el corte del reborde y los huecos redondos de las viejas raíces. La hondonada deja de ser sólo clima y casualidad."
         },
         "effects": [],
         "effects_note": {
@@ -212,8 +212,8 @@
     "outcomes": {
       "success": {
         "text": {
-          "en": "See `E-05 · Secret`.",
-          "es": "Ver `E-05 · Secreto`."
+          "en": "He looks too long. When he pulls back from the water, he does not lean over it again.",
+          "es": "Mira demasiado tiempo. Cuando se aparta del agua, no vuelve a asomarse."
         },
         "effects": [],
         "effects_note": {
@@ -268,8 +268,8 @@
     "outcomes": {
       "success": {
         "text": {
-          "en": "See `E-08 · Secret`.",
-          "es": "Ver `E-08 · Secreto`."
+          "en": "Nothing happens. He stays anyway, and somewhere in the second hour he stops looking behind him.",
+          "es": "No pasa nada. Se queda igual, y en algún momento de la segunda hora deja de mirar hacia atrás."
         },
         "effects": [],
         "effects_note": {
@@ -4574,90 +4574,6 @@
       "origin": "seed:interactions",
       "situation": "bd01_sleep_offer",
       "felt": "tense"
-    }
-  },
-  {
-    "id": "bd04_camp_offer:acampar abajo",
-    "intensity": 1,
-    "places_narration_id": "E-09",
-    "entities_narration_id": null,
-    "act": "avoid",
-    "label": null,
-    "need_tags": [],
-    "skill": null,
-    "outcomes": {
-      "success": {
-        "text": {
-          "en": "He sleeps deep. Too deep.",
-          "es": "Duerme profundo. Demasiado profundo."
-        },
-        "effects": [],
-        "effects_note": {
-          "es": "descanso completo · **riesgo alto** · despierta tarde",
-          "en": "full rest · **high risk** · wakes late"
-        }
-      }
-    },
-    "payload": {
-      "origin": "seed:interactions",
-      "situation": "bd04_camp_offer",
-      "felt": "settled"
-    }
-  },
-  {
-    "id": "bd04_camp_offer:acampar en el borde de arriba",
-    "intensity": 1,
-    "places_narration_id": "E-09",
-    "entities_narration_id": null,
-    "act": "avoid",
-    "label": null,
-    "need_tags": [],
-    "skill": null,
-    "outcomes": {
-      "success": {
-        "text": {
-          "en": "Cold and wind, but outside.",
-          "es": "Frío y viento, pero afuera."
-        },
-        "effects": [],
-        "effects_note": {
-          "es": "descanso parcial",
-          "en": "partial rest"
-        }
-      }
-    },
-    "payload": {
-      "origin": "seed:interactions",
-      "situation": "bd04_camp_offer",
-      "felt": "settled"
-    }
-  },
-  {
-    "id": "bd04_camp_offer:llenar agua y seguir",
-    "intensity": 1,
-    "places_narration_id": "E-09",
-    "entities_narration_id": null,
-    "act": "avoid",
-    "label": null,
-    "need_tags": [],
-    "skill": null,
-    "outcomes": {
-      "success": {
-        "text": {
-          "en": "The water is good.",
-          "es": "El agua es buena."
-        },
-        "effects": [],
-        "effects_note": {
-          "es": "agua",
-          "en": "water"
-        }
-      }
-    },
-    "payload": {
-      "origin": "seed:interactions",
-      "situation": "bd04_camp_offer",
-      "felt": "settled"
     }
   },
   {
@@ -36276,12 +36192,12 @@
     "outcomes": {
       "success": {
         "text": {
-          "en": null,
-          "es": "La piedra es mejor que la de cualquier cantería actual — y está vacía. Esa es la lección."
+          "en": "The stones are better made than any modern masonry — and they frame nothing now. That is the lesson.",
+          "es": "La piedra es mejor que la de cualquier cantería actual — y ahora no encuadra nada. Esa es la lección."
         },
         "effects": [],
         "effects_note": {
-          "en": null,
+          "en": "time",
           "es": "tiempo"
         }
       }
@@ -36304,12 +36220,12 @@
     "outcomes": {
       "success": {
         "text": {
-          "en": null,
+          "en": "The honey went with the Age; the tower kept the name.",
           "es": "La miel se fue con la Edad; la torre se quedó con el nombre."
         },
         "effects": [],
         "effects_note": {
-          "en": null,
+          "en": "time",
           "es": "tiempo"
         }
       }

@@ -12646,7 +12646,7 @@
    ],
    "name": {
     "en": "Ost-in-edhil",
-    "es": null
+    "es": "Ost-in-Edhil"
    },
    "type": {
     "en": "ruins",
@@ -12661,8 +12661,8 @@
     ]
    },
    "aspect": {
-    "en": "Ost-in-Edhil was the great Elvish city of Eregion, founded in the Second Age by Galadriel and Celeborn and later the home of Celebrimbor the smith, who forged the Great Rings here. Its ruins still show the elegant stonework of the Gwaith-i-Mírdain craftsmen; broken archways and carved lintels half-buried in ivy suggest a settlement of rare sophistication. Nothing now inhabits those fallen halls but wind and the memory of what was lost when Sauron brought the city to ruin.",
-    "es": "Ost-in-Edhil fue la gran ciudad élfica de Eregion, fundada en la Segunda Edad por Galadriel y Celeborn y más tarde hogar de Celebrimbor el herrero, que forjó aquí los Grandes Anillos. Sus ruinas todavía muestran la piedra elegante de los artesanos Gwaith-i-Mírdain; arcos partidos y dinteles tallados medio enterrados en la hiedra sugieren un asentamiento de una sofisticación poco común. Hoy no habita esos salones caídos más que el viento y la memoria de lo que se perdió cuando Sauron llevó la ciudad a la ruina."
+    "en": "The ruins of Ost-in-Edhil lie under grass and ivy: mounds where streets and houses once stood, dressed stone appearing through the turf, and one tall façade still holding against the sky. The city of the jewel-smiths is not inhabited. What remains is its measure — the evidence that a precise and beautiful work was made here, and that the world which made it is gone.",
+    "es": "Las ruinas de Ost-in-Edhil quedan bajo pasto y hiedra: lomas donde hubo calles y casas, piedra labrada que asoma a través del césped y una fachada alta que todavía se sostiene contra el cielo. La ciudad de los herreros de joyas no está habitada. Lo que queda es su medida — la evidencia de que una obra precisa y hermosa fue hecha acá, y de que el mundo que la hizo ya no está."
    },
    "payload": {
     "origin": "backfill:locations.description"
@@ -27838,7 +27838,7 @@
    ],
    "name": {
     "en": "Eregion",
-    "es": null
+    "es": "Eregion"
    },
    "type": null,
    "cultural_family": null,
@@ -27850,86 +27850,50 @@
     ]
    },
    "aspect": {
-    "en": "Eregion is a Noldorin-founded realm on the western side of the Misty Mountains, centered on the great city of Ost-in-Edhil and famed for its jewel-smiths, close friendship with Khazad-dûm, and the forging of the Rings of Power.",
-    "es": null
+    "en": "Hollin is the empty remnant of Eregion: rolling grassland, broken ridges and dark hollies west of Moria, crossed by roads whose buried stones remember a kingdom rather than a living people. In TA 3018 no Noldorin realm endures here. Ost-in-Edhil is ruin and memory; the land keeps the plan of those who made it beautiful, but not their society.",
+    "es": "Hollin es el resto vacío de Eregion: pastizales ondulados, lomadas de piedra rota y acebos oscuros al oeste de Moria, cruzados por caminos cuyas piedras enterradas recuerdan un reino y no a un pueblo vivo. En la T.E. 3018 no queda aquí ningún reino noldorin. Ost-in-Edhil es ruina y memoria; la tierra conserva el trazado de quienes la hicieron hermosa, pero no su sociedad."
    },
    "rotation": [
-    "Hollin — the empty land of the holly-trees west of Moria, where the Noldor once had their fairest realm in exile and only the hollies and the stones remember it.",
+    "Hollin — the empty land of the holly-trees west of Moria, where the Noldor once made a beautiful realm in exile and only the hollies and the buried stones remember it.",
     "Low ridges of broken stone crowned with dark holly; the three peaks of Moria close the eastern sky, and the old Elven road still runs beneath the heather toward the shut doors.",
-    "The streams are dry or diminished — the Sirannon's course is a thread of red-stained stones, and where its water was dammed long ago the land was changed and never healed.",
-    "A clean cold country under a wide sky; the wind comes off the mountains keen and clear, and the silence has an edge of watchfulness.",
-    "Nothing remains of Ost-in-Edhil but shapeless mounds and the buried lines of old walls; travellers camp here now where the jewel-smiths once worked.",
-    "At dawn in winter the hollies are crowned with light and red berries, and the snowy peaks stand ahead like the doors of the world — it is the most beautiful hour in a sad land."
+    "The streams are thin or dry — the Sirannon's course is a thread of red-stained stones, and where its water was dammed long ago the land was changed and never healed.",
+    "A clean cold country under a wide sky; the wind comes off the mountains keen and clear, and the missing birds leave the air strangely bare.",
+    "At Ost-in-Edhil the city is read in mounds, buried lines and one façade out of true; travellers camp where the jewel-smiths once worked.",
+    "At dawn in winter the hollies are crowned with light and red berries, and the snowy peaks stand ahead like the doors of the world — the most beautiful hour in a sad land."
    ],
    "facts": {
     "land": [
      {
-      "name": "Eregion proper",
+      "name": "Hollin in the late Third Age",
       "category": "region",
-      "biome_hint": "temperate rolling uplands with rivers, cultivated fields, and scattered woodland",
-      "description": "All lands north of the river Glanduin and south of the Mitheithel/Bruinen, with Ost-in-Edhil on its southern edge and most Elven settlements north of the Glanduin."
+      "biome_hint": "temperate rolling uplands with grass, heather, stony ridges and holly groves",
+      "description": "The empty western country between the Misty Mountains and the old roads of Eriador. Its present texture is open grass, broken stone, diminished watercourses and hollies, with the old works of Eregion readable as lines and disturbances in the land."
      },
      {
       "name": "Ost-in-Edhil",
-      "category": "city",
-      "biome_hint": "walled stone city on a river bluff with ornamental gardens",
-      "description": "The great Noldorin fortress-city built on a granite bluff above the Glanduin, planned on an intricate triangular grid and resembling a gigantic stone ship facing west over Lake Estelin, with multiple districts at different elevations."
+      "category": "ruined city",
+      "biome_hint": "grassed mounds, ivy-covered masonry and one standing façade",
+      "description": "The ruined centre of the lost Noldorin realm. It is no longer a living city: its importance is archaeological, perceptual and elegiac."
      },
      {
-      "name": "Estelin",
-      "category": "lake",
-      "biome_hint": "temperate river-lake on a broadening of the Glanduin",
-      "description": "Small lake west of Ost-in-Edhil formed by a natural rock dam later enhanced by Noldorin engineers; serves as a placid foreground to the city’s ‘ship’ prow."
-     },
-     {
-      "name": "Glanduin",
-      "category": "river",
-      "biome_hint": "temperate river with alternating rapids and slow reaches",
-      "description": "Main river flowing below Ost-in-Edhil’s bluff, varying between swift and foaming and wide and sluggish, carrying trade and water past the city."
-     },
-     {
-      "name": "Sirannon",
-      "category": "river",
-      "biome_hint": "mountain-fed river descending through foothills",
-      "description": "Tributary joining the Glanduin just upriver from the city; its valley and the narrow water tunnels provide access toward Khazad-dûm and to the Mirdainthron’s water entry."
-     },
-     {
-      "name": "Lantalaith",
-      "category": "river",
-      "biome_hint": "small fast-flowing hill stream",
-      "description": "Small, swift river called “tumbling laughter” that drains the hills north of Ost-in-Edhil and guards the northwest edge of the city bluff."
-     },
-     {
-      "name": "Triangle between Sirannon and Glanduin",
-      "category": "rural-area",
-      "biome_hint": "open pasture and scrub in a river angle",
-      "description": "Sparsely inhabited wedge of land between the two rivers, used mainly by rustic Silvan shepherds rather than Noldorin estates."
-     },
-     {
-      "name": "Fields and estates north of Ost-in-Edhil",
-      "category": "farmland",
-      "biome_hint": "intensively cultivated temperate uplands",
-      "description": "Rolling hills covered in triangular plots of wheat, barley, vineyards, and pasture land, punctuated by Noldorin country houses belonging to prominent families."
-     },
-     {
-      "name": "Tharbad Road and western approach",
+      "name": "The old western road",
       "category": "road",
-      "biome_hint": "riverbank road along rocky slopes",
-      "description": "Paved road running east from the west along the Glanduin’s steep bank, marked thirty miles from the city by twin holly-pillared obelisks welcoming kindred to ‘The Fortress of the Eldar’."
+      "biome_hint": "grass-covered paving and paired marker-stones",
+      "description": "A buried or half-buried line running west from the city. Hollies, firm ground and surviving pillars preserve its direction better than any visible continuous pavement."
      },
      {
-      "name": "Ost-in-Edhil districts",
-      "category": "city-districts",
-      "biome_hint": "stone terraces with mixed ornamental vegetation at several elevations",
-      "description": "Tiered districts of the city (Tirannon, Ardhlarem, Medhlarem, Monde, Pennahithri, Gaiadhurm, High Citadel, Tirmmen) forming a multi-level urban layout with noble residences, commercial areas, harbors, misty terraces, wooded quarters, and a military citadel."
+      "name": "Diminished watercourses",
+      "category": "hydrology",
+      "biome_hint": "stony stream-beds, hollows and interrupted pools",
+      "description": "The Sirannon and lesser streams are reduced, diverted or dry in places. Sheltered hollows can still hold good water; still water is not automatically trustworthy."
      }
     ],
-    "notes": "This object treats Eregion as the larger political and geographic region surrounding Ost-in-Edhil in the Second Age. Lórien, specific city sites, and Khazad-dûm are to be modeled as separate region or site objects.",
+    "notes": "This record treats Eregion as the empty Hollin of TA 3018. Second-Age material is relevant as memory, archaeology and the reason the land is shaped as it is — not as a living political or demographic present.",
     "people": {
      "symbol": null,
      "military": null,
      "population": null,
-     "description": "Eregion is a Noldorin-founded realm ruled initially by Galadriel and Celeborn, with Celebrimbor and the Gwaith-i-Mírdain dominating its crafts and politics. The population includes Noldor, Sindar, and Silvan Elves, with close ties to the Dwarves of Khazad-dûm and scattered rustic Silvan shepherds in the less-settled triangle between the Sirannon and the Glanduin."
+     "description": "No settled regional society remains. Ordinary encounters are wildlife, weather and the occasional contemporary traveller or outlaw. The Noldorin population, the Gwaith-i-Mírdain, Celebrimbor and the living friendship with Khazad-dûm belong to the Second Age and must not appear as present-tense inhabitants."
     },
     "source": {
      "supplement": "Lórien & The Halls of the Elven Smiths",

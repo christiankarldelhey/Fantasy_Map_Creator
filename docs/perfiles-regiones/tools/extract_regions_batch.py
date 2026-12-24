@@ -2,7 +2,7 @@ import json,csv,re,collections
 from pathlib import Path
 BASE=Path('/Users/christiankarldelhey/Documents/Middle Earth Map')
 DL=Path('/Users/christiankarldelhey/Downloads')
-REGIONS=[(62,'Rohan',['62_rohan.json','63_wold.json'])]
+REGIONS=[(70,'Eregion',['70_eregion.json'])]
 
 def load_json(p): return json.load(open(p))
 def txt(v,lang='en'):
@@ -15,12 +15,62 @@ def slim_record(r):
     return keep
 def norm(s): return re.sub(r'[^a-z0-9]+','_',s.lower()).strip('_')
 
+def phase_adjust(level, active, phase):
+    delta=0
+    if phase=='night':
+        if active=='nocturnal': delta=1
+        elif active=='day': delta=-1
+    else:
+        if active=='day': delta=1
+        elif active=='nocturnal': delta=-1
+    return max(1,min(8,level+delta))
+
+def apply_editorial_overrides(enc, region_name):
+    relevant=[o for o in encounter_overrides if o.get('region')==region_name]
+    if not relevant: return
+    for ov in relevant:
+        name=ov.get('entity')
+        if ov.get('action')=='remove':
+            enc.pop(name,None)
+        elif ov.get('action')=='set_level' and name in enc:
+            enc[name]['raw_levels']=[int(ov['level'])]
+    phases=['morning','afternoon','night']
+    weights={p:{} for p in phases}
+    adjusted={name:set() for name in enc}
+    for name,a in enc.items():
+        if not a.get('raw_levels'): continue
+        raw=int(a['raw_levels'][0])
+        for p in phases:
+            adj=phase_adjust(raw,a.get('active') or 'all-day',p)
+            adjusted[name].add(adj)
+            weights[p][name]=(adj,1.6**adj)
+    for p in phases:
+        total=sum(w for _,w in weights[p].values()) or 1
+        for name,(adj,w) in weights[p].items():
+            prop=(region_props.get(region_name) or {}).get('chance_of_encounter')
+            rows=[r for r in enc_rows if r['region']==region_name and r['phase']==p and r['entity_name']==name]
+            if prop not in (None,''):
+                base=float(prop)
+            elif rows:
+                base=float(rows[0]['base_encounter_chance_pct'])
+            else:
+                base=55.0
+            cond=(w/total)*100
+            enc[name]['phases'][p]={'absolute':cond*base/100,'conditional':cond}
+    for name,a in enc.items():
+        a['adjusted_levels']=sorted(adjusted[name])
+        a['mean_abs']=sum(p['absolute'] for p in a['phases'].values())/max(1,len(a['phases']))
+        a['max_abs']=max(p['absolute'] for p in a['phases'].values())
+
 narr=load_json(BASE/'database/seeds/data/json/narration.json')['records']
 places=load_json(BASE/'database/seeds/data/json/places.json')['records']
 entsn=load_json(BASE/'database/seeds/data/json/entities_narration.json')
 inter=load_json(BASE/'database/seeds/data/json/interactions.json')
 entities_csv=list(csv.DictReader(open(BASE/'database/seeds/data/csv/entities.csv')))
 enc_rows=list(csv.DictReader(open(BASE/'backend/region-encounters.csv')))
+encounter_overrides=load_json(BASE/'database/seeds/data/json/encounter_overrides.json').get('overrides',[])
+region_features=load_json(BASE/'database/seeds/data/geojson/regions.geojson')['features']
+region_props={f['properties']['name']:f['properties'] for f in region_features if 'name' in f.get('properties',{})}
 by_name={norm(r['name']):r for r in entities_csv}
 entn_by_eid={r.get('entity_id'):r for r in entsn if r.get('kind')=='entity' and r.get('entity_id')}
 entn_by_slug={r.get('id','').replace('ent:',''):r for r in entsn if r.get('kind')=='entity'}
@@ -63,6 +113,7 @@ for RID,RNAME,legacy_files in REGIONS:
         a['raw_levels']=sorted(a['raw_levels']); a['adjusted_levels']=sorted(a['adjusted_levels'])
         a['mean_abs']=sum(p['absolute'] for p in a['phases'].values())/max(1,len(a['phases']))
         a['max_abs']=max(p['absolute'] for p in a['phases'].values())
+    apply_editorial_overrides(enc,RNAME)
 
     enc_detail={}; unmatched=[]; entity_inter_hits=[]
     for name,a in enc.items():
