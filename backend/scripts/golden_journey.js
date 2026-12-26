@@ -1,0 +1,350 @@
+// ============================================================================
+// Golden journeys — the standing acceptance harness (ADR-0024)
+// ----------------------------------------------------------------------------
+// Runs contrasted characters through controlled synthetic days, for real:
+// the dayPlayer machine, the live DB and the live Mind Engine. Two
+// archetypes — a frightened, exhausted traveller and a serene one — are
+// preconditioned through ordeal / calm days and then walk THE SAME golden
+// day: a stretch of Eregion ending at the hollow (E-04). Transcripts are
+// written to docs/golden-journeys/<run>/: what the engine chose, what the
+// narrator received, what it wrote, what memory remained.
+//
+// The baseline run (before stage-one implementation) is what the after
+// run is judged against. Costs real narrations: ~3 days x 2 characters.
+//
+//   node scripts/golden_journey.js [--run=baseline] [--pre-only|--golden-only]
+//
+// Prerequisites: the mind-engine on :8001, seeds loaded. Mind state is
+// real and persists: re-runs use fresh throwaway character ids.
+// ============================================================================
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pool from '../db.js';
+import {
+  startDay, chooseAtFork, cedeDay, bucketEpilogue, closeDay,
+} from '../domains/game/services/world/dayPlayer.js';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT_ROOT = join(HERE, '..', '..', 'docs', 'golden-journeys');
+
+const RUN = process.argv.find((a) => a.startsWith('--run='))?.slice(6)
+  ?? `run-${Date.now()}`;
+const OUT_DIR = join(OUT_ROOT, RUN);
+mkdirSync(OUT_DIR, { recursive: true });
+
+const MIND = process.env.MIND_ENGINE_URL || 'http://localhost:8001';
+
+// --- content ---------------------------------------------------------------
+
+const WOLF_CNT = 'cnt:fb19da18-c124-4dba-9763-c885ac9e7749';
+const SINGING_CNT = 'cnt:eregion_singing:sound';
+const OVERNIGHT_OPEN = 'ovn:37';      // a night in the open country
+
+async function loadContact(id) {
+  const { rows: [cnt] } = await pool.query(
+    'SELECT id, entity_id, form, situations FROM entities_narration WHERE id = $1', [id]);
+  if (!cnt) throw new Error(`contact not found: ${id}`);
+  const { rows: [entity] } = await pool.query(
+    'SELECT id, slug, name, type, danger FROM entities WHERE id = $1', [cnt.entity_id]);
+  return { cnt, sit: cnt.situations[0], entity };
+}
+
+async function loadPlaceRow(id) {
+  const { rows: [row] } = await pool.query(
+    'SELECT id, kind, name, type, presence, intensity, tags FROM places_narration WHERE id = $1', [id]);
+  return row;
+}
+
+async function loadAmbient() {
+  const { rows: amb } = await pool.query(`
+    SELECT pn.id AS record_id, pn.name, s AS sit
+    FROM places_narration pn, jsonb_array_elements(pn.situations) s
+    WHERE EXISTS (SELECT 1 FROM interactions i
+                  WHERE i.places_narration_id = pn.id
+                    AND i.payload->>'situation' = s->>'id')
+      AND pn.id NOT LIKE 'ovn:%'
+    LIMIT 3`);
+  return amb[0] ?? null;
+}
+
+function contactEncounter({ cnt, sit, entity }, { hour, phase, place, form }) {
+  return {
+    entity, form: cnt.form ?? form ?? 'confronts',
+    hour_float: hour, phase,
+    location: { name: place },
+    interaction: {
+      form: cnt.form ?? form ?? 'confronts',
+      dialogue_content: {
+        id: cnt.id,
+        situation_id: sit.id,
+        tension: sit.situation?.en ?? null,
+        traveller_stance: null,
+        narration: cnt,
+      },
+    },
+  };
+}
+
+function baseDay(n, date, extras = {}) {
+  return {
+    day_number: n,
+    date,
+    regions: [{ name: 'Eriador' }],
+    climate: [],
+    locations: [],
+    biomes: [],
+    altitude: [],
+    road_types: {},
+    start: [0, 0],
+    end: [0, 0],
+    distance_km: 20,
+    walking_hours: 7,
+    encounters: [],
+    ambient_situations: [],
+    overnight_interaction: { id: OVERNIGHT_OPEN },
+    overnight_location: { name: 'a camp in the open', indoor: false },
+    ambient: [],
+    commands: [],
+    ...extras,
+  };
+}
+
+// --- mind state snapshot ---------------------------------------------------
+
+async function mindState(characterId) {
+  try {
+    const res = await fetch(`${MIND}/mind/state/${characterId}?game_id=middle_earth`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return { error: `${res.status}` };
+    const body = await res.json();
+    return {
+      mood: body.mind?.mood ?? null,
+      needs: (body.needs ?? []).slice(0, 8).map((n) => ({
+        key: n.key, type: n.type, urgency: n.urgency, status: n.status,
+      })),
+      top_memories: (body.memories ?? []).slice(0, 8).map((m) => ({
+        kind: m.kind, desc: (m.desc ?? '').slice(0, 160), valence: m.valence,
+        importance: m.importance, strength: m.strength, feeling: m.feeling,
+      })),
+      beliefs: (body.beliefs ?? []).slice(0, 6).map((b) => ({
+        desc: (b.desc ?? b.proposition ?? '').slice(0, 160), conviction: b.conviction,
+      })),
+    };
+  } catch (err) {
+    return { error: String(err).slice(0, 200) };
+  }
+}
+
+// --- one day through the machine -------------------------------------------
+
+async function runDay({ day, character, startState, label }) {
+  const transcript = {
+    label,
+    day_number: day.day_number,
+    date: day.date,
+    startState,
+    encounters: day.encounters.map((e) => ({
+      entity: e.entity?.name, form: e.form, hour: e.hour_float,
+      contact: e.interaction?.dialogue_content?.id,
+    })),
+    locations: day.locations.map((l) => ({ name: l.name, entered: l.entered })),
+    overnight: day.overnight_location,
+    mind_before: await mindState(character.id),
+  };
+
+  const state = await startDay({
+    day,
+    trip: { id: `golden-${RUN}`, name: 'golden journey' },
+    character,
+    language: 'english',
+    startState,
+    rng: Math.random,
+    characterId: character.id,
+    onBeforeFinalScene: async (s) => { bucketEpilogue(s); },
+  });
+
+  // Fork policy: deterministic — the first offered option — and recorded.
+  let guard = 0;
+  while (state.status === 'awaiting_choice' && guard++ < 6) {
+    const fork = state.pendingFork;
+    const pick = fork.options[0];
+    transcript.decisions = transcript.decisions ?? [];
+    transcript.decisions.push({
+      situation: fork.situationId ?? null,
+      offered: fork.options.map((o) => o.label ?? o.interactionId),
+      picked: pick.label ?? pick.interactionId,
+      policy: 'first',
+    });
+    await chooseAtFork(state, pick.interactionId, {
+      language: 'english',
+      rng: Math.random,
+      onBeforeFinalScene: async (s) => { bucketEpilogue(s); },
+    });
+  }
+  if (state.status === 'awaiting_choice') {
+    await cedeDay(state, { language: 'english', rng: Math.random });
+  }
+
+  const closed = await closeDay(state, {});
+  // The close call times out client-side long before encoding finishes
+  // server-side — give the Mind a moment before the snapshot.
+  await new Promise((r) => setTimeout(r, 9000));
+
+  transcript.engine = {
+    status: state.status,
+    decisions: state.decisions?.map((d) => ({
+      situation: d.situationId, pick: d.interactionId, by: d.by,
+      outcome: d.outcome?.text ?? d.outcome ?? null,
+    })) ?? [],
+    events: (state.eventLog ?? []).map((e) => ({
+      scene: e.sceneIndex, type: e.event?.type, act: e.event?.act,
+      reading: (e.event?.reading ?? '').slice(0, 240),
+      intensity: e.event?.intensity, tags: e.event?.tags,
+    })),
+  };
+  transcript.close = closed
+    ? { encoded: closed.response?.encoded, consolidated: closed.response?.consolidated }
+    : null;
+  transcript.scenes = (state.scenes ?? []).map((s) => ({
+    index: s.index, register: s.timeRegister, prose: s.prose ?? '',
+  }));
+  transcript.chapter = (state.scenes ?? []).map((s) => s.prose).filter(Boolean).join('\n\n');
+  transcript.mind_after = await mindState(character.id);
+  return transcript;
+}
+
+// --- the scripts -----------------------------------------------------------
+
+async function main() {
+  const stamp = new Date().toISOString();
+  console.log(`run: ${RUN}  out: ${OUT_DIR}`);
+
+  const wolf = await loadContact(WOLF_CNT);
+  const singing = await loadContact(SINGING_CNT);
+  const ambient = await loadAmbient();
+  const hollow = await loadPlaceRow('E-04');
+  if (!hollow) throw new Error('E-04 places_narration row missing — seeds loaded?');
+
+  const suffix = `${RUN}-${Math.random().toString(36).slice(2, 6)}`;
+  const archetypes = {
+    frightened: {
+      character: { id: `golden-frightened-${suffix}`, name: 'Marbeth', preset: 'celebrian', slug: 'golden' },
+      startState: {
+        energy: 35, shadow: 30, coins: 4,
+        skills: { skill_endurance: 9, skill_stealth: 9, skill_melee: 2, skill_intimidation: 2 },
+      },
+      // Two ordeal days: hunted by wolves, sleeping rough, little rest.
+      pre: [
+        (n) => baseDay(n, '1950-11-24', {
+          encounters: [contactEncounter(wolf, { hour: 15, phase: 'afternoon', place: 'open country' })],
+        }),
+        (n) => baseDay(n, '1950-11-25', {
+          encounters: [contactEncounter(wolf, { hour: 11, phase: 'morning', place: 'a stony upland' })],
+        }),
+      ],
+    },
+    serene: {
+      character: { id: `golden-serene-${suffix}`, name: 'Marbeth', preset: 'celebrian', slug: 'golden' },
+      startState: {
+        energy: 85, shadow: 5, coins: 10,
+        skills: { skill_endurance: 9, skill_stealth: 9, skill_melee: 2, skill_intimidation: 2 },
+      },
+      // Two calm days: quiet road, an ambient voice, passable nights.
+      pre: [
+        (n) => baseDay(n, '1950-11-24', {}),
+        (n) => baseDay(n, '1950-11-25', {}),
+      ],
+    },
+  };
+
+  // The golden day — identical for both: a stretch of Eregion, the
+  // half-heard singing mid-morning, arrival at the hollow by afternoon,
+  // the night inside it.
+  const goldenDay = (n) => baseDay(n, '1950-11-26', {
+    regions: [{ name: 'Eregion', intensity: 3 }],
+    encounters: [contactEncounter(singing, { hour: 10, phase: 'morning', place: 'a hollow way' })],
+    locations: [{
+      id: 'E-04',
+      name: hollow.name?.en ?? 'The hollow',
+      type: hollow.type?.en ?? 'wilderness',
+      entered: true, visited: true,
+      hour_float: 15.5, phase: 'afternoon',
+      intensity: hollow.intensity ?? 2,
+      record_tags: hollow.tags ?? [],
+      region: 'Eregion',
+      presence: hollow.presence?.en ?? null,
+    }],
+    ambient_situations: ambient ? [{
+      record_id: ambient.record_id,
+      situation_id: ambient.sit.id,
+      name: ambient.name,
+      when: ambient.sit.when ?? null,
+      phase: 'afternoon',
+      tagSet: new Set(),
+    }] : [],
+    overnight_interaction: { id: OVERNIGHT_OPEN },
+    overnight_location: { name: 'the hollow', indoor: false },
+  });
+
+  const index = { run: RUN, started: stamp, archetypes: {} };
+
+  for (const [name, arch] of Object.entries(archetypes)) {
+    console.log(`\n=== ${name} (${arch.character.id}) ===`);
+    const days = [];
+    let n = 1;
+    for (const pre of arch.pre) {
+      const t = await runDay({
+        day: pre(n), character: arch.character,
+        startState: arch.startState, label: `precondition-${n}`,
+      });
+      console.log(`  day ${n}: scenes=${t.scenes.length} mood=${JSON.stringify(t.mind_after?.mood)?.slice(0, 120)}`);
+      days.push(t);
+      n += 1;
+    }
+    const golden = await runDay({
+      day: goldenDay(n), character: arch.character,
+      startState: arch.startState, label: 'golden',
+    });
+    console.log(`  golden day: scenes=${golden.scenes.length} mood=${JSON.stringify(golden.mind_after?.mood)?.slice(0, 120)}`);
+    days.push(golden);
+
+    writeFileSync(join(OUT_DIR, `${name}.json`), JSON.stringify({
+      archetype: name, character: arch.character, startState: arch.startState, days,
+    }, null, 2));
+
+    // A readable compilation: mood trajectory then each day's chapter.
+    const md = [
+      `# Golden journey — ${name} (run ${RUN})`,
+      '',
+      `Character: \`${arch.character.id}\` — preconditioned startState: \`${JSON.stringify(arch.startState)}\``,
+      '',
+      '## Mood trajectory',
+      ...days.map((t) => `- day ${t.day_number} (${t.label}): before \`${JSON.stringify(t.mind_before?.mood ?? null)}\` → after \`${JSON.stringify(t.mind_after?.mood ?? null)}\``),
+      '',
+      ...days.flatMap((t) => [
+        `## Day ${t.day_number} — ${t.label} (${t.date})`,
+        '',
+        '### What the engine resolved',
+        '```json', JSON.stringify(t.engine, null, 2), '```',
+        '',
+        '### What the narrator wrote',
+        t.chapter || '_(no prose captured)_',
+        '',
+      ]),
+    ].join('\n');
+    writeFileSync(join(OUT_DIR, `${name}.md`), md);
+    index.archetypes[name] = { character_id: arch.character.id, files: [`${name}.json`, `${name}.md`] };
+  }
+
+  writeFileSync(join(OUT_DIR, 'index.json'), JSON.stringify(index, null, 2));
+  console.log(`\ntranscripts in ${OUT_DIR}`);
+  await pool.end();
+}
+
+main().catch(async (err) => {
+  console.error(err);
+  await pool.end();
+  process.exit(1);
+});
