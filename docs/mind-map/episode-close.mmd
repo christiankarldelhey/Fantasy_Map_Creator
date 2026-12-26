@@ -7,10 +7,11 @@ flowchart LR
     s4["Forgotten<br/><i>decay_pass</i>"]
     s5["Belief<br/><i>belief_fade_pass</i>"]
     s6["Past<br/><i>close_episode_memory</i>"]
-    s7["Temperament<br/><i>regress</i>"]
-    s8["Feeling<br/><i>derive_feeling</i>"]
-    s9["Relation<br/><i>decay_all</i>"]
-    s10["Reflection<br/><i>maybe_reflect</i>"]
+    s7["Temperament<br/><i>recovery_rate</i>"]
+    s8["Temperament<br/><i>regress</i>"]
+    s9["Feeling<br/><i>derive_feeling</i>"]
+    s10["Relation<br/><i>decay_all</i>"]
+    s11["Reflection<br/><i>maybe_reflect</i>"]
     s0 --> s1
     s1 --> s2
     s2 --> s3
@@ -21,3 +22,4 @@ flowchart LR
     s7 --> s8
     s8 --> s9
     s9 --> s10
+    s10 --> s11

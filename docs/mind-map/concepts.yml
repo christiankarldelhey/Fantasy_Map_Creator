@@ -171,6 +171,7 @@ steps:
   - {fn: forget,                  term: Forgotten,  reads: [Memory],                 writes: [Forgotten]}
   - {fn: belief_fade_pass,        term: Belief,     reads: [Belief],                 writes: [Belief]}
   - {fn: regress,                 term: Temperament, reads: [Mood, Temperament],     writes: [Mood]}
+  - {fn: recovery_rate,           term: Temperament, reads: [],                     writes: []}
   - {fn: decay_all,               term: Relation,   reads: [Relation],               writes: [Relation]}
   - {fn: maybe_reflect,           term: Reflection, reads: [Memory, Belief, Mood],   writes: [Belief, Mood]}
   - {fn: choose,                  term: Decision,   reads: [Need, Relation],         writes: [Decision]}

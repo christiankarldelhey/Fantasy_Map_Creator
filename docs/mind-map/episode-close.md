@@ -11,10 +11,11 @@ flowchart LR
     s4["Forgotten<br/><i>decay_pass</i>"]
     s5["Belief<br/><i>belief_fade_pass</i>"]
     s6["Past<br/><i>close_episode_memory</i>"]
-    s7["Temperament<br/><i>regress</i>"]
-    s8["Feeling<br/><i>derive_feeling</i>"]
-    s9["Relation<br/><i>decay_all</i>"]
-    s10["Reflection<br/><i>maybe_reflect</i>"]
+    s7["Temperament<br/><i>recovery_rate</i>"]
+    s8["Temperament<br/><i>regress</i>"]
+    s9["Feeling<br/><i>derive_feeling</i>"]
+    s10["Relation<br/><i>decay_all</i>"]
+    s11["Reflection<br/><i>maybe_reflect</i>"]
     s0 --> s1
     s1 --> s2
     s2 --> s3
@@ -25,6 +26,7 @@ flowchart LR
     s7 --> s8
     s8 --> s9
     s9 --> s10
+    s10 --> s11
 
 ```
 
@@ -139,6 +141,21 @@ _What the Mind lived and kept: its Memories, the Forgotten and the patterns repe
   {"encoded": 15, "forgotten": 0, "consolidated": 0, "patterns": 0, "patterns_faded": 0, "beliefs_faded": 0, "needs_released": 0, "memories_merged": 0, "memories_absorbed": 1}
   ```
 
+### Temperament — `recovery_rate()` `app/mind/engine.py`
+
+_The point in the Mood's own space where the Mood falls by inertia when nothing happens — the resting feeling a Mind returns to, from a hobbit's warm contentment to Celebrían's cool calm._
+
+- **reads**: —
+- **writes**: —
+- **example in**:
+  ```json
+  [{"moodiness": 0.25}]
+  ```
+- **example out**:
+  ```json
+  0.22499999999999998
+  ```
+
 ### Temperament — `regress()` `app/mind/engine.py`
 
 _The point in the Mood's own space where the Mood falls by inertia when nothing happens — the resting feeling a Mind returns to, from a hobbit's warm contentment to Celebrían's cool calm._
@@ -149,11 +166,11 @@ _The point in the Mood's own space where the Mood falls by inertia when nothing 
   - `tests/test_engine.py::test_mood_regresses_toward_the_temperament` — A kind afternoon fades: the quiet episodes carry the mood back
 - **example in**:
   ```json
-  [{"mood": {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.25}]
+  [{"mood": {"cause": null, "arousal": 0.0853, "feeling": null, "valence": 0.0019499999999999986, "dominant": "steady", "dominance": 0.033749999999999995}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.22499999999999998}]
   ```
 - **example out**:
   ```json
-  {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}
+  {"cause": null, "arousal": 0.0853, "feeling": null, "valence": 0.0019499999999999986, "dominant": "steady", "dominance": 0.033749999999999995}
   ```
 
 ### Feeling — `derive_feeling()` `app/mind/engine.py`
@@ -178,7 +195,7 @@ _A literary word the engine derives for the narration by matching the live vecto
   - _…6 more in graph.json_
 - **example in**:
   ```json
-  [{"vector": {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
+  [{"vector": {"cause": null, "arousal": 0.0853, "feeling": null, "valence": 0.0019499999999999986, "dominant": "steady", "dominance": 0.033749999999999995}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
   ```
 - **example out**:
   ```json

@@ -9,7 +9,8 @@ import pytest
 
 from app.mind.engine import (
     acute_hit, apply_pull, decay, derive_feeling, mood_position,
-    project_body, pull_affinity, pull_gain, pull_target, regress,
+    project_body, pull_affinity, pull_gain, pull_target, recovery_rate,
+    regress,
     sediment, standing_magnitude,
 )
 
@@ -169,3 +170,20 @@ def test_body_projects_from_condition_and_takes_acute_hits():
     assert body['pain'] == pytest.approx(0.4)
     acute_hit(body, {'pain': 0.9})
     assert body['pain'] == 1.0  # clipped, never past the body
+
+
+def test_recovery_rate_couples_inverse_to_moodiness():
+    """The stiff spring: moodiness is instability — the unstable mind is
+    easily displaced and settles slowly, the stable mind barely moves and
+    what little moved snaps back fast. One knob, inverse coupling; trauma
+    does not live here but in the Relations. A floor keeps even the most
+    volatile mind from never settling."""
+    stable = recovery_rate(0.15)    # Celebrian
+    volatile = recovery_rate(0.6)   # the hobbit
+    assert stable > volatile
+    assert stable == pytest.approx((1 - 0.15) * 0.3)
+    assert volatile == pytest.approx((1 - 0.6) * 0.3)
+    # The floor: extreme volatility still settles, however slowly.
+    assert recovery_rate(0.98) >= 0.05
+    # Neutral default unchanged from the old alpha.
+    assert recovery_rate(0.3) == pytest.approx(0.7 * 0.3)

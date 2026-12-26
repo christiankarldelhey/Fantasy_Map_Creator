@@ -24,7 +24,8 @@ from app.db import get_session
 from app.evals.narrative_checks import memory_echoes_in_text
 from app.mind.director import direct, director_enabled
 from app.mind.engine import (
-    acute_hit, derive_feeling, feeling_lexicon, project_body, regress,
+    acute_hit, derive_feeling, feeling_lexicon, project_body, recovery_rate,
+    regress,
 )
 from app.mind.focus import brief_lines, build_brief, need_origins
 from app.mind.lens import (
@@ -581,7 +582,8 @@ def close_episode(
             mood = dict(mind.mood or {})
             regress(
                 mood, mind.temperament or {},
-                (mind.personality or {}).get('moodiness', 0.3),
+                recovery_rate(
+                    (mind.personality or {}).get('moodiness', 0.3)),
             )
             mood['dominant'] = mood_name(
                 mood, db, getattr(mind, 'game_id', None)) or 'neutral'
@@ -1396,10 +1398,35 @@ def perceive_interim(
                      if open_ep is not None else None),
             )
         db.commit()
+        # The running mood, derived never stored: with an open episode
+        # the trajectory steps the entering mood through every pull the
+        # day has accumulated so far; without one the settled mood is
+        # all there is. Reported on every perceive so the host reads
+        # the moment, not the morning.
+        if open_ep is not None and open_ep.perceived_day:
+            ep_mood = episode_mood(
+                db, payload.game_id, open_ep.perceived_day,
+                mind=mind, needs=needs or None,
+            )
+            mood_out = {
+                'valence': ep_mood.get('valence'),
+                'arousal': ep_mood.get('arousal'),
+                'dominant': ep_mood.get('dominant'),
+                'feeling': ep_mood.get('feeling'),
+            }
+        else:
+            settled = mind.mood or {}
+            mood_out = {
+                'valence': settled.get('valence', 0.0),
+                'arousal': settled.get('arousal', 0.0),
+                'dominant': settled.get('dominant'),
+                'feeling': settled.get('feeling'),
+            }
         return PerceiveResponse(
             perceived=perceived_n,
             skipped=skipped_n,
             needs=need_snapshot(needs),
+            mood=mood_out,
         )
     except SQLAlchemyError as exc:
         db.rollback()

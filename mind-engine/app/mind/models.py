@@ -334,6 +334,10 @@ class PerceiveResponse(BaseModel):
     perceived: int = 0
     skipped: int = 0
     needs: List[Dict[str, Any]] = []
+    # Where the mood stands NOW: derived over the episode's perceived
+    # day so far, never stored mid-day — the close recomputes the same
+    # trajectory whole, so the two can never diverge.
+    mood: Optional[Dict[str, Any]] = None
 
 
 class ConsolidateRequest(BaseModel):

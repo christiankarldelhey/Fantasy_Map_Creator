@@ -221,10 +221,27 @@ def weigh_body(mood, body):
     return mood
 
 
+# The spring's stiffness: how much of the way home a quiet episode
+# carries the mood per unit of stability — see recovery_rate.
+RECOVERY_SCALE = 0.3
+# However volatile the mind, the spring never breaks: a floor.
+RECOVERY_FLOOR = 0.05
+
+
+@step('Temperament')
+def recovery_rate(moodiness):
+    """The stiff spring: moodiness is instability. The unstable mind is
+    easily displaced and settles slowly; the stable mind barely moves
+    and what little moved snaps back fast. One knob, inverse coupling —
+    what never returns home does not live here at all: trauma and love
+    persist in the Relations, by the resistance, not on the wheel."""
+    return max(RECOVERY_FLOOR, (1.0 - moodiness) * RECOVERY_SCALE)
+
+
 @step('Temperament')
 def regress(mood, temperament, alpha):
     """Inertia: each quiet episode the mood drifts a share α (the
-    Personality's moodiness) back toward the Temperament."""
+    Personality's recovery_rate) back toward the Temperament."""
     for dim in MOOD_DIMS:
         rest = (temperament or {}).get(dim, 0.0)
         mood[dim] = _clip(dim, mood.get(dim, 0.0) + alpha * (rest - mood.get(dim, 0.0)))

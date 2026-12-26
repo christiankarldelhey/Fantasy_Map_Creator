@@ -223,7 +223,7 @@ A Pull that landed, told to the narrator where it happened — 'the churned mud 
 _Avoid_: emotion annotation, mood tag line
 
 **Personality**:
-How a Mind's engine is tuned: how strongly lived experience swings the Mood versus how firmly it returns to the Temperament, how sensitive each kind of feeling is, how fast Relations accrete or let go. Authored through Traits and presets — the engine is one; every Character's Personality tunes it differently.
+How a Mind's engine is tuned. `moodiness` is emotional instability — one knob with inverse coupling: the unstable mind is easily displaced off centre and settles back slowly, the stable mind barely moves and snaps back fast, a stiff spring. `resistance` is cognitive stubbornness — how hardly contradictory evidence moves what a Subject already means (it never touches the wheel: trauma and love persist as Relations, not as a mood that never comes home). `choice_variability` is the whim in picking. Authored through Traits and presets — the engine is one; every Character's Personality tunes it differently.
 _Avoid_: personality type, trait list, stats
 
 **Feeling**:

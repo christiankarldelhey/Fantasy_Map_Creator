@@ -388,3 +388,38 @@ def test_live_brief_keys_on_the_lived_day_not_the_empty_morning(client, mind):
         )
     finally:
         _cleanup_episode(mind)
+
+
+def _outcome_ev(eid, intensity=4):
+    """A wound taken defying wolves: the body's maximum hit, feared."""
+    return {
+        'id': eid, 'type': 'outcome',
+        'when': {'hour': 15.0, 'phase': 'afternoon'},
+        'where': {'region': 'Eriador'},
+        'act': 'defy', 'intensity': intensity,
+        'tags': ['tag:felt:afraid', 'tag:outcome:failure'],
+        'data': {'form': 'attacks', 'npc': 'wolves', 'npc_name': 'Wolves'},
+    }
+
+
+def test_perceive_reports_the_running_mood(client, mind):
+    """Mood at the moment is derived, never stored: after a frightening
+    wound lands mid-day, the perceive response carries where the mood
+    NOW stands — off the morning's entering position, through the pulls
+    the day has accumulated so far."""
+    r = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': mind},
+        'episode_ref': 'd1',
+        'events': [],
+    })
+    assert r.status_code == 200, r.text
+    res = _post_perceive(client, mind, [_outcome_ev('d1:sit:wolves:defy')])
+    assert res.status_code == 200
+    body = res.json()
+    assert 'mood' in body, body
+    mood = body['mood']
+    assert mood is not None
+    assert mood['valence'] < 0.0
+    assert mood['arousal'] > 0.0
+    assert mood['dominant']
