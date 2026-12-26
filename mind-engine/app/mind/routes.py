@@ -517,7 +517,16 @@ def open_episode(payload: OpenEpisodeRequest, db: Session = Depends(get_session)
             )
             db.commit()
             db.refresh(episode)
-        return OpenEpisodeResponse(episode_id=episode.id)
+        em = episode.mood or {}
+        return OpenEpisodeResponse(
+            episode_id=episode.id,
+            mood={
+                'valence': em.get('valence'),
+                'arousal': em.get('arousal'),
+                'dominant': em.get('dominant'),
+                'feeling': em.get('feeling'),
+            } if em else None,
+        )
     except SQLAlchemyError as exc:
         db.rollback()
         log.warning('open_episode failed: %s', exc)

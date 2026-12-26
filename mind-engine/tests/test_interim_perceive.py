@@ -423,3 +423,23 @@ def test_perceive_reports_the_running_mood(client, mind):
     assert mood['valence'] < 0.0
     assert mood['arousal'] > 0.0
     assert mood['dominant']
+
+
+def test_open_episode_reports_the_entering_mood(client, mind):
+    """The episode open tells the host where the mood stands at dawn —
+    the entering position the day's first resolutions read, before any
+    perceive has landed. Yesterday's fear carries into today's first
+    encounter: the word must be there from the first moment."""
+    r = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': mind},
+        'episode_ref': 'd1',
+        'events': [],
+    })
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert 'mood' in body, body
+    mood = body['mood']
+    assert mood is not None
+    assert 'valence' in mood and 'arousal' in mood
+    assert mood['dominant']

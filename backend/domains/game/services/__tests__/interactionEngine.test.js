@@ -9,6 +9,7 @@ import {
   outcomeEvent, situationEvent,
   applyWound,
   forksNow,
+  tagVariantFilter,
 } from '../world/interactionEngine.js';
 
 // ---------------------------------------------------------------------------
@@ -259,4 +260,31 @@ test('situationEvent: the encounter voice is not borrowed as framing', () => {
   // The prose_hint and the entity name render inside the encounter's own
   // beat; the situation parroting them told the same line twice.
   assert.equal(e.reading, undefined);
+});
+
+test('tagVariantFilter: a matched variant replaces the generic outright', () => {
+  const generic = { id: 'a:sole', need_tags: [] };
+  const afraid = { id: 'a:sit:afraid', need_tags: ['mood:fear'] };
+  const tagSet = new Set(['mood:uneasy', 'mood:fear']);
+  const rows = tagVariantFilter([generic, afraid], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['a:sit:afraid']);
+});
+
+test('tagVariantFilter: the gate the moment fails never fires', () => {
+  const generic = { id: 'a:sole', need_tags: [] };
+  const afraid = { id: 'a:sit:afraid', need_tags: ['mood:fear'] };
+  const tagSet = new Set(['mood:calm', 'mood:peace']);
+  const rows = tagVariantFilter([generic, afraid], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['a:sole']);
+});
+
+test('tagVariantFilter: no tagset no filtering — absence is not a veto', () => {
+  const rows = [{ id: 'x', need_tags: ['mood:fear'] }];
+  assert.equal(tagVariantFilter(rows, null).length, 1);
+});
+
+test('tagVariantFilter: partially matched gates do not fire', () => {
+  const row = { id: 'v', need_tags: ['mood:fear', 'weather:rain'] };
+  const tagSet = new Set(['mood:fear']);
+  assert.equal(tagVariantFilter([row], tagSet).length, 0);
 });

@@ -63,6 +63,7 @@ import {
   projectCondition,
   applyConditionDeltas,
   sharedEffects,
+  tagVariantFilter,
 } from './interactionEngine.js';
 import {
   eligible as happeningEligible,
@@ -156,12 +157,15 @@ function sceneIndexForHour(scenes, hour, notBefore = 0) {
 
 // The world's part of a contact pool: sole stances apply outright, the
 // shared gift lands whatever the fork becomes. Runs once per pool — the
-// player keys it resolved before the fork itself pauses.
-async function applyWorldPart(day, pool_, projected) {
+// player keys it resolved before the fork itself pauses. The tagSet of
+// the moment gates variants first (ADR-0024): how the meeting goes when
+// the traveller is already afraid is a different row, not a choice.
+async function applyWorldPart(day, pool_, projected, tagSet = null) {
   const events = [];
   let rows = await fetchInteractions(pool_.parent);
   if (pool_.rowFilter) rows = rows.filter(pool_.rowFilter);
   if (pool_.kind === 'contact') {
+    rows = tagVariantFilter(rows, tagSet);
     const sole = rows.filter((r) => r.id.endsWith(':sole'));
     const optionRows = rows.filter((r) => !r.id.endsWith(':sole'));
     for (const r of sole) {
@@ -334,11 +338,20 @@ async function resolveDuePools(state, scene, { rng }) {
       continue;
     }
 
+    // The tag set of the moment — recomputed per pool because the
+    // body projection moves as outcomes land within the scene. Only
+    // encounters gate rows on it today.
+    const momentTags = pool_.kind === 'contact'
+      ? happeningTagSet({
+        day, projected: state.projected, moodWord: state.moodWord, regionStayTags: [],
+      })
+      : null;
+
     // The world's part lands first — even a player fork stands on what
     // the stance already gave. Once per pool.
     let rows;
     if (!state.worldPartKeys.includes(key)) {
-      const world = await applyWorldPart(day, pool_, state.projected);
+      const world = await applyWorldPart(day, pool_, state.projected, momentTags);
       rows = world.rows;
       for (const e of world.events) {
         if (e?.id) logEvent(state, e, sceneIndexForHour(state.segmentation.scenes, eventHour(e)));
@@ -347,7 +360,9 @@ async function resolveDuePools(state, scene, { rng }) {
     } else {
       rows = await fetchInteractions(pool_.parent);
       if (pool_.rowFilter) rows = rows.filter(pool_.rowFilter);
-      if (pool_.kind === 'contact') rows = rows.filter((r) => !r.id.endsWith(':sole'));
+      if (pool_.kind === 'contact') {
+        rows = tagVariantFilter(rows, momentTags).filter((r) => !r.id.endsWith(':sole'));
+      }
     }
 
     const fork = state.segmentation.forks.find(
@@ -667,6 +682,12 @@ export async function startDay({
     tripId: trip?.id ?? null,
   });
   state.mindOpenWire = mindOpenWire;
+  // The entering mood, reported by the open itself: the day's first
+  // resolutions — a morning wolf, the first place — read the moment
+  // before any perceive has landed. Yesterday's fear carries in.
+  if (mindOpenWire?.response?.mood?.dominant) {
+    state.moodWord = mindOpenWire.response.mood.dominant;
+  }
   bucketUpfrontEvents(state, upfrontEvents(day, { previousDay, recentDayClimates }));
 
   await playForward(state, { language, rng, onBeforeFinalScene });
