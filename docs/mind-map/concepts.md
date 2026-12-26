@@ -267,7 +267,7 @@ _An impression a Mind kept from something it lived._
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:region_entered", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
   ```
 
 ## Conviction
@@ -279,7 +279,7 @@ _A Memory at the deepest tier — where a Belief lives: one row, one truth._
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:region_entered", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
   ```
 
 ## Forgotten
@@ -301,7 +301,7 @@ _What the Mind lived and kept: its Memories, the Forgotten and the patterns repe
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:region_entered", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
   ```
 
 ## Belief
@@ -314,7 +314,7 @@ _Something the Mind holds true: a statement, how firmly it is held (from barely 
 - **columns**: `id`, `game_id`, `character_id`, `episode_ids`, `kind`, `tags`, `entity_id`, `region`, `desc`, `valence`, `importance`, `strength`, `evocations`, `last_evoked_episode`, `voiced`, `last_voiced_episode`, `consolidated`, `embedding`, `origin`, `created_episode`, `created_date`, `last_evoked_date`, `imprint`, `subjects`, `felt`, `feeling`, `depth`, `mutable`, `conviction`
 - **example (golden day)**:
   ```json
-  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:climate", "region:Sandariand"], "entity_id": null, "region": "Sandariand", "desc": "a cool air, sun and moving cloud and a passing shower", "valence": 0.0, "importance": 0.25, "strength": 0.25}
+  {"id": "mem-16", "game_id": "middle_earth", "character_id": "142", "episode_ids": ["ep-01"], "kind": "episodic", "tags": ["type:land", "tag:subtype:region", "tag:region_entered", "… 2 more"], "entity_id": null, "region": "Sandariand", "desc": "crossed into Sandariand", "valence": 0.0, "importance": 0.7000000000000001, "strength": 0.7000000000000001}
   ```
 
 ## Relation
@@ -326,7 +326,7 @@ _The emotional sediment a Subject leaves in the Mind: not an entity in the world
 - **columns**: `id`, `game_id`, `character_id`, `subject`, `display_name`, `affection`, `trust`, `fear`, `familiarity`, `feeling`, `origin`, `last_fed_episode`, `last_surfaced_episode`
 - **example (golden day)**:
   ```json
-  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "tag:entity_type:elves", "display_name": null, "affection": 1.0, "trust": 0.34299999999999997, "fear": 0.0, "familiarity": 0.392, "feeling": "fondness", "origin": "seed", "last_fed_episode": null}
+  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "region:Weather Hills", "display_name": null, "affection": 0.0, "trust": 0.0, "fear": 0.0, "familiarity": 0.392, "feeling": null, "origin": "seed", "last_fed_episode": null}
   ```
 
 ## Lens
@@ -338,7 +338,7 @@ _What the Mind tells the narrator about an Episode: what matters to it, one cent
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
-  {"day": [{"id": "musing:mu_92f9acfa814c4ea78bdde72111fcf8a0", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_d083fdbaa6c7434997af52e18d95bd2a", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
+  {"day": [{"id": "musing:mu_23d4b7a58ea9450e88a23ecf8d0d74ba", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_b1d86170fcfa434683ca0ffaac1f7916", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
   ```
 
 ## Focus
@@ -362,7 +362,7 @@ _An authored line of the Character's inner voice — how this person sounds insi
 - **columns**: `id`, `game_id`, `character_id`, `statement`, `tags`, `origin`, `formed_episode`, `last_spoke_episode`
 - **example (golden day)**:
   ```json
-  {"id": "mu_756e5d2129494f6984492b55e33e6da0", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
+  {"id": "mu_f6b4b5ac961348bfb9da68becc867b9f", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
   ```
 
 ## Inner language
