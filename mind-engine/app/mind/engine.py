@@ -96,7 +96,10 @@ def add_delta(vec, delta, scale=1.0):
 # standing vector, same projection), and the pull's target blends the
 # declared tone with it, weighted by how much the source matters.
 #
-# gain = salience × (PULL_BASE + |standing|) × moodiness × (1+affinity)
+# gain = (PULL_BASE + |standing|) × (mind + body)
+#   mind     — salience × moodiness × (1+affinity): the event's weight
+#              through the Personality's yield
+#   body     — severity × BODY_YIELD: the flesh, unmediated
 #   salience  — the event's own weight
 #   |standing| — how much the source means to this mind (unknown things
 #                still register at PULL_BASE)
@@ -104,6 +107,7 @@ def add_delta(vec, delta, scale=1.0):
 #                a moody mind chases pulls and drifts back fast)
 #   affinity  — cosine Temperament↔target: a melancholic yields more
 #                easily toward melancholy, resists being cheered up
+#   severity  — the hit the body took: it never negotiates
 PULL_BASE = 0.7
 
 
@@ -152,12 +156,22 @@ def pull_affinity(temperament, target):
     return dot / (tm * tt)
 
 
-def pull_gain(salience, standing_mag, moodiness, affinity):
-    """The pull's step 0..1 — the event's weight through the bond's
-    hold and the Personality's yield."""
+# The flesh has its own yield: how much of a severity the body feels
+# regardless of temperament — being wounded is not a taste.
+BODY_YIELD = 0.5
+
+
+def pull_gain(salience, standing_mag, moodiness, affinity, severity=0.0):
+    """The pull's step 0..1 — two channels summed: the mind's, the
+    event's weight through the bond's hold and the Personality's
+    yield, and the body's, severity unmediated — fear of the flesh is
+    not a taste of the temperament: a steadfast mind is wounded and
+    afraid exactly as a yielding one, and what differs after is how
+    fast each walks it off."""
+    mind_share = salience * moodiness * (1.0 + affinity)
+    body_share = severity * BODY_YIELD
     return min(1.0, max(0.0,
-        salience * (PULL_BASE + standing_mag) * moodiness
-        * (1.0 + affinity)))
+        (PULL_BASE + standing_mag) * (mind_share + body_share)))
 
 
 def apply_pull(mood, target, gain):

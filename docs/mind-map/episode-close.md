@@ -149,11 +149,11 @@ _The point in the Mood's own space where the Mood falls by inertia when nothing 
   - `tests/test_engine.py::test_mood_regresses_toward_the_temperament` — A kind afternoon fades: the quiet episodes carry the mood back
 - **example in**:
   ```json
-  [{"mood": {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.25}]
+  [{"mood": {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.25}]
   ```
 - **example out**:
   ```json
-  {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}
+  {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}
   ```
 
 ### Feeling — `derive_feeling()` `app/mind/engine.py`
@@ -178,7 +178,7 @@ _A literary word the engine derives for the narration by matching the live vecto
   - _…6 more in graph.json_
 - **example in**:
   ```json
-  [{"vector": {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
+  [{"vector": {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
   ```
 - **example out**:
   ```json

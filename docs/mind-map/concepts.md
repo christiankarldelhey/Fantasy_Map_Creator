@@ -12,7 +12,7 @@ _The lived interior of one Character: memories, beliefs, needs, mood._
 - **columns**: `id`, `game_id`, `character_id`, `preset_id`, `preset_slug`, `wiring`, `mood`, `counters`, `temperament`, `personality`, `body`, `created_at`
 - **example (golden day)**:
   ```json
-  {"id": "mind-14", "game_id": "middle_earth", "character_id": "142", "preset_id": 419, "preset_slug": "aranath", "wiring": {"beta": 0.4, "alpha": 0.4, "decay": 0.85, "gamma": 0.2, "degraded": false, "w_novelty": 0.25, "belief_cap": 12, "delta_felt": 0.2, "w_severity": 0.35, "w_attention": 0.15, "w_emotional": 0.15, "decay_sticky": 0.95}, "mood": {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}, "counters": {"rule:gloom": 1, "rule:exposure": 1}, "temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}, "personality": {"moodiness": 0.25, "resistance": 0.45}, "body": {"hunger": 0.0, "thirst": 0.0, "unrest…
+  {"id": "mind-14", "game_id": "middle_earth", "character_id": "142", "preset_id": 419, "preset_slug": "aranath", "wiring": {"beta": 0.4, "alpha": 0.4, "decay": 0.85, "gamma": 0.2, "degraded": false, "w_novelty": 0.25, "belief_cap": 12, "delta_felt": 0.2, "w_severity": 0.35, "w_attention": 0.15, "w_emotional": 0.15, "decay_sticky": 0.95}, "mood": {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}, "counters": {"rule:gloom": 1, "rule:exposure": 1}, "temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}, "personality": {"moodiness": 0.25, "resistance": 0.45}, "body": {"hunger": 0.0, "thirst": 0.0, "unrest":…
   ```
 
 ## Episode
@@ -235,7 +235,7 @@ _How the Mind feels as it enters an Episode, always told through what caused it 
 - **columns**: `id`, `game_id`, `character_id`, `preset_id`, `preset_slug`, `wiring`, `mood`, `counters`, `temperament`, `personality`, `body`, `created_at`
 - **example (golden day)**:
   ```json
-  {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}
+  {"cause": null, "arousal": 0.089, "feeling": null, "valence": 0.0034999999999999996, "dominant": "steady", "dominance": 0.0375}
   ```
 
 ## Temperament
@@ -326,7 +326,7 @@ _The emotional sediment a Subject leaves in the Mind: not an entity in the world
 - **columns**: `id`, `game_id`, `character_id`, `subject`, `display_name`, `affection`, `trust`, `fear`, `familiarity`, `feeling`, `origin`, `last_fed_episode`, `last_surfaced_episode`
 - **example (golden day)**:
   ```json
-  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "tag:family:wargs", "display_name": null, "affection": -0.784, "trust": 0.0, "fear": 0.0, "familiarity": 0.0, "feeling": "hatred", "origin": "seed", "last_fed_episode": null}
+  {"id": "rel-17", "game_id": "middle_earth", "character_id": "142", "subject": "tag:entity_type:elves", "display_name": null, "affection": 1.0, "trust": 0.34299999999999997, "fear": 0.0, "familiarity": 0.392, "feeling": "fondness", "origin": "seed", "last_fed_episode": null}
   ```
 
 ## Lens
@@ -338,7 +338,7 @@ _What the Mind tells the narrator about an Episode: what matters to it, one cent
 - **columns**: `id`, `game_id`, `character_id`, `episode_ref`, `status`, `episode_idx`, `episode_date`, `events`, `narrator_payload`, `config_snapshot`, `perceived_day`, `lens_block`, `brief`, `mood`, `needs_active`, `decisions`, `outcome`, `lens_eval`, `narrative`, `narrative_language`, `narrative_translation`, `created_at`, `narrated_at`, `closed_at`
 - **example (golden day)**:
   ```json
-  {"day": [{"id": "musing:mu_e64bbb2fc0db44f18108459270764e5e", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_10485ee9ba484deca4f183f14de1db09", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
+  {"day": [{"id": "musing:mu_92f9acfa814c4ea78bdde72111fcf8a0", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "As long as birds keep singing at dawn, not everything is lost.", "phase": "morning", "score": 0.35, "render": "(a thought of theirs) As long as birds keep singing at dawn, not everything is lost.", "connects_to": "event:6"}, {"id": "musing:mu_d083fdbaa6c7434997af52e18d95bd2a", "why": "called up by: Owls — They are going about their own business. Their busine", "kind": "musing", "part": "day", "text": "A bird landing on my hand trusts without knowing my name; that is a sacred kind of faith.", "phase": "morn…
   ```
 
 ## Focus
@@ -362,7 +362,7 @@ _An authored line of the Character's inner voice — how this person sounds insi
 - **columns**: `id`, `game_id`, `character_id`, `statement`, `tags`, `origin`, `formed_episode`, `last_spoke_episode`
 - **example (golden day)**:
   ```json
-  {"id": "mu_b94310f8071b412fa1225b73552cd9ba", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
+  {"id": "mu_756e5d2129494f6984492b55e33e6da0", "game_id": "middle_earth", "character_id": "142", "statement": "I have spent years walking the borders of fallen Arnor; this time I walk alone.", "tags": ["context:solitude"], "origin": "seed", "formed_episode": null, "last_spoke_episode": null}
   ```
 
 ## Inner language

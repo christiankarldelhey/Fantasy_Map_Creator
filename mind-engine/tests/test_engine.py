@@ -78,6 +78,29 @@ def test_pull_gain_weights_salience_bond_and_yield():
         {'valence': 0.6, 'arousal': 0.3}) < 0.0
 
 
+def test_pull_gain_body_channel_bypasses_temperament():
+    """The body does not negotiate: a grievous hit (severity 1.0) moves
+    even a steadfast, low-arousal mind most of the way toward fear —
+    moodiness and a resisting temperament only govern the mind's own
+    channel, never the flesh's. The wolf-attack numbers of the golden
+    baseline: salience 0.7, no bond, Celebrian's moodiness 0.15, the
+    affinity of a low-arousal temperament toward a high-arousal pull."""
+    mind_only = pull_gain(0.7, 0.0, 0.15, -0.5)
+    with_wound = pull_gain(0.7, 0.0, 0.15, -0.5, severity=1.0)
+    # Without the body channel the same event barely registered (0.036
+    # in the baseline); the wound must dominate that several times over.
+    assert mind_only == pytest.approx(0.7 * 0.7 * 0.15 * 0.5)
+    assert with_wound == pytest.approx(
+        0.7 * (0.7 * 0.15 * 0.5 + 1.0 * 0.5))
+    assert with_wound > 4 * mind_only
+    # A lesser scare — wolves sighted far off — pulls but does not pin.
+    far = pull_gain(0.7, 0.0, 0.15, -0.5, severity=0.3)
+    assert mind_only < far < with_wound
+    # Default severity keeps the old arithmetic exactly.
+    assert pull_gain(0.5, 0.6, 0.3, 0.2) == pull_gain(
+        0.5, 0.6, 0.3, 0.2, severity=0.0)
+
+
 def test_sediment_confirms_whole_contradicts_resisted():
     """Asymmetric resistance: evidence confirming the stance enters at
     full weight; the same delta against it pays the resistance."""

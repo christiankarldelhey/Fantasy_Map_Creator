@@ -205,7 +205,7 @@ _How the Mind feels as it enters an Episode, always told through what caused it 
   ```
 - **example out**:
   ```json
-  {"valence": 0.022, "arousal": 0.109, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "trust": 0.115, "fear": 0.0}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and s…
+  {"valence": 0.041, "arousal": 0.052, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "trust": 0.115, "fear": 0.0}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and s…
   ```
 
 ### Pull — `update_mind_mood()` `app/mind/lens.py`
@@ -216,11 +216,11 @@ _The only channel by which an Event moves the Mood: a `felt:*` Tag names a point
 - **writes**: Mood
 - **example in**:
   ```json
-  [{"game_id": "middle_earth"}, {"ep_mood": {"valence": 0.022, "arousal": 0.109, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "trust": 0.115, "fear": 0.0}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, part…
+  [{"game_id": "middle_earth"}, {"ep_mood": {"valence": 0.041, "arousal": 0.052, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "trust": 0.115, "fear": 0.0}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, part…
   ```
 - **example out**:
   ```json
-  {"valence": 0.022, "arousal": 0.109, "dominance": 0.0, "dominant": "steady", "feeling": null, "cause": null}
+  {"valence": 0.041, "arousal": 0.052, "dominance": 0.0, "dominant": "steady", "feeling": null, "cause": null}
   ```
 
 ### Belief — `active_convictions()` `app/mind/attitudes.py`
@@ -278,7 +278,7 @@ _What the Mind tells the narrator about an Episode: what matters to it, one cent
   ```
 - **example out**:
   ```json
-  {"focus": {"id": "event:12", "kind": "event", "part": "day", "phase": "morning", "text": "crossed into Sandariand", "score": 0.55, "why": "salience 0.55"}, "carried": [], "day": [{"id": "musing:mu_e64bbb2fc0db44f18108459270764e5e", "kind": "musing", "part": "day", "phase": "morning", "text": "As long as birds keep singing at dawn, not everything is lost.", "score": 0.35, "connects_to": "event:6", "why": "called up by: Owls — They are going about their own business. Their busine"}, {"id": "musing…
+  {"focus": {"id": "event:12", "kind": "event", "part": "day", "phase": "morning", "text": "crossed into Sandariand", "score": 0.55, "why": "salience 0.55"}, "carried": [], "day": [{"id": "musing:mu_92f9acfa814c4ea78bdde72111fcf8a0", "kind": "musing", "part": "day", "phase": "morning", "text": "As long as birds keep singing at dawn, not everything is lost.", "score": 0.35, "connects_to": "event:6", "why": "called up by: Owls — They are going about their own business. Their busine"}, {"id": "musing…
   ```
 
 ### Evocation — `voice_memories()` `app/mind/retrieval.py`
@@ -311,7 +311,7 @@ _What the Mind tells the narrator about an Episode: what matters to it, one cent
   - `tests/test_c24_mood.py::test_lens_names_the_entering_mood_when_it_stands_somewhere` — The wheel word reaches the Lens even without a cause — 'the day
 - **example in**:
   ```json
-  [{"character_name": "Aranath"}, {"brief": {"focus": {"id": "event:12", "kind": "event", "part": "day", "phase": "morning", "text": "crossed into Sandariand", "score": 0.55, "why": "salience 0.55", "render": "crossed into Sandariand"}, "carried": [], "day": [{"id": "musing:mu_e64bbb2fc0db44f18108459270764e5e", "kind": "musing", "part": "day", "phase": "morning", "text": "As long as birds keep singing at dawn, not everything is lost.", "score": 0.35, "connects_to": "event:6", "why": "called up by:…
+  [{"character_name": "Aranath"}, {"brief": {"focus": {"id": "event:12", "kind": "event", "part": "day", "phase": "morning", "text": "crossed into Sandariand", "score": 0.55, "why": "salience 0.55", "render": "crossed into Sandariand"}, "carried": [], "day": [{"id": "musing:mu_92f9acfa814c4ea78bdde72111fcf8a0", "kind": "musing", "part": "day", "phase": "morning", "text": "As long as birds keep singing at dawn, not everything is lost.", "score": 0.35, "connects_to": "event:6", "why": "called up by:…
   ```
 - **example out**:
   ```json
