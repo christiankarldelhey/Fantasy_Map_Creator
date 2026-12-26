@@ -54,6 +54,7 @@ import {
   ambientPools,
   contactPools,
   overnightPool,
+  placePools,
   fetchInteractions,
   isFeasible,
   successProbability,
@@ -63,6 +64,14 @@ import {
   applyConditionDeltas,
   sharedEffects,
 } from './interactionEngine.js';
+import {
+  eligible as happeningEligible,
+  selectHappening,
+  happeningTagSet,
+  stayTagsForRegion,
+  loadFiredHappenings,
+  loadRegionHistory,
+} from './placeHappenings.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
 
 const GAME_ID = process.env.GAME_ID || 'middle_earth';
@@ -77,11 +86,12 @@ function eventHour(event) {
 }
 
 function poolKey(pool_) {
+  if (pool_.kind === 'place') return `place:${pool_.location.id}`;
   return `${pool_.kind}:${pool_.situation_id}`;
 }
 
 function buildPools(day) {
-  return [...ambientPools(day), ...contactPools(day), overnightPool(day)]
+  return [...ambientPools(day), ...contactPools(day), ...placePools(day), overnightPool(day)]
     .filter(Boolean)
     .sort((a, b) => a.hour - b.hour);
 }
@@ -108,7 +118,10 @@ function upfrontEvents(day, { previousDay = null, recentDayClimates = [] } = {})
     // demands regardless of what the traveller answers. The situation
     // event ends the scene that builds to it; the outcome is another
     // event, after the break — the choosing itself is never narrated.
-    ...buildPools(day).map((p) => situationEvent(day, p)),
+    // Happenings are no fork: nothing in them demands an answer, so no
+    // arising event is minted at dawn — the place simply happens when
+    // its moment comes, and the outcome is the only event it owns.
+    ...buildPools(day).filter((p) => p.kind !== 'place').map((p) => situationEvent(day, p)),
   ];
   let n = 0;
   return events.map((e) => {
@@ -234,20 +247,22 @@ function newAmbienceEvents(state) {
 // The mind wire — every call guarded: the mind never blocks the game
 // ----------------------------------------------------------------------------
 
-// Returns whether the mind actually took the events. A failure must
-// never be silent about what landed: callers mark the log perceived
-// only on true, so what the mind missed is re-sent with the next
-// batch — the alternative (lived once: a day whose events 500ed away
-// marked 'perceived' anyway) narrates from an empty skeleton and the
-// chapter hallucinates the world whole.
+// Returns whether the mind actually took the events, plus the running
+// mood the response carries (ADR-0024): the wheel word as the episode
+// stands after these events landed — the read the happening gate uses.
+// A failure must never be silent about what landed: callers mark the
+// log perceived only on ok, so what the mind missed is re-sent with
+// the next batch — the alternative (lived once: a day whose events
+// 500ed away marked 'perceived' anyway) narrates from an empty
+// skeleton and the chapter hallucinates the world whole.
 async function perceiveSafe(characterId, events, projected) {
-  if (!characterId || !events.length) return true;
+  if (!characterId || !events.length) return { ok: true, mood: null };
   try {
-    await mindPerceive(characterId, { events, character: projected });
-    return true;
+    const res = await mindPerceive(characterId, { events, character: projected });
+    return { ok: true, mood: res?.mood ?? null };
   } catch (err) {
     console.warn('[mind] perceive failed (will retry):', err.message);
-    return false;
+    return { ok: false, mood: null };
   }
 }
 
@@ -256,7 +271,7 @@ async function perceiveSafe(characterId, events, projected) {
 // ----------------------------------------------------------------------------
 
 function initialState({
-  day, segmentation, episodeId, characterId, startState,
+  day, segmentation, episodeId, characterId, startState, tripId = null,
 }) {
   return {
     version: 1,
@@ -264,6 +279,12 @@ function initialState({
     day,
     segmentation,
     characterId,
+    tripId,
+    // The wheel word as the episode stands — refreshed on every
+    // perceive; the read the happening gate uses (ADR-0024).
+    moodWord: null,
+    firedHappenings: null,
+    stayTagCache: null,
     // Every event the day has produced so far, each in exactly one scene
     // bucket: { id, event, sceneIndex, perceived }.
     eventLog: [],
@@ -305,6 +326,13 @@ async function resolveDuePools(state, scene, { rng }) {
     const key = poolKey(pool_);
     if (state.resolvedPoolKeys.includes(key)) continue;
     if (scene.endHour != null && pool_.hour > scene.endHour) continue;
+
+    // The place's happening chooses its own situation at the last
+    // moment — the tag set of NOW, not of dawn — and never forks.
+    if (pool_.kind === 'place') {
+      await resolvePlacePool(state, pool_, scene, rng);
+      continue;
+    }
 
     // The world's part lands first — even a player fork stands on what
     // the stance already gave. Once per pool.
@@ -365,6 +393,74 @@ async function resolveDuePools(state, scene, { rng }) {
     state.resolvedPoolKeys.push(key);
   }
   return { paused: false };
+}
+
+// The happening's resolution (ADR-0024): the engine reads the moment —
+// the body as the road has left it, the running mood at exact + group
+// level, the stay in the place's region — picks the most specific
+// eligible happening, and resolves its sole interaction. No list of
+// possibilities ever leaves this function: the narrator is told what
+// happened, never what could have. A place fires at most once per
+// trip; the firing is marked on the location entry the session
+// persists, so the scan of prior days enforces the rule across the
+// whole journey.
+async function resolvePlacePool(state, pool_, scene, rng) {
+  const day = state.day;
+  const key = poolKey(pool_);
+  const silence = () => { state.resolvedPoolKeys.push(key); };
+
+  if (!state.firedHappenings) {
+    try {
+      state.firedHappenings = await loadFiredHappenings(state.tripId, day.day_number);
+    } catch (err) {
+      console.warn('[happenings] fired-scan failed (fail-open, this day still applies):', err.message);
+      state.firedHappenings = new Set();
+    }
+  }
+  if (state.firedHappenings.has(pool_.location.id) || pool_.location.fired_happening) {
+    silence();
+    return;
+  }
+
+  if (!state.stayTagCache) state.stayTagCache = {};
+  const rid = pool_.location.region_id ?? 'none';
+  if (!(rid in state.stayTagCache)) {
+    let tags = [];
+    try {
+      const history = await loadRegionHistory(state.tripId, day.day_number);
+      tags = stayTagsForRegion(history, { id: pool_.location.region_id, name: pool_.location.region });
+    } catch (err) {
+      console.warn('[happenings] region history failed (stay tags empty):', err.message);
+    }
+    state.stayTagCache[rid] = tags;
+  }
+
+  const tagSet = happeningTagSet({
+    day,
+    projected: state.projected,
+    moodWord: state.moodWord,
+    regionStayTags: state.stayTagCache[rid],
+  });
+  const candidates = (pool_.location.happening_situations || [])
+    .filter((s) => happeningEligible(s, tagSet));
+  const picked = selectHappening(candidates, { moodWord: state.moodWord, rng });
+  if (!picked) { silence(); return; }
+
+  let rows = await fetchInteractions(pool_.parent);
+  rows = rows.filter((r) => r.payload?.situation === picked.id && r.id.endsWith(':sole'));
+  if (!rows.length) {
+    // A gate without its authored outcome is thin content, not an
+    // error — the place stays silent rather than inventing.
+    silence();
+    return;
+  }
+
+  pool_.situation_id = picked.id;
+  const resolved = resolveInteraction(day, pool_, rows[0], state.projected, rng);
+  pool_.location.fired_happening = picked.id;
+  state.firedHappenings.add(pool_.location.id);
+  recordResolution(state, pool_, rows[0], resolved, 'engine', scene);
+  state.resolvedPoolKeys.push(key);
 }
 
 async function pickForMind(state, pool_, feasible, ctx, rng) {
@@ -437,13 +533,16 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
   const fresh = state.eventLog
     .filter((e) => e.sceneIndex <= scene.index && !e.perceived)
     .map((e) => e.event);
-  const perceivedOk = await perceiveSafe(
+  const perceived = await perceiveSafe(
     state.characterId, fresh, state.projected);
-  if (perceivedOk) {
+  if (perceived.ok) {
     for (const e of state.eventLog) {
       if (e.sceneIndex <= scene.index) e.perceived = true;
     }
   }
+  // The mood of the moment, as the episode stands after this scene's
+  // events — the gate the next happening fires against.
+  if (perceived.mood?.dominant) state.moodWord = perceived.mood.dominant;
 
   const opensWithId = scene.index > 0 && state.lastForkEncounterEventId
     && state.lastForkSceneIndex === scene.index - 1
@@ -565,6 +664,7 @@ export async function startDay({
 
   const state = initialState({
     day, segmentation, episodeId, characterId, startState,
+    tripId: trip?.id ?? null,
   });
   state.mindOpenWire = mindOpenWire;
   bucketUpfrontEvents(state, upfrontEvents(day, { previousDay, recentDayClimates }));

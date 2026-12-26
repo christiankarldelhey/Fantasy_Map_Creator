@@ -289,6 +289,32 @@ export function ambientPools(day) {
     }));
 }
 
+// The place's happening (ADR-0024): a pool with no pre-chosen situation —
+// the moment itself is the gate, read when the pool comes due. Only places
+// the traveller is IN participate (entered or visited, never merely
+// sighted — a shape on the horizon is the distance rail, not this one)
+// and only fichas that carry authored happenings. The situation_id is
+// null until resolution picks it; the pool key is the location's.
+export function placePools(day) {
+  return (day.locations || [])
+    .filter((l) => (l.entered || l.visited) && !l.hostile
+      && l.narration_id && (l.happening_situations || []).length)
+    .map((l) => ({
+      kind: 'place',
+      situation_id: null,
+      subject: `place:${slugify(typeof l.name === 'string' ? l.name : l.name?.en)}`,
+      parent: { placesNarrationId: l.narration_id },
+      location: l,
+      hour: l.hour_float ?? 12,
+      phase: (l.hour_float ?? 12) < 12 ? 'morning' : ((l.hour_float ?? 12) < 18 ? 'afternoon' : 'night'),
+      placeSlug: slugify(typeof l.name === 'string' ? l.name : l.name?.en),
+      apply: (day_, outcome) => {
+        day_.commands = [...(day_.commands || []), ...effectsToCommands(outcome.effects)
+          .map((c) => ({ ...c, hour_float: l.hour_float ?? null }))];
+      },
+    }));
+}
+
 // ---------------------------------------------------------------------------
 // Sequential choosing (Wave C): pools resolve in narrative order, each
 // outcome lands in the Mind BEFORE the next pool is scored
