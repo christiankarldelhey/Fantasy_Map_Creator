@@ -388,3 +388,98 @@ def test_live_brief_keys_on_the_lived_day_not_the_empty_morning(client, mind):
         )
     finally:
         _cleanup_episode(mind)
+
+
+def _outcome_ev(eid, intensity=4):
+    """A wound taken defying wolves: the body's maximum hit, feared."""
+    return {
+        'id': eid, 'type': 'outcome',
+        'when': {'hour': 15.0, 'phase': 'afternoon'},
+        'where': {'region': 'Eriador'},
+        'act': 'defy', 'intensity': intensity,
+        'tags': ['tag:felt:afraid', 'tag:outcome:failure'],
+        'data': {'form': 'attacks', 'npc': 'wolves', 'npc_name': 'Wolves'},
+    }
+
+
+def test_perceive_reports_the_running_mood(client, mind):
+    """Mood at the moment is derived, never stored: after a frightening
+    wound lands mid-day, the perceive response carries where the mood
+    NOW stands — off the morning's entering position, through the pulls
+    the day has accumulated so far."""
+    r = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': mind},
+        'episode_ref': 'd1',
+        'events': [],
+    })
+    assert r.status_code == 200, r.text
+    res = _post_perceive(client, mind, [_outcome_ev('d1:sit:wolves:defy')])
+    assert res.status_code == 200
+    body = res.json()
+    assert 'mood' in body, body
+    mood = body['mood']
+    assert mood is not None
+    assert mood['valence'] < 0.0
+    assert mood['arousal'] > 0.0
+    assert mood['dominant']
+
+
+def test_open_episode_reports_the_entering_mood(client, mind):
+    """The episode open tells the host where the mood stands at dawn —
+    the entering position the day's first resolutions read, before any
+    perceive has landed. Yesterday's fear carries into today's first
+    encounter: the word must be there from the first moment."""
+    r = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': mind},
+        'episode_ref': 'd1',
+        'events': [],
+    })
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert 'mood' in body, body
+    mood = body['mood']
+    assert mood is not None
+    assert 'valence' in mood and 'arousal' in mood
+    assert mood['dominant']
+
+
+def test_the_days_landing_survives_the_close(client, mind):
+    """ADR-0024 golden-journey bug: a terrified afternoon must still be
+    in the body the next morning — the spring walks a SHARE home
+    overnight, not all of it. Before the fix the day's landing was
+    never written: close only regressed whatever the dawn skeleton had
+    left, so cross-day mood continuity was the body's alone and every
+    traveller woke identical."""
+    op = client.post('/episodes', json={
+        'game_id': GAME,
+        'character': {'id': mind},
+        'episode_ref': 'd1',
+        'episode': {'index': 1, 'at': '1950-11-24'},
+        'condition': {'energy': 90, 'shadow': 10},
+        'events': [],
+    })
+    assert op.status_code == 200, op.text
+    ep = op.json()['episode_id']
+    res = _post_perceive(client, mind, [{
+        'id': 'd1:sit:wolf:face_them_down', 'type': 'outcome', 'act': 'defy',
+        'when': {'phase': 'afternoon', 'hour': 15},
+        'where': {'region': 'Eriador'},
+        'reading': 'They come in low from two sides, and it is a shuffling, snapping retreat.',
+        'tags': ['risk:bold', 'felt:afraid'], 'intensity': 3,
+        'data': {'entity': 'wolves', 'entity_name': 'Wolves', 'outcome': 'failure'},
+    }], character={'energy': 85, 'shadow': 15})
+    assert res.json()['perceived'] == 1
+    cl = client.post(f'/episodes/{ep}/close', json={
+        'game_id': GAME, 'outcome': {},
+    })
+    assert cl.status_code == 200, cl.text
+    s = SessionLocal()
+    row = s.query(Mind).filter_by(game_id=GAME, character_id=mind).one()
+    mood = row.mood or {}
+    s.close()
+    # The fear signature: negative valence AND lifted arousal — a share
+    # of the afternoon's displacement, not the dawn's flat zero.
+    assert mood.get('valence', 0.0) < -0.05, f'valence did not carry: {mood}'
+    assert mood.get('arousal', 0.0) > 0.1, f'arousal did not carry: {mood}'

@@ -743,6 +743,7 @@ const DEPICTION_TABLES = [...new Set(Object.values(REF_TABLES))];
 // payload.authoring instead of carrying a column each.
 const PROSE_COLUMNS = [
   'aspect', 'presence', 'lore', 'facts', 'variants', 'rotation', 'situations',
+  'brief',
 ];
 const PN_AUTHORING = ['notes', 'channel', 'traveller_use', 'secret', 'sections'];
 
@@ -1531,6 +1532,7 @@ async function ensureSchema() {
   await runMigrationFile('add_sighted_far_to_places_narration.sql');
   await runMigrationFile('movers_identity_into_entities.sql');
   await runMigrationFile('add_location_id_to_entities.sql');
+  await runMigrationFile('add_brief_to_places_narration.sql');
 
   // Legacy prose stores drop last (#104): everything above is additive and
   // convergent; this tears down what the narration records replaced. All

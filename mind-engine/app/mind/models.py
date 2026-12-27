@@ -166,10 +166,12 @@ class Mood(BaseModel):
 
 
 class OpenEpisodeResponse(BaseModel):
-    # The host needs only the handle: the narrate call re-derives the
+    # The host needs the handle — the narrate call re-derives the
     # mind's take from the episode row, and inspection reads
-    # GET /episodes/{id}.
+    # GET /episodes/{id} — and the entering mood: the day's first
+    # resolutions read the moment before any perceive has landed.
     episode_id: str
+    mood: Optional[Dict[str, Any]] = None
 
 
 class EpisodeStateResponse(BaseModel):
@@ -334,6 +336,10 @@ class PerceiveResponse(BaseModel):
     perceived: int = 0
     skipped: int = 0
     needs: List[Dict[str, Any]] = []
+    # Where the mood stands NOW: derived over the episode's perceived
+    # day so far, never stored mid-day — the close recomputes the same
+    # trajectory whole, so the two can never diverge.
+    mood: Optional[Dict[str, Any]] = None
 
 
 class ConsolidateRequest(BaseModel):

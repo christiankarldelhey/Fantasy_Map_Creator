@@ -648,6 +648,7 @@ def perceive_events(session, game_id, mind, events, character=None,
                 gain = pull_gain(
                     salience, stand_mag, moodiness,
                     pull_affinity(mind.temperament, target),
+                    severity=severity,
                 )
                 pulls.append({
                     'word': word,

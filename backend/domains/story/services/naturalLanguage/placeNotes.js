@@ -341,6 +341,23 @@ export function describeRegions(regions, enteredNames = null) {
 /** Bullet-ready notes on the settlements and landmarks along the day's
  * road. `daylight` (the day's {sunrise, sunset} anchors) seasons the
  * clock phrases — see timeOfDayPhrase. */
+// The ficha of five fields (ADR-0024) rendered as the narrator's
+// reference for a place the traveller is IN. It replaces the raw
+// presence prose: `es` is what the place invariantly is, `se_percibe`
+// what is perceived (never what is felt), `nunca` the hard limits —
+// the anti-hallucination contract — and `firma` the one line of the
+// place's own voice, licensed for use verbatim. The fifth field,
+// what may happen, arrives through the happening events themselves.
+function briefNote(brief) {
+  const b = brief?.en && typeof brief.en === 'object' ? brief.en : brief;
+  if (!b || typeof b !== 'object' || !b.es) return null;
+  const parts = [`What it is: ${b.es}`];
+  if (b.se_percibe) parts.push(`What a traveller perceives here: ${b.se_percibe}`);
+  if (b.nunca) parts.push(`What must never happen here: ${b.nunca}`);
+  if (b.firma) parts.push(`The place's own voice, if a line of it is wanted: ${b.firma}`);
+  return parts.join(' ');
+}
+
 export function collectLocationNotes(locations, daylight = null) {
   if (!Array.isArray(locations) || locations.length === 0) {
     return ['- No settlements or landmarks of note.'];
@@ -381,11 +398,17 @@ export function collectLocationNotes(locations, daylight = null) {
     // is the face seen from outside up close; presence is being there.
     const distant = isDistantSighting(l);
     const subject = distant ? sightedSubject(l) : `${l.name}${kind}`;
+    const inside = !distant && !repeat && (l.visited || l.entered);
+    const ficha = inside ? briefNote(l.brief) : null;
     const prose = distant
       ? sightedShape(l)
       : repeat ? null
-      : (l.visited || l.entered) ? (l.presence || l.aspect) : l.aspect;
-    notes.push(`- ${subject}: ${proximity}${prose ? descriptionSuffix(prose) : '.'}`);
+      : inside ? (ficha || l.presence || l.aspect) : l.aspect;
+    // A ficha is structured reference — its own sentences, not glued
+    // into the proximity clause.
+    notes.push(ficha
+      ? `- ${subject}: ${proximity}. ${ficha}`
+      : `- ${subject}: ${proximity}${prose ? descriptionSuffix(prose) : '.'}`);
   }
   return notes;
 }
@@ -409,10 +432,17 @@ export function describeOvernightLocation(location, interaction = null) {
 
   if (location) {
     const kind = location.type ? readableType(location.type) : 'place';
-    const description = location.presence || location.aspect;
-    const firstSentence = description && description.trim()
-      ? ` ${description.trim().split('.')[0]}.`
-      : '';
+    // A ficha-bearing place (ADR-0024) speaks its own discipline for the
+    // night: what it is, and — the anti-hallucination contract — what
+    // must never happen here.
+    const b = location.brief?.en && typeof location.brief.en === 'object' ? location.brief.en : location.brief;
+    const ficha = b && typeof b === 'object' && b.es ? b : null;
+    const description = ficha ? null : (location.presence || location.aspect);
+    const firstSentence = ficha
+      ? ` What it is: ${(ficha.es ?? '').trim().split('.')[0]}.${ficha.nunca ? ` What must never happen here: ${ficha.nunca}` : ''}`
+      : description && description.trim()
+        ? ` ${description.trim().split('.')[0]}.`
+        : '';
     text = `Before nightfall, the road reaches ${location.name} (${kind}), ${location.distance_km} km from the day's end.${firstSentence} ${shelterPhrase(location)}`;
   }
 
