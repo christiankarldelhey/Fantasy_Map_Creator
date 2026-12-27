@@ -262,29 +262,63 @@ test('situationEvent: the encounter voice is not borrowed as framing', () => {
   assert.equal(e.reading, undefined);
 });
 
-test('tagVariantFilter: a matched variant replaces the generic outright', () => {
-  const generic = { id: 'a:sole', need_tags: [] };
-  const afraid = { id: 'a:sit:afraid', need_tags: ['mood:fear'] };
-  const tagSet = new Set(['mood:uneasy', 'mood:fear']);
-  const rows = tagVariantFilter([generic, afraid], tagSet);
-  assert.deepEqual(rows.map((r) => r.id), ['a:sit:afraid']);
+test('tagVariantFilter: a matched variant takes its own base row place', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  const tagSet = new Set(['mood:afraid', 'mood:fear']);
+  const rows = tagVariantFilter([base, variant], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['sit:listen:fear']);
 });
 
-test('tagVariantFilter: the gate the moment fails never fires', () => {
-  const generic = { id: 'a:sole', need_tags: [] };
-  const afraid = { id: 'a:sit:afraid', need_tags: ['mood:fear'] };
+test('tagVariantFilter: the fork shape never collapses — other options survive', () => {
+  const listen = { id: 'sit:listen', need_tags: [] };
+  const listenFear = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  const walkOn = { id: 'sit:walk_on', need_tags: [] };
+  const tagSet = new Set(['mood:afraid', 'mood:fear']);
+  const rows = tagVariantFilter([listen, listenFear, walkOn], tagSet);
+  assert.deepEqual(rows.map((r) => r.id).sort(), ['sit:listen:fear', 'sit:walk_on']);
+});
+
+test('tagVariantFilter: the base stands when the gate fails, the variant never exists', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
   const tagSet = new Set(['mood:calm', 'mood:peace']);
-  const rows = tagVariantFilter([generic, afraid], tagSet);
-  assert.deepEqual(rows.map((r) => r.id), ['a:sole']);
+  const rows = tagVariantFilter([base, variant], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['sit:listen']);
 });
 
-test('tagVariantFilter: no tagset no filtering — absence is not a veto', () => {
-  const rows = [{ id: 'x', need_tags: ['mood:fear'] }];
-  assert.equal(tagVariantFilter(rows, null).length, 1);
+test('tagVariantFilter: without a tagset variants never leak', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  assert.deepEqual(tagVariantFilter([base, variant], null).map((r) => r.id), ['sit:listen']);
 });
 
 test('tagVariantFilter: partially matched gates do not fire', () => {
-  const row = { id: 'v', need_tags: ['mood:fear', 'weather:rain'] };
+  const variant = {
+    id: 'v', need_tags: ['mood:fear', 'weather:rain'],
+    payload: { variant_of: 'base' },
+  };
   const tagSet = new Set(['mood:fear']);
-  assert.equal(tagVariantFilter([row], tagSet).length, 0);
+  assert.equal(tagVariantFilter([variant], tagSet).length, 0);
+});
+
+test('tagVariantFilter: a gated row that is nobodys variant is a plain gate', () => {
+  const gatedRow = { id: 'g', need_tags: ['weather:rain'] };
+  const plain = { id: 'p', need_tags: [] };
+  const rain = new Set(['weather:rain']);
+  const clear = new Set(['weather:clear']);
+  assert.deepEqual(tagVariantFilter([gatedRow, plain], rain).map((r) => r.id), ['g', 'p']);
+  assert.deepEqual(tagVariantFilter([gatedRow, plain], clear).map((r) => r.id), ['p']);
 });

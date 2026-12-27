@@ -49,20 +49,31 @@ export function isFeasible(interaction, { skills = {}, coins = 0 }) {
   return cost === 0 || coins >= cost;
 }
 
-// Tag-gated variants (ADR-0024): a row whose need_tags the moment
-// carries is the authored variant of the meeting — how it goes WHEN
-// the traveller is afraid, when the rain has not stopped, when spring
-// is in the ground. The variant replaces the generic outright: when
-// any tagged row matches, untagged rows are the other meeting, the
-// one that is not this one. A tagged row whose gate the moment fails
-// never fires. Same authoring language as the ambient rail.
+// Tag-gated variants (ADR-0024): a variant row names the base row it
+// stands for (payload.variant_of) and the moment it belongs to
+// (need_tags). When the gate holds, the variant takes its base's exact
+// place — inside its own option, never beside the others: a fork's
+// shape is structural and no tag may collapse it. The base falls only
+// when its own variant fired; a variant whose moment never comes never
+// exists. Gated rows that are nobody's variant are plain gates: they
+// fire when their tags hold and not otherwise.
 export function tagVariantFilter(rows, tagSet) {
-  if (!tagSet) return rows;
-  const matched = rows.filter(
-    (r) => r.need_tags?.length && r.need_tags.every((t) => tagSet.has(t)),
+  const gated = (r) => (r.need_tags || []).length
+    && (r.need_tags || []).every((t) => tagSet?.has(t));
+  // Which base rows a matching variant displaces.
+  const replaced = new Set(
+    rows.filter((r) => r.payload?.variant_of && gated(r))
+      .map((r) => r.payload.variant_of),
   );
-  if (matched.length) return matched;
-  return rows.filter((r) => !r.need_tags?.length);
+  return rows.filter((r) => {
+    // Variants exist only in their moment — and never without tags
+    // at all, where no gate can ever hold.
+    if (r.payload?.variant_of) return Boolean(tagSet) && gated(r);
+    if (replaced.has(r.id)) return false;
+    // A gated row that is nobody's variant is a plain gate.
+    if ((r.need_tags || []).length) return Boolean(tagSet) && gated(r);
+    return true;
+  });
 }
 
 // The honest success read the Mind weighs (p_success): expected roll of
