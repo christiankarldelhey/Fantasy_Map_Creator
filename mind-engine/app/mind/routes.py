@@ -584,6 +584,25 @@ def close_episode(
             )
             update_streak_counters(db, mind, episode)
             summary.update(close_episode_memory(db, mind, episode))
+            # The day must land before the night walks it off: the
+            # running mood is written from the whole perceived day's
+            # trajectory — the terrified afternoon IS in the body at
+            # nightfall — and only then the quiet tick carries a share
+            # of it home. Before this landing existed the close regressed
+            # whatever the dawn skeleton had left: every traveller woke
+            # identical, the wheel amnesiac across episodes, and no
+            # ordeal could colour the morning after (ADR-0024's golden
+            # journeys caught it — the frightened and the serene read
+            # the same wheel).
+            if episode.perceived_day:
+                ep_mood = episode_mood(
+                    db, episode.game_id, episode.perceived_day,
+                    mind=mind,
+                )
+                update_mind_mood(
+                    db, episode.game_id, mind, ep_mood,
+                    when=episode.episode_date,
+                )
             # The quiet tick (ADR 0017): the mood drifts back toward its
             # Temperament by the Personality's moodiness, and every
             # Relation cools toward indifference — the sediment lives on
