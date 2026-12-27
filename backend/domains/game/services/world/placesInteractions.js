@@ -57,7 +57,10 @@ async function loadInteractions(interactionType) {
 
 async function fetchCulturalFamily(regionId) {
   const { rows } = await pool.query(
-    'SELECT id, name, cultural_family FROM regions WHERE id = $1',
+    `SELECT r.id, r.name, r.cultural_family, rd.brief
+     FROM regions r
+     LEFT JOIN places_narration rd ON rd.id = r.depiction_id
+     WHERE r.id = $1`,
     [regionId]
   );
   return rows[0] || null;
@@ -176,7 +179,7 @@ export async function resolveOvernight({ context, locationId, locationType, regi
     shadow_effect: chosen.shadow_effect,
     priority: chosen.priority,
     scope,
-    region: { id: region.id, name: region.name, cultural_family: family },
+    region: { id: region.id, name: region.name, cultural_family: family, brief: region.brief ?? null },
   };
 }
 

@@ -6,6 +6,7 @@
 // ============================================================================
 
 import { timeOfDayPhrase } from './dayPhases.js';
+import { composeBriefNote, localizedBrief } from './briefComposition.js';
 import { descriptionSuffix, readableType } from './text.js';
 
 // Beyond this distance the traveller only sees the place on the horizon.
@@ -348,14 +349,8 @@ export function describeRegions(regions, enteredNames = null) {
 // the anti-hallucination contract — and `firma` the one line of the
 // place's own voice, licensed for use verbatim. The fifth field,
 // what may happen, arrives through the happening events themselves.
-function briefNote(brief) {
-  const b = brief?.en && typeof brief.en === 'object' ? brief.en : brief;
-  if (!b || typeof b !== 'object' || !b.es) return null;
-  const parts = [`What it is: ${b.es}`];
-  if (b.se_percibe) parts.push(`What a traveller perceives here: ${b.se_percibe}`);
-  if (b.nunca) parts.push(`What must never happen here: ${b.nunca}`);
-  if (b.firma) parts.push(`The place's own voice, if a line of it is wanted: ${b.firma}`);
-  return parts.join(' ');
+function briefNote(brief, regionBrief = null) {
+  return composeBriefNote(brief, regionBrief);
 }
 
 export function collectLocationNotes(locations, daylight = null) {
@@ -399,15 +394,19 @@ export function collectLocationNotes(locations, daylight = null) {
     const distant = isDistantSighting(l);
     const subject = distant ? sightedSubject(l) : `${l.name}${kind}`;
     const inside = !distant && !repeat && (l.visited || l.entered);
-    const ficha = inside ? briefNote(l.brief) : null;
+    const ficha = inside ? briefNote(l.brief, l.region_brief) : null;
+    const ownBrief = localizedBrief(l.brief);
+    const hasOwnBrief = !!(ownBrief && typeof ownBrief === 'object' && ownBrief.es);
     const prose = distant
       ? sightedShape(l)
       : repeat ? null
-      : inside ? (ficha || l.presence || l.aspect) : l.aspect;
+      : inside ? (hasOwnBrief ? null : (l.presence || l.aspect)) : l.aspect;
     // A ficha is structured reference — its own sentences, not glued
-    // into the proximity clause.
+    // into the proximity clause. Where only the regional layer exists,
+    // the place's legacy prose still serves as the specific layer (the
+    // migration rule applies to places that have no brief of their own).
     notes.push(ficha
-      ? `- ${subject}: ${proximity}. ${ficha}`
+      ? `- ${subject}: ${proximity}. ${ficha}${!hasOwnBrief && prose ? descriptionSuffix(prose) : ''}`
       : `- ${subject}: ${proximity}${prose ? descriptionSuffix(prose) : '.'}`);
   }
   return notes;

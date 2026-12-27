@@ -108,6 +108,7 @@ import { describeElevation } from '../naturalLanguage/elevationNotes.js';
 import { describeMeal, mealLabel } from '../naturalLanguage/mealNotes.js';
 import { collectTerrainNotes } from '../naturalLanguage/terrainNotes.js';
 import { collectLocationNotes, isDeadPlace, isDistantSighting } from '../naturalLanguage/placeNotes.js';
+import { composeBriefNote } from '../naturalLanguage/briefComposition.js';
 import { describeWaterCrossings } from '../naturalLanguage/waterNotes.js';
 import {
   REST_OPEN_SKY,
@@ -528,7 +529,10 @@ export function regionEvents(day, previousDay) {
         // same event as crossing into the Shire.
         intensity:
           (r && typeof r === 'object' ? r.intensity : null) ?? undefined,
-        reading: `crossed into ${name}`,
+        reading: [
+          `crossed into ${name}`,
+          typeof r === 'object' ? composeBriefNote(null, r.brief) : null,
+        ].filter(Boolean).join(' '),
         tags: ['region_entered'],
         data: omitNil({
           subtype: 'region',
@@ -735,9 +739,18 @@ export function restEvent(day) {
   // person ('npc:mimosa'), so the widow of the deep smial is remembered
   // by name and her door stays familiar.
   const host = day.overnight_location?.host ?? null;
-  const nightReading = restReading({
+  const baseNightReading = restReading({
     overnight, lodging, conditions, rng: rngOf(day),
   });
+  // The night's scene needs the same layered discipline as the arrival:
+  // place first, region inherited underneath. In the wild there may be
+  // no place layer at all — the regional voice and limits still apply.
+  const briefReference = composeBriefNote(
+    day.overnight_location?.brief,
+    day.overnight_location?.region_brief
+      ?? day.overnight_interaction?.region?.brief,
+  );
+  const nightReading = [baseNightReading, briefReference].filter(Boolean).join(' ');
   // The night anchors to its PLACE like any land event — the inn that
   // sheltered you and the Dale you passed feed the same 'place:' subject.
   // The interaction record ('ovn:*') is only the night's voice, never
