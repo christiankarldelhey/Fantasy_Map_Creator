@@ -62,7 +62,12 @@ def freq_phrase(d, lang='es'):
 def md_paragraphs(txt):
     if not txt:
         return ''
-    return '\n\n'.join(p.strip() for p in str(txt).split('\n') if p.strip())
+    paras=[]
+    for p in str(txt).replace('\r\n','\n').split('\n\n'):
+        body=' '.join(line.strip() for line in p.split('\n') if line.strip())
+        if body:
+            paras.append(body)
+    return '\n\n'.join(paras)
 
 
 def clean_lore(txt):
@@ -336,7 +341,10 @@ class RegionRenderer:
                 vtxt = variant.get('text') or {}
                 body = vtxt.get(lang) or vtxt.get('en') or vtxt.get('es') or ''
                 if body:
-                    vid = variant.get('id') or 'variante'
+                    vlabel = variant.get('label') or {}
+                    vid = vlabel.get(lang) or vlabel.get('en') or vlabel.get('es') or variant.get('id') or ('variante' if lang == 'es' else 'variant')
+                    if isinstance(vid, list):
+                        vid = ', '.join(str(x) for x in vid)
                     label = 'Cuando cambian las condiciones' if lang == 'es' else 'When conditions change'
                     parts.append(f'**{label} `{vid}`.** {body}')
             for s in p.get('sections') or []:
@@ -432,8 +440,12 @@ class RegionRenderer:
             chunks.append(self.place_block(entry, lang))
         return '\n\n'.join(chunks)
 
-    def contact_samples(self, d, lang):
+    def contact_samples(self, d, lang, name=None):
         interactions = d.get('contact_interactions') or []
+        wanted = ((self.cfg.get('contact_interaction_ids') or {}).get(name) or [])
+        if wanted:
+            rank = {iid: i for i, iid in enumerate(wanted)}
+            interactions = sorted((it for it in interactions if it.get('id') in rank), key=lambda it: rank[it.get('id')])
         chosen = []
         seen_contacts = set()
         for it in interactions:
@@ -475,7 +487,7 @@ class RegionRenderer:
                         body += '\n\n*The longer lore record says:*\n\n' + clean_lore_en(lore)
                 chunks.append(f'##### {title}\n`{eid}`\n\n*{freq.capitalize()}.*\n\n{body}')
                 if name in (self.cfg.get('contact_sample_names') or []):
-                    samples = self.contact_samples(d, lang)
+                    samples = self.contact_samples(d, lang, name)
                     if samples:
                         label = 'Contactos cargados posibles:' if lang == 'es' else 'Possible loaded contacts:'
                         lines = '\n'.join(f'- `{iid}` — {txt}' for iid, txt in samples)

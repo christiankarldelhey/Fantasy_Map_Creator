@@ -38487,5 +38487,339 @@
       "adr": "0022",
       "batch": "carnivores_fallback"
     }
+  },
+  {
+    "id": "form:phenomena:sound_only",
+    "kind": "form",
+    "entity_type": "phenomena",
+    "form": "sound_only",
+    "intensity": 1,
+    "weight": 3,
+    "min_danger": 0,
+    "max_danger": 5,
+    "triggers_roll": false,
+    "aspect": {
+      "en": "A sound without a visible source: wind, leaves or water-shaped noise resolving almost into voice.",
+      "es": "Un sonido sin fuente visible: viento, hojas o agua imaginada resolviéndose casi en voz."
+    },
+    "tags": [],
+    "payload": {
+      "source": "encounter_forms",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "form:phenomena:presence_felt",
+    "kind": "form",
+    "entity_type": "phenomena",
+    "form": "presence_felt",
+    "intensity": 1,
+    "weight": 3,
+    "min_danger": 0,
+    "max_danger": 5,
+    "triggers_roll": false,
+    "aspect": {
+      "en": "A pressure on attention: being watched, guided or enclosed by something never confirmed.",
+      "es": "Una presión sobre la atención: sentirse mirado, guiado o contenido por algo nunca confirmado."
+    },
+    "tags": [],
+    "payload": {
+      "source": "encounter_forms",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "ent:half_heard_singing",
+    "kind": "entity",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e01",
+    "entity_type": "phenomena",
+    "aspect": {
+      "en": "Wind moving through hollies, grass and dry watercourses until it almost resolves into song. It never becomes words. At times it resembles distant Elvish voices; at times water running in a channel long dry. Some travellers find it consoling, others unbearably empty. Toward travellers: an audible pressure on attention, never a confirmed speaker.",
+      "es": "Viento moviéndose entre acebos, pasto y cauces secos hasta resolverse casi en canto. Nunca se vuelve palabras. A veces se parece a voces élficas distantes; a veces a agua corriendo por un canal seco hace siglos. Algunos viajeros lo encuentran consolador, otros insoportablemente vacío. Para el viajero: una presión audible sobre la atención, nunca un hablante confirmado."
+    },
+    "lore": {
+      "en": "In a land without birds the ear magnifies the wind. Holly leaves are hard enough to click, grass soft enough to hiss, and old channels give the air edges it would not otherwise have. Whether anything more than weather remains in the sound is a question the region never answers.",
+      "es": "En una tierra sin pájaros el oído agranda el viento. Las hojas de acebo son lo bastante duras para chocar, el pasto lo bastante blando para sisear, y los cauces viejos le dan al aire bordes que no tendría de otro modo. Si queda algo más que clima en ese sonido es una pregunta que la región nunca contesta."
+    },
+    "tags": [],
+    "payload": {
+      "source": "entities",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "ent:watchers_edge_of_sight",
+    "kind": "entity",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e02",
+    "entity_type": "phenomena",
+    "aspect": {
+      "en": "Figures or attentions glimpsed at the edge of sight among hollies, mounds and ruins: never confirmed, never speaking, never approaching. They feel less like hauntings than like the memory of guardianship. To one traveller they seem protective; to another, forbidding. Toward travellers: silent witnesses whose meaning depends on the heart that notices them.",
+      "es": "Figuras o atenciones vislumbradas por el rabillo del ojo entre acebos, túmulos y ruinas: nunca confirmadas, nunca hablan, nunca se acercan. Parecen menos apariciones que la memoria de una custodia. Para un viajero son protectoras; para otro, prohibitivas. Para el viajero: testigos silenciosos cuyo sentido depende del corazón que las nota."
+    },
+    "lore": {
+      "en": "The old realm was made with measure, care and pride. When such places are abandoned violently, later travellers often feel that the care did not entirely depart. Eregion never confirms whether these are memories, guardians, or the mind answering order with personhood.",
+      "es": "El reino viejo fue hecho con medida, cuidado y orgullo. Cuando esos lugares se abandonan violentamente, los viajeros posteriores suelen sentir que el cuidado no se fue del todo. Eregion nunca confirma si son recuerdos, guardianes o la mente respondiendo al orden con personaje."
+    },
+    "tags": [],
+    "payload": {
+      "source": "entities",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "ent:memory_underfoot",
+    "kind": "entity",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e03",
+    "entity_type": "phenomena",
+    "aspect": {
+      "en": "A perceptual shift at thresholds of the old realm: a hollow becomes a room, a street appears under grass, sounds change direction, and for an instant the present arrangement of the land is overlaid by the measure of what was built there. No vision is complete and nothing speaks. Toward travellers: the land reading itself through their senses.",
+      "es": "Un cambio perceptivo en los umbrales del reino viejo: una hondonada se vuelve habitación, una calle aparece bajo el pasto, los sonidos cambian de dirección y por un instante la disposición presente de la tierra queda superpuesta por la medida de lo que se construyó ahí. Ninguna visión se completa y nada habla. Para el viajero: la tierra leyéndose a sí misma a través de sus sentidos."
+    },
+    "lore": {
+      "en": "Eregion was shaped so exactly that its shape survives violence. Roads still order the feet; rooms still alter sound; courts still gather attention. The traveller does not summon these memories. He walks into them.",
+      "es": "Eregion fue formada con tanta exactitud que su forma sobrevivió a la violencia. Los caminos todavía ordenan los pies; las habitaciones todavía alteran el sonido; los patios todavía concentran la atención. El viajero no convoca esas memorias. Entra en ellas."
+    },
+    "tags": [],
+    "payload": {
+      "source": "entities",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_singing:sound",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e01",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "sound_only",
+    "tags": [
+      "felt:melancholy"
+    ],
+    "disposition": {
+      "en": "The wind rises through the hollies and almost chooses a melody. It never quite does.",
+      "es": "El viento sube por los acebos y casi elige una melodía. Nunca termina de hacerlo."
+    },
+    "presence": {
+      "en": "At first it is only wind in leaves. Then the intervals begin to sound deliberate: a long note, a fall, a pause, another long note, like voices singing far enough away that the words have been worn off. It may be Elvish song remembered by the air, or only the shape the ear gives to loneliness. The sound comforts some travellers and hollows others out.",
+      "es": "Al principio es sólo viento en las hojas. Después los intervalos empiezan a sonar deliberados: una nota larga, una caída, una pausa, otra nota larga, como voces cantando tan lejos que las palabras se gastaron en el camino. Puede ser canto élfico recordado por el aire, o sólo la forma que el oído le da a la soledad. A algunos viajeros los consuela; a otros los vacía."
+    },
+    "channel": {
+      "en": "No voice — leaves, grass and air shaped until they imitate one.",
+      "es": "Ninguna voz — hojas, pasto y aire deformados hasta imitar una."
+    },
+    "facts": {
+      "topic": "old_grief"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_singing:sound:sit",
+        "tags": [],
+        "situation": {
+          "en": "The song does not repeat. If he waits for it to come back, the waiting itself changes the march.",
+          "es": "El canto no se repite. Si espera a que vuelva, la espera misma cambia la marcha."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_singing:presence",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e01",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "presence_felt",
+    "tags": [
+      "felt:calm"
+    ],
+    "disposition": {
+      "en": "The singing is not heard so much as admitted: a thin pressure at the edge of attention.",
+      "es": "El canto no se oye exactamente: se admite, como una presión fina en el borde de la atención."
+    },
+    "presence": {
+      "en": "When the traveller stops trying to locate it, the sound settles almost peacefully into the land. It is not company, exactly. It is more like the memory of company: voices in another room, water in another season, people whose absence has not yet become hostile. If he is already afraid, it becomes mourning. If he is tired, it can carry him a mile farther than he meant to go.",
+      "es": "Cuando el viajero deja de intentar localizarlo, el sonido se asienta casi en paz dentro del paisaje. No es compañía, exactamente. Es más bien el recuerdo de una compañía: voces en otra habitación, agua en otra estación, gente cuya ausencia todavía no se volvió hostil. Si ya tiene miedo, se vuelve luto. Si está cansado, puede llevarlo una milla más lejos de lo que pensaba llegar."
+    },
+    "channel": null,
+    "facts": {
+      "topic": "the_fading"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_singing:presence:sit",
+        "tags": [],
+        "situation": {
+          "en": "It neither calls nor guides. Its influence is subtler: it changes what the silence means.",
+          "es": "Ni llama ni guía. Su influencia es más sutil: cambia lo que significa el silencio."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:glimpse",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e02",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "presence_felt",
+    "tags": [
+      "felt:watchful"
+    ],
+    "disposition": {
+      "en": "Something is there only while he is not looking directly at it.",
+      "es": "Algo está ahí sólo mientras no lo mira directamente."
+    },
+    "presence": {
+      "en": "At the edge of sight a figure stands beside a holly, or between two mounds, or at the corner of a broken wall. When he turns his head there is nothing. When he looks ahead again, the sense of someone standing politely aside returns. It does not follow like a pursuer. It keeps the distance of a guardian — or of something remembering what guardians used to do.",
+      "es": "Por el rabillo del ojo hay una figura junto a un acebo, o entre dos lomas, o en la esquina de un muro roto. Cuando gira la cabeza no hay nada. Cuando vuelve a mirar al frente, regresa la sensación de alguien parado cortésmente a un lado. No lo sigue como un perseguidor. Mantiene la distancia de un guardián — o de algo que recuerda lo que hacían los guardianes."
+    },
+    "channel": null,
+    "facts": {
+      "topic": "weighing_the_heart"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_watchers:glimpse:sit",
+        "tags": [],
+        "situation": {
+          "en": "It never speaks and never closes the distance. The test is not what it does, but what the traveller begins to feel watched for.",
+          "es": "Nunca habla y nunca acorta la distancia. La prueba no es lo que hace, sino aquello para lo que el viajero empieza a sentirse observado."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_watchers:leaves",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e02",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "sound_only",
+    "tags": [
+      "felt:uneasy"
+    ],
+    "disposition": {
+      "en": "The leaves sound as though somebody is passing just inside the trees and keeping pace.",
+      "es": "Las hojas suenan como si alguien pasara apenas dentro de los árboles y llevara el mismo paso."
+    },
+    "presence": {
+      "en": "A whisper moves parallel to the traveller through the hollies. It stops when he stops, resumes when he does, and never crosses the open ground where it could be seen. There are no footprints and no broken twigs. Yet the restraint of the thing — if it is a thing — feels deliberate: not hunting, not hiding, simply accompanying at the proper distance.",
+      "es": "Un susurro avanza paralelo al viajero por dentro de los acebos. Se detiene cuando él se detiene, vuelve cuando él vuelve, y nunca cruza el terreno abierto donde podría verse. No hay huellas ni ramas quebradas. Y sin embargo la contención de la cosa — si es una cosa — parece deliberada: no caza, no se esconde, simplemente acompaña a la distancia correcta."
+    },
+    "channel": {
+      "en": "A continuous dry whisper, too measured for loose leaves and too soft for steps.",
+      "es": "Un susurro seco y continuo, demasiado medido para hojas sueltas y demasiado blando para pasos."
+    },
+    "facts": {
+      "topic": "weighing_the_heart"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_watchers:leaves:sit",
+        "tags": [],
+        "situation": {
+          "en": "It may be escort or warning. The difference lies in whether the traveller feels permitted or tolerated.",
+          "es": "Puede ser escolta o advertencia. La diferencia está en si el viajero se siente permitido o apenas tolerado."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:threshold",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e03",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "presence_felt",
+    "tags": [
+      "felt:curious"
+    ],
+    "disposition": {
+      "en": "Crossing a line in the grass changes the air as though he had entered a room.",
+      "es": "Cruzar una línea en el pasto cambia el aire como si hubiera entrado en una habitación."
+    },
+    "presence": {
+      "en": "The sky remains overhead, but sound tightens. His steps arrive closer to him; the wind recedes; the space seems to acquire walls exactly where the mounds turn. For a moment he knows where the door would have been, which way a person carrying water would turn, where a window would catch morning light. Then the knowledge loosens. Nothing was seen. Nothing was spoken. Only the measure of the place passed briefly through him.",
+      "es": "El cielo sigue arriba, pero el sonido se cierra. Los pasos le vuelven más cerca; el viento se aleja; el espacio parece ganar paredes exactamente donde giran las lomas. Por un momento sabe dónde habría estado la puerta, hacia qué lado doblaría una persona con agua, dónde recibiría una ventana la luz de la mañana. Después el conocimiento se afloja. No se vio nada. No se dijo nada. Sólo la medida del lugar pasó un instante a través de él."
+    },
+    "channel": null,
+    "facts": {
+      "topic": "lost_halls"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_memory:threshold:sit",
+        "tags": [],
+        "situation": {
+          "en": "The memory does not instruct. It orients — and once felt, the empty ground is harder to treat as empty.",
+          "es": "La memoria no instruye. Orienta — y una vez sentida, la tierra vacía es más difícil de tratar como vacía."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
+  },
+  {
+    "id": "cnt:eregion_memory:echo",
+    "kind": "contact",
+    "entity_id": "7d3d6f7f-1f65-4d5d-9c42-8c3b8ea70e03",
+    "entity_type": "phenomena",
+    "region_id": 70,
+    "cultural_family": null,
+    "form": "sound_only",
+    "tags": [
+      "felt:uneasy"
+    ],
+    "disposition": {
+      "en": "His footsteps come back from walls that are not there.",
+      "es": "Sus pasos vuelven desde paredes que no están ahí."
+    },
+    "presence": {
+      "en": "On open ground the traveller hears his own steps strike twice: once under him, once a fraction later, as if returned by stone. There is no wall near enough to answer. If he stops, the echo stops honestly. If he walks again, it returns, sometimes from the wrong side. The old city is not appearing. It is merely making the sound behave as though a small piece of it still stood.",
+      "es": "En campo abierto el viajero oye sus propios pasos sonar dos veces: una debajo de él, otra una fracción después, como si los devolviera la piedra. No hay ningún muro lo bastante cerca para contestar. Si se detiene, el eco se detiene honestamente. Si vuelve a caminar, regresa, a veces del lado equivocado. La ciudad vieja no aparece. Sólo hace que el sonido se comporte como si una parte chica de ella todavía estuviera en pie."
+    },
+    "channel": {
+      "en": "A clean stone echo in a place where there is no stone to make it.",
+      "es": "Un eco limpio de piedra en un lugar donde no hay piedra que lo produzca."
+    },
+    "facts": {
+      "topic": "lost_halls"
+    },
+    "situations": [
+      {
+        "id": "cnt:eregion_memory:echo:sit",
+        "tags": [],
+        "situation": {
+          "en": "The echo is accurate enough to trust and impossible enough to disturb. Both things matter.",
+          "es": "El eco es lo bastante exacto para confiar en él y lo bastante imposible para inquietar. Las dos cosas importan."
+        }
+      }
+    ],
+    "payload": {
+      "source": "hand_authored",
+      "batch": "eregion_phenomena"
+    }
   }
 ]

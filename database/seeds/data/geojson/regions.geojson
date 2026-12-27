@@ -166875,8 +166875,8 @@
         "kingdom_id": 34,
         "climate_zone_id": 47,
         "area_km2": "63158.2631647304",
-        "chance_of_encounter": "46.00",
-        "population_ratio": 0.5,
+        "chance_of_encounter": "15.00",
+        "population_ratio": 0.0,
         "cultural_family": "wild"
       },
       "geometry": {
