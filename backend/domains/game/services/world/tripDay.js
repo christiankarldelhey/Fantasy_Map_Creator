@@ -355,6 +355,11 @@ async function sampleLegContext(legGeoJSON) {
           -- ficha is prose alone — they never execute.
           'narration_id', ficha.ficha_id,
           'happening_situations', ficha.situations,
+          -- The ficha of five fields (ADR-0024): when present it REPLACES
+          -- the raw presence prose in the narrator's reference material —
+          -- es/se_percibe/nunca/firma are the place's discipline, not
+          -- texture.
+          'brief', ficha.brief,
           'presence_es', ficha.presence_es,
           -- The conditioned faces ride along: the day's variant order
           -- (snow, rain, season…) picks which — if any — replaces the
@@ -411,6 +416,7 @@ async function sampleLegContext(legGeoJSON) {
         LEFT JOIN LATERAL (
           SELECT f.id AS ficha_id,
                  f.situations AS situations,
+                 f.brief AS brief,
                  f.presence->>'en' AS presence_en,
                  f.presence->>'es' AS presence_es,
                  f.variants AS variants,

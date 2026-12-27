@@ -55,11 +55,22 @@ export function isFeasible(interaction, { skills = {}, coins = 0 }) {
 // place — inside its own option, never beside the others: a fork's
 // shape is structural and no tag may collapse it. The base falls only
 // when its own variant fired; a variant whose moment never comes never
-// exists. Gated rows that are nobody's variant are plain gates: they
-// fire when their tags hold and not otherwise.
+// exists.
+//
+// The legacy namespaces never hard-gate: `risk:` and `need:` are SOFT
+// labels the Mind's chooser weighs (need: against open Needs, the rest
+// against attention) — they predate the gate semantics, and a wolf's
+// fork must never dissolve because nobody is bold-tagged. Every other
+// namespace — mood:, mind:, stay:, entry:, weather: — is the moment
+// vocabulary of ADR-0024 and gates hard. A non-variant row carrying
+// moment tags is a plain gate: it exists while its moment holds and
+// not otherwise.
+const SOFT_TAG = /^(risk|need):/;
+
 export function tagVariantFilter(rows, tagSet) {
-  const gated = (r) => (r.need_tags || []).length
-    && (r.need_tags || []).every((t) => tagSet?.has(t));
+  const gateTags = (r) => (r.need_tags || []).filter((t) => !SOFT_TAG.test(t));
+  const gated = (r) => gateTags(r).length
+    && gateTags(r).every((t) => tagSet?.has(t));
   // Which base rows a matching variant displaces.
   const replaced = new Set(
     rows.filter((r) => r.payload?.variant_of && gated(r))
@@ -70,8 +81,8 @@ export function tagVariantFilter(rows, tagSet) {
     // at all, where no gate can ever hold.
     if (r.payload?.variant_of) return Boolean(tagSet) && gated(r);
     if (replaced.has(r.id)) return false;
-    // A gated row that is nobody's variant is a plain gate.
-    if ((r.need_tags || []).length) return Boolean(tagSet) && gated(r);
+    // A moment-tagged row that is nobody's variant is a plain gate.
+    if (gateTags(r).length) return Boolean(tagSet) && gated(r);
     return true;
   });
 }

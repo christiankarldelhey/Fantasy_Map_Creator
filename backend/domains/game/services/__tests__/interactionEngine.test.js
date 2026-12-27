@@ -322,3 +322,16 @@ test('tagVariantFilter: a gated row that is nobodys variant is a plain gate', ()
   assert.deepEqual(tagVariantFilter([gatedRow, plain], rain).map((r) => r.id), ['g', 'p']);
   assert.deepEqual(tagVariantFilter([gatedRow, plain], clear).map((r) => r.id), ['p']);
 });
+
+test('tagVariantFilter: legacy soft tags never gate — the wolf fork always stands', () => {
+  // The wolf attack rows carry risk:bold / risk:cautious as disposition
+  // labels for the Mind's weighing. They predate the gate semantics:
+  // every traveller must face the fork whatever their tags.
+  const defy = { id: 'sit:face_them_down', need_tags: ['risk:bold'] };
+  const avoid = { id: 'sit:slip_out_of_sight', need_tags: ['risk:cautious'] };
+  const noTags = new Set(['mood:calm']);
+  const rows = tagVariantFilter([defy, avoid], noTags);
+  assert.deepEqual(rows.map((r) => r.id).sort(), ['sit:face_them_down', 'sit:slip_out_of_sight']);
+  // And without any tagset at all they stand too.
+  assert.equal(tagVariantFilter([defy, avoid], null).length, 2);
+});

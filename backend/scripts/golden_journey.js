@@ -20,6 +20,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import pool from '../db.js';
 import {
   startDay, chooseAtFork, cedeDay, bucketEpilogue, closeDay,
@@ -30,6 +31,9 @@ const OUT_ROOT = join(HERE, '..', '..', 'docs', 'golden-journeys');
 
 const RUN = process.argv.find((a) => a.startsWith('--run='))?.slice(6)
   ?? `run-${Date.now()}`;
+// A stable uuid per run — the happenings' fired-scan and region history
+// read trip_days by the trip's uuid column.
+const TRIP_UUID = crypto.randomUUID();
 const OUT_DIR = join(OUT_ROOT, RUN);
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -52,7 +56,7 @@ async function loadContact(id) {
 
 async function loadPlaceRow(id) {
   const { rows: [row] } = await pool.query(
-    'SELECT id, kind, name, type, presence, intensity, tags FROM places_narration WHERE id = $1', [id]);
+    'SELECT id, kind, name, type, presence, intensity, tags, situations, brief FROM places_narration WHERE id = $1', [id]);
   return row;
 }
 
@@ -106,6 +110,7 @@ function baseDay(n, date, extras = {}) {
     overnight_location: { name: 'a camp in the open', indoor: false },
     ambient: [],
     commands: [],
+    variant_order: [],
     ...extras,
   };
 }
@@ -156,7 +161,7 @@ async function runDay({ day, character, startState, label }) {
 
   const state = await startDay({
     day,
-    trip: { id: `golden-${RUN}`, name: 'golden journey' },
+    trip: { id: TRIP_UUID, name: 'golden journey' },
     character,
     language: 'english',
     startState,
@@ -275,6 +280,12 @@ async function main() {
       record_tags: hollow.tags ?? [],
       region: 'Eregion',
       presence: hollow.presence?.en ?? null,
+      // The ficha's id and its authored happenings: the pool the moment
+      // fires against (ADR-0024). Loaded live from the seeds, so the
+      // golden day runs whatever Eregion currently says.
+      narration_id: 'E-04',
+      happening_situations: (hollow.situations ?? []).filter((s) => s.happening),
+      brief: hollow.brief ?? null,
     }],
     ambient_situations: ambient ? [{
       record_id: ambient.record_id,

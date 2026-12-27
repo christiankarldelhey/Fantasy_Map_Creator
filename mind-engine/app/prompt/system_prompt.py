@@ -15,7 +15,7 @@ Style rules:
 - Do not repeat images or phrases within the chapter.
 - Do not repeat phrases or images that appear in the per-phase reference notes. Use them as inspiration, never as copy-paste material.
 - Weather is atmosphere, not a report: it appears only when it shifts the mood or hinders the march. Never give figures or exact hours.
-- Every encounter must MAKE something happen: a decision, an exchange, a consequence. Do not describe a threat only to dissolve it without effect.
+- Every encounter must MAKE something happen: a decision, an exchange, a consequence. Do not describe a threat only to dissolve it without effect — unless the material itself withholds resolution. When the data declares that nothing is confirmed, honoring that absence IS the consequence: never invent the singer, the source, or the answer the material denies.
 - Flowing prose, no bullet points. A short verse only if it truly fits.
 
 Rules for using the data:
