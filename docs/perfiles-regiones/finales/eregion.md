@@ -36,6 +36,16 @@ Hollin es el resto vacío de Eregion: pastizales ondulados, lomadas de piedra ro
 
 La ficha factual fue reencuadrada en esta pasada. El material heredado describía el reino noldorin de la Segunda Edad como presente político y demográfico; ahora ese material queda como memoria, arqueología y causa del trazado visible. Eregion no está muerta como ecosistema —hay ciervos, liebres, zorros, insectos y agua viva en algunas hondonadas—, pero está vacía como sociedad.
 
+#### Voz y límites declarados de la región
+
+**Lo que es.** Hollin es una llanura alta y fría de pasto, brezal, piedra rota y acebos oscuros al oeste de Moria. No queda sociedad noldorin viva: Ost-in-Edhil es ruina y memoria, pero el trazado del reino sigue ordenando caminos, calles, lomas y cauces. No hay pájaros; el cielo conserva esa ausencia incluso cuando ciervos, liebres, zorros e insectos siguen presentes.
+
+**Voz.** Escribir belleza precisa con una categoría entera de vida faltando: pastoral real, vacío social, presión auditiva. El silencio es el de una habitación cerrada: cada movimiento mínimo —viento, hoja, pasto, respiración— se agranda. Mantener la ambigüedad entre clima, memoria y deseo del oído; la sensación de ser observado y de que algo está por suceder permanece sin revelación.
+
+**Nunca.** Ningún elfo, muerto o comunidad oculta vive aquí como sociedad presente. Las presencias silenciosas —espíritus, memoria o engaño del oído— nunca se confirman ni se vuelven habitantes o interlocutores. Ninguna voz se convierte en palabras ni comunica nada verificable; ningún cantante puede ser encontrado. Nada actúa con intención comprobable: no toca, no guía, no ataca, no deja prueba material. La amistad con Khazad-dûm, los herreros y Celebrimbor pertenecen a la memoria y a la Segunda Edad, nunca al presente. El misterio no se repite como mecanismo ni se resuelve.
+
+**Firma.** *Todo parece a punto de suceder, y no sucede nada.*
+
 #### Descripciones rotativas
 
 **`dep:reg:70 · rotación 1`**
@@ -312,11 +322,24 @@ Lo que queda no es un hechizo ni una presencia. Se parece más al olor de una ca
 
 Por eso este lugar importa para el resto de Eregion: su influencia es gentil. Si algo vigila acá, vigila más como custodio que como juez; si algo recuerda, recuerda descanso. El viajero puede aceptar el regalo sin llegar nunca a saber si algo se lo dio.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Una hondonada redonda de unos cuarenta pasos, hundida poco más que la altura de un hombre. Hierba corta en el fondo; una grieta en la roca al norte con un hilo de agua fría. El reborde está cortado a mano — no es una loma — y cada tantos pasos tiene un hueco redondo donde hubo una raíz gruesa. El viento pasa por encima y no entra. Los Elfos la usaron desde antes de la ciudad: no era ceremonia, era adonde iban a no hacer nada.
+
+**Lo que se percibe.** El viento se va de golpe al bajar — no es silencio, es el viento sonando lejos. El agua no sabe a nada y está fría de la manera en que da gusto. El sueño viene de un tirón. Se despierta tarde, sin frío. Algunos se despiertan con la certeza de que alguien estuvo despierto en su lugar — no junto a ellos, nunca hay huellas — en alguna parte entre el reborde y el cielo.
+
+**Nunca.** Nadie es encontrado acá. No hay huellas, ni cenizas, ni nada movido de lugar. El agua no habla. Lo que guarda la noche no se muestra, no toca, no deja señal — y nunca se confirma que exista. Nada ataca en la hondonada.
+
+**Firma.** *Lo que queda no es un hechizo ni una presencia: es el olor de una casa vieja, devuelto despacio.*
+
 *Las posibilidades narrativas cargadas incluyen:*
 
 - `e04_second_night_offer:seguir viaje` — Se levanta y sale, y le cuesta más de lo que esperaba.
 - `e04_second_night_offer:quedarse el día` — Descansa de verdad. No vuelve a dormir así en toda la región.
 - `e04_second_night_offer:quedarse y mirar el reborde` — Encuentra el corte del reborde y los huecos redondos de las viejas raíces. La hondonada deja de ser sólo clima y casualidad.
+- `e04_velada_default:sole` — La noche pasó en orden. No movió nada el viento, no hubo rastro de nada, y sin embargo al despertar el viajero se quedó un rato largo sentado, mirando la pared de enfrente.
+- `e04_velada_miedo:sole` — Se despertó de golpe en la oscuridad, seguro de que alguien estaba despierto en su lugar. Escuchó mucho rato. No había nada que escuchar — y fue eso, exactamente eso, lo que le dejó volver a dormir.
+- `e04_velada_alborada:sole` — Soñó con una casa que no conocía, con gente que hablaba bajo en otra habitación, y en el sueño no le resultó raro.
 
 **Lo secreto.**
 
@@ -556,7 +579,7 @@ Viento moviéndose entre acebos, pasto y cauces secos hasta resolverse casi en c
 
 *Contactos cargados posibles:*
 
-- `cnt:eregion_singing:sound:sit:listen` — Deja de caminar y permite que el viento termine de convertirse en lo que está intentando ser. Nunca se vuelve palabras, pero cuando se corta él sabe si lo dejó más calmado o más vacío. De cualquiera de las dos maneras, entiende mejor el silencio que viene después.
+- `cnt:eregion_singing:sound:sit:listen` — Deja de caminar y espera. El viento casi se ordena — nunca se vuelve palabras — y cuando se corta, el silencio que viene después ya no es el mismo silencio.
 - `cnt:eregion_singing:presence:sit:accept` — Deja que el sonido camine a su lado sin preguntar qué es. Por un rato la marcha se hace más fácil, como si el país vacío le hubiera concedido compañía sin prometer nunca ninguna.
 
 ##### Las presencias del rabillo del ojo
@@ -872,6 +895,16 @@ Hollin is the empty remnant of Eregion: rolling grassland, broken ridges and dar
 
 The factual record was reframed in this pass. The inherited material described the Second-Age Noldorin realm as a political and demographic present; that material now remains as memory, archaeology and the cause of the visible plan. Eregion is not dead as an ecosystem — there are deer, hares, foxes, insects and living water in some hollows — but it is empty as a society.
 
+#### Declared voice and limits of the region
+
+**What it is.** Hollin is a high, cold plain of grass, heather, broken stone and dark hollies west of Moria. No living Noldorin society remains: Ost-in-Edhil is ruin and memory, but the kingdom's measure still orders roads, streets, mounds and watercourses. There are no birds; the sky keeps that absence even while deer, hares, foxes and insects remain present.
+
+**Voice.** Write precise beauty with one whole order of life missing: a real pastoral surface, social emptiness, pressure on the ear. Silence is that of a closed room: every small movement — wind, leaf, grass, breath — is magnified. Keep the ambiguity among weather, memory and the ear's desire; the feeling of being watched, and of something about to happen, remains without revelation.
+
+**Never.** There is no present society here: no Elves, no dead, no hidden community. Silent presences — spirits, memory, or a trick of the ear — are never confirmed and never become inhabitants or interlocutors. No voice becomes words or communicates anything verifiable; no singer can be found. Nothing acts with provable intention: it does not touch, guide, attack, or leave material proof. The friendship with Khazad-dûm, the smiths and Celebrimbor belong to memory and the Second Age, never to the present. The mystery neither repeats as a mechanism nor resolves.
+
+**Signature.** *Everything seems about to happen, and nothing happens.*
+
 #### Rotating descriptions
 
 **`dep:reg:70 · rotation 1`**
@@ -1151,11 +1184,24 @@ What remains is not a spell, nor a presence. It is closer to the smell of an old
 
 That is why this place matters to the rest of Eregion: its influence is gentle. If anything watches here, it watches as a keeper rather than a judge; if anything remembers, it remembers rest. The traveller can accept the gift without ever learning whether anything gave it.
 
+*Declared place brief:*
+
+**What it is.** A round hollow some forty paces across, sunk a little more than a man's height below the plain. Short grass at the bottom; a crack in the rock on the north side with a trickle of cold water. The rim is cut by hand — it is no natural mound — and every few paces it bears a round hole where a thick root once was. The wind passes overhead and does not enter. The Elves used it since before the city: it was no ceremony place, it was where they went to do nothing.
+
+**What is perceived.** The wind drops away suddenly as one descends — it is not silence, it is the wind sounding far off. The water tastes of nothing and is cold in the way cold is good. Sleep comes in one piece. One wakes late, without cold. Some wake with the certainty that someone was awake in their stead — never beside them, there are never tracks — somewhere between the rim and the sky.
+
+**Never.** No one is ever found here. No tracks, no ashes, nothing moved from its place. The water does not speak. Whatever keeps the night never shows itself, never touches, leaves no sign — and its existence is never confirmed. Nothing attacks in the hollow.
+
+**Signature.** *What remains is not a spell nor a presence: it is the smell of an old house, given back slowly.*
+
 *The loaded narrative possibilities include:*
 
 - `e04_second_night_offer:seguir viaje` — He gets up and goes, and it costs him more than he expected.
 - `e04_second_night_offer:quedarse el día` — He truly rests. He does not sleep like that again anywhere in the region.
 - `e04_second_night_offer:quedarse y mirar el reborde` — He finds the cutting in the rim and the round sockets of old roots. The hollow stops being only weather and chance.
+- `e04_velada_default:sole` — The night passed in order. The wind moved nothing, there was no sign of anything, and yet on waking the traveller sat a long while, watching the opposite wall.
+- `e04_velada_miedo:sole` — He woke suddenly in the darkness, certain someone was awake in his place. He listened for a long time. There was nothing to hear — and it was that, exactly that, which let him sleep again.
+- `e04_velada_alborada:sole` — He dreamed of a house he did not know, of people talking low in another room, and in the dream it did not strike him as strange.
 
 **The hidden thing.**
 
@@ -1399,7 +1445,7 @@ In a land without birds the ear magnifies the wind. Holly leaves are hard enough
 
 *Possible loaded contacts:*
 
-- `cnt:eregion_singing:sound:sit:listen` — He stops walking and lets the wind finish whatever it is trying to become. It never becomes words, but when it breaks he knows whether it has left him calmer or emptier. Either way, he understands the silence after it better.
+- `cnt:eregion_singing:sound:sit:listen` — He stops walking and waits. The wind almost falls into order — it never becomes words — and when it breaks, the silence that comes after is not the same silence.
 - `cnt:eregion_singing:presence:sit:accept` — He lets the sound move beside him without asking what it is. For a while the walking becomes easier, as if the empty country had granted him company without ever promising any.
 
 ##### The watchers at the edge of sight

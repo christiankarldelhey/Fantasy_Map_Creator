@@ -27853,6 +27853,20 @@
     "en": "Hollin is the empty remnant of Eregion: rolling grassland, broken ridges and dark hollies west of Moria, crossed by roads whose buried stones remember a kingdom rather than a living people. In TA 3018 no Noldorin realm endures here. Ost-in-Edhil is ruin and memory; the land keeps the plan of those who made it beautiful, but not their society.",
     "es": "Hollin es el resto vacío de Eregion: pastizales ondulados, lomadas de piedra rota y acebos oscuros al oeste de Moria, cruzados por caminos cuyas piedras enterradas recuerdan un reino y no a un pueblo vivo. En la T.E. 3018 no queda aquí ningún reino noldorin. Ost-in-Edhil es ruina y memoria; la tierra conserva el trazado de quienes la hicieron hermosa, pero no su sociedad."
    },
+   "brief": {
+    "es": {
+     "es": "Hollin es una llanura alta y fría de pasto, brezal, piedra rota y acebos oscuros al oeste de Moria. No queda sociedad noldorin viva: Ost-in-Edhil es ruina y memoria, pero el trazado del reino sigue ordenando caminos, calles, lomas y cauces. No hay pájaros; el cielo conserva esa ausencia incluso cuando ciervos, liebres, zorros e insectos siguen presentes.",
+     "voz": "Escribir belleza precisa con una categoría entera de vida faltando: pastoral real, vacío social, presión auditiva. El silencio es el de una habitación cerrada: cada movimiento mínimo —viento, hoja, pasto, respiración— se agranda. Mantener la ambigüedad entre clima, memoria y deseo del oído; la sensación de ser observado y de que algo está por suceder permanece sin revelación.",
+     "nunca": "Ningún elfo, muerto o comunidad oculta vive aquí como sociedad presente. Las presencias silenciosas —espíritus, memoria o engaño del oído— nunca se confirman ni se vuelven habitantes o interlocutores. Ninguna voz se convierte en palabras ni comunica nada verificable; ningún cantante puede ser encontrado. Nada actúa con intención comprobable: no toca, no guía, no ataca, no deja prueba material. La amistad con Khazad-dûm, los herreros y Celebrimbor pertenecen a la memoria y a la Segunda Edad, nunca al presente. El misterio no se repite como mecanismo ni se resuelve.",
+     "firma": "Todo parece a punto de suceder, y no sucede nada."
+    },
+    "en": {
+     "es": "Hollin is a high, cold plain of grass, heather, broken stone and dark hollies west of Moria. No living Noldorin society remains: Ost-in-Edhil is ruin and memory, but the kingdom's measure still orders roads, streets, mounds and watercourses. There are no birds; the sky keeps that absence even while deer, hares, foxes and insects remain present.",
+     "voz": "Write precise beauty with one whole order of life missing: a real pastoral surface, social emptiness, pressure on the ear. Silence is that of a closed room: every small movement — wind, leaf, grass, breath — is magnified. Keep the ambiguity among weather, memory and the ear's desire; the feeling of being watched, and of something about to happen, remains without revelation.",
+     "nunca": "There is no present society here: no Elves, no dead, no hidden community. Silent presences — spirits, memory, or a trick of the ear — are never confirmed and never become inhabitants or interlocutors. No voice becomes words or communicates anything verifiable; no singer can be found. Nothing acts with provable intention: it does not touch, guide, attack, or leave material proof. The friendship with Khazad-dûm, the smiths and Celebrimbor belong to memory and the Second Age, never to the present. The mystery neither repeats as a mechanism nor resolves.",
+     "firma": "Everything seems about to happen, and nothing happens."
+    }
+   },
    "rotation": [
     "Hollin — the empty land of the holly-trees west of Moria, where the Noldor once made a beautiful realm in exile and only the hollies and the buried stones remember it.",
     "Low ridges of broken stone crowned with dark holly; the three peaks of Moria close the eastern sky, and the old Elven road still runs beneath the heather toward the shut doors.",
