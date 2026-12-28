@@ -60,6 +60,15 @@ async function loadPlaceRow(id) {
   return row;
 }
 
+async function loadRegionRow(name) {
+  const { rows: [row] } = await pool.query(
+    `SELECT r.id, r.name, rd.intensity, rd.brief
+     FROM regions r
+     LEFT JOIN places_narration rd ON rd.id = r.depiction_id
+     WHERE r.name = $1`, [name]);
+  return row;
+}
+
 async function loadAmbient() {
   const { rows: amb } = await pool.query(`
     SELECT pn.id AS record_id, pn.name, s AS sit
@@ -231,6 +240,8 @@ async function main() {
   const ambient = await loadAmbient();
   const hollow = await loadPlaceRow('E-04');
   if (!hollow) throw new Error('E-04 places_narration row missing — seeds loaded?');
+  const eregion = await loadRegionRow('Eregion');
+  if (!eregion) throw new Error('Eregion region row missing — seeds loaded?');
 
   const suffix = `${RUN}-${Math.random().toString(36).slice(2, 6)}`;
   const archetypes = {
@@ -268,7 +279,7 @@ async function main() {
   // half-heard singing mid-morning, arrival at the hollow by afternoon,
   // the night inside it.
   const goldenDay = (n) => baseDay(n, '1950-11-26', {
-    regions: [{ name: 'Eregion', intensity: 3 }],
+    regions: [{ name: 'Eregion', intensity: eregion.intensity ?? 3, brief: eregion.brief ?? null }],
     encounters: [contactEncounter(singing, { hour: 10, phase: 'morning', place: 'a hollow way' })],
     locations: [{
       id: 'E-04',
@@ -286,6 +297,7 @@ async function main() {
       narration_id: 'E-04',
       happening_situations: (hollow.situations ?? []).filter((s) => s.happening),
       brief: hollow.brief ?? null,
+      region_brief: eregion.brief ?? null,
     }],
     ambient_situations: ambient ? [{
       record_id: ambient.record_id,
@@ -295,8 +307,15 @@ async function main() {
       phase: 'afternoon',
       tagSet: new Set(),
     }] : [],
-    overnight_interaction: { id: OVERNIGHT_OPEN },
-    overnight_location: { name: 'the hollow', indoor: false },
+    overnight_interaction: {
+      id: OVERNIGHT_OPEN,
+      region: { id: eregion.id, name: eregion.name, brief: eregion.brief ?? null },
+    },
+    overnight_location: {
+      name: 'the hollow', indoor: false,
+      brief: hollow.brief ?? null,
+      region_brief: eregion.brief ?? null,
+    },
   });
 
   const index = { run: RUN, started: stamp, archetypes: {} };
