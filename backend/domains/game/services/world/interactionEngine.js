@@ -49,6 +49,44 @@ export function isFeasible(interaction, { skills = {}, coins = 0 }) {
   return cost === 0 || coins >= cost;
 }
 
+// Tag-gated variants (ADR-0024): a variant row names the base row it
+// stands for (payload.variant_of) and the moment it belongs to
+// (need_tags). When the gate holds, the variant takes its base's exact
+// place — inside its own option, never beside the others: a fork's
+// shape is structural and no tag may collapse it. The base falls only
+// when its own variant fired; a variant whose moment never comes never
+// exists.
+//
+// The legacy namespaces never hard-gate: `risk:` and `need:` are SOFT
+// labels the Mind's chooser weighs (need: against open Needs, the rest
+// against attention) — they predate the gate semantics, and a wolf's
+// fork must never dissolve because nobody is bold-tagged. Every other
+// namespace — mood:, mind:, stay:, entry:, weather: — is the moment
+// vocabulary of ADR-0024 and gates hard. A non-variant row carrying
+// moment tags is a plain gate: it exists while its moment holds and
+// not otherwise.
+const SOFT_TAG = /^(risk|need):/;
+
+export function tagVariantFilter(rows, tagSet) {
+  const gateTags = (r) => (r.need_tags || []).filter((t) => !SOFT_TAG.test(t));
+  const gated = (r) => gateTags(r).length
+    && gateTags(r).every((t) => tagSet?.has(t));
+  // Which base rows a matching variant displaces.
+  const replaced = new Set(
+    rows.filter((r) => r.payload?.variant_of && gated(r))
+      .map((r) => r.payload.variant_of),
+  );
+  return rows.filter((r) => {
+    // Variants exist only in their moment — and never without tags
+    // at all, where no gate can ever hold.
+    if (r.payload?.variant_of) return Boolean(tagSet) && gated(r);
+    if (replaced.has(r.id)) return false;
+    // A moment-tagged row that is nobody's variant is a plain gate.
+    if (gateTags(r).length) return Boolean(tagSet) && gated(r);
+    return true;
+  });
+}
+
 // The honest success read the Mind weighs (p_success): expected roll of
 // d10+skill+modifiers vs difficulty. No skill authored → 1.
 export function successProbability(interaction, { skills = {}, energy = 100, shadow = 0 }) {
@@ -285,6 +323,32 @@ export function ambientPools(day) {
         });
         day_.commands = [...(day_.commands || []), ...effectsToCommands(outcome.effects)
           .map((c) => ({ ...c, hour_float: PHASE_HOUR[s.phase] ?? null }))];
+      },
+    }));
+}
+
+// The place's happening (ADR-0024): a pool with no pre-chosen situation —
+// the moment itself is the gate, read when the pool comes due. Only places
+// the traveller is IN participate (entered or visited, never merely
+// sighted — a shape on the horizon is the distance rail, not this one)
+// and only fichas that carry authored happenings. The situation_id is
+// null until resolution picks it; the pool key is the location's.
+export function placePools(day) {
+  return (day.locations || [])
+    .filter((l) => (l.entered || l.visited) && !l.hostile
+      && l.narration_id && (l.happening_situations || []).length)
+    .map((l) => ({
+      kind: 'place',
+      situation_id: null,
+      subject: `place:${slugify(typeof l.name === 'string' ? l.name : l.name?.en)}`,
+      parent: { placesNarrationId: l.narration_id },
+      location: l,
+      hour: l.hour_float ?? 12,
+      phase: (l.hour_float ?? 12) < 12 ? 'morning' : ((l.hour_float ?? 12) < 18 ? 'afternoon' : 'night'),
+      placeSlug: slugify(typeof l.name === 'string' ? l.name : l.name?.en),
+      apply: (day_, outcome) => {
+        day_.commands = [...(day_.commands || []), ...effectsToCommands(outcome.effects)
+          .map((c) => ({ ...c, hour_float: l.hour_float ?? null }))];
       },
     }));
 }

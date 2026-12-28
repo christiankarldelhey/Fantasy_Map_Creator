@@ -24,7 +24,8 @@ from app.db import get_session
 from app.evals.narrative_checks import memory_echoes_in_text
 from app.mind.director import direct, director_enabled
 from app.mind.engine import (
-    acute_hit, derive_feeling, feeling_lexicon, project_body, regress,
+    acute_hit, derive_feeling, feeling_lexicon, project_body, recovery_rate,
+    regress,
 )
 from app.mind.focus import brief_lines, build_brief, need_origins
 from app.mind.lens import (
@@ -516,7 +517,16 @@ def open_episode(payload: OpenEpisodeRequest, db: Session = Depends(get_session)
             )
             db.commit()
             db.refresh(episode)
-        return OpenEpisodeResponse(episode_id=episode.id)
+        em = episode.mood or {}
+        return OpenEpisodeResponse(
+            episode_id=episode.id,
+            mood={
+                'valence': em.get('valence'),
+                'arousal': em.get('arousal'),
+                'dominant': em.get('dominant'),
+                'feeling': em.get('feeling'),
+            } if em else None,
+        )
     except SQLAlchemyError as exc:
         db.rollback()
         log.warning('open_episode failed: %s', exc)
@@ -574,6 +584,25 @@ def close_episode(
             )
             update_streak_counters(db, mind, episode)
             summary.update(close_episode_memory(db, mind, episode))
+            # The day must land before the night walks it off: the
+            # running mood is written from the whole perceived day's
+            # trajectory — the terrified afternoon IS in the body at
+            # nightfall — and only then the quiet tick carries a share
+            # of it home. Before this landing existed the close regressed
+            # whatever the dawn skeleton had left: every traveller woke
+            # identical, the wheel amnesiac across episodes, and no
+            # ordeal could colour the morning after (ADR-0024's golden
+            # journeys caught it — the frightened and the serene read
+            # the same wheel).
+            if episode.perceived_day:
+                ep_mood = episode_mood(
+                    db, episode.game_id, episode.perceived_day,
+                    mind=mind,
+                )
+                update_mind_mood(
+                    db, episode.game_id, mind, ep_mood,
+                    when=episode.episode_date,
+                )
             # The quiet tick (ADR 0017): the mood drifts back toward its
             # Temperament by the Personality's moodiness, and every
             # Relation cools toward indifference — the sediment lives on
@@ -581,7 +610,8 @@ def close_episode(
             mood = dict(mind.mood or {})
             regress(
                 mood, mind.temperament or {},
-                (mind.personality or {}).get('moodiness', 0.3),
+                recovery_rate(
+                    (mind.personality or {}).get('moodiness', 0.3)),
             )
             mood['dominant'] = mood_name(
                 mood, db, getattr(mind, 'game_id', None)) or 'neutral'
@@ -1396,10 +1426,35 @@ def perceive_interim(
                      if open_ep is not None else None),
             )
         db.commit()
+        # The running mood, derived never stored: with an open episode
+        # the trajectory steps the entering mood through every pull the
+        # day has accumulated so far; without one the settled mood is
+        # all there is. Reported on every perceive so the host reads
+        # the moment, not the morning.
+        if open_ep is not None and open_ep.perceived_day:
+            ep_mood = episode_mood(
+                db, payload.game_id, open_ep.perceived_day,
+                mind=mind, needs=needs or None,
+            )
+            mood_out = {
+                'valence': ep_mood.get('valence'),
+                'arousal': ep_mood.get('arousal'),
+                'dominant': ep_mood.get('dominant'),
+                'feeling': ep_mood.get('feeling'),
+            }
+        else:
+            settled = mind.mood or {}
+            mood_out = {
+                'valence': settled.get('valence', 0.0),
+                'arousal': settled.get('arousal', 0.0),
+                'dominant': settled.get('dominant'),
+                'feeling': settled.get('feeling'),
+            }
         return PerceiveResponse(
             perceived=perceived_n,
             skipped=skipped_n,
             needs=need_snapshot(needs),
+            mood=mood_out,
         )
     except SQLAlchemyError as exc:
         db.rollback()

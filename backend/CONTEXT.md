@@ -79,6 +79,18 @@ _Avoid_: site, encounter card, quest
 The whole quiet narrative layer — every record the world tells about a place, feature or scope, in one table (`places_narration`, ADR-0015). Two kinds only: `place` (anchored ficha with radii) and `ambient` (every other scope-bound voice — region/biome/water depictions, atmosphere, arrivals, lore). All records share one shape: prose lives in universal columns (`aspect` for the face seen from outside up close, `sighted_far` for the silhouette read from beyond reach before the place is known, `presence` for being there, plus `lore`/`secret`/`sections`/`facts`/`notes`/`channel`/`traveller_use`/`variants`/`rotation`); `payload` keeps provenance only. The moments a record can speak live in `situations` — authored descriptors (gating + prose) only; the options inside them are rows of the `interactions` table. Beings are never Narration: entities and movers are encounters, a separate family.
 _Avoid_: places table, interactions table, description column, mechanics column
 
+**Brief**:
+What the narrator is told about a record: the facts of what is there and the limits of what never happens, short enough to leave the telling to the narrator. It states the world, never what the traveller feels or does.
+_Avoid_: description, ficha, narrator prose
+
+**Signature**:
+The single sentence in the region's authorial voice that may travel with a Brief. An offering the narrator is free to use or leave.
+_Avoid_: quote, flavour text, tagline
+
+**Authored prose**:
+The long literary writing behind a record. It is source material for authors and is not what the narrator is told.
+_Avoid_: brief, presence
+
 **Tag set**:
 The closed vocabulary that gates conditional narrative (registry `tags.json` → `narration_tags`). The world emits it per day — `region_day:N`/`entry:first`/`entry_count:N`/`days_since_exit:N` (stay arithmetic from `trip_days.regions`), `season:*`, `weather:*`, `ground:*`, `phase:*`, plus state tags from the character (`mind:fatigue`, `mind:hunger`, `mind:thirst`, `mind:melancholy`). A situation is a candidate when all its `tags` are present and no `not_tags` are; the host resolves which situations the day holds, and the interaction engine + Mind choose among their `interactions` rows — the higher self will expose the same pool to the player later.
 _Avoid_: conditions DSL, triggers

@@ -1,0 +1,20 @@
+{
+  "run": "stage-one-final",
+  "started": "2026-12-27T16:35:46.751Z",
+  "archetypes": {
+    "frightened": {
+      "character_id": "golden-frightened-stage-one-final-z7ly",
+      "files": [
+        "frightened.json",
+        "frightened.md"
+      ]
+    },
+    "serene": {
+      "character_id": "golden-serene-stage-one-final-z7ly",
+      "files": [
+        "serene.json",
+        "serene.md"
+      ]
+    }
+  }
+}

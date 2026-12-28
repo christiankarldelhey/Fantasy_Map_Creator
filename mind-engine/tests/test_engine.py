@@ -9,7 +9,8 @@ import pytest
 
 from app.mind.engine import (
     acute_hit, apply_pull, decay, derive_feeling, mood_position,
-    project_body, pull_affinity, pull_gain, pull_target, regress,
+    project_body, pull_affinity, pull_gain, pull_target, recovery_rate,
+    regress,
     sediment, standing_magnitude,
 )
 
@@ -76,6 +77,29 @@ def test_pull_gain_weights_salience_bond_and_yield():
     assert pull_affinity(
         {'valence': -0.5, 'arousal': -0.2},
         {'valence': 0.6, 'arousal': 0.3}) < 0.0
+
+
+def test_pull_gain_body_channel_bypasses_temperament():
+    """The body does not negotiate: a grievous hit (severity 1.0) moves
+    even a steadfast, low-arousal mind most of the way toward fear —
+    moodiness and a resisting temperament only govern the mind's own
+    channel, never the flesh's. The wolf-attack numbers of the golden
+    baseline: salience 0.7, no bond, Celebrian's moodiness 0.15, the
+    affinity of a low-arousal temperament toward a high-arousal pull."""
+    mind_only = pull_gain(0.7, 0.0, 0.15, -0.5)
+    with_wound = pull_gain(0.7, 0.0, 0.15, -0.5, severity=1.0)
+    # Without the body channel the same event barely registered (0.036
+    # in the baseline); the wound must dominate that several times over.
+    assert mind_only == pytest.approx(0.7 * 0.7 * 0.15 * 0.5)
+    assert with_wound == pytest.approx(
+        0.7 * (0.7 * 0.15 * 0.5 + 1.0 * 0.5))
+    assert with_wound > 4 * mind_only
+    # A lesser scare — wolves sighted far off — pulls but does not pin.
+    far = pull_gain(0.7, 0.0, 0.15, -0.5, severity=0.3)
+    assert mind_only < far < with_wound
+    # Default severity keeps the old arithmetic exactly.
+    assert pull_gain(0.5, 0.6, 0.3, 0.2) == pull_gain(
+        0.5, 0.6, 0.3, 0.2, severity=0.0)
 
 
 def test_sediment_confirms_whole_contradicts_resisted():
@@ -146,3 +170,20 @@ def test_body_projects_from_condition_and_takes_acute_hits():
     assert body['pain'] == pytest.approx(0.4)
     acute_hit(body, {'pain': 0.9})
     assert body['pain'] == 1.0  # clipped, never past the body
+
+
+def test_recovery_rate_couples_inverse_to_moodiness():
+    """The stiff spring: moodiness is instability — the unstable mind is
+    easily displaced and settles slowly, the stable mind barely moves and
+    what little moved snaps back fast. One knob, inverse coupling; trauma
+    does not live here but in the Relations. A floor keeps even the most
+    volatile mind from never settling."""
+    stable = recovery_rate(0.15)    # Celebrian
+    volatile = recovery_rate(0.6)   # the hobbit
+    assert stable > volatile
+    assert stable == pytest.approx((1 - 0.15) * 0.3)
+    assert volatile == pytest.approx((1 - 0.6) * 0.3)
+    # The floor: extreme volatility still settles, however slowly.
+    assert recovery_rate(0.98) >= 0.05
+    # Neutral default unchanged from the old alpha.
+    assert recovery_rate(0.3) == pytest.approx(0.7 * 0.3)

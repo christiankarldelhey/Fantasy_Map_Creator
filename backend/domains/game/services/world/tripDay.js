@@ -350,6 +350,16 @@ async function sampleLegContext(legGeoJSON) {
           'size_radius_km', rad.size_km,
           'influence_radius_km', rad.infl_km,
           'presence', ficha.presence_en,
+          -- The ficha's own id and its authored happenings: the pool
+          -- the moment fires against (ADR-0024). NULL for places whose
+          -- ficha is prose alone — they never execute.
+          'narration_id', ficha.ficha_id,
+          'happening_situations', ficha.situations,
+          -- The ficha of five fields (ADR-0024): when present it REPLACES
+          -- the raw presence prose in the narrator's reference material —
+          -- es/se_percibe/nunca/firma are the place's discipline, not
+          -- texture.
+          'brief', ficha.brief,
           'presence_es', ficha.presence_es,
           -- The conditioned faces ride along: the day's variant order
           -- (snow, rain, season…) picks which — if any — replaces the
@@ -404,7 +414,10 @@ async function sampleLegContext(legGeoJSON) {
         -- inside the size radius the place executes — this text, not a
         -- choice, is what the traveller gets.
         LEFT JOIN LATERAL (
-          SELECT f.presence->>'en' AS presence_en,
+          SELECT f.id AS ficha_id,
+                 f.situations AS situations,
+                 f.brief AS brief,
+                 f.presence->>'en' AS presence_en,
                  f.presence->>'es' AS presence_es,
                  f.variants AS variants,
                  f.type->>'en' AS type_en,
@@ -1203,6 +1216,10 @@ function variantPresence(location, lang, keyOrder) {
       sighted_hour: sighted ? `${String(shh).padStart(2, '0')}:${String(smm).padStart(2, '0')}` : null,
       sighted_direction: sighted ? compassDirection(l.entry_bearing_deg) : null,
       visited,
+      // The ficha's id and its authored happenings — the pool the
+      // moment fires against when the traveller is in the place.
+      narration_id: l.narration_id ?? null,
+      happening_situations: l.happening_situations ?? [],
       // The day's conditioned face wins over the base prose: the
       // meadow's six-week bloom is a summer text, its buried grey a
       // winter one — the ficha says which day each belongs to. The
@@ -1305,6 +1322,9 @@ function variantPresence(location, lang, keyOrder) {
     overnight_interaction: overnightInteraction,
     ambient: [],
     ambient_situations: ambientSituations,
+    // The day's conditioning order (snow, rain, season…): the happening
+    // gate rebuilds the wide tag set from it at resolution time.
+    variant_order: variantOrder,
     commands: dayCommands,
     elevation_profile: elevationProfile || null,
     rng,

@@ -9,6 +9,7 @@ import {
   outcomeEvent, situationEvent,
   applyWound,
   forksNow,
+  tagVariantFilter,
 } from '../world/interactionEngine.js';
 
 // ---------------------------------------------------------------------------
@@ -259,4 +260,78 @@ test('situationEvent: the encounter voice is not borrowed as framing', () => {
   // The prose_hint and the entity name render inside the encounter's own
   // beat; the situation parroting them told the same line twice.
   assert.equal(e.reading, undefined);
+});
+
+test('tagVariantFilter: a matched variant takes its own base row place', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  const tagSet = new Set(['mood:afraid', 'mood:fear']);
+  const rows = tagVariantFilter([base, variant], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['sit:listen:fear']);
+});
+
+test('tagVariantFilter: the fork shape never collapses — other options survive', () => {
+  const listen = { id: 'sit:listen', need_tags: [] };
+  const listenFear = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  const walkOn = { id: 'sit:walk_on', need_tags: [] };
+  const tagSet = new Set(['mood:afraid', 'mood:fear']);
+  const rows = tagVariantFilter([listen, listenFear, walkOn], tagSet);
+  assert.deepEqual(rows.map((r) => r.id).sort(), ['sit:listen:fear', 'sit:walk_on']);
+});
+
+test('tagVariantFilter: the base stands when the gate fails, the variant never exists', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  const tagSet = new Set(['mood:calm', 'mood:peace']);
+  const rows = tagVariantFilter([base, variant], tagSet);
+  assert.deepEqual(rows.map((r) => r.id), ['sit:listen']);
+});
+
+test('tagVariantFilter: without a tagset variants never leak', () => {
+  const base = { id: 'sit:listen', need_tags: [] };
+  const variant = {
+    id: 'sit:listen:fear', need_tags: ['mood:fear'],
+    payload: { variant_of: 'sit:listen' },
+  };
+  assert.deepEqual(tagVariantFilter([base, variant], null).map((r) => r.id), ['sit:listen']);
+});
+
+test('tagVariantFilter: partially matched gates do not fire', () => {
+  const variant = {
+    id: 'v', need_tags: ['mood:fear', 'weather:rain'],
+    payload: { variant_of: 'base' },
+  };
+  const tagSet = new Set(['mood:fear']);
+  assert.equal(tagVariantFilter([variant], tagSet).length, 0);
+});
+
+test('tagVariantFilter: a gated row that is nobodys variant is a plain gate', () => {
+  const gatedRow = { id: 'g', need_tags: ['weather:rain'] };
+  const plain = { id: 'p', need_tags: [] };
+  const rain = new Set(['weather:rain']);
+  const clear = new Set(['weather:clear']);
+  assert.deepEqual(tagVariantFilter([gatedRow, plain], rain).map((r) => r.id), ['g', 'p']);
+  assert.deepEqual(tagVariantFilter([gatedRow, plain], clear).map((r) => r.id), ['p']);
+});
+
+test('tagVariantFilter: legacy soft tags never gate — the wolf fork always stands', () => {
+  // The wolf attack rows carry risk:bold / risk:cautious as disposition
+  // labels for the Mind's weighing. They predate the gate semantics:
+  // every traveller must face the fork whatever their tags.
+  const defy = { id: 'sit:face_them_down', need_tags: ['risk:bold'] };
+  const avoid = { id: 'sit:slip_out_of_sight', need_tags: ['risk:cautious'] };
+  const noTags = new Set(['mood:calm']);
+  const rows = tagVariantFilter([defy, avoid], noTags);
+  assert.deepEqual(rows.map((r) => r.id).sort(), ['sit:face_them_down', 'sit:slip_out_of_sight']);
+  // And without any tagset at all they stand too.
+  assert.equal(tagVariantFilter([defy, avoid], null).length, 2);
 });

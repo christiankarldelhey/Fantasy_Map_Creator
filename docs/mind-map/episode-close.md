@@ -11,10 +11,13 @@ flowchart LR
     s4["Forgotten<br/><i>decay_pass</i>"]
     s5["Belief<br/><i>belief_fade_pass</i>"]
     s6["Past<br/><i>close_episode_memory</i>"]
-    s7["Temperament<br/><i>regress</i>"]
-    s8["Feeling<br/><i>derive_feeling</i>"]
-    s9["Relation<br/><i>decay_all</i>"]
-    s10["Reflection<br/><i>maybe_reflect</i>"]
+    s7["Mood<br/><i>episode_mood</i>"]
+    s8["Pull<br/><i>update_mind_mood</i>"]
+    s9["Temperament<br/><i>recovery_rate</i>"]
+    s10["Temperament<br/><i>regress</i>"]
+    s11["Feeling<br/><i>derive_feeling</i>"]
+    s12["Relation<br/><i>decay_all</i>"]
+    s13["Reflection<br/><i>maybe_reflect</i>"]
     s0 --> s1
     s1 --> s2
     s2 --> s3
@@ -25,6 +28,9 @@ flowchart LR
     s7 --> s8
     s8 --> s9
     s9 --> s10
+    s10 --> s11
+    s11 --> s12
+    s12 --> s13
 
 ```
 
@@ -139,6 +145,53 @@ _What the Mind lived and kept: its Memories, the Forgotten and the patterns repe
   {"encoded": 15, "forgotten": 0, "consolidated": 0, "patterns": 0, "patterns_faded": 0, "beliefs_faded": 0, "needs_released": 0, "memories_merged": 0, "memories_absorbed": 1}
   ```
 
+### Mood — `episode_mood()` `app/mind/lens.py`
+
+_How the Mind feels as it enters an Episode, always told through what caused it ("still uneasy since the orc tracks"), never as a bare label._
+
+- **reads**: Perceived day, Need
+- **writes**: Mood
+- **rules (tests)**:
+  - `tests/test_relations.py::test_a_shade_names_the_counter_current` — A good day dimmed by a melancholy tower — the pull that did not
+- **example in**:
+  ```json
+  [{"game_id": "middle_earth"}, {"perceived_day": [{"id": null, "act": null, "data": {}, "tags": ["type:climate", "region:Sandariand"], "type": "climate", "when": {"hour": null, "light": null, "phase": "morning"}, "check": null, "where": {"place": null, "region": "Sandariand"}, "evoked": [], "source": "ambient", "imprint": {"familiarity": 0.002}, "reading": "a cool air, sun and moving cloud and a passing shower"}, {"id": null, "act": null, "data": {}, "tags": ["type:climate", "tag:weather:wet", "t…
+  ```
+- **example out**:
+  ```json
+  {"valence": 0.037, "arousal": 0.071, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "fear": 0.0, "trust": 0.115}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, partly cloudy, a wind that does not rest and s…
+  ```
+
+### Pull — `update_mind_mood()` `app/mind/lens.py`
+
+_The only channel by which an Event moves the Mood: a `felt:*` Tag names a point on the mood wheel (the word IS the point — soft ring, strong ring, extreme or the `steady` origin), and the Mood travels a fraction of the way there — never past it._
+
+- **reads**: Mood, Event
+- **writes**: Mood
+- **example in**:
+  ```json
+  [{"game_id": "middle_earth"}, {"ep_mood": {"valence": 0.037, "arousal": 0.071, "day_valence": 0.042, "dominant": "steady", "thread_pressure": 0.0, "felt": {"familiarity": 0.633, "affection": 0.317, "fear": 0.0, "trust": 0.115}, "trace": [{"subject": "region:Sandariand", "reading": "a cool air, sun and moving cloud and a passing shower", "felt": "…", "mood_pull": "…"}, {"subject": "region:Sandariand", "reading": "the sun quits the plain early, and the dark comes with the wind, cool and grey, part…
+  ```
+- **example out**:
+  ```json
+  {"valence": -0.011, "arousal": 0.083, "dominance": 0.0, "dominant": "steady", "feeling": null, "cause": null}
+  ```
+
+### Temperament — `recovery_rate()` `app/mind/engine.py`
+
+_The point in the Mood's own space where the Mood falls by inertia when nothing happens — the resting feeling a Mind returns to, from a hobbit's warm contentment to Celebrían's cool calm._
+
+- **reads**: —
+- **writes**: —
+- **example in**:
+  ```json
+  [{"moodiness": 0.25}]
+  ```
+- **example out**:
+  ```json
+  0.22499999999999998
+  ```
+
 ### Temperament — `regress()` `app/mind/engine.py`
 
 _The point in the Mood's own space where the Mood falls by inertia when nothing happens — the resting feeling a Mind returns to, from a hobbit's warm contentment to Celebrían's cool calm._
@@ -149,11 +202,11 @@ _The point in the Mood's own space where the Mood falls by inertia when nothing 
   - `tests/test_engine.py::test_mood_regresses_toward_the_temperament` — A kind afternoon fades: the quiet episodes carry the mood back
 - **example in**:
   ```json
-  [{"mood": {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.25}]
+  [{"mood": {"valence": 0.0027249999999999983, "arousal": 0.109325, "dominance": 0.033749999999999995, "dominant": "steady", "feeling": null, "cause": null}}, {"temperament": {"arousal": 0.2, "valence": 0.05, "dominance": 0.15}}, {"alpha": 0.22499999999999998}]
   ```
 - **example out**:
   ```json
-  {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}
+  {"valence": 0.0027249999999999983, "arousal": 0.109325, "dominance": 0.033749999999999995, "dominant": "steady", "feeling": null, "cause": null}
   ```
 
 ### Feeling — `derive_feeling()` `app/mind/engine.py`
@@ -178,7 +231,7 @@ _A literary word the engine derives for the narration by matching the live vecto
   - _…6 more in graph.json_
 - **example in**:
   ```json
-  [{"vector": {"cause": null, "arousal": 0.13175, "feeling": null, "valence": -0.005499999999999998, "dominant": "steady", "dominance": 0.0375}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
+  [{"vector": {"valence": 0.0027249999999999983, "arousal": 0.109325, "dominance": 0.033749999999999995, "dominant": "steady", "feeling": null, "cause": null}}, {"lexicon": [{"feeling": "dread", "when": {"fear": "…", "dominance": "…"}}, {"feeling": "deep friendship", "when": {"affection": "…", "trust": "…", "familiarity": "…"}}, {"feeling": "feared and hated", "when": {"fear": "…", "affection": "…"}}, "… 8 more"]}]
   ```
 - **example out**:
   ```json
