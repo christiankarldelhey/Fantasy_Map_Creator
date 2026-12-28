@@ -12,7 +12,7 @@ import {
 // ---------------------------------------------------------------------------
 
 const regions = [
-  { id: 62, name: 'Rohan', cultural_family: 'northman' },
+  { id: 62, name: 'Rohan', cultural_family: 'northman', brief: { en: { voz: 'grassland plain' } } },
   { id: 8, name: 'Dagorlad', cultural_family: 'enemy' },
   { id: 99, name: 'Nowhere', cultural_family: 'unique_fangorn' },
 ];
@@ -160,7 +160,7 @@ beforeEach(() => {
 
 function installMock() {
   pool.query = async (text, params) => {
-    if (text.includes('FROM regions WHERE id = $1')) {
+    if (text.includes('FROM regions r') && text.includes('WHERE r.id = $1')) {
       const region = regions.find((r) => r.id === params[0]);
       return { rows: region ? [region] : [] };
     }
@@ -221,6 +221,7 @@ test('Rohan wild context picks L4 region-specific row', async () => {
     });
     assert.equal(result.description, 'A night on the Rohan grass.');
     assert.equal(result.scope, 'region');
+    assert.deepEqual(result.region.brief, { en: { voz: 'grassland plain' } });
   } finally {
     restoreMock();
   }

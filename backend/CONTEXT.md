@@ -80,11 +80,15 @@ The whole quiet narrative layer — every record the world tells about a place, 
 _Avoid_: places table, interactions table, description column, mechanics column
 
 **Brief**:
-What the narrator is told about a record: the facts of what is there and the limits of what never happens, short enough to leave the telling to the narrator. It states the world, never what the traveller feels or does.
+What the narrator is told about a record: the facts of what is there, what a traveller perceives, and the limits of what never happens, short enough to leave the telling to the narrator. It states the world, never what the traveller feels or does. Briefs layer downward: a region contributes its dominant facts, limits and Declared voice; the more specific layer contributes its own full Brief. Limits are cumulative — what a wider layer forbids, a narrower layer may not allow.
 _Avoid_: description, ficha, narrator prose
 
+**Declared voice**:
+The short hand-written instruction (`voz`) for how a region speaks — what its authors' vein means in practice. It is declared once on the region Brief and inherited downward; it is not a line of narration.
+_Avoid_: tone, style, mood
+
 **Signature**:
-The single sentence in the region's authorial voice that may travel with a Brief. An offering the narrator is free to use or leave.
+The single sentence (`firma`) carrying a record's own voice that may travel with a Brief. An offering the narrator is free to use or leave. It is not the Declared voice instruction.
 _Avoid_: quote, flavour text, tagline
 
 **Authored prose**:

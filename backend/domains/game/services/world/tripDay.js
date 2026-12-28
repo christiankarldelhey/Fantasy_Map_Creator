@@ -185,6 +185,7 @@ async function regionAtPoint(lng, lat) {
               AS description_summary,
             r.cultural_family,
             rd.intensity,
+            rd.brief,
             r.chance_of_encounter,
             COALESCE(r.population_ratio, 0.5) AS population_ratio
      FROM regions r
@@ -207,6 +208,7 @@ async function regionsForPoints(points) {
             r.description_summary,
             r.cultural_family,
             r.intensity,
+            r.brief,
             r.chance_of_encounter,
             COALESCE(r.population_ratio, 0.5) AS population_ratio
      FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY AS t(elem, idx)
@@ -214,7 +216,7 @@ async function regionsForPoints(points) {
        SELECT rg.id, rg.name,
               (SELECT array_agg(x) FROM jsonb_array_elements_text(rd.rotation) x)
                 AS description_summary,
-              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity
+              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity, rd.brief
        FROM regions rg
        LEFT JOIN places_narration rd ON rd.id = rg.depiction_id
        WHERE ST_Contains(rg.geom, ST_SetSRID(ST_MakePoint((elem->>0)::float, (elem->>1)::float), 4326))
@@ -230,6 +232,7 @@ async function regionsForPoints(points) {
     cultural_family: row.cultural_family,
     // The land's declared force rides the crossing event (#184).
     intensity: row.intensity ?? null,
+    brief: row.brief ?? null,
     chance_of_encounter: row.chance_of_encounter != null ? Number(row.chance_of_encounter) : null,
     population_ratio: Number(row.population_ratio),
   } : null));
@@ -360,6 +363,9 @@ async function sampleLegContext(legGeoJSON) {
           -- es/se_percibe/nunca/firma are the place's discipline, not
           -- texture.
           'brief', ficha.brief,
+          -- The regional layer is inherited, never authored on the place:
+          -- voice and dominant facts carry underneath, limits accumulate.
+          'region_brief', rgd.brief,
           'presence_es', ficha.presence_es,
           -- The conditioned faces ride along: the day's variant order
           -- (snow, rain, season…) picks which — if any — replaces the
@@ -401,6 +407,7 @@ async function sampleLegContext(legGeoJSON) {
         ) ORDER BY ST_LineLocatePoint(leg.geom, ST_ClosestPoint(leg.geom, l.geom))), '[]'::json)
         FROM leg, locations l
         LEFT JOIN regions rg ON rg.id = l.region_id
+        LEFT JOIN places_narration rgd ON rgd.id = rg.depiction_id
         LEFT JOIN places_narration pd ON pd.id = l.depiction_id
         -- A place's voice reaches as far as its anchored ficha's influence
         -- radius (authored on the record); without one, the flat 10km window
@@ -850,6 +857,7 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
         description_summary: info.description_summary || null,
         cultural_family: info.cultural_family || null,
         intensity: info.intensity ?? null,
+        brief: info.brief ?? null,
         // When the leg first reads as this land — the crossing moment a
         // `region` event hangs on (toEvents).
         first_seen_hour_float: Number((WALK_START_HOUR + elapsed).toFixed(2)),
@@ -1230,6 +1238,10 @@ function variantPresence(location, lang, keyOrder) {
       narration_type: l.narration_type ?? null,
       record_tags: l.record_tags || [],
       intensity: l.intensity ?? null,
+      // The ficha's own layer plus the inherited regional layer — the
+      // narrator receives the two separately and the composer layers them.
+      brief: l.brief ?? null,
+      region_brief: l.region_brief ?? null,
       // Already met this trip (visited or slept in on an earlier day):
       // the road crossing its ground again is a return, not a first
       // arrival — the scene itself stays with its first telling.
@@ -1241,6 +1253,18 @@ function variantPresence(location, lang, keyOrder) {
       hostile: isHostileLocation(l),
     };
   });
+
+  // The overnight row comes from the checkpoint cache, not from the
+  // leg-context query. When that checkpoint is also one of today's context
+  // locations, copy its authored layers across so the night's scene carries
+  // the same discipline as the arrival scene.
+  if (overnightLocation) {
+    const contextLocation = locations.find((l) => l.id === overnightLocation.id);
+    if (contextLocation) {
+      overnightLocation.brief = contextLocation.brief ?? null;
+      overnightLocation.region_brief = contextLocation.region_brief ?? null;
+    }
+  }
 
   // --- Water crossings: rivers and streams intersecting the leg ---
   const waterCrossings = (context.water_crossings || []).map((w) => {

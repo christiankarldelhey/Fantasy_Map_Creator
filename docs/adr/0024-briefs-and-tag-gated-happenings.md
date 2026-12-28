@@ -25,6 +25,7 @@ The narrator was being handed long literary prose that decided how the traveller
 - `puede pasar` — the happenings, each a deterministic tag-gated Situation with its default.
 - `nunca` — the limits: what this place never does, so the narrator cannot contradict the region.
 - `firma` — at most one authored sentence carrying the voice; the narrator may use it or not.
+- `voz` — the region layer's declared voice: a short instruction for how the region speaks, distinct from `firma` (which is a quotable line). It belongs to the region brief and is inherited downward; places do not repeat it.
 
 Facts and limits are distinguishable on purpose: with H3 they will have to compose and inherit.
 
@@ -63,6 +64,6 @@ Formats coexist by priority: where a brief exists the narrator receives it; else
 ## Known gaps
 
 - Rest quality is applied only by the overnight rail, so sleeping at a place works when the day ends there.
-- The region's declared voice has no mechanism yet: the ficha of a place reaches the narrator, but the region-level brief the voice should inherit from is not wired.
+- The region-level brief is wired as the brief of the region depiction (`dep:reg:*`) and is inherited by place, region-entry and overnight narration inputs. The remaining gap is authoring: no region brief has been written yet, so inheritance stays silent until the regional pass writes one.
 
 Player choices at places are deferred (#258).
