@@ -107,6 +107,26 @@ _Avoid_: description, feature text
 One entry of a record's `situations[]` — the authored moment, pure descriptor: `id`, gating (`tags`, `not_tags`, narrative `when`, `once`), `mind` notes, and the world's prose (`situation`). What the traveller can *do* inside it lives wholly in the `interactions` table (`<situation>:<option>` / `<situation>:sole` rows: `act`, `need_tags`, `skill`, `outcomes.{success,failure}.{text,effects}`) — traveller-action prose (the old `stance`) is outcome text, stamped onto `dialogue_content.traveller_stance` when the engine applies it. The engine resolves each Situation through one chooser. `context:overnight` marks the rest rail.
 _Avoid_: interaction record, mechanic card
 
+**Conditional alternative**:
+Any authored content whose selection depends on the tag set of the moment. This is an umbrella for reasoning, not a concrete kind of record: the concrete forms are Variant, Happening and Outcome, and they must not be collapsed into one another.
+_Avoid_: variant as a catch-all, conditional content
+
+**Variant**:
+A conditional alternative face of the same narrative content. In the World or Passage dimension it may displace its base while its moment holds; in the Inner dimension it does not replace that face but modulates how it is perceived. When the moment passes, the unconditioned face returns. A Variant describes the same reality under another hour, season, weather, bodily state or quality of attention. It may repeat, carries no consequences and is never an event.
+_Avoid_: outcome, happening, rewrite
+
+**Variant lane**:
+One of the three independent dimensions along which Variants may be chosen: **World** (what the moment is like), **Passage** (the traveller's history of entering, returning or staying) and **Inner** (the traveller's momentary humour, body and shadow). At most one Variant wins in each lane; a winning World or Passage face may take the exterior base's place, while a winning Inner face accompanies it as a modulation of attention. The winning materials are handed to the narrator separately to be woven, never concatenated mechanically.
+_Avoid_: channel, layer, priority bucket
+
+**Happening**:
+The distinctive scene a place can give when the traveller is in it: deterministic, tag-gated, at most one per place per trip. A Happening is an event of the day and may become memory; it is not a repeatable face of the place and not merely another description of it.
+_Avoid_: variant, triggered description, random event
+
+**Outcome**:
+What an Interaction did when it resolved — the lived result of an act, including any consequences the world applies. An Outcome may be conditional, but it is never merely a different wording of unchanged prose.
+_Avoid_: variant, flavor text, narration-only result
+
 **depiction_id**:
 The FK a geometry row (`water`, `biomes`, `roads`, `regions`, `locations`) carries to its narrative record — the *described-as* link. One feature has at most one Depiction; many features may share a record (every segment of a named road). Materialized by the seed from `refs`; `ON DELETE SET NULL` drops the link, never the feature.
 _Avoid_: narrative_fk, place pointer
@@ -153,6 +173,6 @@ _Avoid_: province, zone, biome, climate region
 The environmental layer of the map, independent of regions — a latitudinal, altitudinal or maritime pattern of cold, wet and season, originally modelled on a real-world analogue (Köppen class, analogue location). One region may hold several Climate Zones (Ithilien's warm south and shadowed north, the Coldfells' high rock and plague-empty moors); one Climate Zone may span several regions. A point of the map resolves both answers separately: what land you are in (Region) and what the sky is doing to you (Climate Zone).
 _Avoid_: region climate, weather type
 
-**Mood**:
-A region's canonical one-line editorial identity — "the garden at war" for Ithilien, "the deep dark" for the Central Misty Mountains — written in the region's narrative profile (`docs/perfiles-regiones/`). Not data: no field, no table. It is the rubric editorial curation is checked against — whether an encounter, a rotation or a place belongs is judged by asking if it serves the region's Mood. The curation rule of thumb: cut what is evidently absurd, reduce what is improbable-but-explicable, keep what has a plausible story.
-_Avoid_: theme, vibe, tone setting
+**Editorial mood**:
+A region's canonical one-line editorial identity — "the garden at war" for Ithilien, "the deep dark" for the Central Misty Mountains — written in the region's narrative profile (`docs/perfiles-regiones/`). Not data: no field, no table. It is the rubric editorial curation is checked against — whether an encounter, a rotation or a place belongs is judged by asking if it serves the region's Editorial mood. The curation rule of thumb: cut what is evidently absurd, reduce what is improbable-but-explicable, keep what has a plausible story.
+_Avoid_: Mood, theme, vibe, tone setting
