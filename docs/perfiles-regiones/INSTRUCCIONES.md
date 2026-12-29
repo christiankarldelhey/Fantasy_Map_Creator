@@ -62,6 +62,12 @@ Las ediciones de contenido se hacen en las seeds y luego se regenera.
 10. **No inventar canon**: si el máster no asigna autor literario, se puede
     proponer uno pero marcado como **propuesta editorial**, nunca como canon.
 11. **No commitear** salvo pedido explícito.
+12. **Briefs declarados**: cuando una región, place o location tiene `brief`, se
+    muestra como capa editorial declarada con campos legibles —lo que es, voz,
+    lo que se percibe, nunca, firma— nunca como JSON. En regiones va en la
+    sección II después del aspecto factual; en places/locations va dentro de la
+    ficha correspondiente. El campo interno `es` significa “lo que es” en ambos
+    idiomas, no “español”.
 
 ## Fuentes (orden de precedencia)
 

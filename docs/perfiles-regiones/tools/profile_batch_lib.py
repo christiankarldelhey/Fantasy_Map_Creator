@@ -294,6 +294,34 @@ class RegionRenderer:
             txt = str(keeper)
         return txt
 
+    def brief_block(self, brief, lang):
+        if not isinstance(brief, dict):
+            return ''
+        localized = brief.get(lang) or brief.get('en') or brief.get('es') or {}
+        if not isinstance(localized, dict):
+            return ''
+        labels = {
+            'es': {
+                'es': 'Lo que es', 'voz': 'Voz', 'se_percibe': 'Lo que se percibe',
+                'nunca': 'Nunca', 'firma': 'Firma'
+            },
+            'en': {
+                'es': 'What it is', 'voz': 'Voice', 'se_percibe': 'What is perceived',
+                'nunca': 'Never', 'firma': 'Signature'
+            }
+        }[lang]
+        parts = []
+        for key in ('es', 'voz', 'se_percibe', 'nunca', 'firma'):
+            text = localized.get(key)
+            if not text:
+                continue
+            label = labels[key]
+            if key == 'firma':
+                parts.append(f'**{label}.** *{text}*')
+            else:
+                parts.append(f'**{label}.** {text}')
+        return '\n\n'.join(parts)
+
     def loc_block(self, loc_id, lang):
         rec = self.narr_by_id.get(loc_id)
         if not rec:
@@ -302,12 +330,16 @@ class RegionRenderer:
         name = plain_text(rec.get('name'), lang)
         aspect = md_paragraphs(plain_text(rec.get('aspect'), lang))
         lore = md_paragraphs(plain_text(rec.get('lore'), lang))
+        brief = self.brief_block(rec.get('brief'), lang)
         if name:
             chunks.append(f'*{name}*')
         if aspect:
             chunks.append(aspect)
         if lore:
             chunks.append(lore)
+        if brief:
+            label = 'Brief declarado de la location' if lang == 'es' else 'Declared location brief'
+            chunks.append(f'*{label}:*\n\n{brief}')
         return '\n\n'.join(chunks)
 
     def place_block(self, entry, lang):
@@ -333,6 +365,10 @@ class RegionRenderer:
                 parts.append(pres)
             if lore:
                 parts.append(lore)
+            brief = self.brief_block(p.get('brief'), lang)
+            if brief:
+                label = 'Brief declarado del lugar' if lang == 'es' else 'Declared place brief'
+                parts.append(f'*{label}:*\n\n{brief}')
             keeper = self.localized_keeper(p, lang, pid)
             if keeper:
                 label = 'La custodia del lugar' if lang == 'es' else 'The keeping of the place'
@@ -535,6 +571,11 @@ class RegionRenderer:
         if overnight:
             title = 'Pasar la noche' if lang == 'es' else 'Spending the night'
             overnight_section = f'#### {title}\n\n{overnight}\n\n'
+        regional_brief = self.brief_block(self.reg.get('brief'), lang)
+        regional_brief_section = ''
+        if regional_brief:
+            title = 'Voz y límites declarados de la región' if lang == 'es' else 'Declared voice and limits of the region'
+            regional_brief_section = f'#### {title}\n\n{regional_brief}\n\n'
         entry = '\n\n'.join(self.place_block(e if isinstance(e, dict) else {'ids': [e]}, lang) for e in cfg.get('entry_ids', []))
         ambient = '\n\n'.join(self.place_block(e if isinstance(e, dict) else {'ids': [e]}, lang) for e in cfg.get('ambient_ids', []))
         places = self.places_section(lang)
@@ -551,7 +592,7 @@ class RegionRenderer:
 
 {land_fact}
 
-#### {"Descripciones rotativas" if lang == 'es' else 'Rotating descriptions'}
+{regional_brief_section}#### {"Descripciones rotativas" if lang == 'es' else 'Rotating descriptions'}
 
 {self.rotations_block(lang)}
 

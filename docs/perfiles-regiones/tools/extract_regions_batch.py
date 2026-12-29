@@ -10,7 +10,7 @@ def txt(v,lang='en'):
     return v or ''
 def slim_record(r):
     keep={}
-    for k in ['id','kind','name','type','region_ids','refs','aspect','presence','lore','facts','notes','secret','sections','situations','rotation','variants','payload','channel','traveller_use','intensity','priority','entity_id','entity_type','label','act']:
+    for k in ['id','kind','name','type','region_ids','refs','aspect','brief','presence','lore','facts','notes','secret','sections','situations','rotation','variants','payload','channel','traveller_use','intensity','priority','entity_id','entity_type','label','act']:
         if r.get(k) not in (None,[],{},''): keep[k]=r.get(k)
     return keep
 def norm(s): return re.sub(r'[^a-z0-9]+','_',s.lower()).strip('_')
@@ -124,7 +124,7 @@ for RID,RNAME,legacy_files in REGIONS:
         if not row and not entn: unmatched.append(name)
         contacts=[]
         if row and row['id'] in contacts_by_eid: contacts=contacts_by_eid[row['id']]
-        contact_ids={c.get('id') for c in contacts}
+        contact_ids=[c.get('id') for c in contacts if c.get('id')]
         cinter=[]
         for cid in contact_ids:
             cinter.extend(inter_by_contact.get(cid,[]))
@@ -134,7 +134,7 @@ for RID,RNAME,legacy_files in REGIONS:
             'entity_narration': slim_record(entn) if entn else None,
             'forms': forms_by_type.get(a['entity_type'],[])[:8],
             'contacts': contacts[:4],
-            'contact_interactions': cinter[:8],
+            'contact_interactions': cinter,
         }
 
     curids={r['id'] for r in place_hits}
