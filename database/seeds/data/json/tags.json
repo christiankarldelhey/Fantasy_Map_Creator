@@ -57,6 +57,11 @@
       "description": { "en": "Mind states and option drivers — an option's `tag` points here; the selector weights it by current intensity", "es": "Estados del Mind y drivers de options — el `tag` de una option apunta acá; el selector lo pesa por intensidad actual" },
       "values": ["fear", "curiosity", "fatigue", "resolve", "melancholy", "hunger", "thirst", "warmth", "greed", "courage", "despair", "endurance", "wander"]
     },
+    "mood": {
+      "consumers": ["gating"],
+      "description": { "en": "The traveller's running mood — exact wheel words plus the five late groups; `steady` emits no tag", "es": "El humor corriente del viajero — palabras exactas de la rueda más los cinco grupos tardíos; `steady` no emite tag" },
+      "values": ["fear", "anger", "melancholy", "peace", "cheer", "afraid", "alert", "angry", "bored", "calm", "content", "depressed", "despairing", "distressed", "eager", "excited", "exultant", "happy", "heartened", "irritated", "listless", "mellow", "pleased", "relaxed", "sad", "settled", "uneasy", "watchful", "worried"]
+    },
     "energy": {
       "consumers": ["gating"],
       "description": { "en": "Energy band", "es": "Banda de energía" },
