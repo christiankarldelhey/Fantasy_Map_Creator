@@ -9,9 +9,19 @@ function readJson(path) {
 }
 
 const narration = readJson('../../database/seeds/data/json/narration.json').records;
+const placesData = readJson('../../database/seeds/data/json/places.json');
+const places = Array.isArray(placesData) ? placesData : placesData.records || placesData.places || [];
 const registry = readJson('../../database/seeds/data/json/tags.json').families;
 
 const PILOT_IDS = ['dep:reg:70', 'dep:biome:70:hills'];
+const PILOT_PLACE_IDS = ['E-00'];
+
+function pilotRecords() {
+  return [
+    ...PILOT_IDS.map((id) => [id, narration.find((r) => r.id === id)]),
+    ...PILOT_PLACE_IDS.map((id) => [id, places.find((r) => r.id === id)]),
+  ];
+}
 
 function tagExists(tag) {
   const [family, value] = String(tag || '').split(':');
@@ -33,8 +43,7 @@ function variantLane(variant) {
 
 test('Eregion pilot variants use explicit registered single-lane gates', () => {
   const problems = [];
-  for (const id of PILOT_IDS) {
-    const record = narration.find((r) => r.id === id);
+  for (const [id, record] of pilotRecords()) {
     assert.ok(record, `${id} exists`);
     for (const [index, variant] of (record.variants || []).entries()) {
       const label = `${id} variant ${index} (${variant.id ?? 'no-id'})`;
@@ -87,4 +96,23 @@ test('Eregion pilot matrix composes passage and inner faces in separate lanes', 
   );
   assert.equal(returnPeace.passage.winner.id, 'returning-slopes');
   assert.equal(returnPeace.inner.winner.id, 'peaceful-slopes');
+});
+
+test('E-00 summer face exists in its own right — OR by duplication, never by AND', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const e00 = places.find((r) => r.id === 'E-00');
+  // Before the duplication the summer reading was unreachable: the shared
+  // variant gated on season:spring only, and spring+summer can never both
+  // hold. Each season now owns a copy of the face.
+  for (const [season, expected] of [['spring', 'spring'], ['summer', 'summer'], ['autumn', 'autumn'], ['winter', 'winter']]) {
+    const ground = ['spring', 'summer'].includes(season) ? 'ground:soft' : 'ground:hard';
+    const selection = selectVariants(
+      e00.variants,
+      new Set([`season:${season}`, ground]),
+    );
+    assert.equal(selection.world.winner?.id, expected, `${season} selects its own face`);
+  }
+  // The wrong ground vetoes the face entirely — the gate is a conjunction.
+  const noFace = selectVariants(e00.variants, new Set(['season:summer', 'ground:hard']));
+  assert.equal(noFace.world.winner, null);
 });

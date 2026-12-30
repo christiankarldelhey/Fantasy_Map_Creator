@@ -114,17 +114,14 @@
    },
    "variants": [
     {
-     "id": [
-      "spring",
-      "summer"
-     ],
+     "id": "spring",
      "text": {
       "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
       "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
      },
      "label": {
-      "en": "spring and summer, grass up",
-      "es": "primavera y verano, con el pasto alto"
+      "en": "spring, grass up",
+      "es": "primavera, con el pasto alto"
      },
      "tags": [
       "season:spring",
@@ -132,20 +129,47 @@
      ]
     },
     {
-     "id": [
-      "autumn",
-      "winter"
-     ],
+     "id": "summer",
+     "text": {
+      "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
+      "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
+     },
+     "label": {
+      "en": "summer, grass up",
+      "es": "verano, con el pasto alto"
+     },
+     "tags": [
+      "season:summer",
+      "ground:soft"
+     ]
+    },
+    {
+     "id": "autumn",
      "text": {
       "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
       "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
      },
      "label": {
-      "en": "autumn and winter, grass down",
-      "es": "otoño e invierno, con el pasto bajo"
+      "en": "autumn, grass down",
+      "es": "otoño, con el pasto bajo"
      },
      "tags": [
       "season:autumn",
+      "ground:hard"
+     ]
+    },
+    {
+     "id": "winter",
+     "text": {
+      "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
+      "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
+     },
+     "label": {
+      "en": "winter, grass down",
+      "es": "invierno, con el pasto bajo"
+     },
+     "tags": [
+      "season:winter",
       "ground:hard"
      ]
     }
