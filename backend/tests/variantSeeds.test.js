@@ -13,7 +13,13 @@ const placesData = readJson('../../database/seeds/data/json/places.json');
 const places = Array.isArray(placesData) ? placesData : placesData.records || placesData.places || [];
 const registry = readJson('../../database/seeds/data/json/tags.json').families;
 
-const PILOT_IDS = ['dep:reg:70', 'dep:biome:70:hills'];
+const PILOT_IDS = [
+  'dep:reg:70',
+  'dep:biome:70:hills',
+  'dep:biome:70:forest',
+  'dep:biome:70:road',
+  'dep:biome:70:trail',
+];
 const PILOT_PLACE_IDS = ['E-00'];
 
 function pilotRecords() {

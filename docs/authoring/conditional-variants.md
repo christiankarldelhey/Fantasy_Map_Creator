@@ -3,7 +3,10 @@
 How to write the conditional faces of a depiction so the same ground reads
 differently under different weather, history and attention — without ever
 changing what is real. The doctrine is ADR-0024 (amendment: lane-aware
-conditional Variants); this guide is the working reference.
+conditional Variants); this guide is the working reference. Companion
+documents: `variant-migration-playbook.md` — the operational sequence for
+migrating a region — and `eregion-variant-matrix.md` — the canonical worked
+example.
 
 ## What a Variant is — and is not
 
