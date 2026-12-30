@@ -20,7 +20,7 @@ const PILOT_IDS = [
   'dep:biome:70:road',
   'dep:biome:70:trail',
 ];
-const PILOT_PLACE_IDS = ['E-00'];
+const PILOT_PLACE_IDS = ['E-00', 'E-01', 'E-07'];
 
 function pilotRecords() {
   return [
@@ -121,4 +121,47 @@ test('E-00 summer face exists in its own right — OR by duplication, never by A
   // The wrong ground vetoes the face entirely — the gate is a conjunction.
   const noFace = selectVariants(e00.variants, new Set(['season:summer', 'ground:hard']));
   assert.equal(noFace.world.winner, null);
+});
+
+test('E-07 the city composes passage and inner, and the return vetoes the first sight', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const e07 = places.find((r) => r.id === 'E-07');
+
+  // First regional stay, never told: the first sight speaks, fear modulates.
+  const firstFear = selectVariants(
+    e07.variants,
+    new Set(['entry:first', 'mood:worried', 'mood:fear']),
+    { moodWord: 'worried' },
+  );
+  assert.equal(firstFear.passage.winner?.id, 'first-sight');
+  assert.equal(firstFear.inner.winner?.id, 'fearful-city');
+
+  // Passed the city on an earlier day of the SAME first stay: entry:first
+  // still holds (region scope) but the place is a return — the return wins
+  // and the first sight is vetoed, or the traveller would be told a lie.
+  const returnDuringFirstStay = selectVariants(
+    e07.variants,
+    new Set(['entry:first', 'entry:return', 'mood:content', 'mood:peace']),
+    { moodWord: 'content' },
+  );
+  assert.equal(returnDuringFirstStay.passage.winner?.id, 'the-return');
+  assert.equal(returnDuringFirstStay.inner.winner?.id, 'peaceful-city');
+
+  // The cold face fires on the emitted tag — weather:cold, not the dead
+  // weather:frost the seed once carried.
+  const cold = selectVariants(e07.variants, new Set(['weather:cold']));
+  assert.equal(cold.world.winner?.id, 'cold');
+});
+
+test('E-01 seasonal faces stand alone per season and the road is known on return', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const e01 = places.find((r) => r.id === 'E-01');
+
+  const winter = selectVariants(e01.variants, new Set(['season:winter', 'ground:hard']));
+  assert.equal(winter.world.winner?.id, 'winter');
+  const summer = selectVariants(e01.variants, new Set(['season:summer', 'ground:soft']));
+  assert.equal(summer.world.winner?.id, 'summer');
+
+  const ret = selectVariants(e01.variants, new Set(['entry:return']));
+  assert.equal(ret.passage.winner?.id, 'returning-road');
 });

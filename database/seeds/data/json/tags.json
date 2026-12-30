@@ -25,7 +25,7 @@
     "entry": {
       "consumers": ["gating"],
       "description": { "en": "How the scope is entered", "es": "Cómo se entra al ámbito" },
-      "values": ["first", "north", "south", "east", "west", "causeway"]
+      "values": ["first", "north", "south", "east", "west", "causeway", "return"]
     },
     "region_day": {
       "consumers": ["gating"],
