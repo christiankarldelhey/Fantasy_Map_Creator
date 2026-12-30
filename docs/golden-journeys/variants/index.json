@@ -1,0 +1,20 @@
+{
+  "run": "variants",
+  "started": "2026-12-30T03:55:21.072Z",
+  "archetypes": {
+    "frightened": {
+      "character_id": "golden-frightened-variants-vym6",
+      "files": [
+        "frightened.json",
+        "frightened.md"
+      ]
+    },
+    "serene": {
+      "character_id": "golden-serene-variants-vym6",
+      "files": [
+        "serene.json",
+        "serene.md"
+      ]
+    }
+  }
+}
