@@ -875,9 +875,15 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
 
   // Rotate region descriptions: pick the next unused summary for each region.
   // When all summaries have been consumed the region is named without description.
-  // A matching season/weather variant beats the rotation entirely.
+  // Legacy keyed seasonal picking remains only for regions not yet migrated to
+  // explicit tag-gated variants; migrated regions leave conditionality to the
+  // lane-aware materials instead of selecting the same face twice.
   for (const region of orderedRegions) {
-    const seasonal = pickSeasonalSummary(seasonalSummaries, region.name, variantOrder, rng);
+    const hasExplicitVariants = (region.variants || [])
+      .some((v) => (v?.tags || []).length > 0);
+    const seasonal = hasExplicitVariants
+      ? null
+      : pickSeasonalSummary(seasonalSummaries, region.name, variantOrder, rng);
     if (seasonal) {
       region.description_summary = seasonal;
       continue;
@@ -1409,6 +1415,7 @@ function variantPresence(location, lang, keyOrder) {
     regions: orderedRegions,
     terrain_phrases: terrainPhrases,
     terrain_variant_materials: terrainVariantMaterials,
+    terrain_variant_rows: terrainDetails.rows,
     biomes: biomesWithTime,
     altitude: context.altitude || [],
     road_types: roadTypes,

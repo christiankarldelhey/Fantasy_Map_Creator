@@ -577,9 +577,12 @@ export function terrainEvents(day) {
       biomes, [], day.regions, day.terrain_phrases, rngOf(day), day.daylight
     );
     const materials = terrainMaterialsFor(day, biomes);
+    const hourFloat = biomes
+      .map((b) => b?.hour_float)
+      .find((h) => typeof h === 'number');
     events.push({
       type: 'land',
-      when: when({ phase }, day),
+      when: when({ phase, hour: hourFloat }, day),
       where: where(regionOf(day, phase)),
       act: 'walk',
       reading: notes.join(' ') || biomes[0]?.type || undefined,

@@ -66,3 +66,25 @@ test('Eregion regional cold outranks the season by deliberate authored order', a
   );
   assert.equal(selection.world.winner.id, 'cold');
 });
+
+test('Eregion pilot matrix composes passage and inner faces in separate lanes', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const region = narration.find((r) => r.id === 'dep:reg:70');
+  const hills = narration.find((r) => r.id === 'dep:biome:70:hills');
+
+  const firstFear = selectVariants(
+    region.variants,
+    new Set(['entry:first', 'mood:uneasy', 'mood:fear']),
+    { moodWord: 'uneasy' },
+  );
+  assert.equal(firstFear.passage.winner.id, 'first-crossing');
+  assert.equal(firstFear.inner.winner.id, 'fearful-attention');
+
+  const returnPeace = selectVariants(
+    hills.variants,
+    new Set(['entry_count:1', 'entry_count:2', 'mood:content', 'mood:peace']),
+    { moodWord: 'content' },
+  );
+  assert.equal(returnPeace.passage.winner.id, 'returning-slopes');
+  assert.equal(returnPeace.inner.winner.id, 'peaceful-slopes');
+});

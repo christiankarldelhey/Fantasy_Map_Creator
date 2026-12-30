@@ -21,7 +21,7 @@ export {
   LANE_BY_FAMILY,
 };
 
-function resolveMaterials({
+export function resolveVariantMaterials({
   variants,
   hourFloat = null,
   passageTags = [],
@@ -49,7 +49,7 @@ function resolveMaterials({
 }
 
 export function resolvePlaceVariantMaterials(loc, opts = {}) {
-  return resolveMaterials({
+  return resolveVariantMaterials({
     variants: loc?.presence_variants,
     hourFloat: loc?.hour_float,
     passageTags: loc?.passage_tags || [],
@@ -58,7 +58,7 @@ export function resolvePlaceVariantMaterials(loc, opts = {}) {
 }
 
 export function resolveRegionVariantMaterials(region, opts = {}) {
-  return resolveMaterials({
+  return resolveVariantMaterials({
     variants: region?.variants,
     hourFloat: region?.first_seen_hour_float,
     passageTags: region?.passage_tags || [],
