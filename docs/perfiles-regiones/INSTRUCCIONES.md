@@ -230,6 +230,8 @@ Muil y Rammas Formen (esta última ya fusionada con En Udanoriath).
 ## Checklist de variants condicionales (por región)
 
 Doctrina completa: ADR-0024 (enmienda) + `docs/authoring/conditional-variants.md`.
+Proceso operativo de migración: `docs/authoring/variant-migration-playbook.md`
+(ejemplo canónico: `eregion-variant-matrix.md`).
 Al revisar o autorar la variación de una región:
 
 1. ¿La región tiene brief invariante declarado? Las variants nunca
