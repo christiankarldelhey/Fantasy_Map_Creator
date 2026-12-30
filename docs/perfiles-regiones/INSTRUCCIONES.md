@@ -226,3 +226,27 @@ Muil y Rammas Formen (esta última ya fusionada con En Udanoriath).
   las de places van dentro de cada lugar.
 - El máster a veces cubre varias regiones en un solo paquete (Mirkwood,
   Mordor, las Marcas del Norte): decidir cómo repartirlo y dejarlo anotado.
+
+## Checklist de variants condicionales (por región)
+
+Doctrina completa: ADR-0024 (enmienda) + `docs/authoring/conditional-variants.md`.
+Al revisar o autorar la variación de una región:
+
+1. ¿La región tiene brief invariante declarado? Las variants nunca
+   contradicen sus `nunca`.
+2. ¿Qué caras **World** existen (estación/clima/fase/suelo)? ¿Alguna sigue
+   dependiendo del `id` legacy en vez de `tags` explícitas?
+3. ¿Qué caras **Passage** existen (primera entrada, regreso, días dentro)?
+   ¿O el paso del viajero no cambia honestamente nada aquí?
+4. ¿Qué modulaciones **Inner** existen (miedo/paz/melancolía según el perfil)?
+   ¿Son modulaciones de la percepción o re-descripciones encubiertas?
+5. ¿Alguna variante cruza lanes (mezcla familias de dos lanes)? Inválido.
+6. ¿Algún happening está duplicado como variante? Los happenings narran lo
+   que ocurre; las variants sólo cómo se percibe lo que ya está.
+7. ¿El orden del array refleja la precedencia editorial deseada? (empate =
+   gana la primera; no existe `priority`).
+8. ¿La región tiene evidencia sereno/asustado en golden journeys, con traza
+   de selección?
+
+Un lane vacío porque el lugar honestamente no cambia es una matriz correcta,
+no una incompleta.
