@@ -56,3 +56,13 @@ test('Eregion pilot variants use explicit registered single-lane gates', () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test('Eregion regional cold outranks the season by deliberate authored order', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const record = narration.find((r) => r.id === 'dep:reg:70');
+  const selection = selectVariants(
+    record.variants,
+    new Set(['season:winter', 'weather:cold']),
+  );
+  assert.equal(selection.world.winner.id, 'cold');
+});

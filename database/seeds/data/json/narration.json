@@ -27920,15 +27920,6 @@
    },
    "variants": [
     {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
-     ]
-    },
-    {
      "id": "snow",
      "tags": [
       "weather:snow"
@@ -27944,6 +27935,15 @@
      ],
      "phrases": [
       "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
+     ]
+    },
+    {
+     "id": "winter",
+     "tags": [
+      "season:winter"
+     ],
+     "phrases": [
+      "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
      ]
     }
    ],
