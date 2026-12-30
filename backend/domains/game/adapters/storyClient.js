@@ -41,13 +41,24 @@ export {
 } from '../../story/services/mind/toEvents.js';
 export { toOpenPayload } from '../../story/services/mind/toOpenPayload.js';
 export { slugify } from '../../story/services/naturalLanguage/text.js';
-export { loadTerrainPhrases } from '../../story/services/naturalLanguage/terrainPhrases.js';
+export {
+  loadTerrainPhrases,
+  loadTerrainPhrasesDetailed,
+} from '../../story/services/naturalLanguage/terrainPhrases.js';
 export {
   seasonOfDate,
   variantOrderForDay,
   pickSeasonalSummary,
   loadSeasonalSummaries,
 } from '../../story/services/naturalLanguage/seasonalVariants.js';
+export { weatherTags } from '../../story/services/naturalLanguage/climateNotes.js';
+export { innerClimate } from '../../story/services/naturalLanguage/climateSamples.js';
+export {
+  selectVariants,
+  materialiseVariantSelection,
+  LANES,
+  LANE_BY_FAMILY,
+} from '../../story/services/naturalLanguage/variantSelection.js';
 export {
   daylightFor,
   solarKey,

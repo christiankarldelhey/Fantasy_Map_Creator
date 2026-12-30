@@ -135,6 +135,29 @@ def _beat_light(beat):
     return beat.get('light') or (beat.get('encounter') or {}).get('light')
 
 
+def _material_text(material):
+    if not isinstance(material, dict):
+        return ''
+    text = material.get('text')
+    if isinstance(text, str) and text.strip():
+        return text.strip()
+    phrases = material.get('phrases')
+    if isinstance(phrases, list):
+        return '; '.join(str(p) for p in phrases if p)
+    return ''
+
+
+def _variant_material_lines(materials):
+    if not isinstance(materials, dict):
+        return []
+    lines = []
+    for lane in ('world', 'passage', 'inner'):
+        text = _material_text(materials.get(lane))
+        if text:
+            lines.append(f'  Variant material — {lane}: {_sentence(text)}')
+    return lines
+
+
 def timeline_section(*, intro, beats, daylight=None):
     """The === TODAY === skeleton. `beats` carries {phase, hour, kind, ...}
     entries already tagged by the builder; this function only orders,
@@ -204,6 +227,7 @@ def timeline_section(*, intro, beats, daylight=None):
             lines.append(
                 f"{_light_cue(beat, announced=light in announced)}"
                 f"{text}")
+            lines.extend(_variant_material_lines(beat.get('variant_materials')))
         # What this event woke in them rides under its own line — the
         # recollection is part of the moment, not a floating aside.
         for ev in beat.get('evoked') or []:

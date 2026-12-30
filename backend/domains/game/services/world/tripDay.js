@@ -14,7 +14,9 @@ import {
   presencePoolEntries,
 } from './moverCrossings.js';
 import { resolveOvernight, resolveRegionAtPoint } from './placesInteractions.js';
-import { resolveAmbientSituations } from './ambientVoice.js';
+import { resolveAmbientSituations, dayWideTags } from './ambientVoice.js';
+import { loadRegionHistory, stayTagsForRegion } from './placeHappenings.js';
+import { resolvePlaceVariantMaterials, resolveRegionVariantMaterials } from './variantSelection.js';
 import { pickVariants } from './resolveNarrative.js';
 import {
   flattenRoute,
@@ -25,7 +27,7 @@ import {
   getDistance,
 } from '../../adapters/mapClient.js';
 import {
-  loadTerrainPhrases,
+  loadTerrainPhrasesDetailed,
   variantOrderForDay,
   pickSeasonalSummary,
   loadSeasonalSummaries,
@@ -186,6 +188,7 @@ async function regionAtPoint(lng, lat) {
             r.cultural_family,
             rd.intensity,
             rd.brief,
+            rd.variants,
             r.chance_of_encounter,
             COALESCE(r.population_ratio, 0.5) AS population_ratio
      FROM regions r
@@ -216,7 +219,7 @@ async function regionsForPoints(points) {
        SELECT rg.id, rg.name,
               (SELECT array_agg(x) FROM jsonb_array_elements_text(rd.rotation) x)
                 AS description_summary,
-              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity, rd.brief
+              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity, rd.brief, rd.variants
        FROM regions rg
        LEFT JOIN places_narration rd ON rd.id = rg.depiction_id
        WHERE ST_Contains(rg.geom, ST_SetSRID(ST_MakePoint((elem->>0)::float, (elem->>1)::float), 4326))
@@ -233,6 +236,7 @@ async function regionsForPoints(points) {
     // The land's declared force rides the crossing event (#184).
     intensity: row.intensity ?? null,
     brief: row.brief ?? null,
+    variants: row.variants ?? null,
     chance_of_encounter: row.chance_of_encounter != null ? Number(row.chance_of_encounter) : null,
     population_ratio: Number(row.population_ratio),
   } : null));
@@ -858,6 +862,7 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
         cultural_family: info.cultural_family || null,
         intensity: info.intensity ?? null,
         brief: info.brief ?? null,
+        variants: info.variants ?? null,
         // When the leg first reads as this land — the crossing moment a
         // `region` event hangs on (toEvents).
         first_seen_hour_float: Number((WALK_START_HOUR + elapsed).toFixed(2)),
@@ -870,9 +875,15 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
 
   // Rotate region descriptions: pick the next unused summary for each region.
   // When all summaries have been consumed the region is named without description.
-  // A matching season/weather variant beats the rotation entirely.
+  // Legacy keyed seasonal picking remains only for regions not yet migrated to
+  // explicit tag-gated variants; migrated regions leave conditionality to the
+  // lane-aware materials instead of selecting the same face twice.
   for (const region of orderedRegions) {
-    const seasonal = pickSeasonalSummary(seasonalSummaries, region.name, variantOrder, rng);
+    const hasExplicitVariants = (region.variants || [])
+      .some((v) => (v?.tags || []).length > 0);
+    const seasonal = hasExplicitVariants
+      ? null
+      : pickSeasonalSummary(seasonalSummaries, region.name, variantOrder, rng);
     if (seasonal) {
       region.description_summary = seasonal;
       continue;
@@ -907,8 +918,46 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
   // --- Region-specific terrain phrases for the prompt ---
   // Only the categories the day actually crossed get loaded — an empty
   // category list would otherwise load every category in the region.
+  // Terrain summaries use the day-scale tag set; each region adds its own
+  // passage tags, since a first crossing and a return are not the same road.
+  let regionHistory = [];
+  try {
+    regionHistory = trip?.id ? await loadRegionHistory(trip.id, dayNumber) : [];
+  } catch (err) {
+    console.warn('[variants] region history failed (passage tags empty):', err.message);
+  }
+  const passageTagsByRegion = new Map(
+    orderedRegions.map((region) => [
+      region.id,
+      stayTagsForRegion(regionHistory, region),
+    ]),
+  );
+  const regionByName = new Map(orderedRegions.map((region) => [region.name, region]));
+  const terrainDayTags = dayWideTags({
+    dateISO: date,
+    variantOrder,
+    crossedTypes: [
+      ...(context.biomes || []).map((b) => b.type),
+      ...(context.altitude || []),
+    ],
+    startState,
+  });
   const categoriesToLoad = terrainCategoriesFor(context, roadTypes);
-  const terrainPhrases = await loadTerrainPhrases(regionNames, categoriesToLoad, variantOrder);
+  const terrainDetails = await loadTerrainPhrasesDetailed(
+    regionNames,
+    categoriesToLoad,
+    variantOrder,
+    {
+      tagSetForRegion: (regionName) => {
+        const tags = new Set(terrainDayTags);
+        const region = regionByName.get(regionName);
+        for (const tag of passageTagsByRegion.get(region?.id) || []) tags.add(tag);
+        return tags;
+      },
+    },
+  );
+  const terrainPhrases = terrainDetails.phrases;
+  const terrainVariantMaterials = terrainDetails.materials;
   rotateTerrainPhrases(terrainPhrases, usedTerrainPhrases, rng);
 
   // --- Overnight climate at camp (dusk to 7am, sensation-focused) ---
@@ -1181,6 +1230,22 @@ function variantPresence(location, lang, keyOrder) {
   // the mind and the narrator need the authored detail, not just a name.
   // `entered` marks the one the traveller actually stopped at; `hostile`
   // flags enemy-kingdom places that are skirted, never entered.
+  const momentDay = {
+    date,
+    climate,
+    biomes: biomesWithTime,
+    altitude: context.altitude || [],
+  };
+  for (const region of orderedRegions) {
+    const passageTags = passageTagsByRegion.get(region.id) || [];
+    region.passage_tags = passageTags;
+    const variantResolution = resolveRegionVariantMaterials(region, {
+      day: momentDay,
+      state: startState,
+    });
+    region.moment_tags = variantResolution?.momentTags ?? [];
+    region.variant_materials = variantResolution?.materials ?? null;
+  }
   const locations = (context.locations || []).map((l) => {
     const frac = typeof l.fraction === 'number' ? Math.max(0, Math.min(1, l.fraction)) : 0;
     const hourFloat = WALK_START_HOUR + frac * walkingHoursThisDay;
@@ -1203,6 +1268,15 @@ function variantPresence(location, lang, keyOrder) {
     const sHourFloat = sFrac != null ? WALK_START_HOUR + sFrac * walkingHoursThisDay : null;
     const shh = sHourFloat != null ? Math.floor(sHourFloat) : 0;
     const smm = sHourFloat != null ? Math.round((sHourFloat - shh) * 60) : 0;
+    const passageTags = passageTagsByRegion.get(l.region_id) || [];
+    const variantResolution = resolvePlaceVariantMaterials({
+      hour_float: hourFloat,
+      passage_tags: passageTags,
+      presence_variants: l.presence_variants,
+    }, {
+      day: momentDay,
+      state: startState,
+    });
     return {
       id: l.id,
       name: l.name,
@@ -1228,6 +1302,13 @@ function variantPresence(location, lang, keyOrder) {
       // moment fires against when the traveller is in the place.
       narration_id: l.narration_id ?? null,
       happening_situations: l.happening_situations ?? [],
+      // Generation resolves the world/passage facts it knows; the scene
+      // player refreshes the selection with the body and running mood at
+      // the exact moment the place is lived.
+      presence_variants: l.presence_variants ?? null,
+      passage_tags: passageTags,
+      moment_tags: variantResolution?.momentTags ?? [],
+      variant_materials: variantResolution?.materials ?? null,
       // The day's conditioned face wins over the base prose: the
       // meadow's six-week bloom is a summer text, its buried grey a
       // winter one — the ficha says which day each belongs to. The
@@ -1333,6 +1414,8 @@ function variantPresence(location, lang, keyOrder) {
     geometry: legGeoJSON,
     regions: orderedRegions,
     terrain_phrases: terrainPhrases,
+    terrain_variant_materials: terrainVariantMaterials,
+    terrain_variant_rows: terrainDetails.rows,
     biomes: biomesWithTime,
     altitude: context.altitude || [],
     road_types: roadTypes,

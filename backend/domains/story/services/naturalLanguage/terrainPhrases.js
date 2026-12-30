@@ -15,6 +15,7 @@
 // ============================================================================
 
 import pool from '../../../../db.js';
+import { selectVariants, materialiseVariantSelection } from './variantSelection.js';
 
 /**
  * Pick a random phrase for a region/category combination.
@@ -53,6 +54,68 @@ export function pickPhraseForRegions(phrasesMap, regionNames, category, rng = Ma
   return null;
 }
 
+function variantIds(variant) {
+  return [variant?.id, variant?.key]
+    .flatMap((x) => (Array.isArray(x) ? x : [x]))
+    .filter(Boolean);
+}
+
+function legacyVariantHit(variants, variantOrder) {
+  for (const key of [...(variantOrder || []), 'base']) {
+    const hit = (variants || []).find((v) => variantIds(v).includes(key));
+    if (Array.isArray(hit?.phrases) && hit.phrases.length > 0) return hit;
+  }
+  return null;
+}
+
+function materialPhrases(material) {
+  if (!material) return null;
+  if (Array.isArray(material.phrases) && material.phrases.length) return material.phrases;
+  if (typeof material.text === 'string' && material.text) return [material.text];
+  return null;
+}
+
+/**
+ * Resolve raw terrain depiction rows lane-aware. `phrases` keeps the legacy
+ * single exterior face used by terrain/road notes; `materials` keeps every
+ * lane-winning face separate for the narrator. Untagged legacy variants remain
+ * a migration fallback, but never produce lane materials.
+ */
+export function resolveTerrainVariantRows(rows, {
+  tagSet = new Set(),
+  tagSetForRegion = null,
+  moodWord = null,
+  lang = 'en',
+  variantOrder = ['base'],
+} = {}) {
+  const phrases = {};
+  const materials = {};
+
+  for (const row of rows || []) {
+    const regionName = row.region_name;
+    const category = row.category;
+    if (!regionName || !category) continue;
+    const rowTags = tagSetForRegion ? tagSetForRegion(regionName, row) : tagSet;
+    const selection = selectVariants(row.variants || [], rowTags, { moodWord });
+    const materialised = materialiseVariantSelection(selection, { lang });
+    const hasWinner = !!(materialised.world || materialised.passage || materialised.inner);
+
+    if (hasWinner) {
+      ((materials[regionName] ||= {})[category] = materialised);
+    }
+
+    const exteriorPhrases = materialPhrases(materialised.world)
+      || materialPhrases(materialised.passage)
+      || materialPhrases(legacyVariantHit(row.variants, variantOrder))
+      || materialPhrases(materialised.base);
+    if (exteriorPhrases) {
+      (phrases[regionName] ||= {})[category] = exteriorPhrases;
+    }
+  }
+
+  return { phrases, materials };
+}
+
 /**
  * Build a lookup map of region-specific phrases.
  * @param {string[]} regionNames
@@ -63,24 +126,41 @@ export function pickPhraseForRegions(phrasesMap, regionNames, category, rng = Ma
  * @returns {Promise<Object>} { regionName: { category: [phrase, ...] } }
  */
 export async function loadTerrainPhrases(regionNames, categories = [], variantOrder = ['base']) {
+  const detailed = await loadTerrainPhrasesDetailed(regionNames, categories, variantOrder);
+  return detailed.phrases;
+}
+
+/**
+ * Load raw terrain depiction rows and resolve them lane-aware. `rows` rides
+ * along for provenance/debugging; the legacy caller can still consume only
+ * `phrases`, while the day wire can carry `materials` separately.
+ */
+export async function loadTerrainPhrasesDetailed(
+  regionNames,
+  categories = [],
+  variantOrder = ['base'],
+  opts = {},
+) {
   if (!Array.isArray(regionNames) || regionNames.length === 0) {
-    return {};
+    return { phrases: {}, materials: {}, rows: [] };
   }
 
   try {
-    return await loadTerrainPhrasesFromNarration(regionNames, categories, variantOrder);
+    const rows = await loadTerrainRowsFromNarration(regionNames, categories);
+    const resolved = resolveTerrainVariantRows(rows, { ...opts, variantOrder });
+    return { ...resolved, rows };
   } catch (err) {
     console.warn('⚠️ Could not load terrain phrases from places_narration:', err.message);
-    return {};
+    return { phrases: {}, materials: {}, rows: [] };
   }
 }
 
 /**
  * Reads scope-bound biome depictions (kind='depiction', origin
- * 'backfill:region_biome_descriptions') and picks the first non-empty
- * variant per region/category cell. Returns {} when no records exist.
+ * 'backfill:region_biome_descriptions'). Returns raw rows; selection lives in
+ * resolveTerrainVariantRows so legacy and lane-aware callers share one query.
  */
-async function loadTerrainPhrasesFromNarration(regionNames, categories, variantOrder) {
+async function loadTerrainRowsFromNarration(regionNames, categories) {
   const categoryFilter =
     Array.isArray(categories) && categories.length > 0
       ? 'AND p.payload->>\'category\' = ANY($2::text[])'
@@ -98,23 +178,5 @@ async function loadTerrainPhrasesFromNarration(regionNames, categories, variantO
         ${categoryFilter}`,
     params
   );
-
-  const order = [...(variantOrder || []), 'base'];
-  const map = {};
-  for (const row of rows) {
-    // variants column: [{id, tags, phrases}] (ADR-0015; legacy `key` = `id`).
-    // `id|key` may be a list — one entry answering several keys.
-    for (const variant of order) {
-      const hit = (row.variants || []).find((v) => {
-        if (!v) return false;
-        const ids = [v.id, v.key].flatMap((x) => (Array.isArray(x) ? x : [x]));
-        return ids.includes(variant);
-      });
-      if (Array.isArray(hit?.phrases) && hit.phrases.length > 0) {
-        (map[row.region_name] ||= {})[row.category] = hit.phrases;
-        break;
-      }
-    }
-  }
-  return map;
+  return rows;
 }

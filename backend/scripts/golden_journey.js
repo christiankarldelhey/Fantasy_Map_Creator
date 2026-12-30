@@ -62,10 +62,19 @@ async function loadPlaceRow(id) {
 
 async function loadRegionRow(name) {
   const { rows: [row] } = await pool.query(
-    `SELECT r.id, r.name, rd.intensity, rd.brief
+    `SELECT r.id, r.name, rd.intensity, rd.brief, rd.variants
      FROM regions r
      LEFT JOIN places_narration rd ON rd.id = r.depiction_id
      WHERE r.name = $1`, [name]);
+  return row;
+}
+
+// A biome depiction row (`dep:biome:*`) — the raw variants the lane-aware
+// selector resolves, loaded live so the golden day runs whatever the seeds
+// currently say, like the happenings above.
+async function loadDepictionRow(id) {
+  const { rows: [row] } = await pool.query(
+    'SELECT id, variants FROM places_narration WHERE id = $1', [id]);
   return row;
 }
 
@@ -206,6 +215,19 @@ async function runDay({ day, character, startState, label }) {
   // server-side — give the Mind a moment before the snapshot.
   await new Promise((r) => setTimeout(r, 9000));
 
+  // The selection trace is part of the evidence (ADR-0024 amendment): which
+  // face won in each lane, with the tags it matched — this is how a human
+  // can see WHY the slopes read fearful here and not there.
+  const laneSummary = (materials) => {
+    if (!materials) return undefined;
+    const out = {};
+    for (const lane of ['world', 'passage', 'inner']) {
+      const m = materials[lane];
+      if (m) out[lane] = { id: m.id, matchedTags: m.matchedTags ?? [] };
+    }
+    return Object.keys(out).length ? out : undefined;
+  };
+
   transcript.engine = {
     status: state.status,
     decisions: state.decisions?.map((d) => ({
@@ -214,8 +236,10 @@ async function runDay({ day, character, startState, label }) {
     })) ?? [],
     events: (state.eventLog ?? []).map((e) => ({
       scene: e.sceneIndex, type: e.event?.type, act: e.event?.act,
+      subtype: e.event?.data?.subtype,
       reading: (e.event?.reading ?? '').slice(0, 240),
       intensity: e.event?.intensity, tags: e.event?.tags,
+      variant_materials: laneSummary(e.event?.data?.variant_materials),
     })),
   };
   transcript.close = closed
@@ -242,6 +266,8 @@ async function main() {
   if (!hollow) throw new Error('E-04 places_narration row missing — seeds loaded?');
   const eregion = await loadRegionRow('Eregion');
   if (!eregion) throw new Error('Eregion region row missing — seeds loaded?');
+  const hillsDepiction = await loadDepictionRow('dep:biome:70:hills');
+  if (!hillsDepiction) throw new Error('dep:biome:70:hills row missing — seeds loaded?');
 
   const suffix = `${RUN}-${Math.random().toString(36).slice(2, 6)}`;
   const archetypes = {
@@ -277,9 +303,42 @@ async function main() {
 
   // The golden day — identical for both: a stretch of Eregion, the
   // half-heard singing mid-morning, arrival at the hollow by afternoon,
-  // the night inside it.
+  // the night inside it. A cold late-autumn day (sharp, dry, some wind):
+  // the World lane should speak with the cold face, Passage with the
+  // first crossing, and the Inner lane is where the archetypes diverge —
+  // the frightened traveller reads the slopes one way, the serene one
+  // another. All variant rows load live from the seeds; the synthetic
+  // day only supplies the moment (hour, cold, first entry) they resolve
+  // against, exactly as generation would.
+  const coldSample = (date, hour) => ({
+    time: `${date} ${String(hour).padStart(2, '0')}:00:00`,
+    phase: hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'night',
+    climate: {
+      temperature_2m: 3.5 + (hour >= 12 && hour < 16 ? 1.5 : 0),
+      precipitation: 0,
+      wind_speed_10m: 14,
+      cloud_cover: 55,
+    },
+  });
   const goldenDay = (n) => baseDay(n, '1950-11-26', {
-    regions: [{ name: 'Eregion', intensity: eregion.intensity ?? 3, brief: eregion.brief ?? null }],
+    regions: [{
+      name: 'Eregion',
+      intensity: eregion.intensity ?? 3,
+      brief: eregion.brief ?? null,
+      variants: eregion.variants ?? [],
+      // First crossing of the trip, first day inside — the cumulative
+      // passage vocabulary as the region-history scan would emit it.
+      passage_tags: ['entry:first', 'entry_count:1', 'region_day:1'],
+      first_seen_hour_float: 8.5,
+    }],
+    climate: [7, 10, 13, 16, 19].map((h) => coldSample('1950-11-26', h)),
+    biomes: [
+      { type: 'hills', area_km2: 8, total_area_km2: 10, fraction: 0.3, hour_float: 9.2, hour: '09:12' },
+      { type: 'hills', area_km2: 7, total_area_km2: 10, fraction: 0.7, hour_float: 14.5, hour: '14:30' },
+    ],
+    terrain_variant_rows: [
+      { region_name: 'Eregion', category: 'hills', variants: hillsDepiction.variants ?? [] },
+    ],
     encounters: [contactEncounter(singing, { hour: 10, phase: 'morning', place: 'a hollow way' })],
     locations: [{
       id: 'E-04',

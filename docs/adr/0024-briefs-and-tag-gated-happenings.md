@@ -67,3 +67,41 @@ Formats coexist by priority: where a brief exists the narrator receives it; else
 - The region-level brief is wired as the brief of the region depiction (`dep:reg:*`) and is inherited by place, region-entry and overnight narration inputs. The remaining gap is authoring: no region brief has been written yet, so inheritance stays silent until the regional pass writes one.
 
 Player choices at places are deferred (#258).
+
+---
+
+# Amendment: lane-aware conditional Variants (stage two)
+
+Status: accepted, Eregion pilot implemented
+
+Stage one gated *happenings* — what may occur at a place. The depictions themselves carried an older, weaker mechanism: variants keyed by `id` (`winter`, `snow`, `cold`…) whose meaning lived in the key string and in a hardcoded daily `variantOrder`. Inner variation — how fear or peace re-reads the same ground — had no mechanical home at all. This amendment replaces key-meaning with explicit tag gates and defines how the faces of the same content compose.
+
+## Decisions
+
+- **A Variant is a conditional alternative face of the same content, gated by explicit `tags`.** The `id` carries no mechanical meaning. `tags` is a conjunction: every tag must be present. `not_tags` vetoes by absence. There is no OR inside a gate — equivalent conditions are authored as duplicate variants. This is deliberate: duplication in seeds is cheaper than a boolean language in JSON.
+- **The variation never changes what is real.** It changes what that reality offers to an altered attention. A Variant is not a Happening: it never narrates an event, never pre-tells one, and never carries `felt:*`. Happenings decide *which scene is lived*; Variants decide *how the ground already being crossed reads*.
+- **Three lanes, one winner each, composed by the narrator.** Every conditional variant belongs to exactly one lane, derived from the closed tag families — never declared by hand:
+  - **World** (`season:`, `weather:`, `phase:`, `ground:`) — the face the world actually wears.
+  - **Passage** (`entry:`, `entry_count:`, `region_day:`, `days_since_exit:`, `context:`) — what the traveller's history with this ground makes of it: first crossing, return, third day inside.
+  - **Inner** (`mood:`, `mind:`, `energy:`, `shadow:`) — the attention the traveller brings.
+  A variant mixing families from two lanes is invalid, and `not_tags` count toward lane inference — otherwise a World face could be silently vetoed by an Inner condition, breaking the lanes' independence.
+- **World and Passage may displace the outer face; Inner never does.** The base text is the unconditional ground-truth of what the place is. A winning World or Passage variant is an alternative telling of that same outer face and may take its place. An Inner variant modulates how that face is perceived — it never replaces it, or the hollow would vanish behind the fear.
+- **Winners reach the narrator as separate materials, never concatenated.** The machine hands the narrator `base` / `world` / `passage` / `inner` as distinct lines; the instruction is to weave the compatible faces into one perception. Concatenation by the machine is forbidden for the same reason the narrator picking from a list was forbidden in stage one: a model fed everything uses everything, checklist-style.
+- **Precedence inside a lane.** Among eligible variants: higher cumulative value first (`region_day:3` beats `region_day:1` — cumulative tags mean "this much or more", so the more specific duration wins), then more conjunctive tags over fewer, then an exact mood word over its group (`mood:uneasy` beats `mood:fear` for the uneasy traveller), then authored order in the array. There is no manual `priority` field: precedence that matters editorially is expressed by ordering the array, which the author already controls.
+- **The base is explicit and never competes.** A variant with `id`/`key` `base` is the unconditional face; it may not carry tags. Conditional selection falling empty is not a failure — the base remains, which is the point of it existing.
+- **The moment is read at the scale of what is narrated.** A scene reads the exact hour; a lands-crossed summary reads the dominant condition of the stretch; a night reads the night. Rain at four in the afternoon does not colour an entry at nine, but may dominate the day summary if most of the walking happened under it. Generation-time resolution uses the projected body; the mood-gated faces are re-resolved at the scene moment, because the wheel turns during the day and a fixed-at-dawn Inner face would be dead content.
+- **Domain boundary.** The pure selector lives in Story's natural-language layer (`variantSelection.js`); Game owns the moment — hour, weather, body, mood, passage — and resolves through the adapter. Story never imports Game services.
+- **The trace is part of the contract.** Selection returns winners plus eligibility and discard reasons (`missing_tags`, `cross_lane`, `unknown_lane`, `gate_missed`, `outranked`, `base_with_tags`) with matched tags. Golden journeys judge the art; the trace is how a human can see *why* a face spoke or stayed silent.
+- **Legacy fallback only for unmigrated content.** Keyed selection (`variantOrder`, id-meaning) still serves seeds that predate the gates, so migration can proceed region by region. A depiction whose variants carry explicit tags never also runs the keyed path — the same face must not be selected twice by two doctrines.
+
+## The mood vocabulary
+
+`mood:*` is registered as a closed family in the tag registry: the exact wheel words plus the groups (`fear`, `anger`, `melancholy`, `peace`, `cheer`). `steady` emits nothing, as in stage one — the absence of a mood tag means only that no pull is present, never that the traveller is serene. `weather:cold` and the other condition words the old keys knew (`windy`, `scorching`) are canonical weather tags, closing the gap where legacy content keyed on conditions the tag vocabulary could not express.
+
+## Acceptance for the pilot
+
+Eregion is exemplary when all of these hold: mechanical tests of lanes, gates, precedence and fallback pass; seed validation rejects conditional variants without tags, unknown tags and cross-lane mixes in the pilot corpus; the editorial matrix records which surfaces carry which lanes and which gaps are deliberate; and golden journeys show the same day read differently by the frightened and the serene traveller — with the selection trace showing why. Coverage is never a mechanical quota: a lane left empty because the place honestly does not change under it is a correct matrix, not an incomplete one.
+
+## Out of scope
+
+H3/hexagon composition, Brief conditionality (briefs stay invariant in this pass), cross-lane combination variants, and any boolean gate algebra beyond AND/NOT.

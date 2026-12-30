@@ -107,6 +107,9 @@ export function dayWideTags({ dateISO, variantOrder, crossedTypes, startState })
   if (order.includes('snow')) tags.add('weather:snow');
   else if (order.includes('rain')) tags.add('weather:rain');
   else tags.add('weather:clear');
+  if (order.includes('wind')) tags.add('weather:windy');
+  if (order.includes('cold')) tags.add('weather:cold');
+  if (order.includes('heat')) tags.add('weather:scorching');
 
   let hard = false;
   let soft = false;

@@ -73,6 +73,7 @@ import {
   loadFiredHappenings,
   loadRegionHistory,
 } from './placeHappenings.js';
+import { resolvePlaceVariantMaterials, resolveRegionVariantMaterials, resolveVariantMaterials } from './variantSelection.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
 
 const GAME_ID = process.env.GAME_ID || 'middle_earth';
@@ -320,6 +321,89 @@ function bucketUpfrontEvents(state, events) {
   }
 }
 
+// Conditional faces are selected at the moment the scene is lived, not at
+// dawn: the body projection and the running mood both count. The rebuilt
+// event keeps the same id; only the narrator materials change.
+function refreshVariantMaterials(state, events) {
+  const day = state.day;
+  for (const event of events || []) {
+    if (event?.data?.subtype === 'terrain' && Array.isArray(event.data.biomes)) {
+      const rows = day.terrain_variant_rows || [];
+      const regionNames = (day.regions || []).map((r) => r?.name || r).filter(Boolean);
+      const preferredRegion = event.where?.region || regionNames[0] || null;
+      const row = event.data.biomes
+        .flatMap((category) => rows.filter((r) => r.category === category))
+        .find((r) => r.region_name === preferredRegion)
+        || event.data.biomes
+          .flatMap((category) => rows.filter((r) => r.category === category))
+          .find((r) => regionNames.includes(r.region_name));
+      if (row) {
+        const region = (day.regions || []).find((r) => r?.name === row.region_name);
+        const resolved = resolveVariantMaterials({
+          variants: row.variants,
+          hourFloat: event.when?.hour ?? null,
+          passageTags: region?.passage_tags || [],
+          day,
+          state: state.projected,
+          moodWord: state.moodWord,
+        });
+        if (resolved?.materials) {
+          ((day.terrain_variant_materials ||= {})[row.region_name] ||= {})[row.category] = resolved.materials;
+          event.data = {
+            ...(event.data || {}),
+            variant_materials: resolved.materials,
+          };
+        } else if (event.data) {
+          delete event.data.variant_materials;
+        }
+      }
+      continue;
+    }
+
+    if (event?.data?.subtype === 'region') {
+      const region = (day.regions || []).find((r) => r?.name === event.data.name);
+      if (!region || !Array.isArray(region.variants)) continue;
+      const resolved = resolveRegionVariantMaterials(region, {
+        day,
+        state: state.projected,
+        moodWord: state.moodWord,
+      });
+      region.moment_tags = resolved?.momentTags ?? region.moment_tags ?? [];
+      region.mood_word = state.moodWord ?? null;
+      region.variant_materials = resolved?.materials ?? null;
+      event.data = {
+        ...(event.data || {}),
+        variant_materials: region.variant_materials,
+      };
+      if (!region.variant_materials) delete event.data.variant_materials;
+      continue;
+    }
+
+    if (event?.data?.subtype !== 'place') continue;
+    const loc = (day.locations || []).find((l) => (
+      l.id != null && l.id === event.data.location_id
+    ) || l.name === event.data.name);
+    if (!loc || !Array.isArray(loc.presence_variants)) continue;
+    if (loc.sighted && !loc.visited && !loc.entered) continue;
+
+    const resolved = resolvePlaceVariantMaterials(loc, {
+      day,
+      state: state.projected,
+      moodWord: state.moodWord,
+    });
+    loc.moment_tags = resolved?.momentTags ?? loc.moment_tags ?? [];
+    loc.mood_word = state.moodWord ?? null;
+    loc.variant_materials = resolved?.materials ?? null;
+    const rebuilt = placeEvents({ ...day, locations: [loc] })[0];
+    const materials = rebuilt?.data?.variant_materials ?? null;
+    event.data = {
+      ...(event.data || {}),
+      variant_materials: materials,
+    };
+    if (!materials) delete event.data.variant_materials;
+  }
+}
+
 // Resolve every pool due by the scene's end that is not a player fork,
 // in hour order. A standing player fork pauses the machine mid-walk —
 // the pools past it wait for the choice they depend on.
@@ -548,6 +632,7 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
   const fresh = state.eventLog
     .filter((e) => e.sceneIndex <= scene.index && !e.perceived)
     .map((e) => e.event);
+  refreshVariantMaterials(state, fresh);
   const perceived = await perceiveSafe(
     state.characterId, fresh, state.projected);
   if (perceived.ok) {

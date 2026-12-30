@@ -7058,8 +7058,38 @@
     },
     {
      "id": "cold",
+     "tags": [
+      "weather:cold"
+     ],
      "phrases": [
       "The wind drops and shifts at dawn and the cold is sharp and clear; every stone casts a blue shadow, and the air smells of the high snows."
+     ]
+    },
+    {
+     "id": "returning-slopes",
+     "tags": [
+      "entry_count:2"
+     ],
+     "phrases": [
+      "The slopes are recognised before they are welcoming: the same bare ridges rise again, and the road remembers where the wind comes down."
+     ]
+    },
+    {
+     "id": "fearful-slopes",
+     "tags": [
+      "mood:fear"
+     ],
+     "phrases": [
+      "To a fearful eye the broken slopes are full of edges; every hollow is hidden ground and every black holly stands where the road cannot see round it."
+     ]
+    },
+    {
+     "id": "peaceful-slopes",
+     "tags": [
+      "mood:peace"
+     ],
+     "phrases": [
+      "To a quiet eye the high slopes simplify the land: stone, grass, holly and cloud are set apart in clear air, and the wide emptiness gives the road room to breathe."
      ]
     }
    ],
@@ -27917,15 +27947,6 @@
    },
    "variants": [
     {
-     "id": "winter",
-     "tags": [
-      "season:winter"
-     ],
-     "phrases": [
-      "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
-     ]
-    },
-    {
      "id": "snow",
      "tags": [
       "weather:snow"
@@ -27936,8 +27957,56 @@
     },
     {
      "id": "cold",
+     "tags": [
+      "weather:cold"
+     ],
      "phrases": [
       "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
+     ]
+    },
+    {
+     "id": "winter",
+     "tags": [
+      "season:winter"
+     ],
+     "phrases": [
+      "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
+     ]
+    },
+    {
+     "id": "first-crossing",
+     "tags": [
+      "entry:first"
+     ],
+     "phrases": [
+      "The first crossing into Hollin is an entering into space before ruin: grass and holly open westward, while the mountains wait ahead with the old road running toward them."
+     ]
+    },
+    {
+     "id": "returning-crossing",
+     "tags": [
+      "entry_count:2"
+     ],
+     "phrases": [
+      "Returning to Hollin, the emptiness is known before it is strange: the eye finds the hollies, the broken ridges and the mountain wall as if measuring what memory remembered truly."
+     ]
+    },
+    {
+     "id": "fearful-attention",
+     "tags": [
+      "mood:fear"
+     ],
+     "phrases": [
+      "To a fearful mind the missing birds and the wind in the hollies press close; every dark bush and broken ridge seems placed where the road cannot watch it."
+     ]
+    },
+    {
+     "id": "peaceful-attention",
+     "tags": [
+      "mood:peace"
+     ],
+     "phrases": [
+      "To a quiet mind the same emptiness opens outward: light moves over grass and stone, and even the absence of birds becomes a form of patience."
      ]
     }
    ],

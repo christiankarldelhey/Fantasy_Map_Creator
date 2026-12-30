@@ -482,8 +482,13 @@ export function placeEvents(day) {
       ...(tags.length ? { tags } : {}),
       data: omitNil({
         subtype: 'place',
+        location_id: loc.id ?? null,
         name: loc.name || loc.id,
         kind: slugify(loc.type) || null,
+        // Lane-winning conditional faces ride as separate materials. The
+        // narrator weaves them into the scene; they are never concatenated
+        // into the event's reading here.
+        variant_materials: loc.variant_materials ?? null,
         // Within reach, whoever keeps the place is met: the resident
         // entity rides as her own subject ('entity:npc_sh_37') — you
         // can't see Hallas from afar, but in his lighthouse he opens
@@ -539,9 +544,25 @@ export function regionEvents(day, previousDay) {
           name,
           description:
             (r && typeof r === 'object' ? r.description_summary : null) ?? null,
+          variant_materials:
+            (r && typeof r === 'object' ? r.variant_materials : null) ?? null,
         }),
       };
     });
+}
+
+function terrainMaterialsFor(day, biomes) {
+  const regionNames = (day.regions || [])
+    .map((r) => r?.name || r)
+    .filter(Boolean);
+  for (const biome of biomes || []) {
+    const category = biome?.type || biome?.name || biome;
+    for (const regionName of regionNames) {
+      const materials = day.terrain_variant_materials?.[regionName]?.[category];
+      if (materials) return materials;
+    }
+  }
+  return null;
 }
 
 // One terrain event per phase the road crossed — the narrator's terrain
@@ -555,9 +576,13 @@ export function terrainEvents(day) {
     const notes = collectTerrainNotes(
       biomes, [], day.regions, day.terrain_phrases, rngOf(day), day.daylight
     );
+    const materials = terrainMaterialsFor(day, biomes);
+    const hourFloat = biomes
+      .map((b) => b?.hour_float)
+      .find((h) => typeof h === 'number');
     events.push({
       type: 'land',
-      when: when({ phase }, day),
+      when: when({ phase, hour: hourFloat }, day),
       where: where(regionOf(day, phase)),
       act: 'walk',
       reading: notes.join(' ') || biomes[0]?.type || undefined,
@@ -569,6 +594,7 @@ export function terrainEvents(day) {
           .map((b) => b?.type || b?.name || null)
           .filter(Boolean)
           .slice(0, 6),
+        ...(materials ? { variant_materials: materials } : {}),
       },
     });
   }

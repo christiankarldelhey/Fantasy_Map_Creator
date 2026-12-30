@@ -196,3 +196,14 @@ test('re-entry fires the entry_count situation, not the first-arrival one', asyn
     pool.query = originalQuery;
   }
 });
+
+test('dayWideTags: legacy weather keys become explicit closed weather tags', () => {
+  const tags = dayWideTags({
+    dateISO: '3018-01-05',
+    variantOrder: ['snow', 'wind', 'cold', 'winter', 'base'],
+    crossedTypes: ['mountain'],
+  });
+  assert.ok(tags.has('weather:snow'));
+  assert.ok(tags.has('weather:windy'));
+  assert.ok(tags.has('weather:cold'));
+});

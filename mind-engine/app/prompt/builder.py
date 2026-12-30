@@ -112,6 +112,7 @@ def _event_beats(events, is_terminal):
                 else data.get('intensity')
             ),
             subtype=data.get('subtype'),
+            variant_materials=data.get('variant_materials'),
             # The event's display name — unanchored standing lines match
             # themselves to the beat about their subject.
             subject_name=(
