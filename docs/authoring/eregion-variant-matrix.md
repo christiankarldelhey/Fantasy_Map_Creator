@@ -50,14 +50,40 @@ judged, awaiting the human.
 |---|---|---|
 | all | **— happening-owned** | the velada (`e04_velada_default/miedo/alborada`) and the second-night offer own what the hollow does; variants must never pre-tell them. The hollow's perception is carried by its brief and the happenings' own gating |
 
-### `dep:loc:*` — the named places
+### `E-01` — the holly belt
 
-| record | place | state |
+| lane | faces | notes |
 |---|---|---|
-| `dep:loc:1098` | Ost-in-edhil | ? — no variants, never judged. The great ruined city is exactly where first sight vs. return, fear vs. peace, could carry faces of their own |
-| `dep:loc:1104` | Dun Udrost | ? — never judged |
-| `dep:loc:1214` | Fennas Drúnin | ? — never judged |
-| `dep:loc:494` | Fennas Drunnin | ? — never judged; and see the data-quality note below |
+| World | `spring` / `summer` · `autumn` / `winter` | season + ground, duplicated per season — same repair as E-00 (the array-id seasons never fired) |
+| Passage | `returning-road` (`entry:return`) | the second time the lines are already a road: the traveller walks the middle knowing the paving is underfoot |
+| Inner | **—** | an orientation feature, not an atmosphere — no honest Inner face |
+
+### `E-07` — the city (Ost-in-edhil)
+
+| lane | faces | notes |
+|---|---|---|
+| World | `rain` (`weather:wet`), `cold` (`weather:cold`) | cold was gated `weather:frost` — registered but never emitted, a silent dead face, retagged |
+| Passage | `first-sight` (`entry:first`, vetoed by `entry:return`), `the-return` (`entry:return`) | the first sight is only true when it is not a return; `entry:return` is place-scope — emitted when the place was already told this trip, so re-entering the *region* never lies about a city the traveller has not seen |
+| Inner | `fearful-city`, `peaceful-city` | exposure vs. patience — the legible streets read either you or themselves open to reading |
+
+### `E-02` mounds · `E-03` stair · `E-05` black pool · `E-06` thicket · `E-08` yew court · `E-10`/`E-11`
+
+? — never judged. Candidates for the same treatment in a later pass;
+the black pool and the yew court are the editorially strongest.
+
+### The `dep:loc` red herring — corrected
+
+An earlier version of this matrix listed `dep:loc:1098` Ost-in-edhil,
+`dep:loc:1104` Dun Udrost and the two Fennas as Eregion places awaiting
+judgement. Investigation corrected that:
+
+- `dep:loc:1098` is unanchored legacy duplicating what `E-07` covers.
+- `dep:loc:1104` Dun Udrost is scoped to **Dunland (72)**, not Eregion.
+- `dep:loc:494` Fennas Drunnin is scoped to the **Lone-lands (81)** —
+  the Fennas duplication question belongs to that region's work, not here.
+- `dep:loc:1214` is unscoped entirely.
+
+The real Eregion places are the anchored fichas `E-01`…`E-11` above.
 
 ### The singing / the watchers
 
@@ -67,19 +93,11 @@ ambiguous by the profile — the doctrine's canon case of a phenomenon the
 traveller reads rather than a face the world wears. Nothing to migrate;
 do not duplicate as variants.
 
-## Data-quality observations
-
-- `dep:loc:1214` "Fennas Drúnin" and `dep:loc:494` "Fennas Drunnin" look
-  like the same place twice (accent drift). Verify against the geography
-  before authoring either — the perfiles workflow has hit this pattern
-  before (DR-06 → WO-03).
-- `dep:loc` records carry no rotation either: several named places may be
-  thinner than their literary weight suggests, independent of variants.
-
 ## What would make this matrix final
 
 1. The human reading of the `variants` golden run — the art half of the
    acceptance, pending.
 2. Editorial judgement on every **?** above, replacing each with either
    authored faces or a **—** with its reason.
-3. The Fennas Drúnin/Drunnin deduplication question answered.
+3. Judgement on the remaining anchored fichas (`E-02`, `E-03`, `E-05`,
+   `E-06`, `E-08`, `E-10`, `E-11`) — faces or a reasoned **—** each.

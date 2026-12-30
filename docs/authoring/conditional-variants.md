@@ -102,6 +102,18 @@ When several variants of one lane are eligible:
 There is no `priority` field. If you find yourself wanting one, reorder
 the array.
 
+## Place-scope passage: `entry:return`
+
+Regional passage tags (`entry:first`, `entry_count:N`, `region_day:N`)
+describe the stay in the *region*. A place adds one tag of its own:
+`entry:return` is emitted when the place was already told this trip —
+the road crossing ground the traveller has met. Gate revisit faces on it,
+never on `entry_count:2`: re-entering the region says nothing about whether
+this city, this hollow, this pool has been seen, and a return face that
+fires for a never-seen place is a lie the machine told. The first-sight
+face is its mirror: `entry:first` vetoed by `entry:return`, because within
+the first regional stay both can hold at once.
+
 ## The moment, at the scale of the telling
 
 Faces are selected against the moment *at the scale of what is narrated*:

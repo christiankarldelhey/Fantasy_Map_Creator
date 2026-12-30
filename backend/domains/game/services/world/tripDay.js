@@ -1213,10 +1213,15 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
 /** The conditioned presence text for `lang`, or null when no variant
  * matches the day's order — same-key entries join as authored
  * sections, and a lang the variant lacks falls back to the base face.
- * 'base' is never a winning key: the column's base presence IS it. */
+ * 'base' is never a winning key: the column's base presence IS it.
+ * Legacy keyed picking serves only unmigrated records: once any variant
+ * carries explicit tags the lane-aware materials own conditionality —
+ * the same face must not be selected twice by two doctrines (ADR-0024). */
 function variantPresence(location, lang, keyOrder) {
+  const variants = location?.presence_variants;
+  if ((variants || []).some((v) => (v?.tags || []).length > 0)) return null;
   const hits = pickVariants(
-    { variants: location?.presence_variants },
+    { variants },
     (keyOrder || []).filter((k) => k && k !== 'base'));
   const text = (hits || [])
     .map((v) => v?.text?.[lang])
@@ -1268,7 +1273,16 @@ function variantPresence(location, lang, keyOrder) {
     const sHourFloat = sFrac != null ? WALK_START_HOUR + sFrac * walkingHoursThisDay : null;
     const shh = sHourFloat != null ? Math.floor(sHourFloat) : 0;
     const smm = sHourFloat != null ? Math.round((sHourFloat - shh) * 60) : 0;
-    const passageTags = passageTagsByRegion.get(l.region_id) || [];
+    // Passage tags are the region's stay vocabulary plus the place's own
+    // return: a ground already told this trip is entered as a return, not
+    // a first arrival — `entry:return` is the gate the revisit faces use
+    // (ADR-0024). Without it "the return" would fire for anyone re-entering
+    // the region even when they have never seen this place, which is false.
+    const told = toldPlaceIds.has(l.id);
+    const passageTags = [
+      ...(passageTagsByRegion.get(l.region_id) || []),
+      ...(told ? ['entry:return'] : []),
+    ];
     const variantResolution = resolvePlaceVariantMaterials({
       hour_float: hourFloat,
       passage_tags: passageTags,
@@ -1326,7 +1340,7 @@ function variantPresence(location, lang, keyOrder) {
       // Already met this trip (visited or slept in on an earlier day):
       // the road crossing its ground again is a return, not a first
       // arrival — the scene itself stays with its first telling.
-      told: toldPlaceIds.has(l.id),
+      told,
       // The resident entity joined by location — a keeper met at her
       // own door, not only at the overnight stop.
       host: l.host ?? null,
