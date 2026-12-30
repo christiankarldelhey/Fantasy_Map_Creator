@@ -544,6 +544,8 @@ export function regionEvents(day, previousDay) {
           name,
           description:
             (r && typeof r === 'object' ? r.description_summary : null) ?? null,
+          variant_materials:
+            (r && typeof r === 'object' ? r.variant_materials : null) ?? null,
         }),
       };
     });

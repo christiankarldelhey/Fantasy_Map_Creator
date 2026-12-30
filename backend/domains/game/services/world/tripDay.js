@@ -16,7 +16,7 @@ import {
 import { resolveOvernight, resolveRegionAtPoint } from './placesInteractions.js';
 import { resolveAmbientSituations } from './ambientVoice.js';
 import { loadRegionHistory, stayTagsForRegion } from './placeHappenings.js';
-import { resolvePlaceVariantMaterials } from './variantSelection.js';
+import { resolvePlaceVariantMaterials, resolveRegionVariantMaterials } from './variantSelection.js';
 import { pickVariants } from './resolveNarrative.js';
 import {
   flattenRoute,
@@ -188,6 +188,7 @@ async function regionAtPoint(lng, lat) {
             r.cultural_family,
             rd.intensity,
             rd.brief,
+            rd.variants,
             r.chance_of_encounter,
             COALESCE(r.population_ratio, 0.5) AS population_ratio
      FROM regions r
@@ -218,7 +219,7 @@ async function regionsForPoints(points) {
        SELECT rg.id, rg.name,
               (SELECT array_agg(x) FROM jsonb_array_elements_text(rd.rotation) x)
                 AS description_summary,
-              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity, rd.brief
+              rg.cultural_family, rg.population_ratio, rg.chance_of_encounter, rd.intensity, rd.brief, rd.variants
        FROM regions rg
        LEFT JOIN places_narration rd ON rd.id = rg.depiction_id
        WHERE ST_Contains(rg.geom, ST_SetSRID(ST_MakePoint((elem->>0)::float, (elem->>1)::float), 4326))
@@ -235,6 +236,7 @@ async function regionsForPoints(points) {
     // The land's declared force rides the crossing event (#184).
     intensity: row.intensity ?? null,
     brief: row.brief ?? null,
+    variants: row.variants ?? null,
     chance_of_encounter: row.chance_of_encounter != null ? Number(row.chance_of_encounter) : null,
     population_ratio: Number(row.population_ratio),
   } : null));
@@ -860,6 +862,7 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
         cultural_family: info.cultural_family || null,
         intensity: info.intensity ?? null,
         brief: info.brief ?? null,
+        variants: info.variants ?? null,
         // When the leg first reads as this land — the crossing moment a
         // `region` event hangs on (toEvents).
         first_seen_hour_float: Number((WALK_START_HOUR + elapsed).toFixed(2)),
@@ -1201,6 +1204,16 @@ function variantPresence(location, lang, keyOrder) {
     biomes: biomesWithTime,
     altitude: context.altitude || [],
   };
+  for (const region of orderedRegions) {
+    const passageTags = passageTagsByRegion.get(region.id) || [];
+    region.passage_tags = passageTags;
+    const variantResolution = resolveRegionVariantMaterials(region, {
+      day: momentDay,
+      state: startState,
+    });
+    region.moment_tags = variantResolution?.momentTags ?? [];
+    region.variant_materials = variantResolution?.materials ?? null;
+  }
   const locations = (context.locations || []).map((l) => {
     const frac = typeof l.fraction === 'number' ? Math.max(0, Math.min(1, l.fraction)) : 0;
     const hourFloat = WALK_START_HOUR + frac * walkingHoursThisDay;

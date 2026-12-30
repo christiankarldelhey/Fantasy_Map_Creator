@@ -21,21 +21,24 @@ export {
   LANE_BY_FAMILY,
 };
 
-export function resolvePlaceVariantMaterials(loc, {
+function resolveMaterials({
+  variants,
+  hourFloat = null,
+  passageTags = [],
   day,
   state = null,
   moodWord = null,
   lang = 'en',
-} = {}) {
-  if (!Array.isArray(loc?.presence_variants)) return null;
+}) {
+  if (!Array.isArray(variants)) return null;
   const tagSet = momentTagsAtHour({
     day,
-    hourFloat: loc.hour_float,
+    hourFloat,
     state,
     moodWord,
-    passageTags: loc.passage_tags || [],
+    passageTags,
   });
-  const selection = selectVariants(loc.presence_variants, tagSet, { moodWord });
+  const selection = selectVariants(variants, tagSet, { moodWord });
   const materials = materialiseVariantSelection(selection, { lang });
   const hasWinner = !!(materials.world || materials.passage || materials.inner);
   return {
@@ -43,4 +46,22 @@ export function resolvePlaceVariantMaterials(loc, {
     selection,
     momentTags: [...tagSet],
   };
+}
+
+export function resolvePlaceVariantMaterials(loc, opts = {}) {
+  return resolveMaterials({
+    variants: loc?.presence_variants,
+    hourFloat: loc?.hour_float,
+    passageTags: loc?.passage_tags || [],
+    ...opts,
+  });
+}
+
+export function resolveRegionVariantMaterials(region, opts = {}) {
+  return resolveMaterials({
+    variants: region?.variants,
+    hourFloat: region?.first_seen_hour_float,
+    passageTags: region?.passage_tags || [],
+    ...opts,
+  });
 }

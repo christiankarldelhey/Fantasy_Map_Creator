@@ -225,3 +225,23 @@ test('a visited place carries the host-selected faces without re-selecting them'
   assert.equal(place.data.variant_materials.inner.text, 'The host chose this attention.');
   assert.equal(place.data.variant_materials.passage, null);
 });
+
+test('a region entry carries host-selected faces without re-selecting them', () => {
+  const events = eventsFor(day({
+    regions: [{
+      name: 'Eregion',
+      first_seen_hour_float: 8,
+      variant_materials: {
+        base: null,
+        world: { id: 'snow-face', text: 'Snow fills the hollows of the old road.' },
+        passage: { id: 'return-face', text: 'The land is not as it was when last crossed.' },
+        inner: null,
+      },
+    }],
+  }));
+
+  const region = events.find((e) => e.data?.subtype === 'region');
+  assert.equal(region.data.variant_materials.world.id, 'snow-face');
+  assert.equal(region.data.variant_materials.passage.id, 'return-face');
+  assert.doesNotMatch(region.reading, /Snow fills the hollows/);
+});
