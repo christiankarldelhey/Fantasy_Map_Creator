@@ -14,7 +14,7 @@ import {
   presencePoolEntries,
 } from './moverCrossings.js';
 import { resolveOvernight, resolveRegionAtPoint } from './placesInteractions.js';
-import { resolveAmbientSituations } from './ambientVoice.js';
+import { resolveAmbientSituations, dayWideTags } from './ambientVoice.js';
 import { loadRegionHistory, stayTagsForRegion } from './placeHappenings.js';
 import { resolvePlaceVariantMaterials, resolveRegionVariantMaterials } from './variantSelection.js';
 import { pickVariants } from './resolveNarrative.js';
@@ -27,7 +27,7 @@ import {
   getDistance,
 } from '../../adapters/mapClient.js';
 import {
-  loadTerrainPhrases,
+  loadTerrainPhrasesDetailed,
   variantOrderForDay,
   pickSeasonalSummary,
   loadSeasonalSummaries,
@@ -912,8 +912,46 @@ export async function generateDay({ trip, dayNumber, rng = Math.random, excluded
   // --- Region-specific terrain phrases for the prompt ---
   // Only the categories the day actually crossed get loaded — an empty
   // category list would otherwise load every category in the region.
+  // Terrain summaries use the day-scale tag set; each region adds its own
+  // passage tags, since a first crossing and a return are not the same road.
+  let regionHistory = [];
+  try {
+    regionHistory = trip?.id ? await loadRegionHistory(trip.id, dayNumber) : [];
+  } catch (err) {
+    console.warn('[variants] region history failed (passage tags empty):', err.message);
+  }
+  const passageTagsByRegion = new Map(
+    orderedRegions.map((region) => [
+      region.id,
+      stayTagsForRegion(regionHistory, region),
+    ]),
+  );
+  const regionByName = new Map(orderedRegions.map((region) => [region.name, region]));
+  const terrainDayTags = dayWideTags({
+    dateISO: date,
+    variantOrder,
+    crossedTypes: [
+      ...(context.biomes || []).map((b) => b.type),
+      ...(context.altitude || []),
+    ],
+    startState,
+  });
   const categoriesToLoad = terrainCategoriesFor(context, roadTypes);
-  const terrainPhrases = await loadTerrainPhrases(regionNames, categoriesToLoad, variantOrder);
+  const terrainDetails = await loadTerrainPhrasesDetailed(
+    regionNames,
+    categoriesToLoad,
+    variantOrder,
+    {
+      tagSetForRegion: (regionName) => {
+        const tags = new Set(terrainDayTags);
+        const region = regionByName.get(regionName);
+        for (const tag of passageTagsByRegion.get(region?.id) || []) tags.add(tag);
+        return tags;
+      },
+    },
+  );
+  const terrainPhrases = terrainDetails.phrases;
+  const terrainVariantMaterials = terrainDetails.materials;
   rotateTerrainPhrases(terrainPhrases, usedTerrainPhrases, rng);
 
   // --- Overnight climate at camp (dusk to 7am, sensation-focused) ---
@@ -1186,18 +1224,6 @@ function variantPresence(location, lang, keyOrder) {
   // the mind and the narrator need the authored detail, not just a name.
   // `entered` marks the one the traveller actually stopped at; `hostile`
   // flags enemy-kingdom places that are skirted, never entered.
-  let regionHistory = [];
-  try {
-    regionHistory = trip?.id ? await loadRegionHistory(trip.id, dayNumber) : [];
-  } catch (err) {
-    console.warn('[variants] region history failed (passage tags empty):', err.message);
-  }
-  const passageTagsByRegion = new Map(
-    orderedRegions.map((region) => [
-      region.id,
-      stayTagsForRegion(regionHistory, region),
-    ]),
-  );
   const momentDay = {
     date,
     climate,
@@ -1382,6 +1408,7 @@ function variantPresence(location, lang, keyOrder) {
     geometry: legGeoJSON,
     regions: orderedRegions,
     terrain_phrases: terrainPhrases,
+    terrain_variant_materials: terrainVariantMaterials,
     biomes: biomesWithTime,
     altitude: context.altitude || [],
     road_types: roadTypes,

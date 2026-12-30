@@ -41,7 +41,10 @@ export {
 } from '../../story/services/mind/toEvents.js';
 export { toOpenPayload } from '../../story/services/mind/toOpenPayload.js';
 export { slugify } from '../../story/services/naturalLanguage/text.js';
-export { loadTerrainPhrases } from '../../story/services/naturalLanguage/terrainPhrases.js';
+export {
+  loadTerrainPhrases,
+  loadTerrainPhrasesDetailed,
+} from '../../story/services/naturalLanguage/terrainPhrases.js';
 export {
   seasonOfDate,
   variantOrderForDay,

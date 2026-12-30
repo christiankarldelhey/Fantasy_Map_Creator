@@ -551,6 +551,20 @@ export function regionEvents(day, previousDay) {
     });
 }
 
+function terrainMaterialsFor(day, biomes) {
+  const regionNames = (day.regions || [])
+    .map((r) => r?.name || r)
+    .filter(Boolean);
+  for (const biome of biomes || []) {
+    const category = biome?.type || biome?.name || biome;
+    for (const regionName of regionNames) {
+      const materials = day.terrain_variant_materials?.[regionName]?.[category];
+      if (materials) return materials;
+    }
+  }
+  return null;
+}
+
 // One terrain event per phase the road crossed — the narrator's terrain
 // prose for that phase is also the memory's reading.
 export function terrainEvents(day) {
@@ -562,6 +576,7 @@ export function terrainEvents(day) {
     const notes = collectTerrainNotes(
       biomes, [], day.regions, day.terrain_phrases, rngOf(day), day.daylight
     );
+    const materials = terrainMaterialsFor(day, biomes);
     events.push({
       type: 'land',
       when: when({ phase }, day),
@@ -576,6 +591,7 @@ export function terrainEvents(day) {
           .map((b) => b?.type || b?.name || null)
           .filter(Boolean)
           .slice(0, 6),
+        ...(materials ? { variant_materials: materials } : {}),
       },
     });
   }

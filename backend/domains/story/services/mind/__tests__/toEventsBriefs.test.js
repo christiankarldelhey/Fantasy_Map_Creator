@@ -245,3 +245,24 @@ test('a region entry carries host-selected faces without re-selecting them', () 
   assert.equal(region.data.variant_materials.passage.id, 'return-face');
   assert.doesNotMatch(region.reading, /Snow fills the hollows/);
 });
+
+test('a terrain event carries the matching cell faces without flattening them', () => {
+  const events = eventsFor(day({
+    regions: [{ name: 'Eregion' }],
+    biomes: [{ type: 'hills', hour_float: 9.5, total_area_km2: 30 }],
+    terrain_variant_materials: {
+      Eregion: {
+        hills: {
+          base: null,
+          world: { id: 'cold', phrases: ['The cold is sharp and clear.'] },
+          passage: null,
+          inner: null,
+        },
+      },
+    },
+  }));
+
+  const terrain = events.find((e) => e.data?.subtype === 'terrain' && e.data?.biomes?.includes('hills'));
+  assert.equal(terrain.data.variant_materials.world.id, 'cold');
+  assert.doesNotMatch(terrain.reading, /The cold is sharp and clear/);
+});
