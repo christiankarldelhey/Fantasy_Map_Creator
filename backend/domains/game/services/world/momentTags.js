@@ -11,6 +11,7 @@ import { energyBand, shadowBand } from '../character/characterState.js';
 import { moodTags } from './moodTags.js';
 
 const SNOW_TEMP_MAX = 1.0;
+const COLD_TEMP_MAX = 6.0;
 const WET_PRECIPITATION_MIN = 0.2;
 const FATIGUE_ENERGY_MAX = 30;
 
@@ -70,6 +71,8 @@ export function momentTags({
   const weather = innerClimate(climate);
   if (weather) {
     for (const tag of weatherTags(weather)) tags.add(tag);
+    if (typeof weather.temperature_2m === 'number'
+        && weather.temperature_2m <= COLD_TEMP_MAX) tags.add('weather:cold');
     if (
       typeof weather.temperature_2m === 'number'
       && weather.temperature_2m > SNOW_TEMP_MAX

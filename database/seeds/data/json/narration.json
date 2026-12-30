@@ -7058,6 +7058,9 @@
     },
     {
      "id": "cold",
+     "tags": [
+      "weather:cold"
+     ],
      "phrases": [
       "The wind drops and shifts at dawn and the cold is sharp and clear; every stone casts a blue shadow, and the air smells of the high snows."
      ]
@@ -27936,6 +27939,9 @@
     },
     {
      "id": "cold",
+     "tags": [
+      "weather:cold"
+     ],
      "phrases": [
       "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
      ]

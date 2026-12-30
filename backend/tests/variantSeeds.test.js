@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+import { LANE_BY_FAMILY } from '../domains/game/services/world/variantSelection.js';
+
+function readJson(path) {
+  return JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
+}
+
+const narration = readJson('../../database/seeds/data/json/narration.json').records;
+const registry = readJson('../../database/seeds/data/json/tags.json').families;
+
+const PILOT_IDS = ['dep:reg:70', 'dep:biome:70:hills'];
+
+function tagExists(tag) {
+  const [family, value] = String(tag || '').split(':');
+  const spec = registry[family];
+  if (!spec || !value) return false;
+  if (Array.isArray(spec.values)) return spec.values.includes(value);
+  if (spec.pattern) return new RegExp(`^${spec.pattern}$`).test(value);
+  return false;
+}
+
+function variantLane(variant) {
+  const lanes = new Set();
+  for (const tag of [...(variant.tags || []), ...(variant.not_tags || [])]) {
+    const family = String(tag).split(':')[0];
+    if (LANE_BY_FAMILY[family]) lanes.add(LANE_BY_FAMILY[family]);
+  }
+  return lanes;
+}
+
+test('Eregion pilot variants use explicit registered single-lane gates', () => {
+  const problems = [];
+  for (const id of PILOT_IDS) {
+    const record = narration.find((r) => r.id === id);
+    assert.ok(record, `${id} exists`);
+    for (const [index, variant] of (record.variants || []).entries()) {
+      const label = `${id} variant ${index} (${variant.id ?? 'no-id'})`;
+      const isBase = [variant.id, variant.key].flat().includes('base');
+      if (isBase && ((variant.tags || []).length || (variant.not_tags || []).length)) {
+        problems.push(`${label}: base carries gates`);
+      }
+      if (!isBase && !(variant.tags || []).length) {
+        problems.push(`${label}: conditional variant has no tags`);
+      }
+      for (const tag of [...(variant.tags || []), ...(variant.not_tags || [])]) {
+        if (!tagExists(tag)) problems.push(`${label}: unknown tag ${tag}`);
+      }
+      const lanes = variantLane(variant);
+      if (!isBase && lanes.size !== 1) {
+        problems.push(`${label}: expected one lane, got ${lanes.size}`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});

@@ -90,3 +90,12 @@ test('momentTagsAtHour: afternoon rain does not stain a morning scene', () => {
   assert.equal(afternoon.has('phase:afternoon'), true);
   assert.equal(afternoon.has('weather:rain'), true);
 });
+
+test('momentTags: cold air is a present weather fact below the mild threshold', () => {
+  const tags = momentTags({
+    dateISO: '1950-11-26',
+    climate: { temperature_2m: 4.5, precipitation: 0, wind_speed_10m: 4, cloud_cover: 30 },
+  });
+  assert.ok(tags.has('weather:cold'));
+  assert.ok(!tags.has('weather:freezing'));
+});
