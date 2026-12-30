@@ -482,8 +482,13 @@ export function placeEvents(day) {
       ...(tags.length ? { tags } : {}),
       data: omitNil({
         subtype: 'place',
+        location_id: loc.id ?? null,
         name: loc.name || loc.id,
         kind: slugify(loc.type) || null,
+        // Lane-winning conditional faces ride as separate materials. The
+        // narrator weaves them into the scene; they are never concatenated
+        // into the event's reading here.
+        variant_materials: loc.variant_materials ?? null,
         // Within reach, whoever keeps the place is met: the resident
         // entity rides as her own subject ('entity:npc_sh_37') — you
         // can't see Hallas from afar, but in his lighthouse he opens

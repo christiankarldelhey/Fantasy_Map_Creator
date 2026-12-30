@@ -6,9 +6,7 @@
 // moment carries only its own phase: a morning scene is not also afternoon.
 // ============================================================================
 
-import { seasonOfDate } from '../../adapters/storyClient.js';
-import { weatherTags } from '../../../story/services/naturalLanguage/climateNotes.js';
-import { innerClimate } from '../../../story/services/naturalLanguage/climateSamples.js';
+import { innerClimate, seasonOfDate, weatherTags } from '../../adapters/storyClient.js';
 import { energyBand, shadowBand } from '../character/characterState.js';
 import { moodTags } from './moodTags.js';
 
@@ -24,6 +22,34 @@ const GROUND_SOFT_TYPES = new Set([
   'forest', 'woodland', 'marsh', 'wetland', 'plain', 'plains', 'meadow',
   'grassland', 'steppe', 'heath', 'field',
 ]);
+
+function sampleHour(sample) {
+  const match = String(sample?.time || '').match(/[T ](\d{2}):/);
+  return match ? Number(match[1]) : null;
+}
+
+function phaseForHour(hourFloat) {
+  if (hourFloat == null) return null;
+  if (hourFloat >= 6 && hourFloat < 12) return 'morning';
+  if (hourFloat >= 12 && hourFloat < 18) return 'afternoon';
+  return 'night';
+}
+
+function climateAtHour(samples, hourFloat) {
+  if (!Array.isArray(samples) || hourFloat == null) return null;
+  let best = null;
+  let bestDistance = Infinity;
+  for (const sample of samples) {
+    const hour = sampleHour(sample);
+    if (hour == null) continue;
+    const distance = Math.abs(hour - hourFloat);
+    if (distance < bestDistance) {
+      best = sample;
+      bestDistance = distance;
+    }
+  }
+  return best?.climate ?? null;
+}
 
 export function momentTags({
   dateISO = null,
@@ -76,4 +102,29 @@ export function momentTags({
   for (const tag of contextTags || []) tags.add(tag);
 
   return tags;
+}
+
+export function momentTagsAtHour({
+  day,
+  hourFloat = null,
+  state = null,
+  moodWord = null,
+  passageTags = [],
+  contextTags = [],
+  crossedTypes = null,
+} = {}) {
+  const types = crossedTypes ?? [
+    ...(day?.biomes || []).map((b) => b.type),
+    ...(day?.altitude || []),
+  ];
+  return momentTags({
+    dateISO: day?.date ?? null,
+    phase: phaseForHour(hourFloat),
+    climate: climateAtHour(day?.climate, hourFloat),
+    crossedTypes: types,
+    state,
+    moodWord,
+    passageTags,
+    contextTags,
+  });
 }

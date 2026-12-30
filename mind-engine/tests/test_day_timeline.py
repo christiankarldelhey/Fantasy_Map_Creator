@@ -7,7 +7,7 @@
 # happened, clock hours spoken as natural time, weather told once and only
 # re-told when it changes, and the overnight stated where the day opens.
 # ============================================================================
-from app.prompt.builder import build_day_beats
+from app.prompt.builder import build_day_beats, standing_system
 from app.prompt.scenes import build_scene_prompt
 
 
@@ -45,6 +45,29 @@ def test_one_chronological_skeleton_no_phase_banners():
     assert '=== MORNING ===' not in user
     assert '=== AFTERNOON ===' not in user
     assert 'NIGHT AT CAMP' not in user
+
+
+def test_place_variant_materials_ride_as_separate_lane_faces():
+    user = _prompt(events=[
+        {'type': 'land', 'when': {'phase': 'afternoon', 'hour': 16.0},
+         'data': {
+             'subtype': 'place',
+             'reading': 'a round hollow below the plain',
+             'variant_materials': {
+                 'base': {'text': 'A round hollow below the plain.'},
+                 'world': {'text': 'Snow lies along the rim.'},
+                 'passage': None,
+                 'inner': {'text': 'The hollows hold the eye.'},
+             },
+         }},
+    ])
+
+    place_line = user.index('A round hollow below the plain.')
+    world_line = user.index('Variant material — world: Snow lies along the rim.')
+    inner_line = user.index('Variant material — inner: The hollows hold the eye.')
+    assert place_line < world_line < inner_line
+    assert 'Snow lies along the rim. The hollows hold the eye.' not in user
+    assert 'weave them into one perception' in standing_system({'name': 'Aranath'})
 
 
 def test_events_sort_by_hour_inside_the_phase():

@@ -15,6 +15,8 @@ import {
 } from './moverCrossings.js';
 import { resolveOvernight, resolveRegionAtPoint } from './placesInteractions.js';
 import { resolveAmbientSituations } from './ambientVoice.js';
+import { loadRegionHistory, stayTagsForRegion } from './placeHappenings.js';
+import { resolvePlaceVariantMaterials } from './variantSelection.js';
 import { pickVariants } from './resolveNarrative.js';
 import {
   flattenRoute,
@@ -1181,6 +1183,24 @@ function variantPresence(location, lang, keyOrder) {
   // the mind and the narrator need the authored detail, not just a name.
   // `entered` marks the one the traveller actually stopped at; `hostile`
   // flags enemy-kingdom places that are skirted, never entered.
+  let regionHistory = [];
+  try {
+    regionHistory = trip?.id ? await loadRegionHistory(trip.id, dayNumber) : [];
+  } catch (err) {
+    console.warn('[variants] region history failed (passage tags empty):', err.message);
+  }
+  const passageTagsByRegion = new Map(
+    orderedRegions.map((region) => [
+      region.id,
+      stayTagsForRegion(regionHistory, region),
+    ]),
+  );
+  const momentDay = {
+    date,
+    climate,
+    biomes: biomesWithTime,
+    altitude: context.altitude || [],
+  };
   const locations = (context.locations || []).map((l) => {
     const frac = typeof l.fraction === 'number' ? Math.max(0, Math.min(1, l.fraction)) : 0;
     const hourFloat = WALK_START_HOUR + frac * walkingHoursThisDay;
@@ -1203,6 +1223,15 @@ function variantPresence(location, lang, keyOrder) {
     const sHourFloat = sFrac != null ? WALK_START_HOUR + sFrac * walkingHoursThisDay : null;
     const shh = sHourFloat != null ? Math.floor(sHourFloat) : 0;
     const smm = sHourFloat != null ? Math.round((sHourFloat - shh) * 60) : 0;
+    const passageTags = passageTagsByRegion.get(l.region_id) || [];
+    const variantResolution = resolvePlaceVariantMaterials({
+      hour_float: hourFloat,
+      passage_tags: passageTags,
+      presence_variants: l.presence_variants,
+    }, {
+      day: momentDay,
+      state: startState,
+    });
     return {
       id: l.id,
       name: l.name,
@@ -1228,6 +1257,13 @@ function variantPresence(location, lang, keyOrder) {
       // moment fires against when the traveller is in the place.
       narration_id: l.narration_id ?? null,
       happening_situations: l.happening_situations ?? [],
+      // Generation resolves the world/passage facts it knows; the scene
+      // player refreshes the selection with the body and running mood at
+      // the exact moment the place is lived.
+      presence_variants: l.presence_variants ?? null,
+      passage_tags: passageTags,
+      moment_tags: variantResolution?.momentTags ?? [],
+      variant_materials: variantResolution?.materials ?? null,
       // The day's conditioned face wins over the base prose: the
       // meadow's six-week bloom is a summer text, its buried grey a
       // winter one — the ficha says which day each belongs to. The

@@ -48,6 +48,14 @@ export {
   pickSeasonalSummary,
   loadSeasonalSummaries,
 } from '../../story/services/naturalLanguage/seasonalVariants.js';
+export { weatherTags } from '../../story/services/naturalLanguage/climateNotes.js';
+export { innerClimate } from '../../story/services/naturalLanguage/climateSamples.js';
+export {
+  selectVariants,
+  materialiseVariantSelection,
+  LANES,
+  LANE_BY_FAMILY,
+} from '../../story/services/naturalLanguage/variantSelection.js';
 export {
   daylightFor,
   solarKey,

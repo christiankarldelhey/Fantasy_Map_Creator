@@ -73,6 +73,7 @@ import {
   loadFiredHappenings,
   loadRegionHistory,
 } from './placeHappenings.js';
+import { resolvePlaceVariantMaterials } from './variantSelection.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
 
 const GAME_ID = process.env.GAME_ID || 'middle_earth';
@@ -320,6 +321,37 @@ function bucketUpfrontEvents(state, events) {
   }
 }
 
+// A place's conditional faces are selected at the moment the scene is
+// lived, not at dawn: the body projection and the running mood both count.
+// The rebuilt event keeps the same id; only the narrator materials change.
+function refreshPlaceVariantMaterials(state, events) {
+  const day = state.day;
+  for (const event of events || []) {
+    if (event?.data?.subtype !== 'place') continue;
+    const loc = (day.locations || []).find((l) => (
+      l.id != null && l.id === event.data.location_id
+    ) || l.name === event.data.name);
+    if (!loc || !Array.isArray(loc.presence_variants)) continue;
+    if (loc.sighted && !loc.visited && !loc.entered) continue;
+
+    const resolved = resolvePlaceVariantMaterials(loc, {
+      day,
+      state: state.projected,
+      moodWord: state.moodWord,
+    });
+    loc.moment_tags = resolved?.momentTags ?? loc.moment_tags ?? [];
+    loc.mood_word = state.moodWord ?? null;
+    loc.variant_materials = resolved?.materials ?? null;
+    const rebuilt = placeEvents({ ...day, locations: [loc] })[0];
+    const materials = rebuilt?.data?.variant_materials ?? null;
+    event.data = {
+      ...(event.data || {}),
+      variant_materials: materials,
+    };
+    if (!materials) delete event.data.variant_materials;
+  }
+}
+
 // Resolve every pool due by the scene's end that is not a player fork,
 // in hour order. A standing player fork pauses the machine mid-walk —
 // the pools past it wait for the choice they depend on.
@@ -548,6 +580,7 @@ async function playScene(state, { language, rng, onBeforeFinalScene }) {
   const fresh = state.eventLog
     .filter((e) => e.sceneIndex <= scene.index && !e.perceived)
     .map((e) => e.event);
+  refreshPlaceVariantMaterials(state, fresh);
   const perceived = await perceiveSafe(
     state.characterId, fresh, state.projected);
   if (perceived.ok) {

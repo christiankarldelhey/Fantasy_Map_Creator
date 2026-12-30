@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { momentTags } from '../world/momentTags.js';
+import { momentTags, momentTagsAtHour } from '../world/momentTags.js';
 
 test('momentTags: exact phase, season, and mood exact + group', () => {
   const tags = momentTags({
@@ -71,4 +71,22 @@ test('momentTags: passage and context tags join the moment unchanged', () => {
   assert.equal(tags.has('entry:first'), true);
   assert.equal(tags.has('context:overnight'), true);
   assert.equal(tags.has('context:in_wild'), true);
+});
+
+test('momentTagsAtHour: afternoon rain does not stain a morning scene', () => {
+  const day = {
+    date: '3019-03-15',
+    climate: [
+      { time: '1950-03-15 07:00:00', climate: { temperature_2m: 5, precipitation: 0, cloud_cover: 20, wind_speed_10m: 5 } },
+      { time: '1950-03-15 16:00:00', climate: { temperature_2m: 5, precipitation: 0.6, cloud_cover: 90, wind_speed_10m: 15 } },
+    ],
+  };
+
+  const morning = momentTagsAtHour({ day, hourFloat: 9 });
+  const afternoon = momentTagsAtHour({ day, hourFloat: 16 });
+
+  assert.equal(morning.has('phase:morning'), true);
+  assert.equal(morning.has('weather:rain'), false);
+  assert.equal(afternoon.has('phase:afternoon'), true);
+  assert.equal(afternoon.has('weather:rain'), true);
 });

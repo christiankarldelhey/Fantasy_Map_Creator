@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { selectVariants } from '../world/variantSelection.js';
+import {
+  materialiseVariantSelection,
+  resolvePlaceVariantMaterials,
+  selectVariants,
+} from '../world/variantSelection.js';
 
 test('selectVariants: World and Inner winners compose in separate lanes', () => {
   const variants = [
@@ -131,4 +135,58 @@ test('selectVariants: base cannot carry gates', () => {
 
   assert.equal(result.base, null);
   assert.equal(result.invalid[0].reason, 'base_with_tags');
+});
+
+test('materialiseVariantSelection localizes faces without flattening the lanes', () => {
+  const selection = selectVariants([
+    { id: 'base', text: { en: 'the hollow', es: 'la hondonada' } },
+    { id: 'snow-face', tags: ['weather:snow'], text: { en: 'snow face', es: 'cara de nieve' } },
+    { id: 'uneasy-face', tags: ['mood:uneasy'], text: { en: 'uneasy face', es: 'cara inquieta' } },
+  ], ['weather:snow', 'mood:uneasy'], { moodWord: 'uneasy' });
+
+  const materials = materialiseVariantSelection(selection, { lang: 'es' });
+
+  assert.equal(materials.base.text, 'la hondonada');
+  assert.equal(materials.world.text, 'cara de nieve');
+  assert.deepEqual(materials.world.matchedTags, ['weather:snow']);
+  assert.equal(materials.passage, null);
+  assert.equal(materials.inner.text, 'cara inquieta');
+  assert.deepEqual(materials.inner.matchedTags, ['mood:uneasy']);
+});
+
+test('resolvePlaceVariantMaterials resolves a place against the exact scene moment', () => {
+  const day = {
+    date: '3019-03-15',
+    climate: [
+      { time: '1950-03-15 07:00:00', climate: { temperature_2m: 5, precipitation: 0, cloud_cover: 20, wind_speed_10m: 5 } },
+      { time: '1950-03-15 16:00:00', climate: { temperature_2m: 0, precipitation: 0.6, cloud_cover: 90, wind_speed_10m: 15 } },
+    ],
+    biomes: [{ type: 'grassland' }],
+    altitude: [],
+  };
+  const loc = {
+    id: 'E-04',
+    hour_float: 16,
+    passage_tags: ['entry:first'],
+    presence_variants: [
+      { id: 'base', text: { en: 'A round hollow below the plain.' } },
+      { id: 'rain-face', tags: ['weather:rain'], text: { en: 'Rain threads the hollow.' } },
+      { id: 'snow-face', tags: ['weather:snow'], text: { en: 'Snow lies along the rim.' } },
+      { id: 'first-face', tags: ['entry:first'], text: { en: 'The first sight of it is sharp.' } },
+      { id: 'uneasy-face', tags: ['mood:uneasy'], text: { en: 'The hollows hold the eye.' } },
+    ],
+  };
+
+  const resolved = resolvePlaceVariantMaterials(loc, {
+    day,
+    moodWord: 'uneasy',
+    state: { energy: 80, shadow: 0 },
+  });
+
+  assert.equal(resolved.materials.world.id, 'snow-face');
+  assert.equal(resolved.materials.passage.id, 'first-face');
+  assert.equal(resolved.materials.inner.id, 'uneasy-face');
+  assert.equal(resolved.momentTags.includes('phase:afternoon'), true);
+  assert.equal(resolved.momentTags.includes('phase:morning'), false);
+  assert.equal(resolved.momentTags.includes('weather:snow'), true);
 });

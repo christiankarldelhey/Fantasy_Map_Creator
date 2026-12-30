@@ -152,3 +152,76 @@ test('an open-sky overnight inherits the regional layer from the interaction reg
   assert.match(rest.reading, /The region's declared voice: Write beauty/);
   assert.match(rest.reading, /What must never happen in this region: No presence speaks/);
 });
+
+test('a visited place carries lane-winning variant faces as separate narrator materials', () => {
+  const events = eventsFor(day({
+    regions: [{ name: 'Eregion', brief: REGION_BRIEF }],
+    locations: [{
+      name: 'The hollow',
+      type: 'refuge',
+      region: 'Eregion',
+      region_id: 70,
+      visited: true,
+      distance_km: 0,
+      hour_float: 16,
+      presence: 'A round hollow below the plain.',
+      variant_materials: {
+        world: {
+          id: 'snow-face',
+          text: 'Snow lies along the rim and the water threads black through it.',
+          matchedTags: ['weather:snow'],
+        },
+        inner: {
+          id: 'uneasy-face',
+          text: 'The hollows at the rim hold the eye longer than the water does.',
+          matchedTags: ['mood:uneasy'],
+        },
+      },
+    }],
+  }));
+
+  const place = events.find((e) => e.data?.subtype === 'place' && e.data.name === 'The hollow');
+  assert.equal(place.data.variant_materials.world.text, 'Snow lies along the rim and the water threads black through it.');
+  assert.equal(place.data.variant_materials.inner.text, 'The hollows at the rim hold the eye longer than the water does.');
+  assert.deepEqual(place.data.variant_materials.inner.matchedTags, ['mood:uneasy']);
+  assert.doesNotMatch(place.reading, /Snow lies along the rim/);
+  assert.doesNotMatch(place.reading, /hold the eye longer/);
+});
+
+test('a visited place carries the host-selected faces without re-selecting them', () => {
+  const events = eventsFor(day({
+    regions: [{ name: 'Eregion', brief: REGION_BRIEF }],
+    locations: [{
+      name: 'The hollow',
+      type: 'refuge',
+      region: 'Eregion',
+      region_id: 70,
+      visited: true,
+      distance_km: 0,
+      hour_float: 16,
+      presence: 'A round hollow below the plain.',
+      moment_tags: ['weather:snow', 'mood:uneasy', 'mood:fear'],
+      mood_word: 'uneasy',
+      variant_materials: {
+        base: { id: 'base', text: 'A round hollow below the plain.' },
+        world: { id: 'host-selected-face', text: 'The host chose this face.', matchedTags: ['weather:snow'] },
+        passage: null,
+        inner: { id: 'host-inner-face', text: 'The host chose this attention.', matchedTags: ['mood:uneasy'] },
+      },
+      presence_variants: [
+        { id: 'base', text: { en: 'A round hollow below the plain.' } },
+        { id: 'rain-face', tags: ['weather:rain'], text: { en: 'Rain threads the hollow.' } },
+        { id: 'snow-face', tags: ['weather:snow'], text: { en: 'Snow lies along the rim.' } },
+        { id: 'fear-face', tags: ['mood:fear'], text: { en: 'The rim seems to watch.' } },
+        { id: 'uneasy-face', tags: ['mood:uneasy'], text: { en: 'The hollows hold the eye.' } },
+      ],
+    }],
+  }));
+
+  const place = events.find((e) => e.data?.subtype === 'place' && e.data.name === 'The hollow');
+  assert.equal(place.data.variant_materials.world.id, 'host-selected-face');
+  assert.equal(place.data.variant_materials.world.text, 'The host chose this face.');
+  assert.equal(place.data.variant_materials.inner.id, 'host-inner-face');
+  assert.equal(place.data.variant_materials.inner.text, 'The host chose this attention.');
+  assert.equal(place.data.variant_materials.passage, null);
+});
