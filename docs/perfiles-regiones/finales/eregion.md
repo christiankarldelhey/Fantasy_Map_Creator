@@ -74,10 +74,6 @@ En los amaneceres de invierno los acebos se coronan de luz y bayas rojas, y los 
 
 #### Variantes de estación y clima
 
-**`dep:reg:70 · winter · frase 1`**
-
-Eregion en invierno es Hollin desnuda — acebo oscuro contra la nieve, bayas rojas como gotas de sangre y la muralla de montaña cerrando el este.
-
 **`dep:reg:70 · snow · frase 1`**
 
 La nieve dura mucho en Eregion; llena las hondonadas del viejo camino y corona cada cresta, y los picos altos arden blancos contra el cielo.
@@ -85,6 +81,26 @@ La nieve dura mucho en Eregion; llena las hondonadas del viejo camino y corona c
 **`dep:reg:70 · cold · frase 1`**
 
 El frío de Eregion es un frío de montaña, fino y luminoso; baja de las nieves y la tierra vacía resuena con él.
+
+**`dep:reg:70 · winter · frase 1`**
+
+Eregion en invierno es Hollin desnuda — acebo oscuro contra la nieve, bayas rojas como gotas de sangre y la muralla de montaña cerrando el este.
+
+**`dep:reg:70 · first-crossing · frase 1`**
+
+La primera entrada en Hollin es un entrar en el espacio antes que en la ruina: la hierba y los acebos se abren hacia el oeste, mientras las montañas esperan adelante con el viejo camino corriendo hacia ellas.
+
+**`dep:reg:70 · returning-crossing · frase 1`**
+
+Al volver a Hollin, la vaciedad se conoce antes de ser extraña: el ojo encuentra los acebos, las crestas rotas y la muralla de montaña como quien mide lo que la memoria retenía de verdad.
+
+**`dep:reg:70 · fearful-attention · frase 1`**
+
+Para una mente temerosa los pájaros que faltan y el viento en los acebos aprietan de cerca; cada mata oscura y cada cresta rota parecen puestas donde el camino no puede mirarlas.
+
+**`dep:reg:70 · peaceful-attention · frase 1`**
+
+Para una mente en calma la misma vaciedad se abre hacia afuera: la luz se mueve sobre hierba y piedra, y hasta la ausencia de pájaros se vuelve una forma de paciencia.
 
 #### Terreno y modos de paso
 
@@ -130,6 +146,18 @@ El acebo se recorta negro contra las laderas blancas y la tierra está en silenc
 
 El viento cae y cambia al amanecer, y el frío es afilado y claro; cada piedra proyecta una sombra azul, y el aire huele a las nieves altas.
 
+**`dep:biome:70:hills · returning-slopes · frase 1`**
+
+Las laderas se reconocen antes de ser hospitalarias: las mismas crestas peladas se alzan otra vez, y el camino recuerda por dónde baja el viento.
+
+**`dep:biome:70:hills · fearful-slopes · frase 1`**
+
+Para un ojo temeroso las laderas rotas están llenas de bordes; cada hondonada es tierra escondida y cada acebo negro está donde el camino no puede ver más allá.
+
+**`dep:biome:70:hills · peaceful-slopes · frase 1`**
+
+Para un ojo en calma las laderas altas simplifican la tierra: piedra, hierba, acebo y nube quedan separados en aire limpio, y la vaciedad amplia le da al camino espacio para respirar.
+
 ##### Camino
 `dep:biome:70:road`
 
@@ -172,9 +200,13 @@ No hay pájaros. Tarda en darse cuenta de que es esto lo que falta, y cuando se 
 
 Cuando el viento cruza los acebos a veces se junta en un sonido largo, casi con voz: demasiado regular para ser sólo clima, demasiado roto para ser canto. El viajero se dice que son sólo hojas. Tiene razón lo bastante seguido para seguir caminando, y se equivoca lo bastante seguido para seguir escuchando.
 
-**Cuando cambian las condiciones `primavera y verano, con el pasto alto`.** El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas.
+**Cuando cambian las condiciones `primavera, con el pasto alto`.** El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas.
 
-**Cuando cambian las condiciones `otoño e invierno, con el pasto bajo`.** El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces.
+**Cuando cambian las condiciones `verano, con el pasto alto`.** El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas.
+
+**Cuando cambian las condiciones `otoño, con el pasto bajo`.** El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces.
+
+**Cuando cambian las condiciones `invierno, con el pasto bajo`.** El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces.
 
 *Las posibilidades narrativas cargadas incluyen:*
 
@@ -239,8 +271,16 @@ No los plantó nadie. Vinieron solos a donde había gente, como vienen siempre, 
 **Cuando cambian las condiciones `otoño e invierno, con el pasto bajo`.** El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos
 largos. El viajero puede seguirla con los ojos en vez de con los pies.
 
+**Cuando cambian las condiciones `otoño e invierno, con el pasto bajo`.** El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos
+largos. El viajero puede seguirla con los ojos en vez de con los pies.
+
 **Cuando cambian las condiciones `primavera y verano, con el pasto alto`.** La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y
 eso es todo lo que hay para orientarse.
+
+**Cuando cambian las condiciones `primavera y verano, con el pasto alto`.** La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y
+eso es todo lo que hay para orientarse.
+
+**Cuando cambian las condiciones `returning-road`.** La segunda vez, las hileras ya son un camino: el viajero camina por el medio, donde el pasto crece fino y amarillo, sabiendo que el empedrado está bajo los pies, y los acebos ya no son extraños — son los bordes de la vía, crecidos donde terminó el corte.
 
 **Lo secreto.**
 
@@ -466,6 +506,14 @@ donde la talla es más honda.
 año. Se leen las juntas, los dinteles, los arranques de bóveda.
 
 Es el único momento en que la ciudad parece una ciudad y no una colina.
+
+**Cuando cambian las condiciones `first-sight`.** La primera vista de la ciudad no es la fachada sino su medida: calle tras calle de túmulos corriendo rectos, más allá de lo que cualquier ruina debería correr, y sólo al final de ese conteo del ojo se alza el único muro en pie sobre la hiedra. Lleva un momento entender que esto no era un pueblo sino una ciudad, y más tiempo entender qué significa que semejante ciudad pudiera quedar vacía.
+
+**Cuando cambian las condiciones `the-return`.** Al volver a la ciudad, el ojo no busca: va directo a la fachada del lado este y mide todo lo demás por ella. Las calles se leen más rápido esta vez, y lo que era extraño se vuelve medido — aunque no menos vacío.
+
+**Cuando cambian las condiciones `fearful-city`.** Para una mente temerosa la legibilidad corre al revés: las calles son rectas y abiertas, y los túmulos están donde los muros antes escondían a los de adentro. Cada hueco entre ellos podría tener ojos; las ventanas vacías de la fachada son lo único en la ciudad que no parece mirar, porque ya no queda nada en ella que mire.
+
+**Cuando cambian las condiciones `peaceful-city`.** Para una mente en calma la ciudad ofrece su paciencia: la hiedra sin apuro, el pasto terminando lo que el vaciamiento empezó, y el plano abierto para ser leído como un texto que espera un lector. Incluso la fachada, sin techo contra el cielo, parece menos una herida que la medida de cuánto tiempo puede la piedra conservar su forma.
 
 **Lo secreto.**
 
@@ -825,6 +873,8 @@ La región también estaba mecánicamente habitada aunque el texto la declarara 
 
 La costura geográfica de Ost-in-Edhil también quedó cerrada. `E-07` quedó anclada a la location visible canónica `Ost-in-edhil` (`dep:loc:1098`); la location invisible 72 dejó de ser una segunda ciudad y fue reapropiada como `The green mounds`, el asentamiento menor de `E-02`, a unos dieciséis kilómetros. Así la gran ciudad tiene un solo punto canónico y los túmulos quedan cerca sin confundirse con ella. La fila huérfana de `E-09` fue eliminada después de verificar que no tenía interactions ni trip_days.
 
+Las variants condicionales fueron migradas al sistema de lanes (ADR-0024, enmienda): cada cara declara ahora `tags` explícitas y compone por lane —World (estación, clima, suelo), Passage (primera entrada, regreso), Inner (la atención del viajero)— en vez de depender del significado implícito del `id`. `dep:reg:70` y `dep:biome:70:hills` ganaron caras de regreso y de atención temerosa o serena; `E-00` y `E-01` tenían caras estacionales que jamás podían disparar para verano e invierno —el id-array prometía dos estaciones, el gate cubría una sola— y quedaron duplicadas; la cara de frío de `E-07` estaba gateada a un tag que el sistema nunca emite y fue corregida; la ciudad ganó primera vista, regreso y ambas atenciones interiores. La regla editorial que todo esto sirve: la variación nunca cambia lo real — cambia lo que esa realidad ofrece a una atención alterada.
+
 #### Matriz de encuentros
 
 La matriz fue curada por completo y la base local ya quedó recargada: el snapshot derivado confirma las veintiocho entidades previstas y una densidad regional baja, sin filtraciones de aves, trolls ni pueblos de Segunda Edad. Salieron todas las aves —`Birds`, `Waterfowl`, `Vereut Eagles`, `Owls`, `Crows`, `Gorcrows`, `Ravens`— porque la ausencia canónica es total dentro de esa categoría. Salieron `Celebrimbor`, `Noldor (High Elves)`, `Silvan Elves (Wood-elves)`, `Sindar (Grey-elves)` y `Dwarves of Khazad-dum` porque en 3018 son pasado, no encuentros. También salieron `Common Folk` y `Merchants & Traders` porque no hay sociedad residente ni tráfico regular que los sostenga.
@@ -933,10 +983,6 @@ At dawn in winter the hollies are crowned with light and red berries, and the sn
 
 #### Seasonal and weather variants
 
-**`dep:reg:70 · winter · phrase 1`**
-
-Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east.
-
 **`dep:reg:70 · snow · phrase 1`**
 
 Snow lies long in Eregion; it fills the hollows of the old road and crowns every ridge, and the high peaks burn white against the sky.
@@ -944,6 +990,26 @@ Snow lies long in Eregion; it fills the hollows of the old road and crowns every
 **`dep:reg:70 · cold · phrase 1`**
 
 The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it.
+
+**`dep:reg:70 · winter · phrase 1`**
+
+Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east.
+
+**`dep:reg:70 · first-crossing · phrase 1`**
+
+The first crossing into Hollin is an entering into space before ruin: grass and holly open westward, while the mountains wait ahead with the old road running toward them.
+
+**`dep:reg:70 · returning-crossing · phrase 1`**
+
+Returning to Hollin, the emptiness is known before it is strange: the eye finds the hollies, the broken ridges and the mountain wall as if measuring what memory remembered truly.
+
+**`dep:reg:70 · fearful-attention · phrase 1`**
+
+To a fearful mind the missing birds and the wind in the hollies press close; every dark bush and broken ridge seems placed where the road cannot watch it.
+
+**`dep:reg:70 · peaceful-attention · phrase 1`**
+
+To a quiet mind the same emptiness opens outward: light moves over grass and stone, and even the absence of birds becomes a form of patience.
 
 #### Terrain and ways of passage
 
@@ -989,6 +1055,18 @@ The holly shows black against the white slopes and the land is silent.
 
 The wind drops and shifts at dawn and the cold is sharp and clear; every stone casts a blue shadow, and the air smells of the high snows.
 
+**`dep:biome:70:hills · returning-slopes · phrase 1`**
+
+The slopes are recognised before they are welcoming: the same bare ridges rise again, and the road remembers where the wind comes down.
+
+**`dep:biome:70:hills · fearful-slopes · phrase 1`**
+
+To a fearful eye the broken slopes are full of edges; every hollow is hidden ground and every black holly stands where the road cannot see round it.
+
+**`dep:biome:70:hills · peaceful-slopes · phrase 1`**
+
+To a quiet eye the high slopes simplify the land: stone, grass, holly and cloud are set apart in clear air, and the wide emptiness gives the road room to breathe.
+
 ##### Road
 `dep:biome:70:road`
 
@@ -1031,10 +1109,17 @@ There are no birds. It takes him a while to work out that this is what is missin
 
 When the wind crosses the hollies it sometimes gathers into a long, almost voiced sound: too regular for weather, too broken for song. The traveller tells himself it is only leaves. He is right often enough to keep walking, and wrong often enough to keep listening.
 
-**When conditions change `spring and summer, grass up`.** The grass is high and full of insects, and the insects are the only thing making
+**When conditions change `spring, grass up`.** The grass is high and full of insects, and the insects are the only thing making
 any sound. There are flowers in the hollows, and today not one bee seems to be working them.
 
-**When conditions change `autumn and winter, grass down`.** The grass is low and grey and the plan shows through it: straight lines and
+**When conditions change `summer, grass up`.** The grass is high and full of insects, and the insects are the only thing making
+any sound. There are flowers in the hollows, and today not one bee seems to be working them.
+
+**When conditions change `autumn, grass down`.** The grass is low and grey and the plan shows through it: straight lines and
+corners where there should not be any. What the grass covers in summer is in
+plain sight in winter to anyone who looks twice.
+
+**When conditions change `winter, grass down`.** The grass is low and grey and the plan shows through it: straight lines and
 corners where there should not be any. What the grass covers in summer is in
 plain sight in winter to anyone who looks twice.
 
@@ -1098,11 +1183,19 @@ The hollies mark where the road went. They grew up along both sides while there 
 
 Nobody planted them. They came by themselves to where people were, as they always do, and stayed when the people had gone.
 
+**When conditions change `autumn, grass down`.** The thin grass down the middle lies flat and the paving shows for long stretches.
+The traveller can follow it with his eyes instead of his feet.
+
 **When conditions change `autumn and winter, grass down`.** The thin grass down the middle lies flat and the paving shows for long stretches.
 The traveller can follow it with his eyes instead of his feet.
 
+**When conditions change `spring, grass up`.** The stone shows nowhere. The road is where the ground does not give, and that is
+all there is to go by.
+
 **When conditions change `spring and summer, grass up`.** The stone shows nowhere. The road is where the ground does not give, and that is
 all there is to go by.
+
+**When conditions change `returning-road`.** The second time, the lines are already a road: the traveller walks the middle, where the grass comes thin and yellow, knowing the paving is underfoot, and the hollies are no longer strange — they are the edges of the way, grown up where the cutting-back stopped.
 
 **The hidden thing.**
 
@@ -1328,6 +1421,14 @@ is deepest.
 joints read, and the lintels, and the springing of the vaults.
 
 It is the only time the city looks like a city and not like a hill.
+
+**When conditions change `first-sight`.** The first sight of the city is not the façade but the measure of it: street after street of mounds running straight, farther than any ruin should run, and only at the end of the eye’s counting does the one standing wall rise out of the ivy. It takes a moment to understand that this was not a town but a city, and longer to understand what it means that such a city could be emptied.
+
+**When conditions change `the-return`.** Returning to the city, the eye does not search: it goes straight to the façade on the eastern side and measures everything else by it. The streets are read faster this time, and what was strange becomes measured — though no less empty.
+
+**When conditions change `fearful-city`.** To a fearful mind the legibility runs the other way: the streets are straight and open, and the mounds stand where walls once hid those inside. Every hollow between them could hold eyes; the façade’s empty windows are the one thing in the city that does not seem to watch, because there is nothing left in it to look.
+
+**When conditions change `peaceful-city`.** To a quiet mind the city offers its patience: the ivy in no hurry, the grass finishing what the emptying began, and the plan lying open to be read like a text that waits for a reader. Even the façade, roofless against the sky, seems less a wound than the measure of how long stone can keep its shape.
 
 **The hidden thing.**
 
@@ -1798,6 +1899,8 @@ Three outcomes that said “see secret” were rewritten as narrative results. T
 The region was also mechanically inhabited even though the text declared it empty: `population_ratio` remained at the midpoint and encounter density was that of an active province. The seeds now give it no regional population and a low encounter density. Across the three daily phases, most days should have no visible encounter at all; when something appears, it breaks a sensory norm rather than completing a table.
 
 The geographical seam of Ost-in-Edhil was also closed. `E-07` is now anchored to the canonical visible location `Ost-in-edhil` (`dep:loc:1098`); the invisible location 72 ceased to be a second city and was repurposed as `The green mounds`, the lesser settlement of `E-02`, about sixteen kilometres away. Thus the great city has a single canonical point and the mounds remain near it without being confused with it. The orphaned `E-09` row was removed after verifying that no interactions or trip-days pointed to it.
+
+The conditional variants were migrated to the lane system (ADR-0024, amendment): each face now declares explicit `tags` and composes by lane —World (season, weather, ground), Passage (first crossing, return), Inner (the traveller’s attention)— instead of depending on the implicit meaning of its `id`. `dep:reg:70` and `dep:biome:70:hills` gained return faces and fearful or serene attention faces; `E-00` and `E-01` carried seasonal faces that could never fire for summer and winter —the array id promised two seasons, the gate covered only one— and were duplicated; `E-07`’s cold face was gated on a tag the system never emits and was corrected; the city gained first sight, return and both inner attentions. The editorial rule all of this serves: variation never changes what is real — it changes what that reality offers to an altered attention.
 
 #### Encounter matrix
 

@@ -78,8 +78,38 @@
         },
         {
           "id": "cold",
+          "tags": [
+            "weather:cold"
+          ],
           "phrases": [
             "The wind drops and shifts at dawn and the cold is sharp and clear; every stone casts a blue shadow, and the air smells of the high snows."
+          ]
+        },
+        {
+          "id": "returning-slopes",
+          "tags": [
+            "entry_count:2"
+          ],
+          "phrases": [
+            "The slopes are recognised before they are welcoming: the same bare ridges rise again, and the road remembers where the wind comes down."
+          ]
+        },
+        {
+          "id": "fearful-slopes",
+          "tags": [
+            "mood:fear"
+          ],
+          "phrases": [
+            "To a fearful eye the broken slopes are full of edges; every hollow is hidden ground and every black holly stands where the road cannot see round it."
+          ]
+        },
+        {
+          "id": "peaceful-slopes",
+          "tags": [
+            "mood:peace"
+          ],
+          "phrases": [
+            "To a quiet eye the high slopes simplify the land: stone, grass, holly and cloud are set apart in clear air, and the wide emptiness gives the road room to breathe."
           ]
         }
       ],
@@ -277,15 +307,6 @@
       ],
       "variants": [
         {
-          "id": "winter",
-          "tags": [
-            "season:winter"
-          ],
-          "phrases": [
-            "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
-          ]
-        },
-        {
           "id": "snow",
           "tags": [
             "weather:snow"
@@ -296,8 +317,56 @@
         },
         {
           "id": "cold",
+          "tags": [
+            "weather:cold"
+          ],
           "phrases": [
             "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
+          ]
+        },
+        {
+          "id": "winter",
+          "tags": [
+            "season:winter"
+          ],
+          "phrases": [
+            "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
+          ]
+        },
+        {
+          "id": "first-crossing",
+          "tags": [
+            "entry:first"
+          ],
+          "phrases": [
+            "The first crossing into Hollin is an entering into space before ruin: grass and holly open westward, while the mountains wait ahead with the old road running toward them."
+          ]
+        },
+        {
+          "id": "returning-crossing",
+          "tags": [
+            "entry_count:2"
+          ],
+          "phrases": [
+            "Returning to Hollin, the emptiness is known before it is strange: the eye finds the hollies, the broken ridges and the mountain wall as if measuring what memory remembered truly."
+          ]
+        },
+        {
+          "id": "fearful-attention",
+          "tags": [
+            "mood:fear"
+          ],
+          "phrases": [
+            "To a fearful mind the missing birds and the wind in the hollies press close; every dark bush and broken ridge seems placed where the road cannot watch it."
+          ]
+        },
+        {
+          "id": "peaceful-attention",
+          "tags": [
+            "mood:peace"
+          ],
+          "phrases": [
+            "To a quiet mind the same emptiness opens outward: light moves over grass and stone, and even the absence of birds becomes a form of patience."
           ]
         }
       ],
@@ -389,17 +458,14 @@
       ],
       "variants": [
         {
-          "id": [
-            "spring",
-            "summer"
-          ],
+          "id": "spring",
           "text": {
             "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
             "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
           },
           "label": {
-            "en": "spring and summer, grass up",
-            "es": "primavera y verano, con el pasto alto"
+            "en": "spring, grass up",
+            "es": "primavera, con el pasto alto"
           },
           "tags": [
             "season:spring",
@@ -407,20 +473,47 @@
           ]
         },
         {
-          "id": [
-            "autumn",
-            "winter"
-          ],
+          "id": "summer",
+          "text": {
+            "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
+            "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
+          },
+          "label": {
+            "en": "summer, grass up",
+            "es": "verano, con el pasto alto"
+          },
+          "tags": [
+            "season:summer",
+            "ground:soft"
+          ]
+        },
+        {
+          "id": "autumn",
           "text": {
             "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
             "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
           },
           "label": {
-            "en": "autumn and winter, grass down",
-            "es": "otoño e invierno, con el pasto bajo"
+            "en": "autumn, grass down",
+            "es": "otoño, con el pasto bajo"
           },
           "tags": [
             "season:autumn",
+            "ground:hard"
+          ]
+        },
+        {
+          "id": "winter",
+          "text": {
+            "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
+            "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
+          },
+          "label": {
+            "en": "winter, grass down",
+            "es": "invierno, con el pasto bajo"
+          },
+          "tags": [
+            "season:winter",
             "ground:hard"
           ]
         }
@@ -465,10 +558,22 @@
       },
       "variants": [
         {
-          "id": [
-            "autumn",
-            "winter"
-          ],
+          "id": "autumn",
+          "text": {
+            "en": "The thin grass down the middle lies flat and the paving shows for long stretches.\nThe traveller can follow it with his eyes instead of his feet.",
+            "es": "El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos\nlargos. El viajero puede seguirla con los ojos en vez de con los pies."
+          },
+          "label": {
+            "en": "autumn, grass down",
+            "es": "otoño e invierno, con el pasto bajo"
+          },
+          "tags": [
+            "season:autumn",
+            "ground:hard"
+          ]
+        },
+        {
+          "id": "winter",
           "text": {
             "en": "The thin grass down the middle lies flat and the paving shows for long stretches.\nThe traveller can follow it with his eyes instead of his feet.",
             "es": "El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos\nlargos. El viajero puede seguirla con los ojos en vez de con los pies."
@@ -478,15 +583,27 @@
             "es": "otoño e invierno, con el pasto bajo"
           },
           "tags": [
-            "season:autumn",
+            "season:winter",
             "ground:hard"
           ]
         },
         {
-          "id": [
-            "spring",
-            "summer"
-          ],
+          "id": "spring",
+          "text": {
+            "en": "The stone shows nowhere. The road is where the ground does not give, and that is\nall there is to go by.",
+            "es": "La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y\neso es todo lo que hay para orientarse."
+          },
+          "label": {
+            "en": "spring, grass up",
+            "es": "primavera y verano, con el pasto alto"
+          },
+          "tags": [
+            "season:spring",
+            "ground:soft"
+          ]
+        },
+        {
+          "id": "summer",
           "text": {
             "en": "The stone shows nowhere. The road is where the ground does not give, and that is\nall there is to go by.",
             "es": "La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y\neso es todo lo que hay para orientarse."
@@ -496,9 +613,19 @@
             "es": "primavera y verano, con el pasto alto"
           },
           "tags": [
-            "season:spring",
+            "season:summer",
             "ground:soft"
           ]
+        },
+        {
+          "id": "returning-road",
+          "tags": [
+            "entry:return"
+          ],
+          "text": {
+            "en": "The second time, the lines are already a road: the traveller walks the middle, where the grass comes thin and yellow, knowing the paving is underfoot, and the hollies are no longer strange — they are the edges of the way, grown up where the cutting-back stopped.",
+            "es": "La segunda vez, las hileras ya son un camino: el viajero camina por el medio, donde el pasto crece fino y amarillo, sabiendo que el empedrado está bajo los pies, y los acebos ya no son extraños — son los bordes de la vía, crecidos donde terminó el corte."
+          }
         }
       ],
       "payload": {
@@ -879,10 +1006,7 @@
       },
       "variants": [
         {
-          "id": [
-            "rain",
-            "spring"
-          ],
+          "id": "rain",
           "text": {
             "en": "The stone sweats harder and the smell of leaf rot and old water thickens. In the\nroofless rooms water runs down the carved walls and comes out where the carving\nis deepest.",
             "es": "La piedra transpira más y el olor a hoja podrida y agua vieja se vuelve espeso.\nEn las habitaciones sin techo el agua corre por las paredes labradas y sale por\ndonde la talla es más honda."
@@ -906,8 +1030,51 @@
             "es": "con helada"
           },
           "tags": [
-            "weather:frost"
+            "weather:cold"
           ]
+        },
+        {
+          "id": "first-sight",
+          "tags": [
+            "entry:first"
+          ],
+          "text": {
+            "en": "The first sight of the city is not the façade but the measure of it: street after street of mounds running straight, farther than any ruin should run, and only at the end of the eye’s counting does the one standing wall rise out of the ivy. It takes a moment to understand that this was not a town but a city, and longer to understand what it means that such a city could be emptied.",
+            "es": "La primera vista de la ciudad no es la fachada sino su medida: calle tras calle de túmulos corriendo rectos, más allá de lo que cualquier ruina debería correr, y sólo al final de ese conteo del ojo se alza el único muro en pie sobre la hiedra. Lleva un momento entender que esto no era un pueblo sino una ciudad, y más tiempo entender qué significa que semejante ciudad pudiera quedar vacía."
+          },
+          "not_tags": [
+            "entry:return"
+          ]
+        },
+        {
+          "id": "the-return",
+          "tags": [
+            "entry:return"
+          ],
+          "text": {
+            "en": "Returning to the city, the eye does not search: it goes straight to the façade on the eastern side and measures everything else by it. The streets are read faster this time, and what was strange becomes measured — though no less empty.",
+            "es": "Al volver a la ciudad, el ojo no busca: va directo a la fachada del lado este y mide todo lo demás por ella. Las calles se leen más rápido esta vez, y lo que era extraño se vuelve medido — aunque no menos vacío."
+          }
+        },
+        {
+          "id": "fearful-city",
+          "tags": [
+            "mood:fear"
+          ],
+          "text": {
+            "en": "To a fearful mind the legibility runs the other way: the streets are straight and open, and the mounds stand where walls once hid those inside. Every hollow between them could hold eyes; the façade’s empty windows are the one thing in the city that does not seem to watch, because there is nothing left in it to look.",
+            "es": "Para una mente temerosa la legibilidad corre al revés: las calles son rectas y abiertas, y los túmulos están donde los muros antes escondían a los de adentro. Cada hueco entre ellos podría tener ojos; las ventanas vacías de la fachada son lo único en la ciudad que no parece mirar, porque ya no queda nada en ella que mire."
+          }
+        },
+        {
+          "id": "peaceful-city",
+          "tags": [
+            "mood:peace"
+          ],
+          "text": {
+            "en": "To a quiet mind the city offers its patience: the ivy in no hurry, the grass finishing what the emptying began, and the plan lying open to be read like a text that waits for a reader. Even the façade, roofless against the sky, seems less a wound than the measure of how long stone can keep its shape.",
+            "es": "Para una mente en calma la ciudad ofrece su paciencia: la hiedra sin apuro, el pasto terminando lo que el vaciamiento empezó, y el plano abierto para ser leído como un texto que espera un lector. Incluso la fachada, sin techo contra el cielo, parece menos una herida que la medida de cuánto tiempo puede la piedra conservar su forma."
+          }
         }
       ],
       "payload": {
