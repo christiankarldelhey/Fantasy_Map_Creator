@@ -363,7 +363,21 @@
     },
     "region": "Eregion",
     "region_confidence": "high"
-   }
+   },
+   "situations": [
+    {
+     "id": "e01_follow_line_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is inside the holly belt (`E-01`), the lines running east out of sight.",
+      "es": "el viajero está dentro del cinturón de acebos (`E-01`), con las líneas corriendo al este hasta perderse de vista."
+     },
+     "situation": {
+      "en": "The two lines of hollies run east until they are out of sight. Following them means leaving the march for hours, and the day is already spoken for.",
+      "es": "Las dos líneas de acebos corren hacia el este hasta perderse de vista. Seguirlas es dejar la marcha por horas, y el día ya está comprometido."
+     }
+    }
+   ]
   },
   {
    "id": "E-02",
@@ -418,7 +432,21 @@
      "id": 72,
      "name": "The green mounds"
     }
-   }
+   },
+   "situations": [
+    {
+     "id": "e02_explore_mounds_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is among the green mounds (`E-02`).",
+      "es": "el viajero está entre los túmulos verdes (`E-02`)."
+     },
+     "situation": {
+      "en": "The green mounds lie quiet on either hand. Reading them properly means leaving the path and losing the hours to it.",
+      "es": "Las lomas verdes yacen quietas a ambos lados. Leerlas en serio es salirse del paso y perder las horas en ello."
+     }
+    }
+   ]
   },
   {
    "id": "E-03",
@@ -528,7 +556,8 @@
      "situation": {
       "en": "His pack is on his back and he is sitting in the hollow. The march ahead is long and this is the last place with water and shelter for a long way.",
       "es": "Tiene el bulto armado y está sentado. La jornada que viene es\nlarga y este es el último sitio con agua y abrigo en mucho camino."
-     }
+     },
+     "offer": true
     },
     {
      "id": "e04_velada_default",
@@ -658,7 +687,8 @@
      "situation": {
       "en": "The pool water is still and black and gives him back his face, a little darker than it should be.",
       "es": "El agua está quieta y negra y le devuelve la cara, un poco más\noscura de lo que debería."
-     }
+     },
+     "offer": true
     }
    ]
   },
@@ -735,7 +765,21 @@
     },
     "region": "Eregion",
     "region_confidence": "high"
-   }
+   },
+   "situations": [
+    {
+     "id": "e06_climb_trunk_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is inside the holly-wood (`E-06`).",
+      "es": "el viajero está dentro del acebar (`E-06`)."
+     },
+     "situation": {
+      "en": "The dead lower branches make a kind of ladder up the biggest trunks. Climbing costs skin; the wood does not give up what it holds for free.",
+      "es": "Las ramas bajas muertas hacen una especie de escalera en los troncos más grandes. Trepar cuesta piel; el acebar no entrega lo que guarda gratis."
+     }
+    }
+   ]
   },
   {
    "id": "E-07",
@@ -863,7 +907,21 @@
     },
     "region": "Eregion",
     "region_confidence": "high"
-   }
+   },
+   "situations": [
+    {
+     "id": "e07_examine_facade_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is in the city (`E-07`), before the one standing façade.",
+      "es": "el viajero está en la ciudad (`E-07`), frente a la única fachada en pie."
+     },
+     "situation": {
+      "en": "The one standing façade leans a little out of true, three floors of empty windows. Going close means picking through the fallen masonry, and the march does not wait.",
+      "es": "La única fachada en pie se inclina apenas fuera de plomo, tres pisos de ventanas vacías. Acercarse es escarbar entre la mampostería caída, y la marcha no espera."
+     }
+    }
+   ]
   },
   {
    "id": "E-08",
@@ -928,7 +986,8 @@
      "situation": {
       "en": "Nothing has happened and he wants to leave, and he does not know why he wants to leave.",
       "es": "No ha pasado nada y quiere salir, y no sabe por qué quiere salir."
-     }
+     },
+     "offer": true
     }
    ]
   },
@@ -56375,7 +56434,8 @@
     {
      "id": "e10_look",
      "when": null,
-     "situation": null
+     "situation": null,
+     "offer": true
     }
    ],
    "payload": {
@@ -56423,7 +56483,8 @@
     {
      "id": "e11_look",
      "when": null,
-     "situation": null
+     "situation": null,
+     "offer": true
     }
    ],
    "payload": {
