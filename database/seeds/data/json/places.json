@@ -377,7 +377,15 @@
       "es": "Las dos líneas de acebos corren hacia el este hasta perderse de vista. Seguirlas es dejar la marcha por horas, y el día ya está comprometido."
      }
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "The hollies were never planted: they came by themselves to where people were, as they always do, and stayed when the people had gone. They mark where the road went — the paving lies buried beneath them, better kept by its covering than it would have kept in the open."
+    },
+    "es": {
+     "es": "Los acebos no los plantó nadie: vinieron solos a donde había gente, como vienen siempre, y se quedaron cuando la gente se fue. Marcan por dónde iba el camino — la calzada yace enterrada debajo, mejor conservada por estar tapada que si hubiera quedado al aire."
+    }
+   }
   },
   {
    "id": "E-02",
@@ -446,7 +454,15 @@
       "es": "Las lomas verdes yacen quietas a ambos lados. Leerlas en serio es salirse del paso y perder las horas en ello."
      }
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "Not the great city but one of the lesser settlements that depended on it. It never fell: it came apart along the joints over centuries, nobody helping it, and earth climbed over the fallen walls until everything took the shape of hills. What survives is the plan — the streets stay legible in the grass for an eye that learns to read them."
+    },
+    "es": {
+     "es": "No la gran ciudad sino uno de los asentamientos menores que dependían de ella. Nunca cayó: se desarmó por las juntas durante siglos, sin que nadie le ayudara, y la tierra fue subiendo sobre los muros caídos hasta que todo tomó forma de loma. Lo que sobrevive es el trazado — las calles quedan legibles en el pasto para un ojo que aprende a leerlas."
+    }
+   }
   },
   {
    "id": "E-03",
@@ -489,6 +505,14 @@
     },
     "region": "Eregion",
     "region_confidence": "high"
+   },
+   "brief": {
+    "en": {
+     "es": "Twelve steps coming up out of the turf and ending in the air. There is no rubble: whatever stood on top did not fall but came apart stone by stone over centuries and sank into the ground without leaving a heap — the same patient unmaking as everything else in this land."
+    },
+    "es": {
+     "es": "Doce escalones que suben del césped y terminan en el aire. No hay escombros: lo que estaba arriba no cayó sino que se desarmó piedra a piedra durante siglos y se hundió en la tierra sin dejar montón — el mismo desarmado paciente de todo lo demás en esta tierra."
+    }
    }
   },
   {
@@ -690,7 +714,17 @@
      },
      "offer": true
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "A stream cut off long ago, its sluice never opened again: dressed stone underneath still holding half of what it used to hold. The water has not moved in thirteen hundred years. It is not poisoned; it is dead, which is another thing.",
+     "nunca": "The water never does anything that can be confirmed: no hand, no face that is not the traveller's own, nothing repeatable. The delay of the reflection stays unproven — perception, fatigue, or impossibility, never settled."
+    },
+    "es": {
+     "es": "Un arroyo cortado hace mucho, cuya compuerta nadie volvió a abrir: la piedra labrada de abajo todavía sostiene la mitad de lo que sostenía. El agua no se mueve hace mil trescientos años. No está envenenada; está muerta, que es otra cosa.",
+     "nunca": "El agua nunca hace nada que pueda confirmarse: ni mano, ni cara que no sea la del propio viajero, nada repetible. La demora del reflejo queda sin probar — percepción, fatiga o imposibilidad, nunca se zanja."
+    }
+   }
   },
   {
    "id": "E-06",
@@ -779,7 +813,15 @@
       "es": "Las ramas bajas muertas hacen una especie de escalera en los troncos más grandes. Trepar cuesta piel; el acebar no entrega lo que guarda gratis."
      }
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "Here the hollies had thirteen centuries and nobody to cut them back. They grew into one another until they closed, and the low branches died for want of light and stayed where they were, grey and hard — holly does not let go of what dies on it."
+    },
+    "es": {
+     "es": "Acá los acebos tuvieron trece siglos y a nadie que los podara. Crecieron uno contra otro hasta cerrarse, y las ramas bajas se murieron por falta de luz y se quedaron donde estaban, grises y duras — el acebo no suelta lo que le muere."
+    }
+   }
   },
   {
    "id": "E-07",
@@ -921,7 +963,15 @@
       "es": "La única fachada en pie se inclina apenas fuera de plomo, tres pisos de ventanas vacías. Acercarse es escarbar entre la mampostería caída, y la marcha no espera."
      }
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "Ost-in-Edhil was not burned; it was emptied. They took what was useful, broke what was not, and left. What came afterwards was the ivy — no hurry, no malice — working into the joints and opening them a little further every winter. One façade still stands on the eastern side: three storeys, barely leaning, held up by the same ivy that is unmaking it. The city is damp even when it does not rain."
+    },
+    "es": {
+     "es": "Ost-in-Edhil no fue incendiada; fue vaciada. Se llevaron lo que servía, rompieron lo que no, y se fueron. Lo que vino después fue la hiedra — sin apuro y sin odio — metiéndose por las juntas y abriéndolas un poco más cada invierno. Una fachada sigue en pie del lado este: tres pisos, inclinada apenas, sostenida por la misma hiedra que la desarma. La ciudad está húmeda aunque no llueva."
+    }
+   }
   },
   {
    "id": "E-08",
@@ -989,7 +1039,17 @@
      },
      "offer": true
     }
-   ]
+   ],
+   "brief": {
+    "en": {
+     "es": "The court they came to when somebody died. There were no graves — the living had to be somewhere, and this enclosure was made for that. The yews were planted one at a time, for the first deaths, and then they stopped being planted because there were too many. It did not burn in the fall of the city: it stands on the high ground and there was nothing to carry away.",
+     "nunca": "Nothing happens here. No presence, no voice, no sign, nothing glimpsed — the nothing is the experience, and it must never be filled in."
+    },
+    "es": {
+     "es": "El patio al que venían cuando moría alguien. No había tumbas — los vivos tenían que estar en algún lado, y este recinto se hizo para eso. Los tejos se plantaron de a uno, por las primeras muertes, y después dejaron de plantarse porque eran demasiadas. No ardió en la caída de la ciudad: está en lo alto y no había nada que llevarse.",
+     "nunca": "Acá no pasa nada. Ni presencia, ni voz, ni señal, ni nada vislumbrado — el nada es la experiencia, y jamás debe rellenarse."
+    }
+   }
   },
   {
    "id": "E-A1",
@@ -56444,6 +56504,14 @@
     "location_ref": {
      "id": 1100
     }
+   },
+   "brief": {
+    "en": {
+     "es": "Twin pillar-obelisks that once announced the approach to the city. The first sign of Ost-in-Edhil was not stone walls but measure: the country itself had been taken in hand. If letters or devices were cut into them, weather has taken them."
+    },
+    "es": {
+     "es": "Dos pilares gemelos que alguna vez anunciaron la llegada a la ciudad. La primera señal de Ost-in-Edhil no eran murallas de piedra sino medida: la tierra misma había sido tomada en mano. Si llevaron letras o emblemas, el tiempo se los llevó."
+    }
    }
   },
   {
@@ -56492,6 +56560,14 @@
     "region_confidence": "high",
     "location_ref": {
      "id": 1101
+    }
+   },
+   "brief": {
+    "en": {
+     "es": "A minor ruin beside the great city, and that is its use: Eregion was not only Ost-in-Edhil. Perhaps a watch-place above the western fields, perhaps the tower of an estate whose bees and gardens fed a house of smiths — the surviving stone does not say. It keeps the sweetness of its name after losing whatever made the name true."
+    },
+    "es": {
+     "es": "Una ruina menor al lado de la gran ciudad, y ese es su uso: Eregion no era sólo Ost-in-Edhil. Quizá un atalaya sobre los campos del oeste, quizá la torre de una hacienda cuyas abejas y jardines alimentaban una casa de herreros — la piedra que sobrevive no lo dice. Conserva la dulzura de su nombre después de perder lo que lo hacía verdadero."
     }
    }
   },

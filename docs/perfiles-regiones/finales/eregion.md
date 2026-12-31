@@ -268,6 +268,10 @@ Los acebos marcan por dónde iba el camino. Crecieron a los costados mientras hu
 
 No los plantó nadie. Vinieron solos a donde había gente, como vienen siempre, y se quedaron cuando la gente se fue.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Los acebos no los plantó nadie: vinieron solos a donde había gente, como vienen siempre, y se quedaron cuando la gente se fue. Marcan por dónde iba el camino — la calzada yace enterrada debajo, mejor conservada por estar tapada que si hubiera quedado al aire.
+
 **Cuando cambian las condiciones `otoño e invierno, con el pasto bajo`.** El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos
 largos. El viajero puede seguirla con los ojos en vez de con los pies.
 
@@ -281,6 +285,11 @@ eso es todo lo que hay para orientarse.
 eso es todo lo que hay para orientarse.
 
 **Cuando cambian las condiciones `returning-road`.** La segunda vez, las hileras ya son un camino: el viajero camina por el medio, donde el pasto crece fino y amarillo, sabiendo que el empedrado está bajo los pies, y los acebos ya no son extraños — son los bordes de la vía, crecidos donde terminó el corte.
+
+*Las posibilidades narrativas cargadas incluyen:*
+
+- `e01_follow_line_offer:seguir la línea hacia el este` — Sigue las líneas hasta que terminan de golpe, los dos lados a la vez, y la piedra de abajo termina con ellos. No hay ruina, ni derrumbe, ni señal de que algo se haya cortado. El camino simplemente no sigue, y el pasto del otro lado es igual al de este. Lo que había más allá se desarmó hasta la última piedra, y se llevaron las piedras.
+- `e01_follow_line_offer:seguir viaje` — Sigue viaje. Las líneas corren un rato a su costado y quedan atrás, y lo que se guardaban queda guardado.
 
 **Lo secreto.**
 
@@ -310,6 +319,15 @@ Lo que sobrevive es el trazado. Las calles siguen siendo calles porque el pasto 
 
 Debajo de algunos montículos hay bodegas enteras, con el techo abovedado aguantando el peso de la tierra como aguantó el de los pisos de arriba. Están secas. Nadie bajó nunca a ninguna.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** No la gran ciudad sino uno de los asentamientos menores que dependían de ella. Nunca cayó: se desarmó por las juntas durante siglos, sin que nadie le ayudara, y la tierra fue subiendo sobre los muros caídos hasta que todo tomó forma de loma. Lo que sobrevive es el trazado — las calles quedan legibles en el pasto para un ojo que aprende a leerlas.
+
+*Las posibilidades narrativas cargadas incluyen:*
+
+- `e02_explore_mounds_offer:explorar entre las lomas` — El talón cae en el lugar equivocado y el suelo suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí. Abajo hace falta luz. Lo primero que nota es que está seco; lo segundo, que el aire no huele a nada; lo tercero, cuando la llama se asienta y puede mirar, que el techo es una bóveda labrada, hecha para durar más que quien la hizo.
+- `e02_explore_mounds_offer:seguir viaje` — Camina sobre las casas sin saberlo. El pasto crece distinto sobre el empedrado, pero hoy no lo lee.
+
 **Lo secreto.**
 
 Suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí.
@@ -335,6 +353,10 @@ Por un instante, arriba, la llanura vacía puede no parecer vacía. Las líneas 
 Una escalera de doce escalones que sale del pasto y termina arriba, en el aire.
 
 No hay escombro alrededor. Lo que había encima no se cayó: se desarmó, como todo acá, y las piedras bajaron de a una durante siglos y se hundieron en la tierra sin dejar montón.
+
+*Brief declarado del lugar:*
+
+**Lo que es.** Doce escalones que suben del césped y terminan en el aire. No hay escombros: lo que estaba arriba no cayó sino que se desarmó piedra a piedra durante siglos y se hundió en la tierra sin dejar montón — el mismo desarmado paciente de todo lo demás en esta tierra.
 
 *Para el viajero:* nada
 
@@ -411,6 +433,12 @@ Debajo hay obra: una compuerta, o lo que queda de una, piedra labrada que todav�
 
 El agua lleva mil trescientos años sin moverse. No está envenenada; está muerta, que es otra cosa y se parece bastante.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Un arroyo cortado hace mucho, cuya compuerta nadie volvió a abrir: la piedra labrada de abajo todavía sostiene la mitad de lo que sostenía. El agua no se mueve hace mil trescientos años. No está envenenada; está muerta, que es otra cosa.
+
+**Nunca.** El agua nunca hace nada que pueda confirmarse: ni mano, ni cara que no sea la del propio viajero, nada repetible. La demora del reflejo queda sin probar — percepción, fatiga o imposibilidad, nunca se zanja.
+
 **Cuando cambian las condiciones `invierno, con el agua dura`.** El estanque se congela y el hielo es negro, porque el agua de abajo es negra. Se
 puede cruzar caminando y se ahorra un rodeo corto.
 
@@ -462,11 +490,20 @@ Acá los acebos tuvieron trece siglos y a nadie que los podara. Crecieron uno co
 
 Debajo está el barrio. Los troncos siguen el trazado sin saberlo: donde hubo calle hay menos, donde hubo casa hay más, y desde arriba, si alguien pudiera mirar desde arriba, se vería una cuadrícula.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Acá los acebos tuvieron trece siglos y a nadie que los podara. Crecieron uno contra otro hasta cerrarse, y las ramas bajas se murieron por falta de luz y se quedaron donde estaban, grises y duras — el acebo no suelta lo que le muere.
+
 **Cuando cambian las condiciones `otoño e invierno, con el pasto bajo`.** La hojarasca del suelo está helada y cruje con cada paso. Dejar de sonar es
 imposible, y el viajero deja de intentarlo.
 
 A cambio, es el único sitio de la región donde el viento no entra, y se puede
 dormir sin reparo artificial.
+
+*Las posibilidades narrativas cargadas incluyen:*
+
+- `e06_climb_trunk_offer:trepar un tronco alto` — Hay un tronco más alto que los demás, y está más alto porque arrancó en un escalón: la piedra se ve el ancho de una mano en la base y después las hojas se la comen. Desde arriba los ve en todos lados. El acebar tiene esquinas. Lleva una hora caminando por adentro de las casas.
+- `e06_climb_trunk_offer:seguir a ras de suelo` — Se abre paso a la altura del suelo. Las ramas bajas muertas no ceden; sale con las manos arañadas y sin haber visto nada.
 
 **Lo secreto.**
 
@@ -498,6 +535,10 @@ Queda en pie una fachada del lado este. Tres pisos, inclinada apenas, con una fi
 
 La ciudad está húmeda aunque no llueva. Es la piedra: absorbió el agua de mil trescientos inviernos y la va soltando todo el año.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Ost-in-Edhil no fue incendiada; fue vaciada. Se llevaron lo que servía, rompieron lo que no, y se fueron. Lo que vino después fue la hiedra — sin apuro y sin odio — metiéndose por las juntas y abriéndolas un poco más cada invierno. Una fachada sigue en pie del lado este: tres pisos, inclinada apenas, sostenida por la misma hiedra que la desarma. La ciudad está húmeda aunque no llueva.
+
 **Cuando cambian las condiciones `con lluvia o deshielo`.** La piedra transpira más y el olor a hoja podrida y agua vieja se vuelve espeso.
 En las habitaciones sin techo el agua corre por las paredes labradas y sale por
 donde la talla es más honda.
@@ -514,6 +555,11 @@ Es el único momento en que la ciudad parece una ciudad y no una colina.
 **Cuando cambian las condiciones `fearful-city`.** Para una mente temerosa la legibilidad corre al revés: las calles son rectas y abiertas, y los túmulos están donde los muros antes escondían a los de adentro. Cada hueco entre ellos podría tener ojos; las ventanas vacías de la fachada son lo único en la ciudad que no parece mirar, porque ya no queda nada en ella que mire.
 
 **Cuando cambian las condiciones `peaceful-city`.** Para una mente en calma la ciudad ofrece su paciencia: la hiedra sin apuro, el pasto terminando lo que el vaciamiento empezó, y el plano abierto para ser leído como un texto que espera un lector. Incluso la fachada, sin techo contra el cielo, parece menos una herida que la medida de cuánto tiempo puede la piedra conservar su forma.
+
+*Las posibilidades narrativas cargadas incluyen:*
+
+- `e07_examine_facade_offer:acercarse a examinar la fachada` — La fisura no es una grieta de derrumbe: es recta, pareja, del ancho de un cuchillo de arriba abajo, y el liquen que cubre toda la fachada se detiene a un dedo de ella por los dos lados y no la cruza. Mete la hoja y entra hasta el mango sin tocar nada.
+- `e07_examine_facade_offer:mirarla desde lejos y seguir` — La mira desde lejos: tres pisos inclinados apenas fuera de plomo, la hiedra ya dentro de las juntas. Después sigue viaje.
 
 **Lo secreto.**
 
@@ -549,6 +595,12 @@ En la caída no ardió: está en la parte alta y no había nada que llevarse. Lo
 
 Un sitio hecho para contener duelo lo contuvo durante setecientos años, y después, en una noche, recibió el de una ciudad que no alcanzó a venir. Quedó lleno. Nadie vino a vaciarlo.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** El patio al que venían cuando moría alguien. No había tumbas — los vivos tenían que estar en algún lado, y este recinto se hizo para eso. Los tejos se plantaron de a uno, por las primeras muertes, y después dejaron de plantarse porque eran demasiadas. No ardió en la caída de la ciudad: está en lo alto y no había nada que llevarse.
+
+**Nunca.** Acá no pasa nada. Ni presencia, ni voz, ni señal, ni nada vislumbrado — el nada es la experiencia, y jamás debe rellenarse.
+
 *Las posibilidades narrativas cargadas incluyen:*
 
 - `e08_stay_offer:salir` — Sale, y después no sabe decir por qué salió.
@@ -580,6 +632,10 @@ El camino del oeste se anunciaba acá. Dos pilares obelisco marcaban la aproxima
 
 Si tuvieron letras o emblemas, el clima se los llevó. Lo que queda es más viejo y más simple que una inscripción: dos piedras que todavía sostienen una línea sobre la tierra vacía.
 
+*Brief declarado del lugar:*
+
+**Lo que es.** Dos pilares gemelos que alguna vez anunciaron la llegada a la ciudad. La primera señal de Ost-in-Edhil no eran murallas de piedra sino medida: la tierra misma había sido tomada en mano. Si llevaron letras o emblemas, el tiempo se los llevó.
+
 *Las posibilidades narrativas cargadas incluyen:*
 
 - `e10_look:mirar los pilares y seguir` — La piedra es mejor que la de cualquier cantería actual — y ahora no encuadra nada. Esa es la lección.
@@ -601,6 +657,10 @@ Cuando hay abejas trabajando abajo de la torre, el zumbido llega más lejos de l
 Minas Melosse guarda la dulzura de su nombre después de perder aquello que hacía verdadero el nombre. Pudo ser un puesto de vigilancia sobre los campos del oeste, o la torre de una finca cuyas abejas y jardines alimentaban una casa de herreros; la piedra que queda no lo dice.
 
 La ruina es menor al lado de Ost-in-Edhil, y esa es su utilidad. Eregion no era sólo la gran ciudad. Era un país de obras chicas y exactas, y las obras chicas son las que el pasto casi terminó de esconder.
+
+*Brief declarado del lugar:*
+
+**Lo que es.** Una ruina menor al lado de la gran ciudad, y ese es su uso: Eregion no era sólo Ost-in-Edhil. Quizá un atalaya sobre los campos del oeste, quizá la torre de una hacienda cuyas abejas y jardines alimentaban una casa de herreros — la piedra que sobrevive no lo dice. Conserva la dulzura de su nombre después de perder lo que lo hacía verdadero.
 
 *Las posibilidades narrativas cargadas incluyen:*
 
@@ -874,6 +934,8 @@ La región también estaba mecánicamente habitada aunque el texto la declarara 
 La costura geográfica de Ost-in-Edhil también quedó cerrada. `E-07` quedó anclada a la location visible canónica `Ost-in-edhil` (`dep:loc:1098`); la location invisible 72 dejó de ser una segunda ciudad y fue reapropiada como `The green mounds`, el asentamiento menor de `E-02`, a unos dieciséis kilómetros. Así la gran ciudad tiene un solo punto canónico y los túmulos quedan cerca sin confundirse con ella. La fila huérfana de `E-09` fue eliminada después de verificar que no tenía interactions ni trip_days.
 
 Las variants condicionales fueron migradas al sistema de lanes (ADR-0024, enmienda): cada cara declara ahora `tags` explícitas y compone por lane —World (estación, clima, suelo), Passage (primera entrada, regreso), Inner (la atención del viajero)— en vez de depender del significado implícito del `id`. `dep:reg:70` y `dep:biome:70:hills` ganaron caras de regreso y de atención temerosa o serena; `E-00` y `E-01` tenían caras estacionales que jamás podían disparar para verano e invierno —el id-array prometía dos estaciones, el gate cubría una sola— y quedaron duplicadas; la cara de frío de `E-07` estaba gateada a un tag que el sistema nunca emite y fue corregida; la ciudad ganó primera vista, regreso y ambas atenciones interiores. La regla editorial que todo esto sirve: la variación nunca cambia lo real — cambia lo que esa realidad ofrece a una atención alterada.
+
+Las situations de los lugares quedaron clasificadas y cableadas. El corpus entero de offers de lugar —casi quinientas en el mapa— no tenía canal de ejecución: los pools de lugar nunca cortaban el día y sólo las interactions `:sole` se auto-resolvían. Ahora las offers marcadas (`offer: true`) forkean para el jugador: la decisión de seguir la línea de acebos, explorar las lomas, trepar un tronco o examinar la fachada es suya, una vez por viaje. Los cuatro secretos huérfanos de la región —E-01, E-02, E-06, E-07— ganaron sus offers bilingües; los de E-04, E-05 y E-08, que nunca habían disparado, ejecutan por fin. El conocimiento de fondo de cada ficha migró al `brief` que el narrador recibe como referencia, con una regla editorial nueva: el brief carga la verdad histórica del lugar pero jamás su revelación — el secreto pertenece al outcome que lo entrega, no a la voz que podría filtrarlo.
 
 #### Matriz de encuentros
 
@@ -1183,6 +1245,10 @@ The hollies mark where the road went. They grew up along both sides while there 
 
 Nobody planted them. They came by themselves to where people were, as they always do, and stayed when the people had gone.
 
+*Declared place brief:*
+
+**What it is.** The hollies were never planted: they came by themselves to where people were, as they always do, and stayed when the people had gone. They mark where the road went — the paving lies buried beneath them, better kept by its covering than it would have kept in the open.
+
 **When conditions change `autumn, grass down`.** The thin grass down the middle lies flat and the paving shows for long stretches.
 The traveller can follow it with his eyes instead of his feet.
 
@@ -1196,6 +1262,11 @@ all there is to go by.
 all there is to go by.
 
 **When conditions change `returning-road`.** The second time, the lines are already a road: the traveller walks the middle, where the grass comes thin and yellow, knowing the paving is underfoot, and the hollies are no longer strange — they are the edges of the way, grown up where the cutting-back stopped.
+
+*The loaded narrative possibilities include:*
+
+- `e01_follow_line_offer:seguir la línea hacia el este` — He follows the lines until they stop all at once, both sides together, and the stone underneath stops with them. There is no ruin, no fall of masonry, nothing to say that anything was broken off. The road simply does not continue, and the grass beyond is the same as the grass behind. Whatever stood there was taken apart to the last stone, and the stones were carried away.
+- `e01_follow_line_offer:seguir viaje` — He walks on. The lines run beside him for a while and fall behind, and what they were keeping to themselves stays kept.
 
 **The hidden thing.**
 
@@ -1225,6 +1296,15 @@ What survives is the plan. The streets are still streets because the grass grows
 
 Under some of the mounds there are whole cellars, the vaults holding the weight of the earth as they once held the weight of the floors above. They are dry. Nobody has ever gone down into one.
 
+*Declared place brief:*
+
+**What it is.** Not the great city but one of the lesser settlements that depended on it. It never fell: it came apart along the joints over centuries, nobody helping it, and earth climbed over the fallen walls until everything took the shape of hills. What survives is the plan — the streets stay legible in the grass for an eye that learns to read them.
+
+*The loaded narrative possibilities include:*
+
+- `e02_explore_mounds_offer:explorar entre las lomas` — His heel comes down in the wrong place and the ground sounds hollow. There is one step, and then another, and the earth on either side is held back by a wall that is still there. Below, he needs light. The first thing he notices is that it is dry; the second, that the air smells of nothing; the third, when the flame settles and he can look, that the ceiling is a dressed vault, made by someone to outlast him.
+- `e02_explore_mounds_offer:seguir viaje` — He walks over the houses without knowing it. The grass grows differently over the paving, but today he does not read it.
+
 **The hidden thing.**
 
 It sounds hollow. There is a step, and then another, and the earth at the sides is held back by a wall that is still a wall.
@@ -1250,6 +1330,10 @@ For one instant at the top the empty plain may not look empty. The lines of gras
 A flight of twelve steps coming up out of the turf and ending in the air.
 
 There is no rubble around it. What stood on top did not fall: it came apart, as everything here came apart, and the stones went down one at a time over centuries and sank into the ground without leaving a heap.
+
+*Declared place brief:*
+
+**What it is.** Twelve steps coming up out of the turf and ending in the air. There is no rubble: whatever stood on top did not fall but came apart stone by stone over centuries and sank into the ground without leaving a heap — the same patient unmaking as everything else in this land.
 
 *For the traveller:* nothing
 
@@ -1326,6 +1410,12 @@ There is work underneath: a sluice, or what is left of one, dressed stone still 
 
 The water has not moved in thirteen hundred years. It is not poisoned; it is dead, which is a different thing and close enough.
 
+*Declared place brief:*
+
+**What it is.** A stream cut off long ago, its sluice never opened again: dressed stone underneath still holding half of what it used to hold. The water has not moved in thirteen hundred years. It is not poisoned; it is dead, which is another thing.
+
+**Never.** The water never does anything that can be confirmed: no hand, no face that is not the traveller's own, nothing repeatable. The delay of the reflection stays unproven — perception, fatigue, or impossibility, never settled.
+
 **When conditions change `winter, hard water`.** The pool freezes and the ice is black, because the water under it is black. It
 can be walked over, and it saves a short detour.
 
@@ -1377,11 +1467,20 @@ Here the hollies had thirteen centuries and nobody to cut them. They grew into o
 
 Underneath is the quarter. The trunks follow the plan without knowing it: fewer where the streets were, more where the houses were, and from above, if anyone could look from above, there would be a grid.
 
+*Declared place brief:*
+
+**What it is.** Here the hollies had thirteen centuries and nobody to cut them back. They grew into one another until they closed, and the low branches died for want of light and stayed where they were, grey and hard — holly does not let go of what dies on it.
+
 **When conditions change `autumn and winter, grass down`.** The leaf litter underfoot is frozen and cracks at every step. Moving quietly is
 not possible and the traveller stops trying.
 
 In exchange it is the only place in the region the wind does not get into, and he
 can sleep without building any shelter.
+
+*The loaded narrative possibilities include:*
+
+- `e06_climb_trunk_offer:trepar un tronco alto` — There is a trunk taller than the rest, and it is taller because it started on a step: the stone shows a hand's width at the base before the leaves eat it. From above he sees them everywhere. The holly-wood has corners. He has been walking for an hour inside the houses.
+- `e06_climb_trunk_offer:seguir a ras de suelo` — He pushes through at ground level. The dead lower branches do not yield; he comes out with scratched hands, having seen nothing.
 
 **The hidden thing.**
 
@@ -1413,6 +1512,10 @@ One façade is still standing on the eastern side. Three storeys, barely leaning
 
 The city is damp although it has not rained. It is the stone: it took in the water of thirteen hundred winters and gives it back all year.
 
+*Declared place brief:*
+
+**What it is.** Ost-in-Edhil was not burned; it was emptied. They took what was useful, broke what was not, and left. What came afterwards was the ivy — no hurry, no malice — working into the joints and opening them a little further every winter. One façade still stands on the eastern side: three storeys, barely leaning, held up by the same ivy that is unmaking it. The city is damp even when it does not rain.
+
 **When conditions change `in rain or thaw`.** The stone sweats harder and the smell of leaf rot and old water thickens. In the
 roofless rooms water runs down the carved walls and comes out where the carving
 is deepest.
@@ -1429,6 +1532,11 @@ It is the only time the city looks like a city and not like a hill.
 **When conditions change `fearful-city`.** To a fearful mind the legibility runs the other way: the streets are straight and open, and the mounds stand where walls once hid those inside. Every hollow between them could hold eyes; the façade’s empty windows are the one thing in the city that does not seem to watch, because there is nothing left in it to look.
 
 **When conditions change `peaceful-city`.** To a quiet mind the city offers its patience: the ivy in no hurry, the grass finishing what the emptying began, and the plan lying open to be read like a text that waits for a reader. Even the façade, roofless against the sky, seems less a wound than the measure of how long stone can keep its shape.
+
+*The loaded narrative possibilities include:*
+
+- `e07_examine_facade_offer:acercarse a examinar la fachada` — The crack is not a collapse-crack. It is straight, even, a knife's width from top to bottom, and the lichen that covers the whole façade stops a finger short of it on both sides and does not cross. He puts the blade in and it goes to the hilt without touching anything.
+- `e07_examine_facade_offer:mirarla desde lejos y seguir` — He looks at it from a distance: three floors leaning barely out of true, the ivy already in the joints. Then he walks on.
 
 **The hidden thing.**
 
@@ -1464,6 +1572,12 @@ It did not burn in the fall of the city: it stands on the high ground and there 
 
 A place built to hold grief held it for seven hundred years, and then, in one night, received the grief of a city that never got the chance to come. It was left full. Nobody came to empty it.
 
+*Declared place brief:*
+
+**What it is.** The court they came to when somebody died. There were no graves — the living had to be somewhere, and this enclosure was made for that. The yews were planted one at a time, for the first deaths, and then they stopped being planted because there were too many. It did not burn in the fall of the city: it stands on the high ground and there was nothing to carry away.
+
+**Never.** Nothing happens here. No presence, no voice, no sign, nothing glimpsed — the nothing is the experience, and it must never be filled in.
+
 *The loaded narrative possibilities include:*
 
 - `e08_stay_offer:salir` — He leaves, and afterwards cannot say why he left.
@@ -1495,6 +1609,10 @@ The western road once announced itself here. Twin pillar-obelisks marked the app
 
 If letters or devices were cut into them, weather has taken them. What remains is older and plainer than inscription: two stones still holding a line across empty ground.
 
+*Declared place brief:*
+
+**What it is.** Twin pillar-obelisks that once announced the approach to the city. The first sign of Ost-in-Edhil was not stone walls but measure: the country itself had been taken in hand. If letters or devices were cut into them, weather has taken them.
+
 *The loaded narrative possibilities include:*
 
 - `e10_look:mirar los pilares y seguir` — The stones are better made than any modern masonry — and they frame nothing now. That is the lesson.
@@ -1516,6 +1634,10 @@ When bees are working below the tower, their hum carries farther than it should 
 Minas Melosse keeps the sweetness of its name after losing whatever made the name true. It may have been a watch-place above the western fields, or the tower of an estate whose bees and gardens fed a house of smiths; the surviving stone does not say.
 
 The ruin is minor beside Ost-in-Edhil, and that is its use. Eregion was not only the great city. It was a country of small, exact works, and the small works are the ones the grass has almost finished hiding.
+
+*Declared place brief:*
+
+**What it is.** A minor ruin beside the great city, and that is its use: Eregion was not only Ost-in-Edhil. Perhaps a watch-place above the western fields, perhaps the tower of an estate whose bees and gardens fed a house of smiths — the surviving stone does not say. It keeps the sweetness of its name after losing whatever made the name true.
 
 *The loaded narrative possibilities include:*
 
@@ -1901,6 +2023,8 @@ The region was also mechanically inhabited even though the text declared it empt
 The geographical seam of Ost-in-Edhil was also closed. `E-07` is now anchored to the canonical visible location `Ost-in-edhil` (`dep:loc:1098`); the invisible location 72 ceased to be a second city and was repurposed as `The green mounds`, the lesser settlement of `E-02`, about sixteen kilometres away. Thus the great city has a single canonical point and the mounds remain near it without being confused with it. The orphaned `E-09` row was removed after verifying that no interactions or trip-days pointed to it.
 
 The conditional variants were migrated to the lane system (ADR-0024, amendment): each face now declares explicit `tags` and composes by lane —World (season, weather, ground), Passage (first crossing, return), Inner (the traveller’s attention)— instead of depending on the implicit meaning of its `id`. `dep:reg:70` and `dep:biome:70:hills` gained return faces and fearful or serene attention faces; `E-00` and `E-01` carried seasonal faces that could never fire for summer and winter —the array id promised two seasons, the gate covered only one— and were duplicated; `E-07`’s cold face was gated on a tag the system never emits and was corrected; the city gained first sight, return and both inner attentions. The editorial rule all of this serves: variation never changes what is real — it changes what that reality offers to an altered attention.
+
+The place situations were classified and wired. The whole corpus of place offers — nearly five hundred across the map — had no execution channel: place pools never cut the day and only `:sole` interactions auto-resolved. Now marked offers (`offer: true`) fork for the player: the decision to follow the line of hollies, explore the mounds, climb a trunk or examine the façade is theirs, once per trip. The region’s four orphaned secrets —E-01, E-02, E-06, E-07— gained their bilingual offers; those of E-04, E-05 and E-08, which had never fired, execute at last. Each record’s background knowledge migrated to the `brief` the narrator receives as reference, with a new editorial rule: the brief carries the place’s historical truth but never its revelation — the secret belongs to the outcome that delivers it, not to a voice that could leak it.
 
 #### Encounter matrix
 
