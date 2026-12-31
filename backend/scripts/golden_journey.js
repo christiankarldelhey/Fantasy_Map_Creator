@@ -264,6 +264,8 @@ async function main() {
   const ambient = await loadAmbient();
   const hollow = await loadPlaceRow('E-04');
   if (!hollow) throw new Error('E-04 places_narration row missing — seeds loaded?');
+  const belt = await loadPlaceRow('E-01');
+  if (!belt) throw new Error('E-01 places_narration row missing — seeds loaded?');
   const eregion = await loadRegionRow('Eregion');
   if (!eregion) throw new Error('Eregion region row missing — seeds loaded?');
   const hillsDepiction = await loadDepictionRow('dep:biome:70:hills');
@@ -341,6 +343,23 @@ async function main() {
     ],
     encounters: [contactEncounter(singing, { hour: 10, phase: 'morning', place: 'a hollow way' })],
     locations: [{
+      id: 'E-01',
+      name: belt.name?.en ?? 'The holly belt',
+      type: belt.type?.en ?? 'wilderness',
+      entered: true, visited: true,
+      hour_float: 9, phase: 'morning',
+      intensity: belt.intensity ?? 2,
+      record_tags: belt.tags ?? [],
+      region: 'Eregion',
+      presence: belt.presence?.en ?? null,
+      // The belt is crossed mid-morning: its follow-the-line offer is the
+      // first secret fork of the day — explore-first ordering means the
+      // deterministic first-option policy takes it.
+      narration_id: 'E-01',
+      happening_situations: belt.situations ?? [],
+      brief: belt.brief ?? null,
+      region_brief: eregion.brief ?? null,
+    }, {
       id: 'E-04',
       name: hollow.name?.en ?? 'The hollow',
       type: hollow.type?.en ?? 'wilderness',
@@ -354,7 +373,7 @@ async function main() {
       // fires against (ADR-0024). Loaded live from the seeds, so the
       // golden day runs whatever Eregion currently says.
       narration_id: 'E-04',
-      happening_situations: (hollow.situations ?? []).filter((s) => s.happening),
+      happening_situations: hollow.situations ?? [],
       brief: hollow.brief ?? null,
       region_brief: eregion.brief ?? null,
     }],
