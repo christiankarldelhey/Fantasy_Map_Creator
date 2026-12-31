@@ -16376,6 +16376,20 @@
     "en": "fruit, and a war",
     "es": "fruta, y una guerra"
    },
+   "brief": {
+    "es": {
+     "es": "Un huerto de frutales con muro de piedra seca y seto de espino, al alcance de la mano desde el camino. Ciruelas, manzanas, peras según la estación. El dueño lo defiende como se defiende una frontera: cordel con latas, zanja tapada con ramas, un perro con recorrido de alambre. Las defensas llevan generaciones de mantenimiento.",
+     "se_percibe": "Primero la fruta madura y nadie a la vista; después, una por una, las defensas. El ladrido del perro no es amenazante sino administrativo. Nada puede herir a nadie; todo está hecho para sonar.",
+     "nunca": "Ninguna defensa lastima. El dueño no aparece con violencia ni con autoridad real: aparece con una conversación. La fruta nunca se defiende de verdad — se defiende la idea de la fruta.",
+     "firma": "La frontera más seria de la Comarca tiene un palmo de hondo."
+    },
+    "en": {
+     "es": "An orchard of fruit trees behind a dry-stone wall with a thorn hedge on top, within hand's reach of the road. Plums, apples, pears by season. The owner defends it as one defends a frontier: a cord with tins, a branch-covered ditch, a dog running a wire. The defences have been maintained for generations.",
+     "se_percibe": "First the ripe fruit and nobody in sight; then, one by one, the defences. The dog's barking is not threatening but administrative. Nothing can hurt anyone; everything is made to be heard.",
+     "nunca": "No defence injures. The owner does not appear with violence or real authority: he appears with a conversation. The fruit is never truly defended — the idea of the fruit is.",
+     "firma": "The Shire's most serious frontier is a handspan deep."
+    }
+   },
    "payload": {
     "location_ref": {
      "id": 133,
@@ -16396,6 +16410,7 @@
    "situations": [
     {
      "id": "sh01_orchard_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16438,6 +16453,20 @@
     "en": "bed, beer and the worst privacy in Middle-earth",
     "es": "cama, cerveza y la peor privacidad de la Tierra Media"
    },
+   "brief": {
+    "es": {
+     "es": "Una posada sobre el Camino del Este, parada natural de todo el que cruza la Cuaderna. Cuatro cuartos, ninguno con cerradura. La cerveza y la comida son muy buenas; la cama es chica para un grande y es cómoda. El salón entero hace su trabajo: a la hora, todo el mundo sabe de dónde viene el viajero.",
+     "se_percibe": "La conversación no para cuando entra un forastero: se reacomoda. Nadie deja de hablar y todo el mundo mira. Alguien se sienta sin preguntar. Las preguntas llegan en orden y con interés real.",
+     "nunca": "Nadie es grosero, nadie roba, nadie amenaza. La curiosidad nunca tiene malicia — pero tampoco tiene límite. Ninguna puerta interior se cierra con llave.",
+     "firma": "No hay cerraduras: la posada entera es una sola casa."
+    },
+    "en": {
+     "es": "An inn on the East Road, the natural stop of everyone crossing the Farthing. Four rooms, none with a lock. The beer and the food are very good; the bed is small for a big one and is comfortable. The whole room does its work: within the hour, everyone knows where the traveller comes from.",
+     "se_percibe": "The conversation does not stop when a stranger enters: it rearranges. Nobody stops talking and everybody is watching. Someone sits down without asking. The questions arrive in order and with real interest.",
+     "nunca": "Nobody is rude, nobody steals, nobody threatens. Curiosity never has malice — but it has no limit either. No inner door is locked.",
+     "firma": "There are no locks: the whole inn is a single house."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -16453,6 +16482,7 @@
    "situations": [
     {
      "id": "sh02_inn_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16492,6 +16522,20 @@
     "en": "an eighty-year lawsuit",
     "es": "un pleito de ochenta años"
    },
+   "brief": {
+    "es": {
+     "es": "Una piedra de la altura de la rodilla que marca el límite entre dos propiedades. Está a un metro y medio de donde debería. Dos familias lo discuten desde hace ochenta años y no se hablan; entre los dos sembrados queda una franja de tres metros que nadie trabaja.",
+     "se_percibe": "Las dos familias explican el caso, por separado, con documentación. Cada versión dura cuarenta minutos, es internamente coherente, cita abuelos muertos y es completamente creíble.",
+     "nunca": "La disputa no se resuelve jamás, ni con medición ni con opinión ni con muerte de los contendientes — se hereda. Nadie trabaja la franja. Nadie recuerda ya qué se perdería si se perdiera.",
+     "firma": "Tres metros de pasto que nadie trabaja, defendidos por ochenta años de documentación."
+    },
+    "en": {
+     "es": "A knee-high stone marking the boundary of two properties. It sits a metre and a half from where it should. Two families have disputed it for eighty years and do not speak; between the two plantings lies a three-metre strip nobody works.",
+     "se_percibe": "Both families explain the case, separately, with documentation. Each version lasts forty minutes, is internally coherent, cites dead grandparents, and is completely believable.",
+     "nunca": "The dispute is never resolved — not by measuring, not by opinion, not by the death of the contenders: it is inherited. Nobody works the strip. Nobody remembers what would be lost if it were lost.",
+     "firma": "Three metres of grass nobody works, defended by eighty years of documentation."
+    }
+   },
    "payload": {
     "location_ref": {
      "id": 135,
@@ -16512,6 +16556,7 @@
    "situations": [
     {
      "id": "sh03_dispute_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16558,6 +16603,34 @@
    "traveller_use": {
     "en": "a museum of useless things",
     "es": "un museo de cosas inútiles"
+   },
+   "situations": [
+    {
+     "id": "sh04_mathom_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is inside the mathom house, the attendant already at his elbow.",
+      "es": "el viajero está dentro de la casa de los mathoms, con el que atiende ya pegado al codo."
+     },
+     "situation": {
+      "en": "Rooms upon rooms of labelled things nobody wants and nobody can throw away, and a guide who will tell the provenance of every single one, in order, without skipping any.",
+      "es": "Salas y salas de cosas rotuladas que nadie quiere y nadie puede tirar, y un guía que va a contar la procedencia de cada una, en orden, sin saltearse ninguna."
+     }
+    }
+   ],
+   "brief": {
+    "es": {
+     "es": "En la capital administrativa, la casa grande donde se guardan los mathoms: regalos que nadie quiere y nadie puede tirar, acumulados durante siglos. No es un museo: es un depósito al que se le fue de las manos. Cada objeto tiene su etiqueta con donante y fecha.",
+     "se_percibe": "Salas y salas de cosas rotuladas. El que atiende acompaña todo el recorrido y cuenta la procedencia de cada pieza, en orden, sin saltearse ninguna. El entusiasmo es parejo: da lo mismo un cenicero que una reliquia.",
+     "nunca": "Nada se tira jamás. Nada se vende, nada se reclasifica, nada se juzga por su valor. La visita no se abrevia por las buenas — la procedencia es la procedencia.",
+     "firma": "Un depósito al que se le fue de las manos, llevado con seriedad de archivo."
+    },
+    "en": {
+     "es": "In the administrative capital, the big house where the mathoms are kept: gifts nobody wants and nobody can throw away, accumulated over centuries. It is not a museum: it is a storage that got out of hand. Every object has its label with donor and date.",
+     "se_percibe": "Rooms upon rooms of labelled things. The attendant walks the whole tour and tells the provenance of every piece, in order, skipping none. His enthusiasm is even: an ashtray is worth the same as a relic.",
+     "nunca": "Nothing is ever thrown away. Nothing is sold, nothing is reclassified, nothing is judged by value. The visit is not shortened willingly — provenance is provenance.",
+     "firma": "A storage that got out of hand, kept with archival seriousness."
+    }
    },
    "payload": {
     "region": "The Shire",
@@ -16607,6 +16680,20 @@
     "en": "the best tobacco in the world, and local pride",
     "es": "el mejor tabaco del mundo, y orgullo local"
    },
+   "brief": {
+    "es": {
+     "es": "Los campos de la Cuaderna del Sur donde se cultiva la hierba de pipa. Acá se plantó la primera hace tres siglos y pico, y la gente del lugar lo sabe con precisión de fecha. Hay tres variedades y cada una tiene partidarios.",
+     "se_percibe": "Hileras de plantas anchas, secaderos de madera con las hojas colgando en varas. El olor es fuerte y dulce. Si el viajero fuma le convidan y le preguntan qué le parece — y la respuesta importa muchísimo.",
+     "nunca": "No hay una respuesta buena: elogiar una variedad es despreciar dos. La disputa de las variedades no se zanja jamás y tampoco se pelea de verdad — se fuma.",
+     "firma": "Tres variedades, tres partidos, y una sola pregunta peligrosa."
+    },
+    "en": {
+     "es": "The fields of the Southfarthing where pipe-weed is grown. The first was planted here three centuries and more ago, and the local people know it with precision of date. There are three varieties and each has its partisans.",
+     "se_percibe": "Rows of broad plants, wooden drying sheds with leaves hanging on rods. The smell is strong and sweet. If the traveller smokes they offer him some and ask what he thinks — and the answer matters enormously.",
+     "nunca": "There is no good answer: praising one variety despises two. The dispute of the varieties is never settled and never truly fought either — it is smoked.",
+     "firma": "Three varieties, three parties, and one dangerous question."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -16622,6 +16709,7 @@
    "situations": [
     {
      "id": "sh05_pipeweed_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16662,41 +16750,34 @@
     "en": "the best mushrooms in the world, and the Shire's most fearsome owner",
     "es": "los mejores hongos del mundo, y el dueño más temible de la Comarca"
    },
-   "variants": [
+   "situations": [
     {
-     "id": "si_el_viajero_no_estaba_robando",
-     "text": {
-      "en": "Once cleared up, it changes completely. He invites him to eat mushrooms, which are excellent, and talks to him about mushrooms for two hours.",
-      "es": "Una vez aclarado, cambia completamente. Lo invita a comer hongos, que están buenísimos, y le habla de hongos durante dos horas."
+     "id": "sh06_mushroom_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is in the mushroom field, the dogs already walking parallel to him.",
+      "es": "el viajero está en el hongal, con los perros ya caminando paralelos a él."
      },
-     "label": {
-      "en": "if the traveller was not stealing",
-      "es": "si el viajero no estaba robando"
-     }
-    },
-    {
-     "id": "si_estaba_robando",
-     "text": {
-      "en": "There is no violence and no authority. There is a very uncomfortable, very long conversation in which the farmer does not raise his voice once.",
-      "es": "No hay violencia y no hay autoridad. Hay una conversación muy incómoda, muy larga, en la que el granjero no levanta la voz ni una vez."
-     },
-     "label": {
-      "en": "if he was stealing",
-      "es": "si estaba robando"
-     }
-    },
-    {
-     "id": "si_estaba_robando",
-     "text": {
-      "en": "And afterwards there is gossip, across the whole Shire, for years.",
-      "es": "Y después hay chisme, en toda la Cuaderna, durante años."
-     },
-     "label": {
-      "en": "if he was stealing",
-      "es": "si estaba robando"
+     "situation": {
+      "en": "The best mushrooms in the Shire at hand's reach, no fence anywhere — and three big loose dogs that do not bite but accompany, one of them already running ahead toward the house.",
+      "es": "Los mejores hongos de la Comarca al alcance de la mano, sin cerco en ninguna parte — y tres perros grandes y sueltos que no muerden pero acompañan, uno ya adelantándose hacia la casa."
      }
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Unos campos bajos junto al río, en tierra buena, donde salen hongos que en el resto de la Comarca se consideran insuperables. El dueño lo sabe. No hay cerco: hay tres perros grandes, sueltos, que no muerden — acompañan, y uno se adelanta a la casa. El granjero llega en cinco minutos y no viene contento.",
+     "se_percibe": "Los hongos salen en corros donde a nadie se le ocurriría buscar. Los perros aparecen a treinta pasos y caminan paralelos. La vigilancia no amaga: simplemente está, y es perfecta.",
+     "nunca": "Los perros no muerden jamás. No hay violencia posible en el hongal — hay conversación. El dueño no perdona de verdad ni condena de verdad: registra, y la Cuaderna recuerda.",
+     "firma": "El recurso mejor defendido de la Comarca no tiene ni un cerco."
+    },
+    "en": {
+     "es": "Low fields beside the river, on good earth, where mushrooms grow that the rest of the Shire considers unsurpassable. The owner knows it. There is no fence: there are three big loose dogs that do not bite — they accompany, and one runs ahead to the house. The farmer arrives in five minutes and is not happy.",
+     "se_percibe": "The mushrooms come up in rings where nobody would think to look. The dogs appear thirty paces off and walk parallel. The watch does not threaten: it simply is, and it is perfect.",
+     "nunca": "The dogs never bite. No violence is possible in the mushroom field — there is conversation. The owner does not truly forgive nor truly condemn: he registers, and the Farthing remembers.",
+     "firma": "The best-defended resource in the Shire does not even have a fence."
+    }
+   },
    "payload": {
     "location_ref": {
      "id": 134,
@@ -16748,6 +16829,20 @@
    "traveller_use": {
     "en": "the Shire's only industrial site",
     "es": "el único sitio industrial de la Comarca"
+   },
+   "brief": {
+    "es": {
+     "es": "En la cuaderna más agreste, minas de estaño y cobre abiertas por enanos hace muchísimo, y una cantera. De acá sale casi todo el metal que usa la Comarca. Es el único paisaje feo de la región, y apenas relativamente feo. Hacen el mejor pan de la Comarca, dato que nadie espera y todo el mundo reconoce.",
+     "se_percibe": "Casas de piedra en vez de agujeros, montones de desmonte, manos distintas. Los hobbits de acá están sucios, son más callados, y les divierte que el resto los considere raros.",
+     "nunca": "La fealdad no es miseria: nadie pasa hambre ni pena en la cantera. El pasado enano de las minas no se confirma en nada — no hay fantasmas de piedra, hay pan.",
+     "firma": "El lugar más feo de la Comarca hornea el mejor pan."
+    },
+    "en": {
+     "es": "In the roughest farthing, tin and copper mines opened by dwarves long ago, and a quarry. Almost all the metal the Shire uses comes from here. It is the only ugly landscape in the region, and only relatively ugly. They bake the best bread in the Shire, a fact nobody expects and everybody acknowledges.",
+     "se_percibe": "Stone houses instead of holes, spoil heaps, different hands. The hobbits here are dirty, quieter, and amused that the rest consider them odd.",
+     "nunca": "The ugliness is not misery: nobody goes hungry or sorrowful at the quarry. The dwarven past of the mines is confirmed in nothing — there are no stone ghosts, there is bread.",
+     "firma": "The Shire's ugliest place bakes its best bread."
+    }
    },
    "payload": {
     "region": "The Shire",
@@ -16859,6 +16954,20 @@
     "en": "a perfect house nobody wants",
     "es": "una casa perfecta que nadie quiere"
    },
+   "brief": {
+    "es": {
+     "es": "Un smial en perfectas condiciones — limpio, seco, con buena puerta redonda, chimenea, despensa y tres cuartos — vacío desde hace veinte años. Da al norte. Los muebles están, los estantes están, los ganchos están.",
+     "se_percibe": "Todo listo para vivir y nadie viviendo. Si pregunta, le miran como si la pregunta fuera absurda y le explican, pacientemente, que da al norte. Si insiste, se lo explican otra vez, más despacio.",
+     "nunca": "Nadie considera jamás otra razón — ni fantasma, ni tragedia, ni precio. La explicación no se discute porque no es una explicación: es un hecho. Nadie vive ahí, y da al norte.",
+     "firma": "Una casa perfecta, vacía por un motivo que no es un motivo."
+    },
+    "en": {
+     "es": "A smial in perfect condition — clean, dry, good round door, chimney, pantry and three rooms — empty for twenty years. It faces north. The furniture is there, the shelves are there, the hooks are there.",
+     "se_percibe": "Everything ready for living and nobody living. If he asks, they look at him as if the question were absurd and explain, patiently, that it faces north. If he insists, they explain again, more slowly.",
+     "nunca": "Nobody ever considers another reason — no ghost, no tragedy, no price. The explanation is not discussed because it is not an explanation: it is a fact. Nobody lives there, and it faces north.",
+     "firma": "A perfect house, empty for a reason that is not a reason."
+    }
+   },
    "payload": {
     "location_ref": {
      "id": 136,
@@ -16879,6 +16988,7 @@
    "situations": [
     {
      "id": "sh10_hole_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16920,6 +17030,20 @@
     "en": "everything the Shire has to offer, together",
     "es": "todo lo que la Comarca tiene para ofrecer, junto"
    },
+   "brief": {
+    "es": {
+     "es": "Un pueblo de mercado en día de feria: granjeros y artesanos de toda la zona, concursos de calabaza, conserva y queso, cerveza, música y baile a la tarde. En una esquina, dos enanos de las Montañas Azules venden herramienta, tratados con cortesía exagerada y distancia exacta.",
+     "se_percibe": "Ruido feliz y continuo. Se vende de todo y se compra menos de lo que se conversa. Los resultados de los concursos se discuten el resto del año.",
+     "nunca": "Nadie es descortés con los enanos — la distancia se mantiene con modales perfectos. Ningún concurso tiene un resultado final: todo resultado es el comienzo de la discusión. Un forastero no gana jamás, aunque gane.",
+     "firma": "Se compra menos de lo que se conversa."
+    },
+    "en": {
+     "es": "A market town on fair day: farmers and craftsmen from the whole area, pumpkin and preserve and cheese contests, beer, music and dancing in the afternoon. In a corner, two dwarves from the Blue Mountains sell tools, treated with exaggerated courtesy and exact distance.",
+     "se_percibe": "Happy continuous noise. Everything is sold and less is bought than talked about. The contest results are argued for the rest of the year.",
+     "nunca": "Nobody is rude to the dwarves — distance is kept with perfect manners. No contest has a final result: every result is the beginning of the argument. An outsider never wins, even when he wins.",
+     "firma": "Less is bought than talked about."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -16935,6 +17059,7 @@
    "situations": [
     {
      "id": "sh11_fair_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -16975,6 +17100,20 @@
     "en": "the Shire's only political matter",
     "es": "el único asunto político de la Comarca"
    },
+   "brief": {
+    "es": {
+     "es": "Dos molinos en el mismo arroyo, a trescientos pasos y a la vista uno del otro. El viejo es de madera y muele bien, dicen; el nuevo es de ladrillo, más grande, y muele más rápido. Los molineros no se saludan. Los granjeros se reparten por lealtad, y la lealtad se hereda.",
+     "se_percibe": "Si el viajero lleva grano le preguntan a cuál lo llevó, y la respuesta lo ubica. El arroyo entero es una sola pregunta esperando ser respondida mal.",
+     "nunca": "Los molineros no se reconcilian jamás y tampoco se pelean de verdad — no se saludan, que es más duradero. Ninguna lealtad cambia de molino por conveniencia. Nadie dice cuál es mejor sin consecuencias.",
+     "firma": "Un arroyo, dos molinos, y una pregunta sin respuesta inocente."
+    },
+    "en": {
+     "es": "Two mills on the same brook, three hundred paces apart and in sight of each other. The old one is wood and grinds better, they say; the new one is brick, bigger, and grinds faster. The millers do not greet each other. The farmers divide themselves by loyalty, and loyalty is inherited.",
+     "se_percibe": "If the traveller carries grain they ask which one he took it to, and the answer places him. The whole brook is a single question waiting to be answered wrong.",
+     "nunca": "The millers never reconcile and never truly fight either — they do not greet each other, which lasts longer. No loyalty changes mills out of convenience. Nobody says which is better without consequences.",
+     "firma": "One brook, two mills, and a question with no innocent answer."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -16990,6 +17129,7 @@
    "situations": [
     {
      "id": "sh12_mill_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -17037,6 +17177,34 @@
    "traveller_use": {
     "en": "a disproportionate institution",
     "es": "una institución desproporcionada"
+   },
+   "situations": [
+    {
+     "id": "sh13_guild_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is inside the Guild hall, before the long table and the minute book's cupboard.",
+      "es": "el viajero está dentro del salón del Gremio, delante de la mesa larga y del armario del libro de actas."
+     },
+     "situation": {
+      "en": "Nineteen chairs, three hundred years of presidents on the wall, and hosts who will read the whole list aloud at the first sign of interest.",
+      "es": "Diecinueve sillas, trescientos años de presidentes en la pared, y anfitriones que van a leer la lista entera en voz alta al primer signo de interés."
+     }
+    }
+   ],
+   "brief": {
+    "es": {
+     "es": "En una aldea maderera de la Cuaderna del Oeste, el Gremio de Taladores: estatutos, libro de actas, reunión mensual, un cargo elegido por votación y diecinueve miembros. Es famoso en toda la Cuaderna, y nadie de afuera entendería por qué. Las pilas de madera clasificada por tipo y por año dicen el resto.",
+     "se_percibe": "Un edificio propio, más grande que cualquier casa de la aldea. La mesa larga, las diecinueve sillas, la lista de trescientos años de presidentes en la pared. Al más mínimo interés, se la leen entera.",
+     "nunca": "La formalidad no es burla de nadie — es el registro exacto de lo que la aldea hace. Nadie cuestiona para qué sirve el Gremio: la pregunta no tiene sentido dentro de la Cuaderna. Lo que el bosque guarda, el acta no lo explica.",
+     "firma": "Diecinueve miembros, un libro de actas, y la seriedad completa."
+    },
+    "en": {
+     "es": "In a woodcutting village of the Westfarthing, the Cutters' Guild: statutes, minute book, monthly meeting, an elected office and nineteen members. It is famous across the Farthing, and nobody from outside would understand why. The woodpiles sorted by type and year say the rest.",
+     "se_percibe": "A building of its own, bigger than any house in the village. The long table, the nineteen chairs, the list of three hundred years of presidents on the wall. At the slightest interest, they read it entire.",
+     "nunca": "The formality is nobody's joke — it is the exact register of what the village does. Nobody questions what the Guild is for: the question makes no sense inside the Farthing. What the forest keeps, the minutes do not explain.",
+     "firma": "Nineteen members, one minute book, and complete seriousness."
+    }
    },
    "payload": {
     "region": "The Shire",
@@ -17086,6 +17254,20 @@
     "en": "the most harmless rivalry in Middle-earth",
     "es": "la rivalidad más inofensiva de la Tierra Media"
    },
+   "brief": {
+    "es": {
+     "es": "Una aldea en un codo del río cuya fama en toda la Comarca son las flores. No es manera de hablar: es un hecho reconocido, discutido y defendido. Dos o tres casas se disputan el primer puesto desde hace décadas, y el resto de la aldea tiene opinión formada.",
+     "se_percibe": "Cada casa tiene cantero, no hay dos iguales y no hay ninguno descuidado. La aldea entera huele bien, lo cual después de semanas de camino es casi violento. Si elogia un cantero, se entera enseguida de cuál debería haber elogiado.",
+     "nunca": "La rivalidad no se resuelve y no amarga de verdad — se cultiva. Nadie descuida un cantero jamás; el descuido sería el único escándalo posible.",
+     "firma": "Después de semanas de camino, oler bien es casi violento."
+    },
+    "en": {
+     "es": "A village in a bend of the river whose fame across the Shire is flowers. It is not a manner of speaking: it is a fact acknowledged, discussed and defended. Two or three houses have disputed the first place for decades, and the rest of the village holds formed opinions.",
+     "se_percibe": "Every house has a flowerbed, no two alike and none neglected. The whole village smells good, which after weeks of road is almost violent. If he praises one bed, he learns at once which one he should have praised.",
+     "nunca": "The rivalry is never resolved and never truly embitters — it is cultivated. Nobody ever neglects a flowerbed; neglect would be the only possible scandal.",
+     "firma": "After weeks of road, smelling good is almost violent."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -17101,6 +17283,7 @@
    "situations": [
     {
      "id": "sh14_flowers_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
@@ -17211,6 +17394,34 @@
     "en": "the only hobbit who will understand him",
     "es": "el único hobbit que lo va a entender"
    },
+   "situations": [
+    {
+     "id": "sh16_traveller_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is inside the hole of the one who travelled, and the evening is coming on.",
+      "es": "el viajero está dentro del agujero del que viajó, y la tarde empieza a caer."
+     },
+     "situation": {
+      "en": "The only hobbit in the Shire who asks real questions about the world, delighted to have him — and the night coming on outside.",
+      "es": "El único hobbit de la Comarca que hace preguntas de verdad sobre el mundo, encantado de tenerlo — y la noche cayendo afuera."
+     }
+    }
+   ],
+   "brief": {
+    "es": {
+     "es": "Una casa buena en una buena ladera. El dueño se fue muchos años atrás, volvió con dinero, con objetos extranjeros y con la costumbre de decir cosas que no vienen al caso, y desde entonces es, según el consenso de la aldea, raro. No hizo nada malo. Es el único hobbit de la Comarca que pregunta algo que no sea de dónde viene y si comió.",
+     "se_percibe": "Una alfombra, una lámpara, un mapa colgado. La gente baja la voz al hablar de él — no por respeto, por el gusto de bajar la voz. El dueño recibe encantado, pregunta por sitios que el viajero conoce y pronuncia bien los nombres.",
+     "nunca": "Nadie le reprocha nada en la cara y él no se explica jamás. Lo que pasó afuera no se cuenta — no por secreto, sino porque ya no hay idioma común para contarlo. La rareza no se cura ni se condena: se convive.",
+     "firma": "Volvió con dinero y con objetos, y sin la manera de decir lo que vio."
+    },
+    "en": {
+     "es": "A good house on a good hillside. The owner left many years ago, came back with money, with foreign objects and with the habit of saying things beside the point, and since then he is, by the consensus of the village, odd. He did nothing wrong. He is the only hobbit in the Shire who asks anything besides where you come from and whether you have eaten.",
+     "se_percibe": "A carpet, a lamp, a hanging map. People lower their voices when speaking of him — not out of respect, for the pleasure of lowering their voices. The owner receives him gladly, asks about places the traveller knows, and pronounces the names correctly.",
+     "nunca": "Nobody reproaches him to his face and he never explains himself. What happened out there is not told — not as a secret, but because there is no longer a common language to tell it in. The oddness is neither cured nor condemned: it is lived with.",
+     "firma": "He came back with money and objects, and without the way of saying what he saw."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -17262,6 +17473,7 @@
    "variants": [
     {
      "id": "night",
+     "tags": ["phase:night"],
      "text": {
       "en": "The bridge has a gate and they close it. Not against anything in particular.",
       "es": "El puente tiene un portón y lo cierran. No contra nada en particular."
@@ -17273,6 +17485,7 @@
     },
     {
      "id": "night",
+     "tags": ["phase:night"],
      "text": {
       "en": "They close it because at night it closes.",
       "es": "Lo cierran porque de noche se cierra."
@@ -17283,6 +17496,20 @@
      }
     }
    ],
+   "brief": {
+    "es": {
+     "es": "El río grande del este, que la Comarca trata como límite del mundo. Hay un puente al norte y una balsa más abajo tirada por cuerda; el balsero es conversador y cobra poco. Del otro lado hay tierra hobbit todavía, y después ya no.",
+     "se_percibe": "Ancho y lento, orillas de sauce. Lo que lo define es cómo hablan del otro lado: no con miedo, con vaguedad deliberada — el único tema sobre el que los hobbits dejan de ser precisos. Si el viajero dice que viene de mucho más allá, le creen con cortesía y sin creerle.",
+     "nunca": "El río no se cruza con solemnidad ni se nombra con miedo — se trata como límite del mundo mediante la simple imprecisión. Nadie explica qué hay del otro lado, no porque no se sepa, sino porque no viene al caso.",
+     "firma": "El límite del mundo se marca no creyéndole al que viene de más allá."
+    },
+    "en": {
+     "es": "The great river of the east, which the Shire treats as the edge of the world. There is a bridge to the north and a rope-drawn ferry further down; the ferryman is talkative and charges little. On the other side there is hobbit land still, and then there is not.",
+     "se_percibe": "Wide and slow, willow banks. What defines it is how they speak of the other side: not with fear, with deliberate vagueness — the one subject on which hobbits stop being precise. If the traveller says he comes from much farther, they believe him courteously and without believing him.",
+     "nunca": "The river is not crossed solemnly nor named with fear — it is treated as the edge of the world through simple imprecision. Nobody explains what lies beyond, not because it is unknown, but because it is beside the point.",
+     "firma": "The edge of the world is marked by not believing the one who comes from beyond."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -45361,6 +45588,34 @@
      "es": "Hubo otros. Los sacaron, y éste se quedó.\nLa decisión está escrita: hay un acta, con fecha y firmas, que dice qué se hizo y quién pagó el banco de piedra del pie."
     }
    },
+   "situations": [
+    {
+     "id": "sh18_tree_offer",
+     "offer": true,
+     "when": {
+      "en": "the traveller is under the party tree, in the circle of worn grass.",
+      "es": "el viajero está bajo el árbol del prado, en el círculo de pasto pisado."
+     },
+     "situation": {
+      "en": "One enormous oak alone in the middle of the meadow, benches and swings and hooks for little lamps — and the stumps of the others visible at the edges, neat.",
+      "es": "Un roble enorme y solo en el medio del prado, con bancos y columpios y ganchos para lamparitas — y los cortes de los otros visibles en los bordes, prolijos."
+     }
+    }
+   ],
+   "brief": {
+    "es": {
+     "es": "Un roble enorme, solo en el medio del prado, con bancos debajo, columpios en dos ramas y ganchos para lamparitas en las altas. Es el árbol de las fiestas del pueblo. Los demás árboles del prado se sacaron; los cortes prolijos se ven en los bordes.",
+     "se_percibe": "El pasto pisado en un círculo tan parejo que no puede ser casualidad. De lejos se entiende el pueblo entero: las casas miran al prado y el prado mira al árbol.",
+     "nunca": "El árbol no es sagrado para nadie y nadie lo dice así — es simplemente el árbol. No se planta otro junto a él ni se plantea jamás la posibilidad.",
+     "firma": "Las casas miran al prado y el prado mira al árbol."
+    },
+    "en": {
+     "es": "An enormous oak, alone in the middle of the meadow, with benches underneath, swings on two branches and hooks for little lamps up high. It is the village's party tree. The other trees of the meadow were taken out; the neat cuts show at the edges.",
+     "se_percibe": "Grass worn in a circle too even to be chance. From afar the whole village can be understood: the houses look at the meadow and the meadow looks at the tree.",
+     "nunca": "The tree is sacred to no one and nobody says so — it is simply the tree. No other is planted beside it nor is the possibility ever raised.",
+     "firma": "The houses look at the meadow and the meadow looks at the tree."
+    }
+   },
    "payload": {
     "region_confidence": "high",
     "region": "The Shire",
@@ -46508,10 +46763,25 @@
    "situations": [
     {
      "id": "sh19_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo grande para ser de hobbits en mitad de la mejor tierra de cultivo de la Cuaderna del Este; los vecinos la llaman Bankling y más adelante será Whitfurrows. La Blushing Ivy es sede de la Brow, Pen and Scroll Society, un club de aficionados a la tradición élfica con fama de raros. Aquí se come bien y la ruta lo sabe.",
+     "se_percibe": "Maíz y lino hasta las casas, olor a pan de maíz y sidra. En las mesas del fondo se habla bajito de elfos — la única esquina de la ruta donde ese tema se da en voz alta.",
+     "nunca": "La afición élfica de la sociedad no se confirma en nada: son fragmentos mal copiados y entusiasmo, nunca encuentros. El pueblo no los expulsa ni los celebra del todo — los registra como raros, que es la manera hobbit de querer.",
+     "firma": "En las mesas de al fondo se habla bajito de elfos."
+    },
+    "en": {
+     "es": "A town big for hobbits in the middle of the Eastfarthing's best farmland; the neighbours call it Bankling and in time it will be Whitfurrows. The Blushing Ivy is the seat of the Brow, Pen and Scroll Society, a club of elf-tradition amateurs with a name for oddness. One eats well here and the road knows it.",
+     "se_percibe": "Maize and flax up to the houses, smell of maize bread and cider. At the back tables they talk quietly about elves — the only corner of the road where that subject is spoken aloud.",
+     "nunca": "The society's elf-lore is never confirmed in anything: it is badly copied fragments and enthusiasm, never encounters. The town neither expels them nor quite celebrates them — it registers them as odd, which is the hobbit way of loving.",
+     "firma": "At the back tables they talk quietly about elves."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46574,10 +46844,25 @@
    "situations": [
     {
      "id": "sh20_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Donde el camino de Sarn Ford se junta con la Gran Ruta del Este: el cruce que los hobbits llaman Waymoot (en tiempos de Arnor, Wood Junction). Está a quince millas al oeste de Bywater y es la parada natural: quien viaja al oeste duerme aquí o duerme al raso. El posadero sabe quién pasó, cuándo y con qué cargamento.",
+     "se_percibe": "La sala huele a manteca y fuego de leña; el establo se llena de caballos de carreteros. Aquí paran todos y el posadero registra todo.",
+     "nunca": "Ningún tráfico se escapa al registro del posadero — pero tampoco se usa para nada malo: es archivo, no vigilancia. La posada no deslumbra ni decepciona: cumple, que es su gloria.",
+     "firma": "Quien viaja al oeste duerme aquí o duerme al raso."
+    },
+    "en": {
+     "es": "Where the Sarn Ford road meets the Great East Road: the crossing hobbits call Waymoot (in Arnor's time, Wood Junction). It is fifteen miles west of Bywater and the natural stop: the westbound traveller sleeps here or sleeps rough. The innkeeper knows who passed, when, and with what cargo.",
+     "se_percibe": "The room smells of butter and wood fire; the stable fills with carters' horses. Everyone stops here and the innkeeper registers everything.",
+     "nunca": "No traffic escapes the innkeeper's register — but it is never put to bad use: it is archive, not surveillance. The inn neither dazzles nor disappoints: it delivers, which is its glory.",
+     "firma": "The westbound traveller sleeps here or sleeps rough."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46623,6 +46908,20 @@
     "inn_name": {
      "en": null,
      "es": "La Posada del Vado"
+    }
+   },
+   "brief": {
+    "es": {
+     "es": "La misma encrucijada de Waymoot vista desde el otro lado: la posada, el establo, las casas pegadas al cruce. El gazetteer la anota como 'Rendwalk and The Briary' pero es la misma Waymoot de siempre.",
+     "se_percibe": "Quien viene por el camino de Sarn Ford entra por aquí; el cartel de la posada se ve antes que el tejado.",
+     "nunca": "No hay dos pueblos — hay un cruce con dos entradas, y la confusión de nombres es del archivo, no del lugar.",
+     "firma": "Un cruce con dos entradas y tres nombres."
+    },
+    "en": {
+     "es": "The same Waymoot crossroads seen from the other side: the inn, the stable, the houses pressed against the crossing. The gazetteer records it as 'Rendwalk and The Briary' but it is the same old Waymoot.",
+     "se_percibe": "Whoever comes by the Sarn Ford road enters here; the inn sign shows before the rooftop does.",
+     "nunca": "There are not two villages — there is one crossing with two entrances, and the confusion of names belongs to the archive, not the place.",
+     "firma": "One crossing, two entrances, three names."
     }
    },
    "payload": {
@@ -46687,10 +46986,25 @@
    "situations": [
     {
      "id": "sh22_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo hobbit cómodo en la Cuaderna del Este, en mitad de la Gran Ruta — tierra bien trabajada, gente tranquila: lo típico del este próspero. Los días de mercado la calle se llena de carros de granja.",
+     "se_percibe": "La posada del centro atiende el tráfico de la ruta con la eficiencia de quien lleva años haciéndolo. Nada sorprende y nada falta.",
+     "nunca": "La eficiencia no es frialdad: la casa trata al centésimo forastero como al primero, que es su manera de la calidez. Nada excepcional pasa aquí, y esa es exactamente su oferta.",
+     "firma": "Lo típico del este próspero, hecho con eficiencia de años."
+    },
+    "en": {
+     "es": "A comfortable hobbit town in the Eastfarthing, in the middle of the Great Road — well-worked land, quiet people: the typical prosperous east. On market days the street fills with farm carts.",
+     "se_percibe": "The central inn serves the road's traffic with the efficiency of years. Nothing surprises and nothing is missing.",
+     "nunca": "The efficiency is not coldness: the house treats the hundredth stranger like the first, which is its way of warmth. Nothing exceptional happens here, and that is exactly its offer.",
+     "firma": "The typical prosperous east, done with the efficiency of years."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46752,10 +47066,25 @@
    "situations": [
     {
      "id": "sh23_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo stoor de casas bajas de piedra y turba junto al Baranduin, camino del ferry de Bucklebury. La Percha Dorada es probablemente la mejor mesa al este de Bree. Los campos producen los mejores champiñones de la Comarca y los vecinos están calladamente orgullosos.",
+     "se_percibe": "En tiempo húmedo huele a tierra fresca y camas de champiñón. Preguntar por los champiñones es la manera más rápida de hacerse amigo.",
+     "nunca": "El orgullo de los champiñones no se declara — se demuestra en la mesa y en la bolsa para el camino. La fama de la posada nunca se usa para cobrar de más ni para agrandar el pueblo.",
+     "firma": "El orgullo es sincero y la bolsa también."
+    },
+    "en": {
+     "es": "A stoor village of low stone-and-turf houses beside the Brandywine, on the way to the Bucklebury ferry. The Golden Perch is probably the best table east of Bree. The fields grow the Shire's best mushrooms and the neighbours are quietly proud.",
+     "se_percibe": "In damp weather it smells of fresh earth and mushroom beds. Asking about the mushrooms is the fastest way to make a friend.",
+     "nunca": "The pride in the mushrooms is never declared — it is proven at the table and in the bag for the road. The inn's fame is never used to overcharge nor to enlarge the village.",
+     "firma": "The pride is sincere and the bag is too."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46818,10 +47147,25 @@
    "situations": [
     {
      "id": "sh24_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo hobbit en la orilla norte del Fairwater, enfrente de Bankling, que da salida a la Gran Ruta a los mineros de las Colinas de Scary. Gemelo del pueblo de la otra orilla; la migración lo hizo crecer hasta pasarlo. En años venideros se llamará Budgeford.",
+     "se_percibe": "El puente de madera cruza a los campos de maíz; los carros de mineral bajan de las colinas y se mezclan con los de granja. La orilla está viva.",
+     "nunca": "La rivalidad con el gemelo de enfrente no se nombra como tal — se nota en cómo cuentan quién creció. Nadie mira al otro lado con hostilidad: con la satisfacción discreta del que ganó.",
+     "firma": "Superó a su gemelo, y lo sabe."
+    },
+    "en": {
+     "es": "A hobbit town on the north bank of the Fairwater, facing Bankling, the miners' way out of the Scary Hills to the Great Road. Twin of the village on the other bank; migration grew it past its brother. In years to come it will be called Budgeford.",
+     "se_percibe": "The wooden bridge crosses to the maize fields; ore carts come down from the hills and mix with farm carts. The bank is alive.",
+     "nunca": "The rivalry with the twin across the water is never named as such — it shows in how they count who grew. Nobody looks across with hostility: with the discreet satisfaction of the one who won.",
+     "firma": "It outgrew its twin, and it knows it."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46875,10 +47219,25 @@
    "situations": [
     {
      "id": "sh25_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea hobbit de bosque en la Cuaderna del Sur, inusualmente retirada y silvestre — fama de lugar apartado incluso dentro de la Comarca: quien viene, viene a propósito. Los Pendle que la fundaron se fueron; ahora mandan los Goodbody, aunque la tierra es de los Took.",
+     "se_percibe": "En las colecciones de trastos del pueblo aparecen a veces cosas élficas de Sîrrandra, que los vecinos guardan sin hacer preguntas. El bosque está más cerca aquí que en ningún otro lugar de la Comarca.",
+     "nunca": "El trato viejo con el bosque no se cuenta y no se confirma: nadie explica los objetos, nadie los esconde tampoco. La aldea no es hostil al forastero — simplemente no lo esperaba.",
+     "firma": "Quien viene, viene a propósito."
+    },
+    "en": {
+     "es": "A hobbit forest village in the Southfarthing, unusually withdrawn and wild — with a name for being apart even within the Shire: whoever comes, comes on purpose. The Pendles who founded it are gone; the Goodbody now lead, though the land is the Tooks'.",
+     "se_percibe": "In the village's clutter collections, elvish things from Sîrrandra sometimes surface, which the neighbours keep without asking questions. The forest is closer here than anywhere else in the Shire.",
+     "nunca": "The old arrangement with the forest is neither told nor confirmed: nobody explains the objects, nobody hides them either. The village is not hostile to the stranger — it simply did not expect him.",
+     "firma": "Whoever comes, comes on purpose."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46927,10 +47286,25 @@
    "situations": [
     {
      "id": "sh26_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea nueva al norte del Cerro del Grito, levantada por los clanes Barleycorn y Beechkins, que vinieron huyendo de bandidos. La desconfianza hacia la Gente Grande se aprendió a sangre, no de oídas. Los Baggins son dueños de mucha tierra de los alrededores; en tiempos más pacíficos será una granja cómoda. Ahora no lo es.",
+     "se_percibe": "Las puertas se cierran cuando un hombre aparece por el camino. Los otros hobbits hablan en voz baja de hombres que entraron hacia el recodo del arroyo y no volvieron.",
+     "nunca": "La hostilidad no ataca jamás: se expresa cerrando puertas. Los cuentos de los que no volvieron no se confirman ni se desmienten — son la manera de la aldea de decir por qué cierra. Nadie pide al viajero que entienda; tampoco le explican.",
+     "firma": "Las puertas se cierran cuando un hombre aparece."
+    },
+    "en": {
+     "es": "A new village north of Scary Hill, raised by the Barleycorn and Beechkins clans, who came fleeing bandits. The distrust of Big People was learned in blood, not hearsay. The Bagginses own much of the land around; in more peaceful times it will be a comfortable farm. Not now.",
+     "se_percibe": "Doors close when a man appears on the road. The other hobbits speak in low voices of men who went toward the brook's bend and never came back.",
+     "nunca": "The hostility never attacks: it is expressed by closing doors. The tales of those who never came back are neither confirmed nor denied — they are the village's way of saying why it closes. Nobody asks the traveller to understand; nobody explains either.",
+     "firma": "Doors close when a man appears."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -46979,10 +47353,25 @@
    "situations": [
     {
      "id": "sh27_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un desembarcadero rústico y unos cobertizos usados por las tripulaciones de las barcas de los Hombres del Río — campamento de pesca y escala fluvial, nada que ver con la comodidad hobbit. En la orilla se alza Deep Hallow, una casa grande medio en ruina que los lugareños evitan sin explicar por qué.",
+     "se_percibe": "Huele a pescado, brea y humo de fogatas. Es un lugar de trabajo, no un pueblo: la orilla entera está hecha de oficio y no de bienvenida.",
+     "nunca": "La casa en ruina no se explica jamás — ni maldición ni tragedia contada: los ribereños simplemente no la usan, ni siquiera para guardar redes, y no elaboran. Nadie impide acercarse; nadie acompaña tampoco.",
+     "firma": "Ni siquiera para guardar redes."
+    },
+    "en": {
+     "es": "A rough landing and a few sheds used by the River Men's barge crews — a fishing camp and river stop, nothing like hobbit comfort. On the bank stands Deep Hallow, a once-grand house half in ruin, which the locals avoid without explaining why.",
+     "se_percibe": "It smells of fish, tar and campfire smoke. It is a workplace, not a village: the whole bank is made of trade, not of welcome.",
+     "nunca": "The ruined house is never explained — no curse, no told tragedy: the river folk simply do not use it, not even to store nets, and do not elaborate. Nobody stops you going near; nobody goes with you either.",
+     "firma": "Not even for storing nets."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47041,10 +47430,25 @@
    "situations": [
     {
      "id": "sh28_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo hobbit al oeste de las Colinas de Scary, centrado en minas de cobre y estaño de la Segunda Edad, obra enana. Los Bolger usan las viejas galerías como smials e ignoran las historias de túneles embrujados. En una caseta del parque exhiben los Neblin-nuggets: nódulos de cobre con forma de enanos dormidos.",
+     "se_percibe": "Hay ruidos inexplicables, presencias que se sienten y caras que se entreven en los pasajes oscuros. Los Bolger lo niegan con una convicción que no termina de convencer.",
+     "nunca": "Lo de los túneles no se confirma jamás — ningún pasaje muestra nada verificable, ningún ruido se repite a pedido. Los nuggets son nódulos de cobre: la forma de enanos dormidos es lo que los hobbits ven, nunca lo que la piedra dice.",
+     "firma": "Lo niegan con una convicción que no termina de convencer."
+    },
+    "en": {
+     "es": "A hobbit mining town west of the Scary Hills, centred on Second Age copper and tin mines, dwarf work. The Bolgers use the old galleries as smials and ignore the haunted-tunnel stories. In a park shed they display the Neblin-nuggets: copper nodules shaped like sleeping dwarves.",
+     "se_percibe": "There are unexplained noises, felt presences and half-glimpsed faces in the dark passages. The Bolgers deny it with a conviction that does not quite convince.",
+     "nunca": "The tunnel business is never confirmed — no passage shows anything verifiable, no noise repeats on demand. The nuggets are copper nodules: the sleeping-dwarf shape is what hobbits see, never what the stone says.",
+     "firma": "They deny it with a conviction that does not quite convince."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47094,10 +47498,25 @@
    "situations": [
     {
      "id": "sh29_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea maderera junto al camino de Fairwater. Su Gremio de Cortadores marcaba el precio de la madera de la Cuaderna del Oeste; las pilas ordenadas junto a las casas todavía dicen por qué. Pueblo de trabajo: las manos de la gente están tan curtidas como la madera que apilan.",
+     "se_percibe": "Huele a serrín y corteza fresca. La madera está clasificada por tipo y por año, cubierta con lona, perfectamente alineada — el orgullo no se declara, se apila.",
+     "nunca": "El trabajo no se celebra con discursos: se nota en las manos y en las pilas. Nadie negocia mal de fe — el precio del Gremio es el precio, y esa certeza es la cortesía del pueblo.",
+     "firma": "El orgullo no se declara: se apila."
+    },
+    "en": {
+     "es": "A woodcutting village beside the Fairwater road. Its Cutters' Guild once set the price of the Westfarthing's timber; the ordered piles beside the houses still say why. A working village: the people's hands are as seasoned as the wood they stack.",
+     "se_percibe": "It smells of sawdust and fresh bark. The wood is sorted by type and year, canvas-covered, perfectly aligned — pride is not declared, it is stacked.",
+     "nunca": "The work is not celebrated in speeches: it shows in the hands and the piles. Nobody bargains in bad faith — the Guild's price is the price, and that certainty is the village's courtesy.",
+     "firma": "Pride is not declared: it is stacked."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47152,10 +47571,25 @@
    "situations": [
     {
      "id": "sh30_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea de la Cuaderna del Este junto al Baranduin, en paisaje de marisma y sauces. Cerca hay un vado escondido que usan las Compañías Errantes de los elfos; los lugareños lo saben y lo respetan — no lo usan ni lo señalan a extraños. El agua lo envuelve todo.",
+     "se_percibe": "Cabañas bajas y huertos entre sauces. Pueblo pantanoso y callado: las huertas dan buenas cenas y pocas preguntas.",
+     "nunca": "El vado élfico no se muestra ni se confirma jamás: ninguna compañía aparece a pedido, ningún lugareño lo señala. No es secreto guardado con misterio — es simplemente algo que no es de ellos, y por eso no se toca.",
+     "firma": "Las huertas dan buenas cenas y pocas preguntas."
+    },
+    "en": {
+     "es": "An Eastfarthing village beside the Brandywine, in a landscape of marsh and willows. Nearby is a hidden ford used by the Wandering Companies of the elves; the locals know it and respect it — they neither use it nor point it out to strangers. Water wraps everything.",
+     "se_percibe": "Low cottages and orchards among the willows. A marshy, quiet village: the kitchen gardens give good suppers and few questions.",
+     "nunca": "The elf ford is never shown nor confirmed: no company appears on demand, no local points it out. It is not a secret kept with mystery — it is simply something that is not theirs, and so it is not touched.",
+     "firma": "The gardens give good suppers and few questions."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47210,10 +47644,25 @@
    "situations": [
     {
      "id": "sh31_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea junto a un arroyo que baja al Brandywine entre marismas — antes 'Dwola's Bank'; después de la caída de Arnor, un acuerdo tranquilo dejó la orilla oeste a los de la Comarca. Los ribereños de aquí quemaban carbón y hacían silencio, sabedores de una comunidad élfica a pocas millas al noroeste.",
+     "se_percibe": "Hoy es una aldea hobbit pacífica: escala de norteños apacibles y base del tráfico fluvial. La vecindad élfica del noroeste nunca se nombró; la aldea aprendió a no mirar.",
+     "nunca": "La comunidad élfica no aparece ni se confirma: la aldea no mira, y el no mirar es su historia entera. Ningún acuerdo se explica — se cumple, como se cumple lo que nunca se firmó.",
+     "firma": "La aldea aprendió a no mirar."
+    },
+    "en": {
+     "es": "A village beside a brook running down to the Brandywine through marshes — once 'Dwola's Bank'; after Arnor's fall, a quiet agreement left the west bank to the Shire folk. The rivermen here burned charcoal and kept silent, knowing of an elvish community a few miles northwest.",
+     "se_percibe": "Today it is a peaceful hobbit village: a stop for mild northerners and a base for river traffic. The elvish neighbourhood to the northwest was never named; the village learned not to look.",
+     "nunca": "The elvish community never appears nor is confirmed: the village does not look, and the not-looking is its entire history. No agreement is explained — it is kept, as what was never signed is kept.",
+     "firma": "The village learned not to look."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47267,10 +47716,25 @@
    "situations": [
     {
      "id": "sh32_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea harfoot de granjas en un recodo del Fairwater, famosa por sus flores — era el paseo favorito del viejo Tour del Bosque. El nombre del valle viene de otra cosa: una gran partida de Dúnedain fue emboscada aquí durante la Devastación de 1409, y los huesos de hombres y caballos aparecían junto al sendero.",
+     "se_percibe": "Los senderos de la orilla están densos de bayas y flores. Los vecinos prefieren hablar de las flores.",
+     "nunca": "Los huesos no se cuentan con horror ni se exhiben — se prefieren las flores, y esa preferencia es la memoria del valle. La emboscada no vuelve en sueños ni en sombras: quedó en el nombre, y el nombre se usa sin pensar.",
+     "firma": "Los vecinos prefieren hablar de las flores."
+    },
+    "en": {
+     "es": "A harfoot farming village in a bend of the Fairwater, famous for its flowers — old Tour of the Wood's favourite walk. The valley's name comes from something else: a great company of Dúnedain was ambushed here in the Devastation of 1409, and the bones of men and horses used to appear beside the path.",
+     "se_percibe": "The riverside paths are dense with berries and flowers. The neighbours prefer to talk about the flowers.",
+     "nunca": "The bones are neither told with horror nor exhibited — the flowers are preferred, and that preference is the valley's memory. The ambush does not return in dreams or shadows: it stayed in the name, and the name is used without thinking.",
+     "firma": "The neighbours prefer to talk about the flowers."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47320,10 +47784,25 @@
    "situations": [
     {
      "id": "sh33_audience",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "El asentamiento ancestral de los Took en el Green Hill Country: la familia más importante de la Comarca y la más rara — sangre de aventureros, decían los vecinos. No es un pueblo que recibe: es una casa que decide. Alrededor orbitan el mercado de Whitwell, la aldea de carpinteros y Dolwich.",
+     "se_percibe": "Quien llega con una recomendación entra a la mesa grande; quien llega sin ella ve el pueblo desde afuera. La puerta no se defiende — simplemente no se abre sola.",
+     "nunca": "La casa no se burla del que no entra ni lo humilla: lo deja afuera con corrección exacta. La rareza Took no se discute dentro — la familia es la familia, y esa es toda la explicación que existe.",
+     "firma": "No es un pueblo que recibe: es una casa que decide."
+    },
+    "en": {
+     "es": "The ancestral seat of the Tooks in the Green Hill Country: the Shire's most important family and its oddest — adventurers' blood, the neighbours said. It is not a village that receives: it is a house that decides. Around it orbit the Whitwell market, the carpenters' village and Dolwich.",
+     "se_percibe": "Whoever arrives with a good reference enters the great table; whoever arrives without one sees the village from outside. The door is not defended — it simply does not open by itself.",
+     "nunca": "The house neither mocks nor humiliates the one left outside: it leaves him out with exact correctness. The Took oddness is not discussed inside — the family is the family, and that is all the explanation there is.",
+     "firma": "Not a village that receives: a house that decides."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47379,10 +47858,25 @@
    "situations": [
     {
      "id": "sh34_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Un pueblo de mercado en Tookland, ligado a la familia. Vive del mercado: sin los días de feria sería una aldea más de Tookland. El verde de las Green Hills se ve desde cualquier puerta.",
+     "se_percibe": "Los días de mercado traen granjeros y artesanos de toda la comarca: quesos, herramientas, madera de las colinas. La posada de la plaza se llena cuando baja el mercado y se queda tranquila el resto de la semana.",
+     "nunca": "La dependencia del mercado no es fragilidad: es ritmo. El pueblo no se agranda ni se disculpa — tiene sus días y sus no-días, y ambos son suyos.",
+     "firma": "Tiene sus días y sus no-días, y ambos son suyos."
+    },
+    "en": {
+     "es": "A market town in Tookland, tied to the family. It lives off the market: without fair days it would be just another Tookland village. The green of the Green Hills shows from every door.",
+     "se_percibe": "Market days bring farmers and craftsmen from the whole farthing: cheeses, tools, hill timber. The square's inn fills when the market is on and stays quiet the rest of the week.",
+     "nunca": "The dependence on the market is not fragility: it is rhythm. The town neither enlarges itself nor apologises — it has its days and its not-days, and both are its own.",
+     "firma": "It has its days and its not-days, and both are its own."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47441,10 +47935,25 @@
    "situations": [
     {
      "id": "sh35_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea ribereña de la Marisma donde los Hombres del Río y los hobbits stoor conviven con incomodidad — cuentas separadas, hospitalidad separada. El viejo Euric Thuigildsun mira a los stoor con aceptación cautelosa y esperanza comercial; su rival Thuidimer de Flynettle le gana cada disputa.",
+     "se_percibe": "Corren rumores de criaturas reptilianas en los senderos de la marisma entre aquí y Flynettle. No es nuevo: los ribereños lo cuentan desde hace años. Elegir mesa es elegir bando, y el pueblo lo registra.",
+     "nunca": "Las criaturas del pantano no se confirman jamás — ningún rastro, ningún encuentro verificable. La división de las dos gentes no se resuelve ni se agrava: se administra, una cena a la vez.",
+     "firma": "Elegir mesa es elegir bando."
+    },
+    "en": {
+     "es": "A riverside village in the Marsh where River Men and stoor hobbits live together in discomfort — separate accounts, separate hospitality. Old Euric Thuigildsun looks at the stoors with cautious acceptance and commercial hope; his rival Thuidimer of Flynettle wins every dispute.",
+     "se_percibe": "There are rumours of reptilian creatures on the marsh paths between here and Flynettle. It is not new: the river folk have told it for years. Choosing a table is choosing a side, and the village registers it.",
+     "nunca": "The marsh creatures are never confirmed — no tracks, no verifiable encounter. The division of the two peoples is neither resolved nor aggravated: it is administered, one supper at a time.",
+     "firma": "Choosing a table is choosing a side."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47498,10 +48007,25 @@
    "situations": [
     {
      "id": "sh36_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una aldea agrícola fundada en 1625 por una familia venida de Bree — la avena de los campos dio el nombre. Es de los pocos sitios de la Comarca donde un hombre no es una rareza: los recuerdan como parientes lejanos, no como gigantes.",
+     "se_percibe": "Avena, huertos, casas bajas. Los hobbits rurales de aquí tratan a los hombres con una familiaridad rara en la Comarca.",
+     "nunca": "La familiaridad no es ingenuidad: el pueblo sabe exactamente quién es forastero — simplemente tiene una categoría para él, y la categoría es pariente lejano.",
+     "firma": "Los recuerdan como parientes lejanos, no como gigantes."
+    },
+    "en": {
+     "es": "A farming village founded in 1625 by a family come from Bree — the oats of the fields gave the name. It is one of the few places in the Shire where a man is not a rarity: they remember them as distant kin, not as giants.",
+     "se_percibe": "Oats, orchards, low houses. The rural hobbits here treat men with a familiarity rare in the Shire.",
+     "nunca": "The familiarity is not naivety: the village knows exactly who is a stranger — it simply has a category for him, and the category is distant kin.",
+     "firma": "They remember them as distant kin, not as giants."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47550,10 +48074,25 @@
    "situations": [
     {
      "id": "sh37_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Una comunidad agrícola de las White Downs, fundada entre 1601 y 1610 en la primera migración hobbit. Las White Downs dan smials secos y frescos: la mitad de la aldea vive literalmente dentro de la colina.",
+     "se_percibe": "Puertas redondas abiertas en la ladera blanca, huertos arriba. Gente quieta de tierra blanca.",
+     "nunca": "La antigüedad no se exhibe: nadie cuenta la fundación porque todos la saben. La vida dentro de la colina no es pintoresca para los que la viven — es simplemente la casa.",
+     "firma": "La mitad de la aldea vive literalmente dentro de la colina."
+    },
+    "en": {
+     "es": "A farming community of the White Downs, founded between 1601 and 1610 in the first hobbit migration. The White Downs give dry cool smials: half the village lives literally inside the hill.",
+     "se_percibe": "Round doors opened in the white hillside, gardens above. Quiet people of white earth.",
+     "nunca": "The antiquity is not exhibited: nobody tells the founding because everyone knows it. Life inside the hill is not picturesque for those who live it — it is simply the house.",
+     "firma": "Half the village lives literally inside the hill."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -47606,10 +48145,25 @@
    "situations": [
     {
      "id": "sh38_stay_offer",
+     "offer": true,
      "when": null,
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Otra aldea de la migración primera, agricultora y cerca de las Red Hills. La vecindad con los hombres rudos de las colinas endureció las costumbres: hablan más fuerte, trabajan más duro, ríen más brusco que el hobbit estándar — y llevan la fama de toscos con cierto orgullo.",
+     "se_percibe": "La cortesía se mide distinto aquí: menos vueltas, más peso en la palabra dada. La rudeza no es hostilidad — es el dialecto local de la honestidad.",
+     "nunca": "La fama ruda nunca se vuelve violencia ni desprecio del forastero: es volumen, no amenaza. Nadie se disculpa por cómo se habla aquí.",
+     "firma": "La rudeza es el dialecto local de la honestidad."
+    },
+    "en": {
+     "es": "Another first-migration village, farming, near the Red Hills. The neighbourhood of the hills' rough men hardened the customs: they talk louder, work harder, laugh more brusquely than the standard hobbit — and carry the rough name with some pride.",
+     "se_percibe": "Courtesy is measured differently here: fewer turns, more weight in the given word. The roughness is not hostility — it is the local dialect of honesty.",
+     "nunca": "The rough name never becomes violence or contempt for the stranger: it is volume, not threat. Nobody apologises for how people talk here.",
+     "firma": "Roughness is the local dialect of honesty."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
@@ -53271,6 +53825,20 @@
      "situation": null
     }
    ],
+   "brief": {
+    "es": {
+     "es": "Bolsón Cerrado: el agujero-hobbit más lujoso de la Cuaderna del Oeste, construido por Bungo Bolsón dentro de la Colina hacia 2890 como regalo de casamiento para Belladonna Tuk. Puerta verde perfectamente redonda, pomo de bronce brillante, todas las habitaciones en un mismo nivel. Todo hobbit de la Cuaderna sabe de la casa y de quién vive ahí.",
+     "se_percibe": "La puerta redonda más famosa de la Comarca, el jardín cuidado. La casa no se exhibe: simplemente es, y la certeza de haberla visto es lo que el viajero se lleva.",
+     "nunca": "La casa no abre para curiosos — se mira desde el camino y se sigue. Lo que pasa dentro de la Colina pertenece a la Colina, y la Comarca entera entiende que eso es así y no es asunto de nadie más.",
+     "firma": "La puerta redonda más famosa de la Comarca."
+    },
+    "en": {
+     "es": "Bag End: the most luxurious hobbit-hole in the Westfarthing, built by Bungo Baggins inside the Hill around 2890 as a wedding gift for Belladonna Took. A perfectly round green door, a bright brass knob, every room on a single level. Every hobbit in the Farthing knows of the house and who lives there.",
+     "se_percibe": "The most famous round door in the Shire, the tended garden. The house is not exhibited: it simply is, and the certainty of having seen it is what the traveller carries away.",
+     "nunca": "The house does not open for the curious — it is looked at from the road, and one walks on. What happens inside the Hill belongs to the Hill, and the whole Shire understands that this is so and nobody else's business.",
+     "firma": "The most famous round door in the Shire."
+    }
+   },
    "payload": {
     "region": "The Shire",
     "region_confidence": "high",
