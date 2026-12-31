@@ -86179,5 +86179,224 @@
    "felt": "content",
    "batch": "eregion_briefs"
   }
+ },
+ {
+  "id": "e01_follow_line_offer:seguir la línea hacia el este",
+  "intensity": 1,
+  "places_narration_id": "E-01",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He follows the lines until they stop all at once, both sides together, and the stone underneath stops with them. There is no ruin, no fall of masonry, nothing to say that anything was broken off. The road simply does not continue, and the grass beyond is the same as the grass behind. Whatever stood there was taken apart to the last stone, and the stones were carried away.",
+     "es": "Sigue las líneas hasta que terminan de golpe, los dos lados a la vez, y la piedra de abajo termina con ellos. No hay ruina, ni derrumbe, ni señal de que algo se haya cortado. El camino simplemente no sigue, y el pasto del otro lado es igual al de este. Lo que había más allá se desarmó hasta la última piedra, y se llevaron las piedras."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto del camino · horas de luz perdidas",
+     "en": "discovers the secret of the road · hours of light lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e01_follow_line_offer",
+   "felt": "uneasy"
+  }
+ },
+ {
+  "id": "e01_follow_line_offer:seguir viaje",
+  "intensity": 1,
+  "places_narration_id": "E-01",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks on. The lines run beside him for a while and fall behind, and what they were keeping to themselves stays kept.",
+     "es": "Sigue viaje. Las líneas corren un rato a su costado y quedan atrás, y lo que se guardaban queda guardado."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e01_follow_line_offer"
+  }
+ },
+ {
+  "id": "e02_explore_mounds_offer:explorar entre las lomas",
+  "intensity": 1,
+  "places_narration_id": "E-02",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "His heel comes down in the wrong place and the ground sounds hollow. There is one step, and then another, and the earth on either side is held back by a wall that is still there. Below, he needs light. The first thing he notices is that it is dry; the second, that the air smells of nothing; the third, when the flame settles and he can look, that the ceiling is a dressed vault, made by someone to outlast him.",
+     "es": "El talón cae en el lugar equivocado y el suelo suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí. Abajo hace falta luz. Lo primero que nota es que está seco; lo segundo, que el aire no huele a nada; lo tercero, cuando la llama se asienta y puede mirar, que el techo es una bóveda labrada, hecha para durar más que quien la hizo."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto de los túmulos · horas perdidas",
+     "en": "discovers the secret of the mounds · hours lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e02_explore_mounds_offer",
+   "felt": "tense"
+  }
+ },
+ {
+  "id": "e02_explore_mounds_offer:seguir viaje",
+  "intensity": 1,
+  "places_narration_id": "E-02",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks over the houses without knowing it. The grass grows differently over the paving, but today he does not read it.",
+     "es": "Camina sobre las casas sin saberlo. El pasto crece distinto sobre el empedrado, pero hoy no lo lee."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e02_explore_mounds_offer"
+  }
+ },
+ {
+  "id": "e06_climb_trunk_offer:trepar un tronco alto",
+  "intensity": 1,
+  "places_narration_id": "E-06",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "There is a trunk taller than the rest, and it is taller because it started on a step: the stone shows a hand's width at the base before the leaves eat it. From above he sees them everywhere. The holly-wood has corners. He has been walking for an hour inside the houses.",
+     "es": "Hay un tronco más alto que los demás, y está más alto porque arrancó en un escalón: la piedra se ve el ancho de una mano en la base y después las hojas se la comen. Desde arriba los ve en todos lados. El acebar tiene esquinas. Lleva una hora caminando por adentro de las casas."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto del acebar · manos arañadas",
+     "en": "discovers the secret of the holly-wood · scratched hands"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e06_climb_trunk_offer"
+  }
+ },
+ {
+  "id": "e06_climb_trunk_offer:seguir a ras de suelo",
+  "intensity": 1,
+  "places_narration_id": "E-06",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He pushes through at ground level. The dead lower branches do not yield; he comes out with scratched hands, having seen nothing.",
+     "es": "Se abre paso a la altura del suelo. Las ramas bajas muertas no ceden; sale con las manos arañadas y sin haber visto nada."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e06_climb_trunk_offer"
+  }
+ },
+ {
+  "id": "e07_examine_facade_offer:acercarse a examinar la fachada",
+  "intensity": 1,
+  "places_narration_id": "E-07",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "The crack is not a collapse-crack. It is straight, even, a knife's width from top to bottom, and the lichen that covers the whole façade stops a finger short of it on both sides and does not cross. He puts the blade in and it goes to the hilt without touching anything.",
+     "es": "La fisura no es una grieta de derrumbe: es recta, pareja, del ancho de un cuchillo de arriba abajo, y el liquen que cubre toda la fachada se detiene a un dedo de ella por los dos lados y no la cruza. Mete la hoja y entra hasta el mango sin tocar nada."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto de la ciudad · tiempo perdido",
+     "en": "discovers the secret of the city · time lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e07_examine_facade_offer",
+   "felt": "tense"
+  }
+ },
+ {
+  "id": "e07_examine_facade_offer:mirarla desde lejos y seguir",
+  "intensity": 1,
+  "places_narration_id": "E-07",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He looks at it from a distance: three floors leaning barely out of true, the ivy already in the joints. Then he walks on.",
+     "es": "La mira desde lejos: tres pisos inclinados apenas fuera de plomo, la hiedra ya dentro de las juntas. Después sigue viaje."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e07_examine_facade_offer"
+  }
  }
 ]
