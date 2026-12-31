@@ -20,6 +20,7 @@
 import {
   ambientPools,
   contactPools,
+  placeOfferPools,
   overnightPool,
   fetchInteractions,
   forksNow,
@@ -93,6 +94,7 @@ export async function segmentDay(day, { fetchRows = fetchInteractions } = {}) {
   const pools = [
     ...ambientPools(day),
     ...contactPools(day),
+    ...placeOfferPools(day),
     overnightPool(day),
   ]
     .filter(Boolean)

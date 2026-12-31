@@ -1,0 +1,20 @@
+{
+  "run": "offers",
+  "started": "2026-12-31T19:21:19.021Z",
+  "archetypes": {
+    "frightened": {
+      "character_id": "golden-frightened-offers-kxm3",
+      "files": [
+        "frightened.json",
+        "frightened.md"
+      ]
+    },
+    "serene": {
+      "character_id": "golden-serene-offers-kxm3",
+      "files": [
+        "serene.json",
+        "serene.md"
+      ]
+    }
+  }
+}

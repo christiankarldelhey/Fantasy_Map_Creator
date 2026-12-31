@@ -55,6 +55,7 @@ import {
   contactPools,
   overnightPool,
   placePools,
+  placeOfferPools,
   fetchInteractions,
   isFeasible,
   successProbability,
@@ -71,7 +72,9 @@ import {
   happeningTagSet,
   stayTagsForRegion,
   loadFiredHappenings,
+  loadFiredOffers,
   loadRegionHistory,
+  happeningCandidates,
 } from './placeHappenings.js';
 import { resolvePlaceVariantMaterials, resolveRegionVariantMaterials, resolveVariantMaterials } from './variantSelection.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
@@ -93,7 +96,7 @@ function poolKey(pool_) {
 }
 
 function buildPools(day) {
-  return [...ambientPools(day), ...contactPools(day), ...placePools(day), overnightPool(day)]
+  return [...ambientPools(day), ...contactPools(day), ...placePools(day), ...placeOfferPools(day), overnightPool(day)]
     .filter(Boolean)
     .sort((a, b) => a.hour - b.hour);
 }
@@ -489,6 +492,7 @@ async function resolveDuePools(state, scene, { rng }) {
     const interaction = await pickForMind(state, pool_, feasible, ctx, rng);
     const resolved = resolveInteraction(day, pool_, interaction, state.projected, rng);
     recordResolution(state, pool_, interaction, resolved, 'mind', scene);
+    if (pool_.kind === 'place_offer') pool_.location.fired_offer = pool_.situation_id;
     state.resolvedPoolKeys.push(key);
   }
   return { paused: false };
@@ -540,8 +544,7 @@ async function resolvePlacePool(state, pool_, scene, rng) {
     moodWord: state.moodWord,
     regionStayTags: state.stayTagCache[rid],
   });
-  const candidates = (pool_.location.happening_situations || [])
-    .filter((s) => happeningEligible(s, tagSet));
+  const candidates = happeningCandidates(pool_.location, tagSet);
   const picked = selectHappening(candidates, { moodWord: state.moodWord, rng });
   if (!picked) { silence(); return; }
 
@@ -732,6 +735,18 @@ export async function startDay({
   characterId = null, previousDay = null, recentDayClimates = [],
   onBeforeFinalScene = null,
 }) {
+  // Offers already taken this trip stay taken: the scan annotates the
+  // day's locations before the cut, so a resolved offer never forks again.
+  if (trip?.id) {
+    try {
+      const firedOffers = await loadFiredOffers(trip.id, day.day_number);
+      for (const l of day.locations || []) {
+        if (firedOffers.has(l.id)) l.fired_offer = l.fired_offer || 'prior';
+      }
+    } catch (err) {
+      console.warn('[offers] fired-scan failed (fail-open):', err.message);
+    }
+  }
   const segmentation = await segmentDay(day);
 
   // The episode opens at dawn with the frame alone — everything the day
@@ -809,6 +824,7 @@ export async function chooseAtFork(state, interactionId, opts) {
     outcome: resolved.outcomeKey,
     by: 'player',
   });
+  if (pool_.kind === 'place_offer') pool_.location.fired_offer = pool_.situation_id;
   state.resolvedPoolKeys.push(poolKey(pool_));
   state.pendingFork = null;
   state.status = 'playing';

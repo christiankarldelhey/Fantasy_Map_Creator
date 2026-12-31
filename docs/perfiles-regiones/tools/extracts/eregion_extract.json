@@ -78,8 +78,38 @@
         },
         {
           "id": "cold",
+          "tags": [
+            "weather:cold"
+          ],
           "phrases": [
             "The wind drops and shifts at dawn and the cold is sharp and clear; every stone casts a blue shadow, and the air smells of the high snows."
+          ]
+        },
+        {
+          "id": "returning-slopes",
+          "tags": [
+            "entry_count:2"
+          ],
+          "phrases": [
+            "The slopes are recognised before they are welcoming: the same bare ridges rise again, and the road remembers where the wind comes down."
+          ]
+        },
+        {
+          "id": "fearful-slopes",
+          "tags": [
+            "mood:fear"
+          ],
+          "phrases": [
+            "To a fearful eye the broken slopes are full of edges; every hollow is hidden ground and every black holly stands where the road cannot see round it."
+          ]
+        },
+        {
+          "id": "peaceful-slopes",
+          "tags": [
+            "mood:peace"
+          ],
+          "phrases": [
+            "To a quiet eye the high slopes simplify the land: stone, grass, holly and cloud are set apart in clear air, and the wide emptiness gives the road room to breathe."
           ]
         }
       ],
@@ -277,15 +307,6 @@
       ],
       "variants": [
         {
-          "id": "winter",
-          "tags": [
-            "season:winter"
-          ],
-          "phrases": [
-            "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
-          ]
-        },
-        {
           "id": "snow",
           "tags": [
             "weather:snow"
@@ -296,8 +317,56 @@
         },
         {
           "id": "cold",
+          "tags": [
+            "weather:cold"
+          ],
           "phrases": [
             "The cold of Eregion is a mountain cold, thin and bright; it comes down off the snows and the empty land rings with it."
+          ]
+        },
+        {
+          "id": "winter",
+          "tags": [
+            "season:winter"
+          ],
+          "phrases": [
+            "Eregion in winter is Hollin naked — holly dark against the snow, red berries like drops of blood, and the mountain wall closing the east."
+          ]
+        },
+        {
+          "id": "first-crossing",
+          "tags": [
+            "entry:first"
+          ],
+          "phrases": [
+            "The first crossing into Hollin is an entering into space before ruin: grass and holly open westward, while the mountains wait ahead with the old road running toward them."
+          ]
+        },
+        {
+          "id": "returning-crossing",
+          "tags": [
+            "entry_count:2"
+          ],
+          "phrases": [
+            "Returning to Hollin, the emptiness is known before it is strange: the eye finds the hollies, the broken ridges and the mountain wall as if measuring what memory remembered truly."
+          ]
+        },
+        {
+          "id": "fearful-attention",
+          "tags": [
+            "mood:fear"
+          ],
+          "phrases": [
+            "To a fearful mind the missing birds and the wind in the hollies press close; every dark bush and broken ridge seems placed where the road cannot watch it."
+          ]
+        },
+        {
+          "id": "peaceful-attention",
+          "tags": [
+            "mood:peace"
+          ],
+          "phrases": [
+            "To a quiet mind the same emptiness opens outward: light moves over grass and stone, and even the absence of birds becomes a form of patience."
           ]
         }
       ],
@@ -389,17 +458,14 @@
       ],
       "variants": [
         {
-          "id": [
-            "spring",
-            "summer"
-          ],
+          "id": "spring",
           "text": {
             "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
             "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
           },
           "label": {
-            "en": "spring and summer, grass up",
-            "es": "primavera y verano, con el pasto alto"
+            "en": "spring, grass up",
+            "es": "primavera, con el pasto alto"
           },
           "tags": [
             "season:spring",
@@ -407,20 +473,47 @@
           ]
         },
         {
-          "id": [
-            "autumn",
-            "winter"
-          ],
+          "id": "summer",
+          "text": {
+            "en": "The grass is high and full of insects, and the insects are the only thing making\nany sound. There are flowers in the hollows, and today not one bee seems to be working them.",
+            "es": "El pasto está alto y lleno de insectos, y los insectos son lo único que hace ruido. Hay flores en las hondonadas, y hoy no se ve una sola abeja trabajándolas."
+          },
+          "label": {
+            "en": "summer, grass up",
+            "es": "verano, con el pasto alto"
+          },
+          "tags": [
+            "season:summer",
+            "ground:soft"
+          ]
+        },
+        {
+          "id": "autumn",
           "text": {
             "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
             "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
           },
           "label": {
-            "en": "autumn and winter, grass down",
-            "es": "otoño e invierno, con el pasto bajo"
+            "en": "autumn, grass down",
+            "es": "otoño, con el pasto bajo"
           },
           "tags": [
             "season:autumn",
+            "ground:hard"
+          ]
+        },
+        {
+          "id": "winter",
+          "text": {
+            "en": "The grass is low and grey and the plan shows through it: straight lines and\ncorners where there should not be any. What the grass covers in summer is in\nplain sight in winter to anyone who looks twice.",
+            "es": "El pasto está bajo y gris y el plano se transparenta: líneas rectas y esquinas donde no debería haberlas. Lo que el pasto tapa en verano queda a la vista en invierno para quien mire dos veces."
+          },
+          "label": {
+            "en": "winter, grass down",
+            "es": "invierno, con el pasto bajo"
+          },
+          "tags": [
+            "season:winter",
             "ground:hard"
           ]
         }
@@ -445,6 +538,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "The hollies were never planted: they came by themselves to where people were, as they always do, and stayed when the people had gone. They mark where the road went — the paving lies buried beneath them, better kept by its covering than it would have kept in the open."
+        },
+        "es": {
+          "es": "Los acebos no los plantó nadie: vinieron solos a donde había gente, como vienen siempre, y se quedaron cuando la gente se fue. Marcan por dónde iba el camino — la calzada yace enterrada debajo, mejor conservada por estar tapada que si hubiera quedado al aire."
+        }
+      },
       "presence": {
         "en": "Two lines of hollies run parallel across the plain, some fifteen paces apart, going out of sight to the east. They are far taller than hollies usually are. Between the lines the grass comes up thin and yellow and the ground is hard.\n\nThe traveller has been crossing long grass since morning, sinking a little at every step, and then the ground stops giving. He feels it in his knees before he sees anything.\n\nIf he pushes the leaf litter aside with his boot there is a dressed stone edge underneath, still sharp.\n\nHe walks faster without meaning to. It is the first thing in days that has not cost him anything.\n\nWhen the wind comes along the lines, the dark leaves do not rustle like ordinary broad leaves. They turn against one another with a low, hard whisper, almost the sound of people keeping their voices down in the next field. Looking up, the traveller sees only hollies; looking down again, the sound seems to continue beside him.",
         "es": "Dos líneas de acebos corren paralelas por la llanura, separadas unos quince pasos, y se pierden de vista hacia el este. Son mucho más altos que un acebo común. Entre las dos líneas el pasto crece ralo y amarillo y el suelo está duro.\n\nEl viajero viene cruzando pasto alto desde la mañana, hundiéndose un poco a cada paso, y de pronto el suelo deja de ceder. Lo nota en las rodillas antes que en los ojos.\n\nSi aparta la hojarasca con el pie aparece un canto de piedra labrada, con el borde todavía vivo.\n\nCamina más rápido sin proponérselo. Es lo primero en días que no le cuesta.\n\nCuando el viento baja por las dos líneas, las hojas oscuras no susurran como hojas comunes. Giran unas contra otras con un rumor bajo y duro, casi el sonido de gente hablando bajo en el campo de al lado. Si el viajero levanta la vista, sólo hay acebos; cuando vuelve a mirar el suelo, el sonido parece seguir a su costado."
@@ -463,12 +564,38 @@
           "es": "Los acebos terminan de golpe, los dos lados a la vez, y la piedra de abajo termina con ellos. No hay ruina, ni derrumbe, ni señal de que algo se haya cortado. El camino simplemente no sigue, y el pasto del otro lado es igual al de este.\n\nLo que había más allá se desarmó hasta la última piedra, y se llevaron las piedras."
         }
       },
+      "situations": [
+        {
+          "id": "e01_follow_line_offer",
+          "offer": true,
+          "when": {
+            "en": "the traveller is inside the holly belt (`E-01`), the lines running east out of sight.",
+            "es": "el viajero está dentro del cinturón de acebos (`E-01`), con las líneas corriendo al este hasta perderse de vista."
+          },
+          "situation": {
+            "en": "The two lines of hollies run east until they are out of sight. Following them means leaving the march for hours, and the day is already spoken for.",
+            "es": "Las dos líneas de acebos corren hacia el este hasta perderse de vista. Seguirlas es dejar la marcha por horas, y el día ya está comprometido."
+          }
+        }
+      ],
       "variants": [
         {
-          "id": [
-            "autumn",
-            "winter"
-          ],
+          "id": "autumn",
+          "text": {
+            "en": "The thin grass down the middle lies flat and the paving shows for long stretches.\nThe traveller can follow it with his eyes instead of his feet.",
+            "es": "El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos\nlargos. El viajero puede seguirla con los ojos en vez de con los pies."
+          },
+          "label": {
+            "en": "autumn, grass down",
+            "es": "otoño e invierno, con el pasto bajo"
+          },
+          "tags": [
+            "season:autumn",
+            "ground:hard"
+          ]
+        },
+        {
+          "id": "winter",
           "text": {
             "en": "The thin grass down the middle lies flat and the paving shows for long stretches.\nThe traveller can follow it with his eyes instead of his feet.",
             "es": "El pasto ralo del medio se acuesta y la calzada queda a la vista en tramos\nlargos. El viajero puede seguirla con los ojos en vez de con los pies."
@@ -478,15 +605,27 @@
             "es": "otoño e invierno, con el pasto bajo"
           },
           "tags": [
-            "season:autumn",
+            "season:winter",
             "ground:hard"
           ]
         },
         {
-          "id": [
-            "spring",
-            "summer"
-          ],
+          "id": "spring",
+          "text": {
+            "en": "The stone shows nowhere. The road is where the ground does not give, and that is\nall there is to go by.",
+            "es": "La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y\neso es todo lo que hay para orientarse."
+          },
+          "label": {
+            "en": "spring, grass up",
+            "es": "primavera y verano, con el pasto alto"
+          },
+          "tags": [
+            "season:spring",
+            "ground:soft"
+          ]
+        },
+        {
+          "id": "summer",
           "text": {
             "en": "The stone shows nowhere. The road is where the ground does not give, and that is\nall there is to go by.",
             "es": "La piedra no se ve en ninguna parte. El camino está donde el suelo no cede, y\neso es todo lo que hay para orientarse."
@@ -496,9 +635,19 @@
             "es": "primavera y verano, con el pasto alto"
           },
           "tags": [
-            "season:spring",
+            "season:summer",
             "ground:soft"
           ]
+        },
+        {
+          "id": "returning-road",
+          "tags": [
+            "entry:return"
+          ],
+          "text": {
+            "en": "The second time, the lines are already a road: the traveller walks the middle, where the grass comes thin and yellow, knowing the paving is underfoot, and the hollies are no longer strange — they are the edges of the way, grown up where the cutting-back stopped.",
+            "es": "La segunda vez, las hileras ya son un camino: el viajero camina por el medio, donde el pasto crece fino y amarillo, sabiendo que el empedrado está bajo los pies, y los acebos ya no son extraños — son los bordes de la vía, crecidos donde terminó el corte."
+          }
         }
       ],
       "payload": {
@@ -529,6 +678,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Not the great city but one of the lesser settlements that depended on it. It never fell: it came apart along the joints over centuries, nobody helping it, and earth climbed over the fallen walls until everything took the shape of hills. What survives is the plan — the streets stay legible in the grass for an eye that learns to read them."
+        },
+        "es": {
+          "es": "No la gran ciudad sino uno de los asentamientos menores que dependían de ella. Nunca cayó: se desarmó por las juntas durante siglos, sin que nadie le ayudara, y la tierra fue subiendo sobre los muros caídos hasta que todo tomó forma de loma. Lo que sobrevive es el trazado — las calles quedan legibles en el pasto para un ojo que aprende a leerlas."
+        }
+      },
       "presence": {
         "en": "A field of low grassed-over mounds, four or five paces high, gathered in a hollow between low ridges. They are too even and too close together to be natural, and between them run straight strips where the grass grows differently.\n\nFrom a distance it is ordinary country. From close up it is not, because the mounds have corners.\n\nThe traveller walks between two of them and it is a street. He does not say the word to himself, but he walks down the middle rather than over the top, and when he reaches the end he turns where he is meant to turn.\n\nThe wind does not come down there. Sitting against the south flank of a mound, his back against what turns out to be stone under a finger's depth of soil, he is more comfortable than anywhere else on the plain.\n\nAt dusk the wind passes over the hollow without entering it, and the sound above can be mistaken for distant speech. It is not alarming here. The mounds seem to take the force out of the night, and the traveller may wake with the feeling that somebody kept watch over him — though there are no tracks, no ashes, and nothing has been moved.",
         "es": "Un campo de lomas bajas cubiertas de pasto, de unos cuatro o cinco pasos de alto, reunidas en una hondonada entre lomas. Están demasiado parejas y demasiado juntas para ser naturales, y entre ellas corren franjas rectas donde el pasto crece distinto.\n\nDe lejos es un paisaje común. De cerca no, porque las lomas tienen esquinas.\n\nEl viajero camina entre dos de ellas y es una calle. No se lo dice con esa palabra, pero camina por el medio y no por arriba, y cuando llega al final gira donde hay que girar.\n\nEl viento no entra ahí abajo. Sentado contra el flanco sur de un montículo, con la espalda apoyada en lo que resulta ser piedra bajo un dedo de tierra, está más cómodo que en cualquier otro sitio de la llanura.\n\nAl atardecer el viento cruza por encima de la hondonada sin entrar, y el sonido de arriba puede confundirse con una conversación lejana. Acá no resulta alarmante. Las lomas parecen quitarle fuerza a la noche, y el viajero puede despertarse con la sensación de que alguien montó guardia por él — aunque no haya huellas, ni cenizas, ni nada movido de lugar."
@@ -547,6 +704,20 @@
           "es": "Suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí.\n\nAbajo hace falta luz. Lo primero que nota es que está seco, lo segundo es que el aire no huele a nada, y lo tercero, cuando la llama se asienta y puede mirar, es que el techo es una bóveda labrada y que alguien la hizo para que durara más que él."
         }
       },
+      "situations": [
+        {
+          "id": "e02_explore_mounds_offer",
+          "offer": true,
+          "when": {
+            "en": "the traveller is among the green mounds (`E-02`).",
+            "es": "el viajero está entre los túmulos verdes (`E-02`)."
+          },
+          "situation": {
+            "en": "The green mounds lie quiet on either hand. Reading them properly means leaving the path and losing the hours to it.",
+            "es": "Las lomas verdes yacen quietas a ambos lados. Leerlas en serio es salirse del paso y perder las horas en ello."
+          }
+        }
+      ],
       "payload": {
         "region": "Eregion",
         "region_confidence": "high",
@@ -576,6 +747,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Twelve steps coming up out of the turf and ending in the air. There is no rubble: whatever stood on top did not fall but came apart stone by stone over centuries and sank into the ground without leaving a heap — the same patient unmaking as everything else in this land."
+        },
+        "es": {
+          "es": "Doce escalones que suben del césped y terminan en el aire. No hay escombros: lo que estaba arriba no cayó sino que se desarmó piedra a piedra durante siglos y se hundió en la tierra sin dejar montón — el mismo desarmado paciente de todo lo demás en esta tierra."
+        }
+      },
       "presence": {
         "en": "A stone stair of twelve steps standing alone in the grass. It starts at ground level and ends in the air. There is nothing around it: no wall, no footing, no rubble.\n\nThe stone is clean and the edges hardly worn, as though it had been used for a short while and then never again.\n\nThe traveller goes up. Everyone does. At the top there is grass on every side and the wind comes straight at him, and the plain looks only slightly better than it did from below, just enough that it was not worth it.\n\nHe comes down without saying anything.\n\nFor one instant at the top the empty plain may not look empty. The lines of grass, the darker hollies and the distant mounds arrange themselves almost like walls, streets and roofs; then the wind shifts and the country is only country again. The stair gives nothing, but it changes for a moment the scale at which the traveller reads everything else.",
         "es": "Una escalera de piedra de doce escalones, sola en medio del pasto. Arranca a ras del suelo y termina arriba, en el aire. Alrededor no hay nada: ni muro, ni cimiento, ni escombro.\n\nLa piedra está limpia y los bordes casi sin gastar, como si se hubiera usado poco tiempo y después nunca más.\n\nEl viajero sube. Es lo que hace todo el mundo. Arriba hay pasto a todos lados y el viento le pega de frente, y la llanura se ve apenas un poco mejor que desde abajo, lo justo para que no valiera la pena.\n\nBaja sin decir nada.\n\nPor un instante, arriba, la llanura vacía puede no parecer vacía. Las líneas del pasto, los acebos más oscuros y las lomas lejanas se ordenan casi como muros, calles y techos; después el viento cambia y el país vuelve a ser sólo país. La escalera no da nada, pero cambia por un momento la escala con que el viajero lee todo lo demás."
@@ -654,7 +833,8 @@
           "situation": {
             "en": "His pack is on his back and he is sitting in the hollow. The march ahead is long and this is the last place with water and shelter for a long way.",
             "es": "Tiene el bulto armado y está sentado. La jornada que viene es\nlarga y este es el último sitio con agua y abrigo en mucho camino."
-          }
+          },
+          "offer": true
         },
         {
           "id": "e04_velada_default",
@@ -717,6 +897,16 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "A stream cut off long ago, its sluice never opened again: dressed stone underneath still holding half of what it used to hold. The water has not moved in thirteen hundred years. It is not poisoned; it is dead, which is another thing.",
+          "nunca": "The water never does anything that can be confirmed: no hand, no face that is not the traveller's own, nothing repeatable. The delay of the reflection stays unproven — perception, fatigue, or impossibility, never settled."
+        },
+        "es": {
+          "es": "Un arroyo cortado hace mucho, cuya compuerta nadie volvió a abrir: la piedra labrada de abajo todavía sostiene la mitad de lo que sostenía. El agua no se mueve hace mil trescientos años. No está envenenada; está muerta, que es otra cosa.",
+          "nunca": "El agua nunca hace nada que pueda confirmarse: ni mano, ni cara que no sea la del propio viajero, nada repetible. La demora del reflejo queda sin probar — percepción, fatiga o imposibilidad, nunca se zanja."
+        }
+      },
       "presence": {
         "en": "A pool of black still water, about twenty paces across, lying in a barely marked dip. A dry channel comes down to it from the north; nothing leaves it on the other side. Round the edge is a belt of grey reeds, dead and still standing.\n\nThe traveller sees it before he reaches it, because it is the only black thing on a green plain.\n\nIt does not move. Not in wind either: the surface creases and settles back exactly as it was.\n\nHe comes down to it to fill whatever he carries. A few paces from the edge the air turns cold on his face, all at once, the way it does when a cellar door is opened. He stands there where he is.\n\nThen he backs off and goes round the pool by the side where the grass is still green.\n\nThe wind behaves strangely near the water. It crosses the reeds above their dead stems, but by the edge it becomes thin and soundless, as if the pool had taken the noise out of the air. In that hush the traveller becomes aware of his own breathing, and of how easily breathing can sound like somebody else standing close.",
         "es": "Un estanque de agua negra y quieta, de unos veinte pasos de ancho, en una hondonada apenas marcada. Un cauce seco baja hasta él desde el norte; del otro lado no sale nada. En el borde hay un cinturón de juncos grises, muertos y todavía de pie.\n\nEl viajero lo ve antes de llegar porque es lo único negro en una llanura verde.\n\nNo se mueve. Con viento tampoco: se arruga en la superficie y vuelve a quedar como estaba.\n\nSe acerca a llenar lo que lleve. A unos pasos del borde el aire se le pone frío en la cara, de golpe, como cuando se abre la puerta de un sótano. Se queda parado donde está.\n\nDespués retrocede y rodea el estanque por donde el pasto todavía es verde.\n\nCerca del agua el viento se comporta raro. Cruza los juncos por encima de los tallos muertos, pero junto al borde se vuelve fino y sin sonido, como si el estanque le hubiera sacado ruido al aire. En ese silencio el viajero nota su propia respiración, y lo fácil que es que una respiración suene como otra persona parada cerca."
@@ -745,7 +935,8 @@
           "situation": {
             "en": "The pool water is still and black and gives him back his face, a little darker than it should be.",
             "es": "El agua está quieta y negra y le devuelve la cara, un poco más\noscura de lo que debería."
-          }
+          },
+          "offer": true
         }
       ],
       "variants": [
@@ -793,6 +984,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Here the hollies had thirteen centuries and nobody to cut them back. They grew into one another until they closed, and the low branches died for want of light and stayed where they were, grey and hard — holly does not let go of what dies on it."
+        },
+        "es": {
+          "es": "Acá los acebos tuvieron trece siglos y a nadie que los podara. Crecieron uno contra otro hasta cerrarse, y las ramas bajas se murieron por falta de luz y se quedaron donde estaban, grises y duras — el acebo no suelta lo que le muere."
+        }
+      },
       "presence": {
         "en": "A closed holly thicket half a league across, three or four times the height of a man. From outside it is an unbroken green wall with no visible way in. Going round it costs half a day.\n\nThe traveller goes in sideways because he cannot go in facing forward.\n\nThe dead branch comes at his chest and the live one at his face, and both of them have an edge. After a while he stops pushing them aside with his hands and starts shouldering through, which is worse and costs him less blood.\n\nThe light is green and does not change. The wind is above, working the tops, and he hears it a long way off, like water behind a wall. Down there the air is still and smells of leaf.\n\nHe walks straight for an hour. When he comes out into a clearing there are tracks in the leaf litter and they are his.\n\nSometimes the working of the high branches gathers into something close to whispering, many small sounds fitted too closely together. It may be leaves. It may be the ear trying to people the green darkness. Either way, the traveller begins to walk as if he were passing through occupied rooms.",
         "es": "Un acebar cerrado que se extiende como media legua, de tres o cuatro veces la altura de un hombre. Visto desde afuera es una pared verde continua, sin entrada a la vista. Rodearlo cuesta medio día.\n\nEl viajero entra de costado porque no se puede de frente.\n\nLa rama seca le pasa a la altura del pecho y la verde a la altura de la cara, y las dos tienen filo. Al rato deja de apartarlas con las manos y empieza a empujar con el hombro, y es peor pero le sangran menos los dedos.\n\nLa luz es verde y no cambia. El viento está arriba, trabajando las copas, y se lo oye lejos, como agua detrás de una pared. Ahí abajo el aire está quieto y huele a hoja.\n\nCamina derecho una hora. Cuando sale a un claro hay huellas en la hojarasca y son suyas.\n\nA veces el trabajo de las ramas altas se junta en algo parecido a un susurro, muchos sonidos chicos ajustados demasiado bien entre sí. Pueden ser hojas. Puede ser el oído queriendo poblar la oscuridad verde. De cualquiera de las dos maneras, el viajero empieza a caminar como si pasara por habitaciones ocupadas."
@@ -811,6 +1010,20 @@
           "es": "Hay un tronco más alto que los demás, y está más alto porque arrancó en un escalón. La piedra se ve el ancho de una mano en la base y después las hojas se la comen.\n\nA partir de ahí los ve en todos lados. El acebar tiene esquinas. Lleva una hora caminando por adentro de las casas."
         }
       },
+      "situations": [
+        {
+          "id": "e06_climb_trunk_offer",
+          "offer": true,
+          "when": {
+            "en": "the traveller is inside the holly-wood (`E-06`).",
+            "es": "el viajero está dentro del acebar (`E-06`)."
+          },
+          "situation": {
+            "en": "The dead lower branches make a kind of ladder up the biggest trunks. Climbing costs skin; the wood does not give up what it holds for free.",
+            "es": "Las ramas bajas muertas hacen una especie de escalera en los troncos más grandes. Trepar cuesta piel; el acebar no entrega lo que guarda gratis."
+          }
+        }
+      ],
       "variants": [
         {
           "id": [
@@ -859,6 +1072,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Ost-in-Edhil was not burned; it was emptied. They took what was useful, broke what was not, and left. What came afterwards was the ivy — no hurry, no malice — working into the joints and opening them a little further every winter. One façade still stands on the eastern side: three storeys, barely leaning, held up by the same ivy that is unmaking it. The city is damp even when it does not rain."
+        },
+        "es": {
+          "es": "Ost-in-Edhil no fue incendiada; fue vaciada. Se llevaron lo que servía, rompieron lo que no, y se fueron. Lo que vino después fue la hiedra — sin apuro y sin odio — metiéndose por las juntas y abriéndolas un poco más cada invierno. Una fachada sigue en pie del lado este: tres pisos, inclinada apenas, sostenida por la misma hiedra que la desarma. La ciudad está húmeda aunque no llueva."
+        }
+      },
       "presence": {
         "en": "A ruined city, large, almost all of it reduced to mounds under grass and ivy. The plan is still legible: straight streets between rows of mounds. On the eastern side one stone façade is still standing, three storeys of it, with no roof and no rooms behind it.\n\nThe traveller comes in along a street. He does not realise it is a street until he has been walking a while and notices that there are mounds on both sides and that they line up.\n\nThen the façade comes into view and he stops. It is three storeys and it is whole, and it is out of true. Not by much: just enough that the eye reports it and the mind takes a moment to accept it. The windows have no glass and no darkness behind them; the sky shows through them.\n\nHe goes in through what was a door. Inside there is a birch growing out of the hearth, its trunk coming through where the roof used to be. The stone sweats. It smells of leaf rot and old water, and the smell is strongest where the carving is deepest.\n\nHe says something aloud, for the sake of saying it, and hears himself speaking quietly, and he did not decide to speak quietly.\n\nWhen the wind enters the empty windows it sometimes makes a low chord in the stone, not music and not noise, but close enough to both that the traveller waits for it to resolve. It never does. Around him the grassed streets seem for a moment too orderly to be uninhabited, as if the city were still holding its shape under the surface and only attention were required to make it rise.",
         "es": "Una ciudad en ruinas, grande, casi toda reducida a montículos cubiertos de hierba y hiedra. El trazado sigue siendo legible: calles rectas entre hileras de montículos. Del lado este queda en pie una fachada de piedra de tres pisos, sin techo ni habitaciones detrás.\n\nEl viajero llega por una calle. No se da cuenta de que es una calle hasta que lleva un rato caminando y nota que hay montículos a los dos lados y que están alineados.\n\nDespués aparece la fachada y se para. Tiene tres pisos y está entera, y está torcida. No mucho: lo justo para que el ojo lo registre y la cabeza tarde en aceptarlo. Las ventanas no tienen vidrio y no tienen oscuridad detrás; se ve el cielo a través de ellas.\n\nEntra por lo que fue una puerta. Adentro hay un abedul creciendo en el hogar, con el tronco saliendo por donde estaba el techo. La piedra transpira. Huele a hoja podrida y a agua vieja, y el olor es más fuerte donde la talla es más honda.\n\nDice algo en voz alta, por decir algo, y se oye a sí mismo hablando bajo, y no decidió hablar bajo.\n\nCuando el viento entra por las ventanas vacías a veces produce un acorde bajo en la piedra; no es música y no es ruido, pero se parece lo bastante a los dos como para que el viajero espere que se resuelva. Nunca se resuelve. A su alrededor las calles cubiertas de pasto parecen por un momento demasiado ordenadas para estar deshabitadas, como si la ciudad todavía conservara su forma bajo la superficie y sólo hiciera falta atención para hacerla subir."
@@ -877,12 +1098,23 @@
           "es": "La fisura no es una grieta de derrumbe. Es recta, pareja, del ancho de un cuchillo de arriba abajo, y el liquen que cubre toda la fachada se detiene a un dedo de ella por los dos lados y no la cruza.\n\nMete la hoja y entra hasta el mango sin tocar nada."
         }
       },
+      "situations": [
+        {
+          "id": "e07_examine_facade_offer",
+          "offer": true,
+          "when": {
+            "en": "the traveller is in the city (`E-07`), before the one standing façade.",
+            "es": "el viajero está en la ciudad (`E-07`), frente a la única fachada en pie."
+          },
+          "situation": {
+            "en": "The one standing façade leans a little out of true, three floors of empty windows. Going close means picking through the fallen masonry, and the march does not wait.",
+            "es": "La única fachada en pie se inclina apenas fuera de plomo, tres pisos de ventanas vacías. Acercarse es escarbar entre la mampostería caída, y la marcha no espera."
+          }
+        }
+      ],
       "variants": [
         {
-          "id": [
-            "rain",
-            "spring"
-          ],
+          "id": "rain",
           "text": {
             "en": "The stone sweats harder and the smell of leaf rot and old water thickens. In the\nroofless rooms water runs down the carved walls and comes out where the carving\nis deepest.",
             "es": "La piedra transpira más y el olor a hoja podrida y agua vieja se vuelve espeso.\nEn las habitaciones sin techo el agua corre por las paredes labradas y sale por\ndonde la talla es más honda."
@@ -906,8 +1138,51 @@
             "es": "con helada"
           },
           "tags": [
-            "weather:frost"
+            "weather:cold"
           ]
+        },
+        {
+          "id": "first-sight",
+          "tags": [
+            "entry:first"
+          ],
+          "text": {
+            "en": "The first sight of the city is not the façade but the measure of it: street after street of mounds running straight, farther than any ruin should run, and only at the end of the eye’s counting does the one standing wall rise out of the ivy. It takes a moment to understand that this was not a town but a city, and longer to understand what it means that such a city could be emptied.",
+            "es": "La primera vista de la ciudad no es la fachada sino su medida: calle tras calle de túmulos corriendo rectos, más allá de lo que cualquier ruina debería correr, y sólo al final de ese conteo del ojo se alza el único muro en pie sobre la hiedra. Lleva un momento entender que esto no era un pueblo sino una ciudad, y más tiempo entender qué significa que semejante ciudad pudiera quedar vacía."
+          },
+          "not_tags": [
+            "entry:return"
+          ]
+        },
+        {
+          "id": "the-return",
+          "tags": [
+            "entry:return"
+          ],
+          "text": {
+            "en": "Returning to the city, the eye does not search: it goes straight to the façade on the eastern side and measures everything else by it. The streets are read faster this time, and what was strange becomes measured — though no less empty.",
+            "es": "Al volver a la ciudad, el ojo no busca: va directo a la fachada del lado este y mide todo lo demás por ella. Las calles se leen más rápido esta vez, y lo que era extraño se vuelve medido — aunque no menos vacío."
+          }
+        },
+        {
+          "id": "fearful-city",
+          "tags": [
+            "mood:fear"
+          ],
+          "text": {
+            "en": "To a fearful mind the legibility runs the other way: the streets are straight and open, and the mounds stand where walls once hid those inside. Every hollow between them could hold eyes; the façade’s empty windows are the one thing in the city that does not seem to watch, because there is nothing left in it to look.",
+            "es": "Para una mente temerosa la legibilidad corre al revés: las calles son rectas y abiertas, y los túmulos están donde los muros antes escondían a los de adentro. Cada hueco entre ellos podría tener ojos; las ventanas vacías de la fachada son lo único en la ciudad que no parece mirar, porque ya no queda nada en ella que mire."
+          }
+        },
+        {
+          "id": "peaceful-city",
+          "tags": [
+            "mood:peace"
+          ],
+          "text": {
+            "en": "To a quiet mind the city offers its patience: the ivy in no hurry, the grass finishing what the emptying began, and the plan lying open to be read like a text that waits for a reader. Even the façade, roofless against the sky, seems less a wound than the measure of how long stone can keep its shape.",
+            "es": "Para una mente en calma la ciudad ofrece su paciencia: la hiedra sin apuro, el pasto terminando lo que el vaciamiento empezó, y el plano abierto para ser leído como un texto que espera un lector. Incluso la fachada, sin techo contra el cielo, parece menos una herida que la medida de cuánto tiempo puede la piedra conservar su forma."
+          }
         }
       ],
       "payload": {
@@ -939,6 +1214,16 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "The court they came to when somebody died. There were no graves — the living had to be somewhere, and this enclosure was made for that. The yews were planted one at a time, for the first deaths, and then they stopped being planted because there were too many. It did not burn in the fall of the city: it stands on the high ground and there was nothing to carry away.",
+          "nunca": "Nothing happens here. No presence, no voice, no sign, nothing glimpsed — the nothing is the experience, and it must never be filled in."
+        },
+        "es": {
+          "es": "El patio al que venían cuando moría alguien. No había tumbas — los vivos tenían que estar en algún lado, y este recinto se hizo para eso. Los tejos se plantaron de a uno, por las primeras muertes, y después dejaron de plantarse porque eran demasiadas. No ardió en la caída de la ciudad: está en lo alto y no había nada que llevarse.",
+          "nunca": "Acá no pasa nada. Ni presencia, ni voz, ni señal, ni nada vislumbrado — el nada es la experiencia, y jamás debe rellenarse."
+        }
+      },
       "presence": {
         "en": "A square stone enclosure, roofless, about thirty paces to a side, its walls whole to twice a man's height. Inside stand nine yews planted at even distances, very old, grown together overhead. There is one entrance and it has no door.\n\nThe ground is bare. No grass, no leaf, no fallen branch, and the traveller is standing on clean earth under nine trees that shed all year.\n\nIn there the silence is not the silence outside. Out there the plain is empty. In there somebody has just stopped talking.\n\nHe turns to look at the space behind him. There is nothing. He turns back, and a while later he does it again.\n\nMost people are out inside a minute and afterwards cannot say why they left.",
         "es": "Un recinto cuadrado de piedra, sin techo, de unos treinta pasos de lado, con los muros enteros hasta la altura de dos hombres. Dentro hay nueve tejos plantados a distancias iguales, muy viejos, cerrados por arriba. Hay una sola entrada y no tiene puerta.\n\nEl suelo está pelado. Ni pasto, ni hoja, ni rama, y el viajero está parado en tierra limpia bajo nueve árboles que pierden hoja todo el año.\n\nAhí adentro el silencio no es el de afuera. Afuera la llanura está vacía. Ahí hay alguien que acaba de dejar de hablar.\n\nSe da vuelta a mirar el espacio que tiene detrás. No hay nada. Se vuelve a dar vuelta al rato.\n\nLa mayoría sale antes del minuto y después no sabe decir por qué salió."
@@ -967,7 +1252,8 @@
           "situation": {
             "en": "Nothing has happened and he wants to leave, and he does not know why he wants to leave.",
             "es": "No ha pasado nada y quiere salir, y no sabe por qué quiere salir."
-          }
+          },
+          "offer": true
         }
       ],
       "payload": {
@@ -1055,6 +1341,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Twin pillar-obelisks that once announced the approach to the city. The first sign of Ost-in-Edhil was not stone walls but measure: the country itself had been taken in hand. If letters or devices were cut into them, weather has taken them."
+        },
+        "es": {
+          "es": "Dos pilares gemelos que alguna vez anunciaron la llegada a la ciudad. La primera señal de Ost-in-Edhil no eran murallas de piedra sino medida: la tierra misma había sido tomada en mano. Si llevaron letras o emblemas, el tiempo se los llevó."
+        }
+      },
       "presence": {
         "en": "Two pillars stand beside the old western line, grey stone darkened by rain and patched with lichen. There is no gate between them and no wall left to either side. The grass grows undisturbed around their footings.\n\nThe traveller only understands them when he has passed through. Behind him the stones make a frame, and within the frame the road he has been following almost becomes visible: a straightness in the grass, a firmness underfoot, a direction held after everything built to serve it has gone.\n\nThe surviving work is still exact. Whoever set these stones meant them to be seen from far off and meant the traveller to know, before walls or roofs came into sight, that he had entered a made country.\n\nPassing between the pillars changes nothing visible, yet many travellers turn back at once. The air sounds different beyond them: wider, older, as if a door had closed behind rather than opened ahead. It is only wind moving across open grass, but the stones give it a threshold, and the body believes the threshold before the mind does.",
         "es": "Dos pilares se alzan junto a la vieja línea del oeste, piedra gris oscurecida por la lluvia y manchada de liquen. No hay portón entre ellos ni muro a los costados. El pasto crece parejo alrededor de las bases.\n\nEl viajero los entiende recién después de pasar. A su espalda las piedras forman un marco, y dentro de ese marco el camino que venía siguiendo casi se vuelve visible: una rectitud en el pasto, una firmeza bajo los pies, una dirección sostenida después de que todo lo construido para servirla desapareciera.\n\nLa obra que queda sigue siendo exacta. Quien puso esas piedras quería que se vieran desde lejos y quería que el viajero supiera, antes de ver muros o techos, que había entrado en un país hecho por manos.\n\nPasar entre los pilares no cambia nada visible, y sin embargo muchos viajeros se dan vuelta enseguida. El aire suena distinto del otro lado: más amplio, más viejo, como si una puerta se hubiera cerrado atrás en vez de abrirse adelante. Es sólo viento cruzando el pasto abierto, pero las piedras le dan umbral, y el cuerpo cree en el umbral antes que la cabeza."
@@ -1067,7 +1361,8 @@
         {
           "id": "e10_look",
           "when": null,
-          "situation": null
+          "situation": null,
+          "offer": true
         }
       ],
       "payload": {
@@ -1098,6 +1393,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "A minor ruin beside the great city, and that is its use: Eregion was not only Ost-in-Edhil. Perhaps a watch-place above the western fields, perhaps the tower of an estate whose bees and gardens fed a house of smiths — the surviving stone does not say. It keeps the sweetness of its name after losing whatever made the name true."
+        },
+        "es": {
+          "es": "Una ruina menor al lado de la gran ciudad, y ese es su uso: Eregion no era sólo Ost-in-Edhil. Quizá un atalaya sobre los campos del oeste, quizá la torre de una hacienda cuyas abejas y jardines alimentaban una casa de herreros — la piedra que sobrevive no lo dice. Conserva la dulzura de su nombre después de perder lo que lo hacía verdadero."
+        }
+      },
       "presence": {
         "en": "On a low rise stand the remains of a small tower: a broken ring of masonry, one rib of wall leaning against the sky, and stone enough to show that the whole was once slender and well made. Bees sometimes work the flowers below it. Sometimes, oddly, they do not.\n\nNothing there explains the name. There is no orchard, no row of hives, no sweetness in the air except the brief kind that grass and sun make for themselves. The traveller hears the name first and looks for the reason afterwards, which is the wrong order but the only one left.\n\nFrom the rise the country opens in every direction. Whoever built here wanted sight more than shelter.\n\nWhen bees are working below the tower, their hum carries farther than it should in the open air, a small continuous sound that can be mistaken at a distance for chanting or for people spinning behind a wall. When no bees are there, the same silence seems shaped around the missing sound. Either way, the name begins to feel less like a description than like something the place is trying to remember.",
         "es": "Sobre una loma baja quedan los restos de una torre chica: un anillo roto de mampostería, una costilla de muro inclinada contra el cielo y piedra suficiente para mostrar que el conjunto fue alguna vez esbelto y bien hecho. A veces las abejas trabajan las flores de abajo. A veces, raramente, no.\n\nNada ahí explica el nombre. No hay huerto, ni hilera de colmenas, ni dulzura en el aire salvo la breve que hacen el pasto y el sol. El viajero oye primero el nombre y después busca la razón, que es el orden equivocado pero el único que queda.\n\nDesde la loma el país se abre en todas direcciones. Quien construyó acá quería vista más que abrigo.\n\nCuando hay abejas trabajando abajo de la torre, el zumbido llega más lejos de lo que tendría que llegar al aire libre: un sonido chico y continuo que a la distancia puede confundirse con un canto o con gente hilando detrás de un muro. Cuando no hay abejas, el mismo silencio parece formado alrededor del sonido que falta. De una manera u otra, el nombre empieza a parecer menos una descripción que algo que el lugar intenta recordar."
@@ -1110,7 +1413,8 @@
         {
           "id": "e11_look",
           "when": null,
-          "situation": null
+          "situation": null,
+          "offer": true
         }
       ],
       "payload": {
@@ -1590,6 +1894,225 @@
         "situation": "e04_velada_alborada",
         "felt": "content",
         "batch": "eregion_briefs"
+      }
+    },
+    {
+      "id": "e01_follow_line_offer:seguir la línea hacia el este",
+      "intensity": 1,
+      "places_narration_id": "E-01",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "He follows the lines until they stop all at once, both sides together, and the stone underneath stops with them. There is no ruin, no fall of masonry, nothing to say that anything was broken off. The road simply does not continue, and the grass beyond is the same as the grass behind. Whatever stood there was taken apart to the last stone, and the stones were carried away.",
+            "es": "Sigue las líneas hasta que terminan de golpe, los dos lados a la vez, y la piedra de abajo termina con ellos. No hay ruina, ni derrumbe, ni señal de que algo se haya cortado. El camino simplemente no sigue, y el pasto del otro lado es igual al de este. Lo que había más allá se desarmó hasta la última piedra, y se llevaron las piedras."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "descubre el secreto del camino · horas de luz perdidas",
+            "en": "discovers the secret of the road · hours of light lost"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e01_follow_line_offer",
+        "felt": "uneasy"
+      }
+    },
+    {
+      "id": "e01_follow_line_offer:seguir viaje",
+      "intensity": 1,
+      "places_narration_id": "E-01",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "He walks on. The lines run beside him for a while and fall behind, and what they were keeping to themselves stays kept.",
+            "es": "Sigue viaje. Las líneas corren un rato a su costado y quedan atrás, y lo que se guardaban queda guardado."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "ninguno",
+            "en": "none"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e01_follow_line_offer"
+      }
+    },
+    {
+      "id": "e02_explore_mounds_offer:explorar entre las lomas",
+      "intensity": 1,
+      "places_narration_id": "E-02",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "His heel comes down in the wrong place and the ground sounds hollow. There is one step, and then another, and the earth on either side is held back by a wall that is still there. Below, he needs light. The first thing he notices is that it is dry; the second, that the air smells of nothing; the third, when the flame settles and he can look, that the ceiling is a dressed vault, made by someone to outlast him.",
+            "es": "El talón cae en el lugar equivocado y el suelo suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí. Abajo hace falta luz. Lo primero que nota es que está seco; lo segundo, que el aire no huele a nada; lo tercero, cuando la llama se asienta y puede mirar, que el techo es una bóveda labrada, hecha para durar más que quien la hizo."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "descubre el secreto de los túmulos · horas perdidas",
+            "en": "discovers the secret of the mounds · hours lost"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e02_explore_mounds_offer",
+        "felt": "tense"
+      }
+    },
+    {
+      "id": "e02_explore_mounds_offer:seguir viaje",
+      "intensity": 1,
+      "places_narration_id": "E-02",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "He walks over the houses without knowing it. The grass grows differently over the paving, but today he does not read it.",
+            "es": "Camina sobre las casas sin saberlo. El pasto crece distinto sobre el empedrado, pero hoy no lo lee."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "ninguno",
+            "en": "none"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e02_explore_mounds_offer"
+      }
+    },
+    {
+      "id": "e06_climb_trunk_offer:trepar un tronco alto",
+      "intensity": 1,
+      "places_narration_id": "E-06",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "There is a trunk taller than the rest, and it is taller because it started on a step: the stone shows a hand's width at the base before the leaves eat it. From above he sees them everywhere. The holly-wood has corners. He has been walking for an hour inside the houses.",
+            "es": "Hay un tronco más alto que los demás, y está más alto porque arrancó en un escalón: la piedra se ve el ancho de una mano en la base y después las hojas se la comen. Desde arriba los ve en todos lados. El acebar tiene esquinas. Lleva una hora caminando por adentro de las casas."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "descubre el secreto del acebar · manos arañadas",
+            "en": "discovers the secret of the holly-wood · scratched hands"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e06_climb_trunk_offer"
+      }
+    },
+    {
+      "id": "e06_climb_trunk_offer:seguir a ras de suelo",
+      "intensity": 1,
+      "places_narration_id": "E-06",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "He pushes through at ground level. The dead lower branches do not yield; he comes out with scratched hands, having seen nothing.",
+            "es": "Se abre paso a la altura del suelo. Las ramas bajas muertas no ceden; sale con las manos arañadas y sin haber visto nada."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "ninguno",
+            "en": "none"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e06_climb_trunk_offer"
+      }
+    },
+    {
+      "id": "e07_examine_facade_offer:acercarse a examinar la fachada",
+      "intensity": 1,
+      "places_narration_id": "E-07",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "The crack is not a collapse-crack. It is straight, even, a knife's width from top to bottom, and the lichen that covers the whole façade stops a finger short of it on both sides and does not cross. He puts the blade in and it goes to the hilt without touching anything.",
+            "es": "La fisura no es una grieta de derrumbe: es recta, pareja, del ancho de un cuchillo de arriba abajo, y el liquen que cubre toda la fachada se detiene a un dedo de ella por los dos lados y no la cruza. Mete la hoja y entra hasta el mango sin tocar nada."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "descubre el secreto de la ciudad · tiempo perdido",
+            "en": "discovers the secret of the city · time lost"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e07_examine_facade_offer",
+        "felt": "tense"
+      }
+    },
+    {
+      "id": "e07_examine_facade_offer:mirarla desde lejos y seguir",
+      "intensity": 1,
+      "places_narration_id": "E-07",
+      "entities_narration_id": null,
+      "act": "avoid",
+      "label": null,
+      "need_tags": [],
+      "skill": null,
+      "outcomes": {
+        "success": {
+          "text": {
+            "en": "He looks at it from a distance: three floors leaning barely out of true, the ivy already in the joints. Then he walks on.",
+            "es": "La mira desde lejos: tres pisos inclinados apenas fuera de plomo, la hiedra ya dentro de las juntas. Después sigue viaje."
+          },
+          "effects": [],
+          "effects_note": {
+            "es": "ninguno",
+            "en": "none"
+          }
+        }
+      },
+      "payload": {
+        "origin": "seed:interactions",
+        "situation": "e07_examine_facade_offer"
       }
     }
   ],
@@ -3367,6 +3890,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "Twin pillar-obelisks that once announced the approach to the city. The first sign of Ost-in-Edhil was not stone walls but measure: the country itself had been taken in hand. If letters or devices were cut into them, weather has taken them."
+        },
+        "es": {
+          "es": "Dos pilares gemelos que alguna vez anunciaron la llegada a la ciudad. La primera señal de Ost-in-Edhil no eran murallas de piedra sino medida: la tierra misma había sido tomada en mano. Si llevaron letras o emblemas, el tiempo se los llevó."
+        }
+      },
       "presence": {
         "en": "Two pillars stand beside the old western line, grey stone darkened by rain and patched with lichen. There is no gate between them and no wall left to either side. The grass grows undisturbed around their footings.\n\nThe traveller only understands them when he has passed through. Behind him the stones make a frame, and within the frame the road he has been following almost becomes visible: a straightness in the grass, a firmness underfoot, a direction held after everything built to serve it has gone.\n\nThe surviving work is still exact. Whoever set these stones meant them to be seen from far off and meant the traveller to know, before walls or roofs came into sight, that he had entered a made country.\n\nPassing between the pillars changes nothing visible, yet many travellers turn back at once. The air sounds different beyond them: wider, older, as if a door had closed behind rather than opened ahead. It is only wind moving across open grass, but the stones give it a threshold, and the body believes the threshold before the mind does.",
         "es": "Dos pilares se alzan junto a la vieja línea del oeste, piedra gris oscurecida por la lluvia y manchada de liquen. No hay portón entre ellos ni muro a los costados. El pasto crece parejo alrededor de las bases.\n\nEl viajero los entiende recién después de pasar. A su espalda las piedras forman un marco, y dentro de ese marco el camino que venía siguiendo casi se vuelve visible: una rectitud en el pasto, una firmeza bajo los pies, una dirección sostenida después de que todo lo construido para servirla desapareciera.\n\nLa obra que queda sigue siendo exacta. Quien puso esas piedras quería que se vieran desde lejos y quería que el viajero supiera, antes de ver muros o techos, que había entrado en un país hecho por manos.\n\nPasar entre los pilares no cambia nada visible, y sin embargo muchos viajeros se dan vuelta enseguida. El aire suena distinto del otro lado: más amplio, más viejo, como si una puerta se hubiera cerrado atrás en vez de abrirse adelante. Es sólo viento cruzando el pasto abierto, pero las piedras le dan umbral, y el cuerpo cree en el umbral antes que la cabeza."
@@ -3379,7 +3910,8 @@
         {
           "id": "e10_look",
           "when": null,
-          "situation": null
+          "situation": null,
+          "offer": true
         }
       ],
       "payload": {
@@ -3410,6 +3942,14 @@
       "region_ids": [
         70
       ],
+      "brief": {
+        "en": {
+          "es": "A minor ruin beside the great city, and that is its use: Eregion was not only Ost-in-Edhil. Perhaps a watch-place above the western fields, perhaps the tower of an estate whose bees and gardens fed a house of smiths — the surviving stone does not say. It keeps the sweetness of its name after losing whatever made the name true."
+        },
+        "es": {
+          "es": "Una ruina menor al lado de la gran ciudad, y ese es su uso: Eregion no era sólo Ost-in-Edhil. Quizá un atalaya sobre los campos del oeste, quizá la torre de una hacienda cuyas abejas y jardines alimentaban una casa de herreros — la piedra que sobrevive no lo dice. Conserva la dulzura de su nombre después de perder lo que lo hacía verdadero."
+        }
+      },
       "presence": {
         "en": "On a low rise stand the remains of a small tower: a broken ring of masonry, one rib of wall leaning against the sky, and stone enough to show that the whole was once slender and well made. Bees sometimes work the flowers below it. Sometimes, oddly, they do not.\n\nNothing there explains the name. There is no orchard, no row of hives, no sweetness in the air except the brief kind that grass and sun make for themselves. The traveller hears the name first and looks for the reason afterwards, which is the wrong order but the only one left.\n\nFrom the rise the country opens in every direction. Whoever built here wanted sight more than shelter.\n\nWhen bees are working below the tower, their hum carries farther than it should in the open air, a small continuous sound that can be mistaken at a distance for chanting or for people spinning behind a wall. When no bees are there, the same silence seems shaped around the missing sound. Either way, the name begins to feel less like a description than like something the place is trying to remember.",
         "es": "Sobre una loma baja quedan los restos de una torre chica: un anillo roto de mampostería, una costilla de muro inclinada contra el cielo y piedra suficiente para mostrar que el conjunto fue alguna vez esbelto y bien hecho. A veces las abejas trabajan las flores de abajo. A veces, raramente, no.\n\nNada ahí explica el nombre. No hay huerto, ni hilera de colmenas, ni dulzura en el aire salvo la breve que hacen el pasto y el sol. El viajero oye primero el nombre y después busca la razón, que es el orden equivocado pero el único que queda.\n\nDesde la loma el país se abre en todas direcciones. Quien construyó acá quería vista más que abrigo.\n\nCuando hay abejas trabajando abajo de la torre, el zumbido llega más lejos de lo que tendría que llegar al aire libre: un sonido chico y continuo que a la distancia puede confundirse con un canto o con gente hilando detrás de un muro. Cuando no hay abejas, el mismo silencio parece formado alrededor del sonido que falta. De una manera u otra, el nombre empieza a parecer menos una descripción que algo que el lugar intenta recordar."
@@ -3422,7 +3962,8 @@
         {
           "id": "e11_look",
           "when": null,
-          "situation": null
+          "situation": null,
+          "offer": true
         }
       ],
       "payload": {
