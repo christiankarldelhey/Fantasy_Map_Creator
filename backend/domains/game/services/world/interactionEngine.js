@@ -22,6 +22,8 @@ import {
 } from '../../adapters/storyClient.js';
 import { rollSkillCheck } from '../character/skillCheck.js';
 import { applyShelterChoice } from './tripDay.js';
+import { happeningSituations, offerSituations, eligible } from './placeHappenings.js';
+import { dayWideTags } from './ambientVoice.js';
 
 // ---------------------------------------------------------------------------
 // Fetch + feasibility (host-owned per ADR-0019)
@@ -336,7 +338,7 @@ export function ambientPools(day) {
 export function placePools(day) {
   return (day.locations || [])
     .filter((l) => (l.entered || l.visited) && !l.hostile
-      && l.narration_id && (l.happening_situations || []).length)
+      && l.narration_id && happeningSituations(l.happening_situations).length)
     .map((l) => ({
       kind: 'place',
       situation_id: null,
@@ -351,6 +353,52 @@ export function placePools(day) {
           .map((c) => ({ ...c, hour_float: l.hour_float ?? null }))];
       },
     }));
+}
+
+// The place's offer (ADR-0024 stage three): a decision the day cuts at.
+// Where the happening happens TO the traveller, the offer is his to take
+// or leave — follow the line of hollies east or walk on. Only explicitly
+// marked situations (`offer: true`) participate: the legacy offer-shaped
+// corpus stays inert until each region's curation pass. The situation is
+// chosen once, structurally, against the day-wide tag set — a fork the
+// player sees coming cannot re-read the mood of the moment it lands on.
+// Once per trip per place: `fired_offer` rides the location entry the
+// session persists, scanned like the happening's.
+export function placeOfferPools(day) {
+  const wide = dayWideTags({
+    dateISO: day.date,
+    variantOrder: day.variant_order,
+    crossedTypes: [
+      ...(day.biomes || []).map((b) => b.type),
+      ...(day.altitude || []),
+    ],
+    startState: null,
+  });
+  const tagSet = new Set(wide);
+  return (day.locations || [])
+    .filter((l) => (l.entered || l.visited) && !l.hostile
+      && l.narration_id && !l.fired_offer)
+    .map((l) => {
+      const offer = offerSituations(l.happening_situations)
+        .find((s) => eligible(s, tagSet));
+      if (!offer) return null;
+      return {
+        kind: 'place_offer',
+        situation_id: offer.id,
+        subject: `place:${slugify(typeof l.name === 'string' ? l.name : l.name?.en)}`,
+        parent: { placesNarrationId: l.narration_id },
+        rowFilter: (r) => r.payload?.situation === offer.id,
+        location: l,
+        hour: l.hour_float ?? 12,
+        phase: (l.hour_float ?? 12) < 12 ? 'morning' : ((l.hour_float ?? 12) < 18 ? 'afternoon' : 'night'),
+        placeSlug: slugify(typeof l.name === 'string' ? l.name : l.name?.en),
+        apply: (day_, outcome) => {
+          day_.commands = [...(day_.commands || []), ...effectsToCommands(outcome.effects)
+            .map((c) => ({ ...c, hour_float: l.hour_float ?? null }))];
+        },
+      };
+    })
+    .filter(Boolean);
 }
 
 // ---------------------------------------------------------------------------

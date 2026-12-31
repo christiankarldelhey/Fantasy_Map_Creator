@@ -20,6 +20,32 @@ import pool from '../../../../db.js';
 import { dayWideTags, regionStay, stayTags } from './ambientVoice.js';
 import { moodTags } from './moodTags.js';
 
+// The two kinds of situation a place carries, explicitly declared.
+// A happening (`happening: true`) happens TO the traveller and resolves
+// its `:sole` interaction without a choice; an offer (`offer: true`) is
+// a decision the day cuts at — the player chooses at the fork. Legacy
+// offer-shaped situations carry neither flag and stay inert: a region
+// opts its offers in one curation pass at a time, the same migration
+// doctrine as the conditional variants.
+export function happeningSituations(situations) {
+  return (situations || []).filter((s) => s.happening === true);
+}
+
+export function offerSituations(situations) {
+  return (situations || []).filter((s) => s.offer === true);
+}
+
+/**
+ * The happenings a location can fire against this tag set: only genuine
+ * happenings compete — an offer in the list is a decision, not a thing
+ * that happens, and letting it contest the slot would silence the place
+ * the one time in two the rotation picks it.
+ */
+export function happeningCandidates(location, tagSet) {
+  return happeningSituations(location?.happening_situations)
+    .filter((s) => eligible(s, tagSet));
+}
+
 /** A happening is eligible when every gate is present and no veto is. */
 export function eligible(situation, tagSet) {
   const tags = situation.tags || [];
@@ -103,6 +129,29 @@ export async function loadFiredHappenings(tripId, beforeDayNumber) {
   for (const row of rows) {
     for (const loc of row.locations || []) {
       if (loc?.fired_happening) fired.add(loc.id);
+    }
+  }
+  return fired;
+}
+
+/**
+ * The offers this trip already resolved, scanned from prior days'
+ * persisted location entries: a Set of location ids. An offer, like a
+ * happening, is a once-per-trip thing — a decision remade at every
+ * pass-through stops being a decision.
+ */
+export async function loadFiredOffers(tripId, beforeDayNumber) {
+  if (!tripId) return new Set();
+  const { rows } = await pool.query(
+    `SELECT locations FROM trip_days
+      WHERE trip_id = $1 AND day_number < $2
+      ORDER BY day_number`,
+    [tripId, beforeDayNumber],
+  );
+  const fired = new Set();
+  for (const row of rows) {
+    for (const loc of row.locations || []) {
+      if (loc?.fired_offer) fired.add(loc.id);
     }
   }
   return fired;
