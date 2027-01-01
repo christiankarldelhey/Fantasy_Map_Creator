@@ -86179,5 +86179,729 @@
    "felt": "content",
    "batch": "eregion_briefs"
   }
+ },
+ {
+  "id": "e01_follow_line_offer:seguir la línea hacia el este",
+  "intensity": 1,
+  "places_narration_id": "E-01",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He follows the lines until they stop all at once, both sides together, and the stone underneath stops with them. There is no ruin, no fall of masonry, nothing to say that anything was broken off. The road simply does not continue, and the grass beyond is the same as the grass behind. Whatever stood there was taken apart to the last stone, and the stones were carried away.",
+     "es": "Sigue las líneas hasta que terminan de golpe, los dos lados a la vez, y la piedra de abajo termina con ellos. No hay ruina, ni derrumbe, ni señal de que algo se haya cortado. El camino simplemente no sigue, y el pasto del otro lado es igual al de este. Lo que había más allá se desarmó hasta la última piedra, y se llevaron las piedras."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto del camino · horas de luz perdidas",
+     "en": "discovers the secret of the road · hours of light lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e01_follow_line_offer",
+   "felt": "uneasy"
+  }
+ },
+ {
+  "id": "e01_follow_line_offer:seguir viaje",
+  "intensity": 1,
+  "places_narration_id": "E-01",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks on. The lines run beside him for a while and fall behind, and what they were keeping to themselves stays kept.",
+     "es": "Sigue viaje. Las líneas corren un rato a su costado y quedan atrás, y lo que se guardaban queda guardado."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e01_follow_line_offer"
+  }
+ },
+ {
+  "id": "e02_explore_mounds_offer:explorar entre las lomas",
+  "intensity": 1,
+  "places_narration_id": "E-02",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "His heel comes down in the wrong place and the ground sounds hollow. There is one step, and then another, and the earth on either side is held back by a wall that is still there. Below, he needs light. The first thing he notices is that it is dry; the second, that the air smells of nothing; the third, when the flame settles and he can look, that the ceiling is a dressed vault, made by someone to outlast him.",
+     "es": "El talón cae en el lugar equivocado y el suelo suena hueco. Hay un escalón, y después otro, y la tierra de los costados está contenida por un muro que sigue ahí. Abajo hace falta luz. Lo primero que nota es que está seco; lo segundo, que el aire no huele a nada; lo tercero, cuando la llama se asienta y puede mirar, que el techo es una bóveda labrada, hecha para durar más que quien la hizo."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto de los túmulos · horas perdidas",
+     "en": "discovers the secret of the mounds · hours lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e02_explore_mounds_offer",
+   "felt": "tense"
+  }
+ },
+ {
+  "id": "e02_explore_mounds_offer:seguir viaje",
+  "intensity": 1,
+  "places_narration_id": "E-02",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks over the houses without knowing it. The grass grows differently over the paving, but today he does not read it.",
+     "es": "Camina sobre las casas sin saberlo. El pasto crece distinto sobre el empedrado, pero hoy no lo lee."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e02_explore_mounds_offer"
+  }
+ },
+ {
+  "id": "e06_climb_trunk_offer:trepar un tronco alto",
+  "intensity": 1,
+  "places_narration_id": "E-06",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "There is a trunk taller than the rest, and it is taller because it started on a step: the stone shows a hand's width at the base before the leaves eat it. From above he sees them everywhere. The holly-wood has corners. He has been walking for an hour inside the houses.",
+     "es": "Hay un tronco más alto que los demás, y está más alto porque arrancó en un escalón: la piedra se ve el ancho de una mano en la base y después las hojas se la comen. Desde arriba los ve en todos lados. El acebar tiene esquinas. Lleva una hora caminando por adentro de las casas."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto del acebar · manos arañadas",
+     "en": "discovers the secret of the holly-wood · scratched hands"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e06_climb_trunk_offer"
+  }
+ },
+ {
+  "id": "e06_climb_trunk_offer:seguir a ras de suelo",
+  "intensity": 1,
+  "places_narration_id": "E-06",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He pushes through at ground level. The dead lower branches do not yield; he comes out with scratched hands, having seen nothing.",
+     "es": "Se abre paso a la altura del suelo. Las ramas bajas muertas no ceden; sale con las manos arañadas y sin haber visto nada."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e06_climb_trunk_offer"
+  }
+ },
+ {
+  "id": "e07_examine_facade_offer:acercarse a examinar la fachada",
+  "intensity": 1,
+  "places_narration_id": "E-07",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "The crack is not a collapse-crack. It is straight, even, a knife's width from top to bottom, and the lichen that covers the whole façade stops a finger short of it on both sides and does not cross. He puts the blade in and it goes to the hilt without touching anything.",
+     "es": "La fisura no es una grieta de derrumbe: es recta, pareja, del ancho de un cuchillo de arriba abajo, y el liquen que cubre toda la fachada se detiene a un dedo de ella por los dos lados y no la cruza. Mete la hoja y entra hasta el mango sin tocar nada."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre el secreto de la ciudad · tiempo perdido",
+     "en": "discovers the secret of the city · time lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e07_examine_facade_offer",
+   "felt": "tense"
+  }
+ },
+ {
+  "id": "e07_examine_facade_offer:mirarla desde lejos y seguir",
+  "intensity": 1,
+  "places_narration_id": "E-07",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He looks at it from a distance: three floors leaning barely out of true, the ivy already in the joints. Then he walks on.",
+     "es": "La mira desde lejos: tres pisos inclinados apenas fuera de plomo, la hiedra ya dentro de las juntas. Después sigue viaje."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "e07_examine_facade_offer"
+  }
+ }
+,
+{
+  "id": "sh06_mushroom_offer:agacharse a juntar hongos",
+  "intensity": 1,
+  "places_narration_id": "SH-06",
+  "entities_narration_id": null,
+  "act": "approach",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He crouches and picks. The dogs close the ring without barking, and the farmer arrives in five minutes, not happy. There is no violence and no authority: there is a very uncomfortable, very long conversation in which the farmer does not raise his voice once. And afterwards there is gossip, across the whole Shire, for years.",
+     "es": "Se agacha y junta. Los perros cierran el cerco sin ladrar, y el granjero llega en cinco minutos y no viene contento. No hay violencia y no hay autoridad: hay una conversación muy incómoda, muy larga, en la que el granjero no levanta la voz ni una vez. Y después hay chisme, en toda la Cuaderna, durante años."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "chisme en toda la Cuaderna durante años · una conversación larguísima",
+     "en": "gossip across the whole Shire for years · a very long conversation"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh06_mushroom_offer",
+   "felt": "tense"
+  }
+ },
+{
+  "id": "sh06_mushroom_offer:seguir de largo sin tocar nada",
+  "intensity": 1,
+  "places_narration_id": "SH-06",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks on. The farmer arrives anyway, sizes him up, and once that is cleared up he changes completely: he invites him to eat mushrooms, which are excellent, and talks to him about mushrooms for two hours.",
+     "es": "Sigue de largo. El granjero llega igual, lo mide con la mirada, y una vez aclarado cambia completamente: lo invita a comer hongos, que están buenísimos, y le habla de hongos durante dos horas."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "comida · dos horas de conversación de hongos",
+     "en": "food · two hours of mushroom talk"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh06_mushroom_offer",
+   "felt": "mellow"
+  }
+ },
+{
+  "id": "sh01_orchard_offer:mirar las defensas con atención",
+  "intensity": 1,
+  "places_narration_id": "SH-01",
+  "entities_narration_id": null,
+  "act": "approach",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He stops to look. The branch ditch is made with great care and takes upkeep: somebody checks it and covers it again. And the tins on the cord are tied with different knots, by two different hands, from two different times. This has been going on for generations.",
+     "es": "Se detiene a mirar. La zanja de las ramas está hecha con mucho cuidado y lleva mantenimiento: alguien la revisa y la vuelve a tapar. Y las latas del cordel están atadas con nudos distintos, de dos manos distintas, de dos épocas distintas. Esto lleva generaciones."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre que las defensas llevan generaciones · tiempo",
+     "en": "discovers the defences are generations old · time"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh01_orchard_offer",
+   "felt": "watchful"
+  }
+ },
+{
+  "id": "sh04_mathom_offer:seguir la visita completa",
+  "intensity": 1,
+  "places_narration_id": "SH-04",
+  "entities_narration_id": null,
+  "act": "accept",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He takes the whole tour. The attendant tells the provenance of every object, in order, skipping none: the mismatched china, the walking sticks, the very large hat, the three dozen ashtrays, the keys to doors that no longer exist. He comes out hours later knowing the donor and date of every thimble in the Shire.",
+     "es": "Hace la visita entera. El que atiende cuenta la procedencia de cada objeto, en orden, sin saltearse ninguno: la vajilla desparejada, los bastones, el sombrero muy grande, los tres docenas de ceniceros, las llaves de puertas que ya no existen. Sale horas después sabiendo el donante y la fecha de cada dedal de la Comarca."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "horas · la procedencia de cada objeto, en orden",
+     "en": "hours · the provenance of every object, in order"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh04_mathom_offer",
+   "felt": "mellow"
+  }
+ },
+{
+  "id": "sh04_mathom_offer:mirar bien en la sala del fondo",
+  "intensity": 1,
+  "places_narration_id": "SH-04",
+  "entities_narration_id": null,
+  "act": "approach",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "In a back room there are weapons. Three or four, very old, of a work that is neither hobbit nor local. They are tagged like everything else — donor's name, date — and set between a spinning wheel and a collection of thimbles. Nobody in the Shire knows what they are. The attendant shows them with the same enthusiasm as the ashtrays.",
+     "es": "En una sala del fondo hay armas. Tres o cuatro, viejísimas, de un trabajo que no es hobbit ni es de aquí. Están rotuladas como todo lo demás — nombre del donante, fecha — y están puestas entre una rueca y una colección de dedales. Nadie en la Comarca sabe qué son. El que atiende se las muestra con el mismo entusiasmo que los ceniceros."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre las armas que nadie sabe qué son",
+     "en": "discovers the weapons nobody can name"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh04_mathom_offer",
+   "felt": "watchful"
+  }
+ },
+{
+  "id": "sh04_mathom_offer:salir a la mitad",
+  "intensity": 1,
+  "places_narration_id": "SH-04",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He leaves halfway through, with excuses. The attendant walks him to the door telling him the provenance of the doormat, and watches him go with the sorrow of one who had three more rooms ready.",
+     "es": "Sale a la mitad, con excusas. El que atiende lo acompaña hasta la puerta contándole la procedencia del felpudo, y se queda mirándolo irse con la pena de quien tenía tres salas más preparadas."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno · la pena del que atiende",
+     "en": "none · the attendant's sorrow"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh04_mathom_offer",
+   "felt": "calm"
+  }
+ },
+{
+  "id": "sh13_guild_offer:escuchar la lista entera",
+  "intensity": 1,
+  "places_narration_id": "SH-13",
+  "entities_narration_id": null,
+  "act": "accept",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "They read him the whole thing. Three hundred years of presidents, one by one, with the anecdotes of the important ones, who are many. When it ends, the traveller knows more about the Guild than about any institution of his own land.",
+     "es": "Se la leen entera. Trescientos años de presidentes, uno por uno, con las anécdotas de los importantes, que son varios. Cuando termina, el viajero sabe más del Gremio que de cualquier institución de su propia tierra."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "una hora · la lista entera de presidentes",
+     "en": "an hour · the whole list of presidents"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh13_guild_offer",
+   "felt": "mellow"
+  }
+ },
+{
+  "id": "sh13_guild_offer:hojear el libro de actas",
+  "intensity": 1,
+  "places_narration_id": "SH-13",
+  "entities_narration_id": null,
+  "act": "approach",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "The book is written with enormous formality, in an almost legal register, and what it records are things like the number of beeches felled in a quarter and an eight-page discussion about where to stack. And in the minutes of a hundred and forty years ago, between two procedural points, there is a line about a night when something was heard in the forest and it was decided, by majority, not to cut there for a while. Nothing more is explained. The next minutes go back to stacks.",
+     "es": "El libro está escrito con una formalidad enorme, en un registro casi legal, y lo que registra son cosas como la cantidad de hayas cortadas en un trimestre y una discusión de ocho páginas sobre dónde apilar. Y en el acta de hace ciento cuarenta años, entre dos puntos de trámite, hay una línea sobre una noche en que se oyó algo en el bosque y se decidió, por mayoría, no cortar ahí por un tiempo. No se explica más. El acta siguiente vuelve a hablar de pilas."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre la línea del acta de hace ciento cuarenta años",
+     "en": "discovers the line in the hundred-and-forty-year-old minutes"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh13_guild_offer",
+   "felt": "uneasy"
+  }
+ },
+{
+  "id": "sh13_guild_offer:seguir camino",
+  "intensity": 1,
+  "places_narration_id": "SH-13",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks on. The woodpiles fall behind, perfectly aligned, sorted by type and by year.",
+     "es": "Sigue camino. Las pilas de madera quedan atrás, perfectamente alineadas, clasificadas por tipo y por año."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh13_guild_offer",
+   "felt": "calm"
+  }
+ },
+{
+  "id": "sh16_traveller_offer:quedarse hasta tarde",
+  "intensity": 1,
+  "places_narration_id": "SH-16",
+  "entities_narration_id": null,
+  "act": "rest",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He stays until late. The conversation is good — the only hobbit in the Shire who asks anything besides where he comes from and whether he has eaten — and at some point it stops, and the hobbit looks at the window. And then he says, without it leading anywhere and without drama, that one eats very well here.",
+     "es": "Se queda hasta tarde. La conversación es buena — el único hobbit de la Comarca que pregunta algo que no sea de dónde viene y si comió — y en algún momento se detiene, y el hobbit mira la ventana. Y después dice, sin que venga al caso y sin dramatismo, que acá se come muy bien."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "la noche · lo que el que viajó no dice nunca",
+     "en": "the night · what the one who travelled never says"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh16_traveller_offer",
+   "felt": "melancholy"
+  }
+ },
+{
+  "id": "sh16_traveller_offer:contarle del mundo",
+  "intensity": 1,
+  "places_narration_id": "SH-16",
+  "entities_narration_id": null,
+  "act": "talk",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He tells him about the world and the hobbit truly listens, pronounces the names correctly, asks things the traveller did not expect anyone to ask. It is the strangest and most welcome conversation in the whole Shire.",
+     "es": "Le cuenta del mundo y el hobbit escucha de verdad, pronuncia bien los nombres, pregunta por cosas que el viajero no esperaba que nadie preguntara. Es la conversación más rara y más grata de toda la Comarca."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "una conversación de verdad · el tiempo pasa",
+     "en": "a true conversation · time passes"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh16_traveller_offer",
+   "felt": "heartened"
+  }
+ },
+{
+  "id": "sh16_traveller_offer:irse a tiempo",
+  "intensity": 1,
+  "places_narration_id": "SH-16",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He leaves in good time, with the cordial farewell and the invitation to come back. Outside, the house stays just as quiet, its carpet and its lamp and its map inside.",
+     "es": "Se va a tiempo, con la despedida cordial y la invitación de volver. Afuera la casa sigue igual de quieta, con su alfombra y su lámpara y su mapa adentro."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh16_traveller_offer",
+   "felt": "calm"
+  }
+ },
+{
+  "id": "sh18_tree_offer:preguntar por qué está solo",
+  "intensity": 1,
+  "places_narration_id": "SH-18",
+  "entities_narration_id": null,
+  "act": "talk",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He asks why it stands alone. There were others: they were taken out, and this one stayed. The decision is on record — there is a minute, dated and signed, saying what was done and who paid for the stone bench at its foot. In the Shire even the trees are on record.",
+     "es": "Pregunta por qué está solo. Hubo otros: los sacaron, y éste se quedó. La decisión está escrita — hay un acta, con fecha y firmas, que dice qué se hizo y quién pagó el banco de piedra del pie. En la Comarca hasta los árboles tienen acta."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descubre que hasta los árboles tienen acta",
+     "en": "discovers even the trees are on record"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh18_tree_offer",
+   "felt": "settled"
+  }
+ },
+{
+  "id": "sh18_tree_offer:descansar bajo el árbol",
+  "intensity": 1,
+  "places_narration_id": "SH-18",
+  "entities_narration_id": null,
+  "act": "rest",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He rests a while under the tree, on the evenly worn grass. The swings move a little in the air. From here the whole village can be understood: the houses look at the meadow and the meadow looks at the tree.",
+     "es": "Descansa un rato bajo el árbol, en el pasto pisado parejo. Los columpios se mueven un poco con el aire. Desde acá se entiende el pueblo entero: las casas miran al prado y el prado mira al árbol."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "descanso · el pueblo entero desde abajo del árbol",
+     "en": "rest · the whole village from under the tree"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh18_tree_offer",
+   "felt": "settled"
+  }
+ },
+{
+  "id": "sh18_tree_offer:seguir camino",
+  "intensity": 1,
+  "places_narration_id": "SH-18",
+  "entities_narration_id": null,
+  "act": "avoid",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He walks on. The tree falls behind, alone in the middle of the meadow, the lamp hooks waiting for the next party.",
+     "es": "Sigue camino. El árbol queda atrás, solo en el medio del prado, con los ganchos de las lamparitas esperando la próxima fiesta."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "ninguno",
+     "en": "none"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh18_tree_offer",
+   "felt": "calm"
+  }
+ },
+{
+  "id": "sh11_fair_offer:anotarse en un concurso",
+  "intensity": 1,
+  "places_narration_id": "SH-11",
+  "entities_narration_id": null,
+  "act": "accept",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He enters. He does not win — an outsider never wins, even when he wins — and the jury explains to him, kindly and at length, why this year's pumpkin was inferior in spirit to his cousin's. The argument over the result will last the rest of the year.",
+     "es": "Se anota. No gana — nunca gana un forastero, aunque gane — y el jurado le explica con amabilidad y por extenso por qué la calabaza de este año era inferior en espíritu a la de su primo. La discusión del resultado va a durar el resto del año."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "el orgullo de participar · nunca gana un forastero",
+     "en": "the pride of entering · an outsider never wins"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh11_fair_offer",
+   "felt": "pleased"
+  }
+ },
+{
+  "id": "sh12_mill_offer:el nuevo",
+  "intensity": 1,
+  "places_narration_id": "SH-12",
+  "entities_narration_id": null,
+  "act": "accept",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He takes his grain to the new one. It grinds faster and the miller is efficient and speaks ill of no one, which on this brook is almost a provocation. When the traveller leaves, the old mill is in sight, and the old miller too, watching the water.",
+     "es": "Lleva el grano al nuevo. Muele más rápido y el molinero es eficiente y no habla mal de nadie, lo cual en este arroyo es casi una provocación. Cuando el viajero se va, el molino viejo está a la vista, y el molinero viejo también, mirando el agua."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "grano molido · la mirada del molinero viejo",
+     "en": "grain ground · the old miller's gaze"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh12_mill_offer",
+   "felt": "calm"
+  }
+ },
+{
+  "id": "sh12_mill_offer:decir que da lo mismo",
+  "intensity": 1,
+  "places_narration_id": "SH-12",
+  "entities_narration_id": null,
+  "act": "talk",
+  "label": null,
+  "need_tags": [],
+  "skill": null,
+  "outcomes": {
+   "success": {
+    "text": {
+     "en": "He says it is all the same. The silence that follows is of considerable density. He is told, by both millers separately and over the course of the afternoon, that it is not the same at all, and that this is exactly the sort of comment one would expect from an outsider.",
+     "es": "Dice que da lo mismo. El silencio que sigue es de una densidad considerable. Le explican, los dos molineros por separado y a lo largo de la tarde, que no da lo mismo en absoluto, y que esa es exactamente la clase de comentario que esperaría uno de un forastero."
+    },
+    "effects": [],
+    "effects_note": {
+     "es": "el silencio más denso del arroyo · la tarde perdida",
+     "en": "the densest silence on the brook · the afternoon lost"
+    }
+   }
+  },
+  "payload": {
+   "origin": "seed:interactions",
+   "situation": "sh12_mill_offer",
+   "felt": "irritated"
+  }
  }
 ]

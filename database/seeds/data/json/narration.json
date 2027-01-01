@@ -9770,6 +9770,7 @@
     },
     {
      "id": "cold",
+     "tags": ["weather:cold"],
      "phrases": [
       "Frost whitens the narrow paths and the grass crackles underfoot; breath smokes on the still air between the bare hedges."
      ]
@@ -29281,6 +29282,20 @@
      "supplement_code": null
     },
     "products": "Wool, grain, silver, copper, books."
+   },
+      "brief": {
+    "es": {
+     "es": "La Comarca es un país chico y enteramente habitado: cuatro cuadernas de campos cercados, setos, carriles, pueblos, posadas y humo — la única tierra densamente poblada que queda en Eriador. Todo tiene dueño, nombre e historia; todo se discute. El mundo de afuera existe como imprecisión deliberada — «más allá», «el otro lado» — y la curiosidad sobre el viajero es total y sin malicia: en una hora el salón sabe de dónde viene.",
+     "voz": "Escribir la densidad y lo pequeño con seriedad completa: la comedia es de escala, nunca de burla. La amenaza es administrativa — perros que ladran por trámite, conversaciones larguísimas sin voz alta, chisme que dura años — y la hospitalidad es total e ineludible: retiene, alimenta, pregunta. Todo lo local es preciso; todo lo de afuera es vago a propósito. El viajero es leído mucho antes de leer nada. Lo raro — vados élficos, ruidos en las minas, huesos en el valle — vive como rumor doblado dentro de lo doméstico, sin confirmarse nunca.",
+     "nunca": "Ninguna violencia dentro de los límites: ni sangre ni autoridad que obligue por la fuerza. Los rumores de lo raro no se confirman jamás — ningún elfo aparece, ninguna mina muestra lo que cuentan, ningún hueso se explica. El mundo grande no entra con peso: no hay guerra, ni noticia grave, ni peligro real. Lo hostil se expresa cerrando puertas, nunca atacando. Nadie roba al viajero, nadie lo engaña de verdad; la única pérdida posible es el tiempo, que se pierde en horas de conversación.",
+     "firma": "No parece pasar nada, y pasa todo."
+    },
+    "en": {
+     "es": "The Shire is a small and entirely inhabited country: four farthings of fenced fields, hedgerows, lanes, villages, inns and smoke — the only densely peopled land left in Eriador. Everything has an owner, a name and a history; everything is discussed. The world outside exists as deliberate vagueness — 'away', 'the other side' — and curiosity about the traveller is total and without malice: within the hour the room knows where he comes from.",
+     "voz": "Write density and smallness with complete seriousness: the comedy is of scale, never of mockery. Menace is administrative — dogs that bark as procedure, endless conversations without a raised voice, gossip that lasts years — and hospitality is total and unavoidable: it detains, feeds, asks. Everything local is precise; everything outside is vague on purpose. The traveller is read long before he reads anything. The uncanny — elf fords, noises in the mines, bones in the valley — lives as rumour folded inside the domestic, never confirmed.",
+     "nunca": "No violence inside the bounds: no blood, no authority that compels by force. The rumours of the uncanny are never confirmed — no elf appears, no mine shows what they say, no bone is explained. The great world does not enter with weight: no war, no grave news, no real danger. Hostility is expressed by closing doors, never by attacking. Nobody robs the traveller, nobody truly deceives him; the only possible loss is time, lost in hours of conversation.",
+     "firma": "Nothing seems to happen, and everything happens."
+    }
    },
    "variants": [
     {
