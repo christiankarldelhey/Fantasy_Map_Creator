@@ -165,3 +165,42 @@ test('E-01 seasonal faces stand alone per season and the road is known on return
   const ret = selectVariants(e01.variants, new Set(['entry:return']));
   assert.equal(ret.passage.winner?.id, 'returning-road');
 });
+
+test('Shire migrated variants use explicit registered single-lane gates', () => {
+  const problems = [];
+  const ids = ['dep:reg:85', 'dep:biome:85:trail'];
+  const records = [
+    ...ids.map((id) => [id, narration.find((r) => r.id === id)]),
+    ['SH-17', places.find((r) => r.id === 'SH-17')],
+  ];
+  for (const [id, record] of records) {
+    assert.ok(record, `${id} exists`);
+    for (const [index, variant] of (record.variants || []).entries()) {
+      const label = `${id} variant ${index} (${variant.id ?? 'no-id'})`;
+      const isBase = [variant.id, variant.key].flat().includes('base');
+      if (isBase && ((variant.tags || []).length || (variant.not_tags || []).length)) {
+        problems.push(`${label}: base carries gates`);
+      }
+      if (!isBase && !(variant.tags || []).length) {
+        problems.push(`${label}: conditional variant has no tags`);
+      }
+      for (const tag of [...(variant.tags || []), ...(variant.not_tags || [])]) {
+        if (!tagExists(tag)) problems.push(`${label}: unknown tag ${tag}`);
+      }
+      const lanes = variantLane(variant);
+      if (!isBase && lanes.size !== 1) {
+        problems.push(`${label}: expected one lane, got ${lanes.size}`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('SH-17 the gate closes at night and only at night', async () => {
+  const { selectVariants } = await import('../domains/game/services/world/variantSelection.js');
+  const sh17 = places.find((r) => r.id === 'SH-17');
+  const night = selectVariants(sh17.variants, new Set(['season:autumn', 'phase:night']));
+  assert.ok(night.world.winner, 'the night face speaks at night');
+  const morning = selectVariants(sh17.variants, new Set(['season:autumn', 'phase:morning']));
+  assert.equal(morning.world.winner, null, 'no face by day — the base presence carries it');
+});

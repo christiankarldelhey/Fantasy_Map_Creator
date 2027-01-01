@@ -322,7 +322,96 @@ async function main() {
       cloud_cover: 55,
     },
   });
-  const goldenDay = (n) => baseDay(n, '1950-11-26', {
+  const DAY = process.argv.find((a) => a.startsWith('--day='))?.slice(6) ?? 'eregion';
+
+  // One location entry shaped as the machine expects it — the ficha's
+  // rows load live, the synthetic day only supplies the moment.
+  const placeEntry = (row, fallbackName, { hour, phase, regionName, regionBrief }) => ({
+    id: row.id,
+    name: row.name?.en ?? fallbackName,
+    type: row.type?.en ?? 'wilderness',
+    entered: true, visited: true,
+    hour_float: hour, phase,
+    intensity: row.intensity ?? 2,
+    record_tags: row.tags ?? [],
+    region: regionName,
+    presence: row.presence?.en ?? null,
+    narration_id: row.id,
+    happening_situations: row.situations ?? [],
+    brief: row.brief ?? null,
+    region_brief: regionBrief ?? null,
+  });
+
+  let goldenDay;
+  if (DAY === 'shire') {
+    // The Shire golden day: a stretch of the East Road crossing the
+    // defended orchard mid-morning, the mushroom field after lunch,
+    // arrival at the road inn by evening. Mild autumn weather. The
+    // forks are the evidence: permission or theft at the orchard,
+    // picking or walking on at the field, how much to answer at the inn.
+    const shire = await loadRegionRow('The Shire');
+    if (!shire) throw new Error('The Shire region row missing — seeds loaded?');
+    const orchard = await loadPlaceRow('SH-01');
+    const mushroom = await loadPlaceRow('SH-06');
+    const inn = await loadPlaceRow('SH-02');
+    if (!orchard || !mushroom || !inn) throw new Error('SH fichas missing — seeds loaded?');
+    const roadDepiction = await loadDepictionRow('dep:biome:85:road');
+    const mildSample = (date, hour) => ({
+      time: `${date} ${String(hour).padStart(2, '0')}:00:00`,
+      phase: hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'night',
+      climate: {
+        temperature_2m: 11 + (hour >= 12 && hour < 16 ? 2 : 0),
+        precipitation: 0,
+        wind_speed_10m: 6,
+        cloud_cover: 45,
+      },
+    });
+    goldenDay = (n) => baseDay(n, '1950-11-26', {
+      regions: [{
+        name: 'The Shire',
+        intensity: shire.intensity ?? 3,
+        brief: shire.brief ?? null,
+        variants: shire.variants ?? [],
+        passage_tags: ['entry:first', 'entry_count:1', 'region_day:1'],
+        first_seen_hour_float: 8.5,
+      }],
+      climate: [7, 10, 13, 16, 19].map((h) => mildSample('1950-11-26', h)),
+      biomes: [
+        { type: 'road', area_km2: 8, total_area_km2: 10, fraction: 0.5, hour_float: 9.2, hour: '09:12' },
+        { type: 'road', area_km2: 7, total_area_km2: 10, fraction: 0.5, hour_float: 14.5, hour: '14:30' },
+      ],
+      terrain_variant_rows: [
+        { region_name: 'The Shire', category: 'road', variants: roadDepiction?.variants ?? [] },
+      ],
+      encounters: [],
+      locations: [
+        placeEntry(orchard, 'The orchard', { hour: 9.5, phase: 'morning', regionName: 'The Shire', regionBrief: shire.brief }),
+        placeEntry(mushroom, 'The mushroom field', { hour: 13.5, phase: 'afternoon', regionName: 'The Shire', regionBrief: shire.brief }),
+        placeEntry(inn, 'The road inn', { hour: 17, phase: 'afternoon', regionName: 'The Shire', regionBrief: shire.brief }),
+      ],
+      ambient_situations: ambient ? [{
+        record_id: ambient.record_id,
+        situation_id: ambient.sit.id,
+        name: ambient.name,
+        when: ambient.sit.when ?? null,
+        phase: 'afternoon',
+        tagSet: new Set(),
+      }] : [],
+      overnight_interaction: {
+        id: OVERNIGHT_OPEN,
+        region: { id: shire.id, name: shire.name, brief: shire.brief ?? null },
+      },
+      overnight_location: {
+        // Mechanically the generic open night row resolves the rest; the
+        // location honours whatever the inn fork resolved. The overnight
+        // prose is not the evidence of this run — the three forks are.
+        name: 'the road inn', indoor: true,
+        brief: inn.brief ?? null,
+        region_brief: shire.brief ?? null,
+      },
+    });
+  } else {
+  goldenDay = (n) => baseDay(n, '1950-11-26', {
     regions: [{
       name: 'Eregion',
       intensity: eregion.intensity ?? 3,
@@ -395,6 +484,7 @@ async function main() {
       region_brief: eregion.brief ?? null,
     },
   });
+  }
 
   const index = { run: RUN, started: stamp, archetypes: {} };
 
