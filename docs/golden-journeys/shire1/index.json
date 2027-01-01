@@ -1,0 +1,20 @@
+{
+  "run": "shire1",
+  "started": "2027-01-01T14:41:13.502Z",
+  "archetypes": {
+    "frightened": {
+      "character_id": "golden-frightened-shire1-8tkb",
+      "files": [
+        "frightened.json",
+        "frightened.md"
+      ]
+    },
+    "serene": {
+      "character_id": "golden-serene-shire1-8tkb",
+      "files": [
+        "serene.json",
+        "serene.md"
+      ]
+    }
+  }
+}
